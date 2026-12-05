@@ -1,0 +1,84 @@
+/* states/PushableFlxState.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT PushableFlxState_gvt = {
+	.FlxBasic_destroy = (void *)PushableFlxState_destroy,
+	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
+	.FlxBasic_update = (void *)FlxGroup_update,
+	.FlxBasic_postUpdate = (void *)FlxBasic_postUpdate,
+	.FlxBasic_draw = (void *)FlxGroup_draw,
+	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
+	.FlxBasic_kill = (void *)FlxGroup_kill,
+	.FlxGroup_add = (void *)FlxGroup_add,
+	.FlxState_create = (void *)PushableFlxState_create,
+	.PushableFlxState_push = (void *)PushableFlxState_push,
+};
+const As3Class PushableFlxState_class = {
+	"PushableFlxState", &FlxState_class, (void *(*)(void))PushableFlxState_new,
+	.gvt = &PushableFlxState_gvt,
+};
+
+PushableFlxState *PushableFlxState_new(void)
+{
+	PushableFlxState *self = as3_alloc_obj(sizeof *self);
+	self->klass = &PushableFlxState_class;
+	self->length = NAN;
+	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	self->y = 0;
+	self->y_bottom = 0;
+	PushableFlxState_ctor(self);
+	return self;
+}
+
+void PushableFlxState_create(PushableFlxState *self)
+{
+	AS3_SELF(self);
+}
+
+void PushableFlxState_ctor(PushableFlxState *self)
+{
+	SUPER(FlxState_ctor((FlxState *)self));
+}
+
+/**
+ * Pushes all of this state's ADDED OBJETS onto its parents draw group
+ * @param	_parent 	The FlxState that is being drawn.
+ */
+void PushableFlxState_push(PushableFlxState *self, FlxState *_parent)
+{
+	int32_t i = 0;
+	AS3_SELF(self);
+	AS3_STORE_WB_ANY(self->parent, any_obj(_parent));
+	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
+		if (!any_is_null(List_get(self->members, i))) {
+			V_FlxGroup_add(_parent, ((FlxBasic *)List_getObj(self->members, i)));
+		}
+	}
+}
+
+/**
+ * Removes this state's ADDED OBJECTS from its parents draw group
+ * If you allocate memory that isn't added, don't forget to null it!
+ * @param	FlxState	The FlxState that is being drawn.
+ */
+void PushableFlxState_pop(PushableFlxState *self, FlxState *parent)
+{
+	int32_t i = 0;
+	AS3_SELF(self);
+	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
+		if (!any_is_null(List_get(self->members, i))) {
+			FlxGroup_remove((FlxGroup *)parent, ((FlxBasic *)List_getObj(self->members, i)), true);
+		}
+	}
+}
+
+void PushableFlxState_destroy(PushableFlxState *self)
+{
+	AS3_SELF(self);
+	SUPER(FlxGroup_destroy((FlxGroup *)self));
+	AS3_STORE_WB_ANY(self->parent, any_obj(NULL));
+}
+
+void PushableFlxState_static_init(void)
+{
+}

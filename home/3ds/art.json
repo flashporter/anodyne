@@ -1,0 +1,9 @@
+{"frame": "#f3ead0",
+ "icon": [
+  {"pic": "original/intra/bin/icons/ouya_icon.png", "crop": [150, 120, 290, 290], "size": [48, 48], "smooth": true},
+  {"pic": "original/intra/bin/icons/IntraAIR48.png", "at": [24, 25]}
+ ],
+ "banner": [
+  {"pic": "original/intra/bin/icons/ouya_icon.png", "crop": [0, 8, 732, 366], "size": [256, 128], "smooth": true},
+  {"pic": "original/intra/bin/icons/IntraAIR48.png", "at": [128, 98], "scale": 1}
+ ]}

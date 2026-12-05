@@ -1,0 +1,98 @@
+/* entity/gadget/Stop_Marker.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT Stop_Marker_gvt = {
+	.FlxBasic_destroy = (void *)FlxSprite_destroy,
+	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
+	.FlxBasic_update = (void *)Stop_Marker_update,
+	.FlxBasic_postUpdate = (void *)FlxSprite_postUpdate,
+	.FlxBasic_draw = (void *)FlxSprite_draw,
+	.FlxBasic_drawDebug = (void *)FlxObject_drawDebug,
+	.FlxBasic_kill = (void *)FlxBasic_kill,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsAt = (void *)FlxObject_overlapsAt,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_onScreen = (void *)FlxSprite_onScreen,
+	.FlxSprite_addAnimation = (void *)FlxSprite_addAnimation,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class Stop_Marker_class = {
+	"Stop_Marker", &FlxSprite_class, NULL,
+	.gvt = &Stop_Marker_gvt,
+};
+
+Stop_Marker *Stop_Marker_new(As3Xml *_xml, Any _parent)
+{
+	if (!Stop_Marker_inited)
+		Stop_Marker_static_init();
+	Stop_Marker *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Stop_Marker_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->mass = NAN;
+	self->elasticity = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->pathSpeed = NAN;
+	self->pathAngle = NAN;
+	self->framePixels_y_push = 0;
+	self->gx = 0;
+	self->gy = 0;
+	self->has_tile_callbacks = true;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_alpha = NAN;
+	self->_bakedRotation = NAN;
+	self->rotate_angle = 0;
+	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	Stop_Marker_ctor(self, _xml, _parent);
+	return self;
+}
+
+void Stop_Marker_ctor(Stop_Marker *self, As3Xml *_xml, Any _parent)
+{
+	Number _t1;
+	self->cid = CLASS_ID_STOP_MARKER;
+	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
+	FlxSprite_makeGraphic((FlxSprite *)self, 16, 16, AS3_UINT(0x69386243), false, NULL);
+	self->visible = false;
+	AS3_STORE_WB_ANY(self->parent, _parent);
+	self->immovable = true;
+	FlxObject_set_solid((FlxObject *)self, false);
+}
+
+void Stop_Marker_update(Stop_Marker *self)
+{
+	Propelled *propelled = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	AS3_SELF(self);
+	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		propelled = ((Propelled *)List_getObj(_l1, _i1));
+		if ((AS3_NN(Propelled *, propelled)->is_propelling && (Math_abs((self->x - AS3_NN(Propelled *, propelled)->x)) <= 2)) && (Math_abs((self->y - AS3_NN(Propelled *, propelled)->y)) <= 2)) {
+			Propelled_stop_from_stop_marker((Propelled *)propelled, self);
+		}
+	}
+	SUPER(FlxBasic_update((FlxBasic *)self));
+}
+
+bool Stop_Marker_inited;
+void Stop_Marker_static_init(void)
+{
+	if (Stop_Marker_inited)
+		return;
+	Stop_Marker_inited = true;
+	FlxSprite_static_init();
+}

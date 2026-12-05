@@ -1,0 +1,66 @@
+/* ca/wegetsignal/nativeextensions/MacJoystick.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class MacJoystick_class = {
+	"MacJoystick", NULL, NULL,
+};
+
+MacJoystick *MacJoystick_new(int32_t id, int32_t numAxes, int32_t numButtons)
+{
+	MacJoystick *self = as3_alloc_obj(sizeof *self);
+	self->klass = &MacJoystick_class;
+	self->id = (-1);
+	MacJoystick_ctor(self, id, numAxes, numButtons);
+	return self;
+}
+
+void MacJoystick_ctor(MacJoystick *self, int32_t id, int32_t numAxes, int32_t numButtons)
+{
+	self->id = id;
+	AS3_STORE_WB(As3List *, self->axes, Vector_make(List_filled(numAxes, any_num(0)), false));
+	AS3_STORE_WB(As3List *, self->buttons, Vector_make(List_filled(numButtons, any_bool(false)), false));
+}
+
+/** Returns the value for axis at index between -1 and 1
+ * Returns 0 for invalid axis index queries */
+Number MacJoystick_getAxis(MacJoystick *self, int32_t index_)
+{
+	AS3_SELF(self);
+	if ((index_ < 0) || ((int64_t)index_ >= (int64_t)(AS3_NN(As3List *, self->axes)->length))) {
+		return 0;
+	}
+	return any_to_num(List_get(self->axes, index_));
+	return NAN;
+}
+
+/** Returns true if the button is on, false if released.
+ * Returns false if button index is out of valid range */
+bool MacJoystick_getButton(MacJoystick *self, int32_t index_)
+{
+	AS3_SELF(self);
+	if ((index_ < 0) || ((int64_t)index_ >= (int64_t)(AS3_NN(As3List *, self->buttons)->length))) {
+		return false;
+	}
+	return any_to_bool(List_get(self->buttons, index_));
+	return false;
+}
+
+void MacJoystick_updateAxes(MacJoystick *self, As3List *params)
+{
+	int32_t i = 0;
+	As3List *_t1;
+	int64_t _t2;
+	Number _t3;
+	AS3_SELF(self);
+	/* first param is this joystick id.. or should be.. */
+	if (!any_eq(List_get(params, 0), any_num(self->id))) {
+		as3_throw(any_obj(Error_new("Invalid joystick ID for Axes update", 0)));
+	}
+	for (i = 1; (int64_t)i < (int64_t)(AS3_NN(As3List *, params)->length); ++i) {
+		_t1 = self->axes, _t2 = ((int64_t)i - 1), _t3 = any_to_num(List_get(params, i)), List_set(_t1, (int32_t)(uint32_t)(_t2), any_num(_t3));
+	}
+}
+
+void MacJoystick_static_init(void)
+{
+}

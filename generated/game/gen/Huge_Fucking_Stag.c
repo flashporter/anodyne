@@ -1,0 +1,88 @@
+/* entity/interactive/npc/Huge_Fucking_Stag.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char Huge_Fucking_Stag_embed_stag[] = "res/sprites/npcs/forest_stag.png";
+static const GameVT Huge_Fucking_Stag_gvt = {
+	.FlxBasic_destroy = (void *)AnoSprite_destroy,
+	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
+	.FlxBasic_update = (void *)Huge_Fucking_Stag_update,
+	.FlxBasic_postUpdate = (void *)FlxSprite_postUpdate,
+	.FlxBasic_draw = (void *)FlxSprite_draw,
+	.FlxBasic_drawDebug = (void *)FlxObject_drawDebug,
+	.FlxBasic_kill = (void *)FlxBasic_kill,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsAt = (void *)FlxObject_overlapsAt,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_onScreen = (void *)FlxSprite_onScreen,
+	.FlxSprite_addAnimation = (void *)FlxSprite_addAnimation,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class Huge_Fucking_Stag_class = {
+	"Huge_Fucking_Stag", &AnoSprite_class, NULL,
+	.gvt = &Huge_Fucking_Stag_gvt,
+};
+
+Huge_Fucking_Stag *Huge_Fucking_Stag_new(As3List *a)
+{
+	if (!Huge_Fucking_Stag_inited)
+		Huge_Fucking_Stag_static_init();
+	Huge_Fucking_Stag *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Huge_Fucking_Stag_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->mass = NAN;
+	self->elasticity = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->pathSpeed = NAN;
+	self->pathAngle = NAN;
+	self->framePixels_y_push = 0;
+	self->gx = 0;
+	self->gy = 0;
+	self->has_tile_callbacks = true;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_alpha = NAN;
+	self->_bakedRotation = NAN;
+	self->rotate_angle = 0;
+	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	self->did_init = false;
+	Huge_Fucking_Stag_ctor(self, a);
+	return self;
+}
+
+void Huge_Fucking_Stag_ctor(Huge_Fucking_Stag *self, As3List *a)
+{
+	SUPER(AnoSprite_ctor((AnoSprite *)self, a));
+	FlxSprite_loadGraphic((FlxSprite *)self, Huge_Fucking_Stag_embed_stag, true, false, 64, 80, false);
+	V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(1), any_num(2)), 4, true);
+	FlxSprite_play((FlxSprite *)self, "a", false);
+	if ((Math_random() < 0.01) || (((AS3_NN(Keyboard *, FlxG_keys)->Q && AS3_NN(Keyboard *, FlxG_keys)->W) && AS3_NN(Keyboard *, FlxG_keys)->E))) {
+	} else {
+		self->exists = false;
+	}
+}
+
+void Huge_Fucking_Stag_update(Huge_Fucking_Stag *self)
+{
+	AS3_SELF(self);
+	SUPER(FlxBasic_update((FlxBasic *)self));
+}
+
+bool Huge_Fucking_Stag_inited;
+void Huge_Fucking_Stag_static_init(void)
+{
+	if (Huge_Fucking_Stag_inited)
+		return;
+	Huge_Fucking_Stag_inited = true;
+	AnoSprite_static_init();
+}

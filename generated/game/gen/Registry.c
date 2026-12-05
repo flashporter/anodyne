@@ -1,0 +1,855 @@
+/* global/Registry.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const Number _table20[49] = {
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0,
+};
+
+const char Registry_C_FONT_BLACK[] = "res/font/font-black.png";
+const char Registry_C_FONT_APPLE_BLACK[] = "res/font/font-black-apple-7x8.png";
+const char Registry_C_FONT_APPLE_WHITE[] = "res/font/font-white-apple-7x8.png";
+const char Registry_C_FONT_JP_WHITE[] = "res/font/jp_white.png";
+const char Registry_C_FONT_KO_WHITE[] = "res/font/kr_white.png";
+const char Registry_C_FONT_ZHS_WHITE[] = "res/font/11x12_ZHS.png";
+const char Registry_C_FONT_ES_WHITE[] = "res/font/es_white.png";
+const char Registry_EmbedXML[] = "xml/Intra.xml";
+bool Registry_MOBILE_ASK_TO_EXIT_WITH_BACK = false;
+bool Registry_MOBILE_OKAY_TO_EXIT_WITH_BACK = false;
+bool Registry_FUCK_IT_MODE_ON = false;
+int32_t Registry_MAX_DOOR_PAIRS = 95;
+As3List *Registry_DOOR_REFS;
+As3List *Registry_DOOR_INFO;
+int32_t Registry_SCREEN_WIDTH_IN_TILES = 10;
+int32_t Registry_SCREEN_HEIGHT_IN_TILES = 10;
+int32_t Registry_TILE_WIDTH = 16;
+int32_t Registry_TILE_HEIGHT = 16;
+int32_t Registry_SCREEN_WIDTH_IN_PIXELS = 160;
+int32_t Registry_SCREEN_HEIGHT_IN_PIXELS = 160;
+int32_t Registry_HEADER_HEIGHT = 20;
+const char *Registry_SAVE_NAME = "ANODYNE_SAVE_123";
+Any Registry_DIALOGUE = {.tag = ANY_T_NULL};
+Any Registry_DIALOGUE_STATE = {.tag = ANY_T_NULL};
+Any Registry_DUNGEON_ENTRANCES = {.tag = ANY_T_NULL};
+bool Registry_BOI = false;
+bool Registry_is_playstate = true;
+Number Registry_volume_scale = 1.0;
+bool Registry_pillar_switch_state = false;
+int32_t Registry_ENTRANCE_GRID_X;
+int32_t Registry_ENTRANCE_GRID_Y;
+int32_t Registry_ENTRANCE_PLAYER_X;
+int32_t Registry_ENTRANCE_PLAYER_Y;
+int32_t Registry_PLAYER_X;
+int32_t Registry_PLAYER_Y;
+int32_t Registry_CURRENT_GRID_X;
+int32_t Registry_CURRENT_GRID_Y;
+bool Registry_autosave_on = true;
+Any Registry_checkpoint = {.tag = ANY_T_NULL};
+const char *Registry_cur_dialogue;
+bool Registry_disable_menu = false;
+int32_t Registry_GRID_ENEMIES_DEAD = 0;
+int32_t Registry_GRID_PUZZLES_DONE = 0;
+As3List *Registry_subgroup_dust;
+As3List *Registry_subgroup_propelled;
+As3List *Registry_subgroup_interactives;
+As3List *Registry_subgroup_on_off_lasers;
+As3List *Registry_subgroup_switch_pillars;
+As3List *Registry_subgroup_gates;
+As3List *Registry_subgroup_dash_traps;
+As3List *Registry_subgroup_gas;
+As3List *Registry_subgroup_spike_rollers;
+As3List *Registry_subgroup_destroyems;
+Keys *Registry_keywatch;
+SoundData *Registry_sound_data = NULL;
+Any Registry_GAMESTATE;
+PlayState *Registry_PLAYSTATE;
+const char *Registry_NEXT_MAP_NAME = "";
+int32_t Registry_HIT_NORMAL = 0;
+int32_t Registry_HIT_KEY = 1;
+bool Registry_EVENT_OPEN_BROOM = false;
+bool Registry_EVENT_EXTEND_HEALTH = false;
+bool Registry_EVENT_OSCILLATE_DARKNESS_ALPHA = false;
+bool Registry_EVENT_CHANGE_DARKNESS_ALPHA = false;
+Number Registry_EVENT_CHANGE_DARKNESS_ALPHA_TARGET = 0;
+bool Registry_EVENT_CHANGE_VOLUME_SCALE = false;
+Number Registry_EVENT_CHANGE_VOLUME_SCALE_TARGET = 1.0;
+bool Registry_E_FADE_AND_SWITCH = false;
+const char *Registry_E_FADE_AND_SWITCH_SONG = " ";
+bool Registry_E_FADED = false;
+bool Registry_E_NEXT_MAP_DARKNESS_8 = false;
+bool Registry_E_NEXT_MAP_NO_STATIC = false;
+bool Registry_E_NEXT_MAP_TURN_ON_LIGHT = false;
+bool Registry_EVENT_LEARN_TO_EQUIP = false;
+bool Registry_EVENT_TELEPORT_DOWN_SOUND = false;
+bool Registry_E_Enter_Whirlpool_Down = false;
+bool Registry_E_Enter_Fall_Down = false;
+bool Registry_E_Blank_Fade = false;
+bool Registry_E_Transformer_On = false;
+bool Registry_E_Transformer_Off = false;
+bool Registry_E_Dialogue_Just_Finished = false;
+bool Registry_E_DESTROY_PLAYSTATE = false;
+bool Registry_E_PLAY_ROOF = false;
+bool Registry_E_OVERRIDE_SAME_MAP_SONG = false;
+bool Registry_E_From_Elevator = false;
+bool Registry_GFX_WAVE_EFFECT_ON = false;
+Number Registry_GFX_WAVE_EFFECT_START = 0;
+As3List *Registry_GFX_WAVE_TABLE;
+int32_t Registry_GFX_WAVE_TABLE_INDEX = 0;
+int32_t Registry_GFX_WAVE_EFFECT_FREQ = 0;
+int32_t Registry_GFX_WAVE_TABLE_ROLLOVER = 0;
+BitmapData *Registry_GFX_BUFFER;
+bool Registry_EVENT_FADE_BEGUN = false;
+bool Registry_EVENT_FADE_OVER = false;
+int32_t Registry_CURRENT_CUTSCENE;
+bool Registry_E_Load_Cutscene = false;
+const char *Registry_C_FONT_BLACK_STRING = "abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890.:,;'\"(!?)+-*/=[]";
+const char *Registry_C_FONT_APPLE_BLACK_STRING = "abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ’1234567890.:,;'\"(!?)+-*/=$]";
+const char *Registry_C_FONT_APPLE_WHITE_STRING = "abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ’1234567890.:,;'\"(!?)+-*/=$]";
+int32_t Registry_FONT_cpl = 27;
+int32_t Registry_FONT_w = 8;
+int32_t Registry_FONT_h = 8;
+int32_t Registry_APPLE_FONT_w = 7;
+As3Xml *Registry_embedXML;
+int32_t Registry_IDX_BROOM = 0;
+int32_t Registry_IDX_JUMP = 1;
+int32_t Registry_IDX_TRANSFORMER = 2;
+int32_t Registry_IDX_WIDEN = 4;
+int32_t Registry_IDX_LENGTHEN = 5;
+int32_t Registry_IDX_GREEN_KEY = 6;
+int32_t Registry_IDX_RED_KEY = 7;
+int32_t Registry_IDX_BLUE_KEY = 8;
+int32_t Registry_IDX_BOX = 9;
+int32_t Registry_IDX_BIKE_SHOES = 10;
+int32_t Registry_IDX_POO = 11;
+int32_t Registry_IDX_SPAM = 12;
+int32_t Registry_IDX_MISSINGNO = 13;
+int32_t Registry_IDX_AUS_HEART = 14;
+int32_t Registry_IDX_ELECTRIC = 15;
+int32_t Registry_IDX_KITTY = 16;
+int32_t Registry_IDX_MELOS = 17;
+int32_t Registry_IDX_MARINA = 18;
+int32_t Registry_IDX_BLACK = 19;
+int32_t Registry_IDX_RED = 20;
+int32_t Registry_IDX_GREEN = 21;
+int32_t Registry_IDX_BLUE = 22;
+int32_t Registry_IDX_WHITE = 23;
+As3List *Registry_item_names;
+As3List *Registry_default_controls;
+As3Xml *Registry_RAW_STATEFUL;
+As3Xml *Registry_RAW_STATELESS;
+As3Xml *Registry_statefulXML;
+As3Xml *Registry_statelessXML;
+As3List *Registry_controls;
+As3List *Registry_joybinds;
+As3List *Registry_inventory;
+As3List *Registry_achivement_state;
+bool Registry_modified_mobile_landscape = false;
+bool Registry_modified_mobile_portrait = false;
+int32_t Registry_death_count = 0;
+int32_t Registry_nr_growths;
+int32_t Registry_CARD_GOLDMAN_IDX = 43;
+As3List *Registry_card_states;
+const char *Registry_CURRENT_MAP_NAME = "";
+const char *Registry_bound_item_1;
+const char *Registry_bound_item_2;
+const char *Registry_bound_effect;
+int32_t Registry_playtime = 0;
+As3List *Registry_nr_keys;
+int32_t Registry_CUR_HEALTH;
+int32_t Registry_MAX_HEALTH;
+As3List *Registry_CUTSCENES_PLAYED;
+As3List *Registry_Big_Door_State;
+As3List *Registry_Nexus_Door_State;
+As3List *Registry_Big_Door_Reqs;
+int32_t Registry_Event_Nr_Red_Pillars_Broken = 0;
+bool Registry_Event_Biofilm_Broken = false;
+int32_t Registry_Event_Nr_Suburb_Killed = 0;
+As3List *Registry_GE_States;
+int32_t Registry_GE_Bedroom_Boss_Dead_Idx = 0;
+int32_t Registry_GE_Redcave_Boss_Dead_Idx = 1;
+int32_t Registry_GE_Crowd_Boss_Dead_Idx = 2;
+int32_t Registry_GE_Apartment_Boss_Dead_Idx = 3;
+int32_t Registry_GE_Hotel_Boss_Dead_Idx = 4;
+int32_t Registry_GE_Circus_Boss_Dead_Idx = 5;
+int32_t Registry_GE_Bedroom_Visited = 6;
+int32_t Registry_GE_Did_A_Checkpoint = 7;
+int32_t Registry_GE_Swept_Dust = 8;
+int32_t Registry_GE_Left_BDR_After_Boss_Dead = 9;
+int32_t Registry_GE_ent_str = 10;
+int32_t Registry_GE_Sage_Dead_Idx = 11;
+int32_t Registry_GE_Happy_Started = 12;
+int32_t Registry_GE_Left_RDC_After_Boss_Dead = 13;
+int32_t Registry_GE_Left_CRD_After_Boss_Dead = 14;
+int32_t Registry_GE_Finished_Game = 15;
+int32_t Registry_GE_Briar_Happy_Done = 16;
+int32_t Registry_GE_Briar_Blue_Done = 17;
+int32_t Registry_GE_MOBILE_IS_RHAND = 18;
+int32_t Registry_GE_MOBILE_IS_XC = 19;
+int32_t Registry_GE_BRIAR_BOSS_DEAD = 20;
+int32_t Registry_GE_QUEST_MITRA = 21;
+int32_t Registry_GE_QUEST_CLIFF = 22;
+int32_t Registry_GE_QUEST_BEACH = 23;
+int32_t Registry_GE_QUEST_FOREST = 24;
+int32_t Registry_GE_QUEST_FIELDS = 25;
+int32_t Registry_GE_QUEST_CELL = 26;
+int32_t Registry_GE_QUEST_SUBURB = 27;
+int32_t Registry_GE_QUEST_SPACE = 28;
+int32_t Registry_GE_QUEST_GO = 29;
+int32_t Registry_GE_tradequestspookedmonster = 30;
+int32_t Registry_GE_tradequesthelpedmonster = 31;
+int32_t Registry_GE_tradequesthelpedshopkeeper = 32;
+int32_t Registry_GE_ENTERED_NEXUS_ONCE = 33;
+int32_t Registry_GE_go_mitra = 34;
+int32_t Registry_GE_got_all_cards_inanarea = 35;
+int32_t Registry_GE_ENTERED_BLUE_ONCE = 36;
+int32_t Registry_GE_HAVE_A_SECRET = 37;
+int32_t Registry_GE_DID_JOYPAD_CONFIG_ONCE = 38;
+Joypad_Config_Group *Registry_joy_grp;
+const char *Registry_es_string = "ªÂâàÀáÁãÃçÇéÉêÊÍíóôÓÔõúÚüÜÑñabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ’1234567890.:,; ' \"(!?)+-   */=$]¡¿ŒœËëÈèÎîÏïùÙìò";
+const char *Registry_zhs_string = "#=ENGLISHDAOU-CTRby./Jzfoucldmenthgisvrwa!\"'PKYWB:(k,)pM[]F4\\jq^_*?0123 456789xXV%>;+Q$欢音乐吗？那就和个终端一只小雨机对话吧！疼痛路向南行名杂技演员快要失去平衡了喜安全网在哪里狮子们正包围耍人’荆棘：我累，扬。已经厌倦这样的循环感觉自己活同美梦中、噩不断地…事情是会发生改变永远都无能为力再见老兄啊呀抬起脚步挥动手臂如果没有你分钟也下好走弄三明治或者别什么贤做很多神秘声喂嘿噢听到太着马上醒过来可以使用方键四周移需按与物体他互时调出菜单将提供关身及境相信息想帮处理切希望得比祝运某种程度说总既又完却忽略掉现实知道应该怎助世界究竟转更所奇怪真成朋友直努白清楚最后告诫等谁麦卓叫车东西问字干嘛并记“”胆敢怂恿让滚意思—闭嘴愚蠢还漂亮坚持把糟糕搞定办瞧蒙面何角色静待之因撒谎解决算从前消尽而戴斗篷男候呃村长片大被邪恶量笼罩召唤此寻找传企图利达目必须抢先且保护它进左边激送门开始任务叹逗留兆头入然乃至整拯救扇死儿继续刚钥匙许九牛毛罢阻止唯途径拿往深求管探索懂值齐其区域卡顶部颗宝石测试展座殿考验存集智慧才通件武器玩当根扫帚言抱怨简傻站刻脑弱受伤害恐惧箱类似象征重选择回口英雄穿呢像冲危歉另式劝但场游戏法忘加强聪条便引导准备首接收张哦确否错非虑毫义战胜兽漫炼千万放松警惕海滩看低鸣闻股甜味打败丽担心困雪绝哈请喝杯混球靠热流汗越饥渴难耐金跟模带块砖跑愁吃辈哇赶撬于恢复初急旅虽些蛮酷商诉支次顾介绍优秀近嗯衣服背写匆山迷组森林风涡轮启产影响兑换新附结构怕庆幸作效跳鞋棒合颜观察宫藏匿满敌房间仔细查荒废邻居公寓家伙隐检外岛屿沿河底点红树逛洞穴锁北源唔黑暗喷火团夫妇坑缘肯裂缝特高诡异彩凉灰酒店层破第赌二主给桥拜托扯冒险精几遇姓操纵·笑氏型偷案例落文遗古代工艺品侵猜烦恼各琐碎雕庄橱获取数购买饮料克除坏脾气尊讲俗套压冷漠布雷耶爱德华浴室镜摄木框翻梅油皂电短献麻尘扮证每诚孤建议幻魔巢项输节停顿拒资原独隧稳少天曾升坝年月日秋丝罗格斯摔胫骨折七丑严肺题退休兰牌化妆常疑由脸侧尚未驯咬瑟抖双凶猛闪光眼睛况苦予追随搏愿佑诸顺辨认号（晓）窟勘峭壁延伸爬垂降承占位符画碰触两住弃注材质撞素墙设计制击率趣挑牢血监狱迎内容标置际勾勒概档谨慎价飓旧缩减迹峡谷湖泊池塘歇守卫替蓝掌繁忙灵魂依锈蚀铺伴般帐命逃亡绿属郊屋慢形星辰慰藉视领土圆圈约绕吱乱联系聊封邮显示屏乎五十享施财衰母亲离她毒青蛙遭志段沉睡状态坦据祖褪笔潦草空僚踏洋差禁忌善眠虹刺本伯袋萨维仓库修拥缺乏市民擅交立列划造城愉伟闯访偶尔句迪燃偏遥怒暴踪景塔早眺久损屹倒插云共宽固焰灯芒盖惜今统反挺啦散宜钱基职适较坐台表份诠释王迅速隔彼专则疯充鼓励仅足兴遍故税毕排益欲谈论识够欠连尾霸瓜揍喇叭裤耻胸腔蜜蜂性飞残病杀虫剂臭苍蝇幼徒劳旁吓猫咪绒嗷呜盒苗黏恙谢噜荣培训辆帅薄荷误花功易奖伊博责编辑辐射营养学嗨妈爸温柔喔截具湿皮肤极寒腾剧骼咀嚼冰习惯岁线突蝎报纸菌滋冻餐仿佛癌症蛋讨脏穷增添妙盏怀揣密窗户轨堕夜胡八聆卸囊扔丢粉睹迭龙虾螯砍咸挤沙剥夺雅蛄紫广泛朵飘阳遮挡询詹姆浆食季啪串诗莓奥弗兔超呵灌济妻孩贾汀六队噗鲍勃鼠称省哭泣滴泪眶刮莫盔猴念咖喱黄辣码躲躯攻推跌尖镇浪著乡牺牲读；敏锐旷野汇殊投悬崖秒呐盟糖招呼沮丧客憩历抗惩罚赎扰付庇迟水健挠痒馆惠券祸怜轻校涯恩参甩卖班紧拾陌熟宁弟曲惊茫播育尸举典骚犯谋女钝殴致册晚盯柯乔泥泡茶圣坛祭玻璃限蜡烛昨枕舒烟熏蘑菇授鱼渔吉米蝙蝠铁弯腰脊椎科蟾蜍斜药刷歧酬棍控右跃版悔《》柄默返弹配摸语拉拽钮师官妖鉴障碍靴装级朝阵零戈曼储若倔指踩板搭芬缇帕珊货抚晴朗晨甲币吼" "夹款吸期陋您呈协序术免费辛勤漏姐父估扩词史莱搬伐氓狗旋银洁爆炸植扭柱仆亚韦沃拘束楼";
+const char *Registry_ko_string = "가각간갇갈갉갊감갑값갓갔강갖갗같갚갛개객갠갤갬갭갯갰갱갸갹갼걀걋걍걔걘걜거걱건걷걸걺검겁것겄겅겆겉겊겋게겐겔겜겝겟겠겡겨격겪견겯결겸겹겻겼경곁계곈곌곕곗고곡곤곧골곪곬곯곰곱곳공곶과곽관괄괆괌괍괏광괘괜괠괩괬괭괴괵괸괼굄굅굇굉교굔굘굡굣구국군굳굴굵굶굻굼굽굿궁궂궈궉권궐궜궝궤궷귀귁귄귈귐귑귓규균귤그극근귿글긁금급긋긍긔기긱긴긷길긺김깁깃깅깆깊까깍깎깐깔깖깜깝깟깠깡깥깨깩깬깰깸깹깻깼깽꺄꺅꺌꺼꺽꺾껀껄껌껍껏껐껑께껙껜껨껫껭껴껸껼꼇꼈꼍꼐꼬꼭꼰꼲꼴꼼꼽꼿꽁꽂꽃꽈꽉꽐꽜꽝꽤꽥꽹꾀꾄꾈꾐꾑꾕꾜꾸꾹꾼꿀꿇꿈꿉꿋꿍꿎꿔꿜꿨꿩꿰꿱꿴꿸뀀뀁뀄뀌뀐뀔뀜뀝뀨끄끅끈끊끌끎끓끔끕끗끙끝끼끽낀낄낌낍낏낑나낙낚난낟날낡낢남납낫났낭낮낯낱낳내낵낸낼냄냅냇냈냉냐냑냔냘냠냥너넉넋넌널넒넓넘넙넛넜넝넣네넥넨넬넴넵넷넸넹녀녁년녈념녑녔녕녘녜녠노녹논놀놂놈놉놋농높놓놔놘놜놨뇌뇐뇔뇜뇝뇟뇨뇩뇬뇰뇹뇻뇽누눅눈눋눌눔눕눗눙눠눴눼뉘뉜뉠뉨뉩뉴뉵뉼늄늅늉느늑는늘늙늚늠늡늣능늦늪늬늰늴니닉닌닐닒님닙닛닝닢다닥닦단닫달닭닮닯닳담답닷닸당닺닻닿대댁댄댈댐댑댓댔댕댜더덕덖던덛덜덞덟덤덥덧덩덫덮데덱덴델뎀뎁뎃뎄뎅뎌뎐뎔뎠뎡뎨뎬도독돈돋돌돎돐돔돕돗동돛돝돠돤돨돼됐되된될됨됩됫됴두둑둔둘둠둡둣둥둬뒀뒈뒝뒤뒨뒬뒵뒷뒹듀듄듈듐듕드득든듣들듦듬듭듯등듸디딕딘딛딜딤딥딧딨딩딪따딱딴딸땀땁땃땄땅땋때땍땐땔땜땝땟땠땡떠떡떤떨떪떫떰떱떳떴떵떻떼떽뗀뗄뗌뗍뗏뗐뗑뗘뗬또똑똔똘똥똬똴뙈뙤뙨뚜뚝뚠뚤뚫뚬뚱뛔뛰뛴뛸뜀뜁뜅뜨뜩뜬뜯뜰뜸뜹뜻띄띈띌띔띕띠띤띨띰띱띳띵라락란랄람랍랏랐랑랒랖랗래랙랜랠램랩랫랬랭랴략랸럇량러럭런럴럼럽럿렀렁렇레렉렌렐렘렙렛렝려력련렬렴렵렷렸령례롄롑롓로록론롤롬롭롯롱롸롼뢍뢨뢰뢴뢸룀룁룃룅료룐룔룝룟룡루룩룬룰룸룹룻룽뤄뤘뤠뤼뤽륀륄륌륏륑류륙륜률륨륩륫륭르륵른를름릅릇릉릊릍릎리릭린릴림립릿링마막만많맏말맑맒맘맙맛망맞맡맣매맥맨맬맴맵맷맸맹맺먀먁먈먕머먹먼멀멂멈멉멋멍멎멓메멕멘멜멤멥멧멨멩며멱면멸몃몄명몇몌모목몫몬몰몲몸몹못몽뫄뫈뫘뫙뫼묀묄묍묏묑묘묜묠묩묫무묵묶문묻물묽묾뭄뭅뭇뭉뭍뭏뭐뭔뭘뭡뭣뭬뮈뮌뮐뮤뮨뮬뮴뮷므믄믈믐믓미믹민믿밀밂밈밉밋밌밍및밑바박밖밗반받발밝밞밟밤밥밧방밭배백밴밸뱀뱁뱃뱄뱅뱉뱌뱍뱐뱝버벅번벋벌벎범법벗벙벚베벡벤벧벨벰벱벳벴벵벼벽변별볍볏볐병볕볘볜보복볶본볼봄봅봇봉봐봔봤봬뵀뵈뵉뵌뵐뵘뵙뵤뵨부북분붇불붉붊붐붑붓붕붙붚붜붤붰붸뷔뷕뷘뷜뷩뷰뷴뷸븀븃븅브븍븐블븜븝븟비빅빈빌빎빔빕빗빙빚빛빠빡빤빨빪빰빱빳빴빵빻빼빽뺀뺄뺌뺍뺏뺐뺑뺘뺙뺨뻐뻑뻔뻗뻘뻠뻣뻤뻥뻬뼁뼈뼉뼘뼙뼛뼜뼝뽀뽁뽄뽈뽐뽑뽕뾔뾰뿅뿌뿍뿐뿔뿜뿟뿡쀼쁑쁘쁜쁠쁨쁩삐삑삔삘삠삡삣삥사삭삯산삳살삵삶삼삽삿샀상샅새색샌샐샘샙샛샜생샤샥샨샬샴샵샷샹섀섄섈섐섕서석섞섟선섣설섦섧섬섭섯섰성섶세섹센셀셈셉셋셌셍셔셕션셜셤셥셧셨셩셰셴셸솅소속솎손솔솖솜솝솟송솥솨솩솬솰솽쇄쇈쇌쇔쇗쇘쇠쇤쇨쇰쇱쇳쇼쇽숀숄숌숍숏숑수숙순숟술숨숩숫숭숯숱숲숴쉈쉐쉑쉔쉘쉠쉥쉬쉭쉰쉴쉼쉽쉿슁슈슉슐슘슛슝스슥슨슬슭슴습슷승시식신싣실싫심십싯싱싶싸싹싻싼쌀쌈쌉쌌쌍쌓쌔쌕쌘쌜쌤쌥쌨쌩썅써썩썬썰썲썸썹썼썽쎄쎈쎌쏀쏘쏙쏜쏟쏠쏢쏨쏩쏭쏴쏵쏸쐈쐐쐤쐬쐰쐴쐼쐽쑈쑤쑥쑨쑬쑴쑵쑹쒀쒔쒜쒸쒼쓩쓰쓱쓴쓸쓺쓿씀씁씌씐씔씜씨씩씬씰씸씹씻씽아악안앉않알앍앎앓암압앗았앙앝앞애액앤앨앰앱앳앴앵야약얀얄얇얌얍얏양얕얗얘얜얠얩어억언얹얻얼얽얾엄업없엇었엉엊엌엎에엑엔엘엠엡엣엥여역엮연열엶엷염엽엾엿였영옅옆옇예옌옐옘옙옛옜오옥온올옭옮옰옳옴옵옷옹옻와왁완왈왐왑왓왔왕왜왝왠왬왯왱외왹왼욀욈욉욋욍요욕욘욜욤욥욧용우욱운울욹욺움웁웃웅워웍원월웜" "웝웠웡웨웩웬웰웸웹웽위윅윈윌윔윕윗윙유육윤율윰윱윳융윷으윽은을읊음읍읏응읒읓읔읕읖읗의읜읠읨읫이익인일읽읾잃임입잇있잉잊잎자작잔잖잗잘잚잠잡잣잤장잦재잭잰잴잼잽잿쟀쟁쟈쟉쟌쟎쟐쟘쟝쟤쟨쟬저적전절젊점접젓정젖제젝젠젤젬젭젯젱져젼졀졈졉졌졍졔조족존졸졺좀좁좃종좆좇좋좌좍좔좝좟좡좨좼좽죄죈죌죔죕죗죙죠죡죤죵주죽준줄줅줆줌줍줏중줘줬줴쥐쥑쥔쥘쥠쥡쥣쥬쥰쥴쥼즈즉즌즐즘즙즛증지직진짇질짊짐집짓징짖짙짚짜짝짠짢짤짧짬짭짯짰짱째짹짼쨀쨈쨉쨋쨌쨍쨔쨘쨩쩌쩍쩐쩔쩜쩝쩟쩠쩡쩨쩽쪄쪘쪼쪽쫀쫄쫌쫍쫏쫑쫓쫘쫙쫬쫴쬈쬐쬔쬘쬠쬡쬬쭁쭈쭉쭌쭐쭘쭙쭝쭤쭸쭹쮜쮸쯔쯤쯧쯩찌찍찐찔찜찝찡찢찧차착찬찮찰참찹찻찼창찾채책챈챌챔챕챗챘챙챠챤챦챨챰챵처척천철첨첩첫첬청체첵첸첼쳄쳅쳇쳉쳐쳔쳤쳬쳰촁초촉촌촐촘촙촛총촤촨촬촹최쵠쵤쵬쵭쵯쵱쵸춈추축춘출춤춥춧충춰췄췌췐취췬췰췸췹췻췽츄츈츌츔츙츠측츤츨츰츱츳층치칙친칟칠칡침칩칫칭카칵칸칼캄캅캇캉캐캑캔캘캠캡캣캤캥캬캭컁커컥컨컫컬컴컵컷컸컹케켁켄켈켐켑켓켕켜켠켤켬켭켯켰켱켸코콕콘콜콤콥콧콩콰콱콴콸쾀쾅쾌쾡쾨쾰쿄쿠쿡쿤쿨쿰쿱쿳쿵쿼퀀퀄퀑퀘퀭퀴퀵퀸퀼큄큅큇큉큐큔큘큠크큭큰클큼큽킁키킥킨킬킴킵킷킹타탁탄탈탉탐탑탓탔탕태택탠탤탬탭탯탰탱탸턍터턱턴털턺텀텁텃텄텅테텍텐텔템텝텟텡텨텬텼톄톈토톡톤톨톰톱톳통톺톼퇀퇘퇴퇸툇툉툐투툭툰툴툼툽툿퉁퉈퉜퉤튀튁튄튈튐튑튕튜튠튤튬튱트특튼튿틀틂틈틉틋틔틘틜틤틥티틱틴틸팀팁팃팅파팍팎판팔팖팜팝팟팠팡팥패팩팬팰팸팹팻팼팽퍄퍅퍼퍽펀펄펌펍펏펐펑페펙펜펠펨펩펫펭펴편펼폄폅폈평폐폘폡폣포폭폰폴폼폽폿퐁퐈퐝푀푄표푠푤푭푯푸푹푼푿풀풂품풉풋풍풔풩퓌퓐퓔퓜퓟퓨퓬퓰퓸퓻퓽프픈플픔픕픗피픽핀필핌핍핏핑하학한할핥함합핫항해핵핸핼햄햅햇했행햐향허헉헌헐헒험헙헛헝헤헥헨헬헴헵헷헹혀혁현혈혐협혓혔형혜혠혤혭호혹혼홀홅홈홉홋홍홑화확환활홧황홰홱홴횃횅회획횐횔횝횟횡효횬횰횹횻후훅훈훌훑훔훗훙훠훤훨훰훵훼훽휀휄휑휘휙휜휠휨휩휫휭휴휵휸휼흄흇흉흐흑흔흖흗흘흙흠흡흣흥흩희흰흴흼흽힁히힉힌힐힘힙힛힝엤                  !#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRS              TUVWXYZ[ ]^_`abcdefghijklmnopqrstuvwxyz{|}~'’\"「」々。";
+const char *Registry_jp_string = "ぁあぃいぅうぇえぉおかがきぎくぐけげ゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜゜　 こごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをん゛゜ゝゞァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶ・ーヽヾ㈱㈲㈹㊤㊥㊦㊧㊨㌃㌍㌔㌘㌢㌣㌦㌧㌫㌶㌻㍉㍊㍍㍑㍗㍻㍼㍽㍾㎎㎏㎜㎝㎞㎡㏄㏍一丁七万丈三上下不与丐丑且丕世丗丘丙丞両並个中丱串丶丸丹主丼丿乂乃久之乍乎乏乕乖乗乘乙九乞也乢乱乳乾亀亂亅了予争亊事二于云互五井亘亙些亜亞亟亠亡亢交亥亦亨享京亭亮亰亳亶人什仁仂仄仆仇今介仍从仏仔仕他仗付仙仝仞仟代令以仭仮仰仲件价任企伉伊伍伎伏伐休会伜伝伯估伴伶伸伺似伽佃但佇位低住佐佑体何佗余佚佛作佝佞佩佯佰佳併佶佻佼使侃來侈例侍侏侑侖侘供依侠価侫侭侮侯侵侶便係促俄俊俎俐俑俔俗俘俚俛保俟信俣俤俥修俯俳俵俶俸俺俾倅倆倉個倍倏們倒倔倖候倚借倡倣値倥倦倨倩倪倫倬倭倶倹偃假偈偉偏偐偕偖做停健偬偲側偵偶偸偽傀傅傍傑傘備傚催傭傲傳傴債傷傾僂僅僉僊働像僑僕僖僚僞僣僥僧僭僮僵價僻儀儁儂億儉儒儔儕儖儘儚償儡優儲儷儺儻儼儿兀允元兄充兆兇先光克兌免兎児兒兔党兜兢入全兩兪八公六兮共兵其具典兼冀冂内円冉冊册再冏冐冑冒冓冕冖冗写冠冢冤冥冦冨冩冪冫冬冰冱冲决冴况冶冷冽凄凅准凉凋凌凍凖凛凜凝几凡処凧凩凪凭凰凱凵凶凸凹出函凾刀刃刄分切刈刊刋刎刑刔列初判別刧利刪刮到刳制刷券刹刺刻剃剄則削剋剌前剏剔剖剛剞剣剤剥剩剪副剰剱割剳剴創剽剿劃劇劈劉劍劑劒劔力功加劣助努劫劬劭励労劵効劼劾勁勃勅勇勉勍勒動勗勘務勝勞募勠勢勣勤勦勧勲勳勵勸勹勺勾勿匁匂包匆匈匍匏匐匕化北匙匚匝匠匡匣匪匯匱匳匸匹区医匿區十千卅卆升午卉半卍卑卒卓協南単博卜卞占卦卩卮卯印危即却卵卷卸卻卿厂厄厖厘厚原厠厥厦厨厩厭厮厰厳厶去参參又叉及友双反収叔取受叙叛叟叡叢口古句叨叩只叫召叭叮可台叱史右叶号司叺吁吃各合吉吊吋同名后吏吐向君吝吟吠否吩含听吭吮吶吸吹吻吼吽吾呀呂呆呈呉告呎呑呟周呪呰呱味呵呶呷呻呼命咀咄咆咋和咎咏咐咒咢咤咥咨咫咬咯咲咳咸咼咽咾哀品哂哄哇哈哉哘員哢哥哦哨哩哭哮哲哺哽唄唆唇唏唐唔唖售唯唱唳唸唹唾啀啄啅商啌問啓啖啗啜啝啣啻啼啾喀喃善喇喉喊喋喘喙喚喜喝喞喟喧喨喩喪喫喬單喰営嗄嗅嗇嗔嗚嗜嗟嗣嗤嗷嗹嗽嗾嘆嘉嘔嘖嘗嘘嘛嘩嘯嘱嘲嘴嘶嘸噂噌噎噐噛噤器噪噫噬噴噸噺嚀嚆嚇嚊嚏嚔嚠嚢嚥嚮嚴嚶嚼囀囁囂囃囈囎囑囓囗囘囚四回因団囮困囲図囹固国囿圀圃圄圈圉國圍圏園圓圖團圜土圦圧在圭地圷圸圻址坂均坊坎坏坐坑坡坤坦坩坪坿垂垈垉型垓垠垢垣垤垪垰垳埀埃埆埋城埒埓埔埖埜域埠埣埴執培基埼堀堂堅堆堊堋堕堙堝堡堤堪堯堰報場堵堺堽塀塁塊塋塑塒塔塗塘塙塚塞塢塩填塰塲塵塹塾境墅墓増墜墟墨墫墮墳墸墹墺墻墾壁壅壇壊壌壑壓壕壗壘壙壜壞壟壤壥士壬壮壯声壱売壷壹壺壻壼壽夂変夊夏夐夕外夘夙多夛夜夢夥大天太夫夬夭央失夲夷夸夾奄奇奈奉奎奏奐契奔奕套奘奚奠奢奥奧奨奩奪奬奮女奴奸好妁如妃妄妊妍妓妖妙妛妝妣妥妨妬妲妹妻妾姆姉始姐姑姓委姙姚姜姥姦姨姪姫姶姻姿威娃娉娑娘娚娜娟娠娥娩娯娵娶娼婀婁婆婉婚婢婦婪婬婿媒媚媛媼媽媾嫁嫂嫉嫋嫌嫐嫖嫗嫡嫣嫦嫩嫺嫻嬉嬋嬌嬖嬢嬪嬬嬰嬲嬶嬾孀孃孅子孑孔孕字存孚孛孜孝孟季孤孥学孩孫孰孱孳孵學孺宀它宅宇守安宋完宍宏宕宗官宙定宛宜宝実客宣室宥宦宮宰害宴宵家宸容宿寂寃寄寅密寇寉富寐寒寓寔寛寝寞察寡寢寤寥實寧寨審寫寮寰寳寵寶寸寺対寿封専射尅将將專尉尊尋對導小少尓尖尚尠尢尤尨尭就尸尹尺尻尼尽尾尿局屁" "居屆屈届屋屍屎屏屐屑屓展属屠屡層履屬屮屯山屶屹岌岐岑岔岡岨岩岫岬岱岳岶岷岸岻岼岾峅峇峙峠峡峨峩峪峭峯峰島峺峻峽崇崋崎崑崔崕崖崗崘崙崚崛崟崢崩嵋嵌嵎嵐嵒嵜嵩嵬嵯嵳嵶嶂嶄嶇嶋嶌嶐嶝嶢嶬嶮嶷嶺嶼嶽巉巌巍巒巓巖巛川州巡巣工左巧巨巫差己已巳巴巵巷巻巽巾市布帆帋希帑帖帙帚帛帝帥師席帯帰帳帶帷常帽幀幃幄幅幇幌幎幔幕幗幟幡幢幣幤干平年幵并幸幹幺幻幼幽幾广庁広庄庇床序底庖店庚府庠度座庫庭庵庶康庸廁廂廃廈廉廊廏廐廓廖廚廛廝廟廠廡廢廣廨廩廬廰廱廳廴延廷廸建廻廼廾廿弁弃弄弉弊弋弌弍式弐弑弓弔引弖弗弘弛弟弥弦弧弩弭弯弱張強弸弼弾彁彈彊彌彎彑当彖彗彙彜彝彡形彦彩彪彫彬彭彰影彳彷役彼彿往征徂徃径待徇很徊律後徐徑徒従得徘徙從徠御徨復循徭微徳徴徹徼徽心必忌忍忖志忘忙応忝忠忤快忰忱念忸忻忽忿怎怏怐怒怕怖怙怛怜思怠怡急怦性怨怩怪怫怯怱怺恁恂恃恆恊恋恍恐恒恕恙恚恟恠恢恣恤恥恨恩恪恫恬恭息恰恵恷悁悃悄悉悋悌悍悒悔悖悗悚悛悟悠患悦悧悩悪悲悳悴悵悶悸悼悽情惆惇惑惓惘惚惜惟惠惡惣惧惨惰惱想惴惶惷惹惺惻愀愁愃愆愈愉愍愎意愕愚愛感愡愧愨愬愴愼愽愾愿慂慄慇慈慊態慌慍慎慓慕慘慙慚慝慟慢慣慥慧慨慫慮慯慰慱慳慴慵慶慷慾憂憇憊憎憐憑憔憖憙憚憤憧憩憫憬憮憲憶憺憾懃懆懇懈應懊懋懌懍懐懣懦懲懴懶懷懸懺懼懽懾懿戀戈戉戊戌戍戎成我戒戔或戚戛戝戞戟戡戦截戮戯戰戲戳戴戸戻房所扁扇扈扉手才扎打払托扛扞扠扣扨扮扱扶批扼找承技抂抃抄抉把抑抒抓抔投抖抗折抛抜択披抬抱抵抹抻押抽拂担拆拇拈拉拊拌拍拏拐拑拒拓拔拗拘拙招拜拝拠拡括拭拮拯拱拳拵拶拷拾拿持挂指挈按挌挑挙挟挧挨挫振挺挽挾挿捉捌捍捏捐捕捗捜捧捨捩捫据捲捶捷捺捻掀掃授掉掌掎掏排掖掘掛掟掠採探掣接控推掩措掫掬掲掴掵掻掾揀揃揄揆揉描提插揖揚換握揣揩揮援揶揺搆損搏搓搖搗搜搦搨搬搭搴搶携搾摂摎摘摧摩摯摶摸摺撃撈撒撓撕撚撞撤撥撩撫播撮撰撲撹撻撼擁擂擅擇操擒擔擘據擠擡擢擣擦擧擬擯擱擲擴擶擺擽擾攀攅攘攜攝攣攤攪攫攬支攴攵收攷攸改攻放政故效敍敏救敕敖敗敘教敝敞敢散敦敬数敲整敵敷數斂斃文斈斉斌斎斐斑斗料斛斜斟斡斤斥斧斫斬断斯新斷方於施旁旃旄旅旆旋旌族旒旗旙旛无旡既日旦旧旨早旬旭旱旺旻昂昃昆昇昊昌明昏易昔昜星映春昧昨昭是昴昵昶昼昿晁時晃晄晉晋晏晒晝晞晟晢晤晦晧晨晩普景晰晴晶智暁暃暄暇暈暉暎暑暖暗暘暝暢暦暫暮暴暸暹暼暾曁曄曇曉曖曙曚曜曝曠曦曩曰曲曳更曵曷書曹曼曽曾替最會月有朋服朏朔朕朖朗望朝朞期朦朧木未末本札朮朱朴朶朷朸机朽朿杁杆杉李杏材村杓杖杙杜杞束杠条杢杣杤来杪杭杯杰東杲杳杵杷杼松板枅枇枉枋枌析枕林枚果枝枠枡枢枦枩枯枳枴架枷枸枹柁柄柆柊柎柏某柑染柔柘柚柝柞柢柤柧柩柬柮柯柱柳柴柵査柾柿栂栃栄栓栖栗栞校栢栩株栫栲栴核根格栽桀桁桂桃框案桍桎桐桑桓桔桙桜桝桟档桧桴桶桷桾桿梁梃梅梍梏梓梔梗梛條梟梠梢梦梧梨梭梯械梱梳梵梶梹梺梼棄棆棉棊棋棍棒棔棕棗棘棚棟棠棡棣棧森棯棲棹棺椀椁椄椅椈椋椌植椎椏椒椙椚椛検椡椢椣椥椦椨椪椰椴椶椹椽椿楊楓楔楕楙楚楜楝楞楠楡楢楪楫業楮楯楳楴極楷楸楹楼楽楾榁概榊榎榑榔榕榛榜榠榧榮榱榲榴榻榾榿槁槃槇槊構槌槍槎槐槓様槙槝槞槧槨槫槭槲槹槻槽槿樂樅樊樋樌樒樓樔樗標樛樞樟模樢樣権横樫樮樵樶樸樹樺樽橄橇橈橋橘橙機橡橢橦橲橸橿檀檄檍檎檐檗檜檠檢檣檪檬檮檳檸檻櫁櫂櫃櫑櫓櫚櫛櫞櫟櫨櫪櫺櫻欄欅權欒欖欝欟欠次欣欧欲欷欸欹欺欽款歃歇歉歌歎歐歓歔歙歛歟歡止正此武歩歪歯歳歴歸歹死歿殀殃殄殆殉殊残殍殕殖殘殞殤殪殫殯殱殲殳殴段殷殺殻殼殿毀毅毆毋母毎毒毓比毘毛毟毫毬毯毳氈氏民氓气気氛氣氤水氷永氾汀汁求汎汐汕汗汚汝汞江池汢汨汪汰汲汳決汽汾沁沂沃沈沌沍沐沒沓沖沙沚沛没沢沫沮沱河沸油沺治沼沽沾沿況泄泅泉泊泌泓法泗泙泛泝泡波泣泥注" "泪泯泰泱泳洋洌洒洗洙洛洞洟津洩洪洫洲洳洵洶洸活洽派流浄浅浙浚浜浣浤浦浩浪浬浮浴海浸浹涅消涌涎涓涕涙涛涜涯液涵涸涼淀淅淆淇淋淌淑淒淕淘淙淞淡淤淦淨淪淫淬淮深淳淵混淹淺添清渇済渉渊渋渓渕渙渚減渝渟渠渡渣渤渥渦温渫測渭渮港游渺渾湃湊湍湎湖湘湛湟湧湫湮湯湲湶湾湿満溂溌溏源準溘溜溝溟溢溥溪溯溲溶溷溺溽滂滄滅滉滋滌滑滓滔滕滝滞滬滯滲滴滷滸滾滿漁漂漆漉漏漑漓演漕漠漢漣漫漬漱漲漸漾漿潁潅潔潘潛潜潟潤潦潭潮潯潰潴潸潺潼澀澁澂澄澆澎澑澗澡澣澤澪澱澳澹激濁濂濃濆濔濕濘濛濟濠濡濤濫濬濮濯濱濳濶濺濾瀁瀉瀋瀏瀑瀕瀘瀚瀛瀝瀞瀟瀦瀧瀬瀰瀲瀾灌灑灘灣火灯灰灸灼災炉炊炎炒炙炬炭炮炯炳炸点為烈烋烏烙烝烟烱烹烽焉焔焙焚焜無焦然焼煉煌煎煕煖煙煢煤煥煦照煩煬煮煽熄熈熊熏熔熕熙熟熨熬熱熹熾燃燈燉燎燐燒燔燕燗營燠燥燦燧燬燭燮燵燹燻燼燿爆爍爐爛爨爪爬爭爰爲爵父爺爻爼爽爾爿牀牆片版牋牌牒牘牙牛牝牟牡牢牧物牲牴特牽牾犀犁犂犇犒犖犠犢犧犬犯犲状犹狂狃狄狆狎狐狒狗狙狛狠狡狢狩独狭狷狸狹狼狽猊猖猗猛猜猝猟猥猩猪猫献猯猴猶猷猾猿獄獅獎獏獗獣獨獪獰獲獵獸獺獻玄率玉王玖玩玲玳玻珀珂珈珊珍珎珞珠珥珪班珮珱珸現球琅理琉琢琥琲琳琴琵琶琺琿瑁瑕瑙瑚瑛瑜瑞瑟瑠瑣瑤瑩瑪瑯瑰瑳瑶瑾璃璋璞璢璧環璽瓊瓏瓔瓜瓠瓢瓣瓦瓧瓩瓮瓰瓱瓲瓶瓷瓸甃甄甅甌甍甎甑甓甕甘甚甜甞生産甥甦用甫甬田由甲申男甸町画甼畄畆畉畊畋界畍畏畑畔留畚畛畜畝畠畢畤略畦畧畩番畫畭異畳畴當畷畸畿疂疆疇疉疊疋疎疏疑疔疚疝疣疥疫疱疲疳疵疸疹疼疽疾痂痃病症痊痍痒痔痕痘痙痛痞痢痣痩痰痲痳痴痺痼痾痿瘁瘉瘋瘍瘟瘠瘡瘢瘤瘧瘰瘴瘻療癆癇癈癌癒癖癘癜癡癢癧癨癩癪癬癰癲癶癸発登發白百皀皃的皆皇皈皋皎皐皓皖皙皚皮皰皴皷皸皹皺皿盂盃盆盈益盍盒盖盗盛盜盞盟盡監盤盥盧盪目盲直相盻盾省眄眇眈眉看県眛眞真眠眤眥眦眩眷眸眺眼着睇睚睛睡督睥睦睨睫睹睾睿瞋瞎瞑瞞瞠瞥瞬瞭瞰瞳瞶瞹瞻瞼瞽瞿矇矍矗矚矛矜矢矣知矧矩短矮矯石矼砂砌砒研砕砠砥砦砧砲破砺砿硅硝硫硬硯硲硴硼碁碆碇碌碍碎碑碓碕碗碚碣碧碩碪碯碵確碼碾磁磅磆磊磋磐磑磔磚磧磨磬磯磴磽礁礇礎礑礒礙礦礪礫礬示礼社祀祁祇祈祉祐祓祕祖祗祚祝神祟祠祢祥票祭祷祺祿禀禁禄禅禊禍禎福禝禦禧禪禮禰禳禹禺禽禾禿秀私秉秋科秒秕秘租秡秣秤秦秧秩秬称移稀稈程稍税稔稗稘稙稚稜稟稠種稱稲稷稻稼稽稾稿穀穂穃穆穉積穎穏穐穗穡穢穣穩穫穰穴究穹空穽穿突窃窄窈窒窓窕窖窗窘窟窩窪窮窯窰窶窺窿竃竄竅竇竈竊立竍竏竒竓竕站竚竜竝竟章竡竢竣童竦竪竭端竰競竸竹竺竿笂笄笆笈笊笋笏笑笘笙笛笞笠笥符笨第笳笵笶笹筅筆筈等筋筌筍筏筐筑筒答策筝筥筧筬筮筰筱筴筵筺箆箇箋箍箏箒箔箕算箘箙箚箜箝箟管箪箭箱箴箸節篁範篆篇築篋篌篏篝篠篤篥篦篩篭篳篶篷簀簇簍簑簒簓簔簗簟簡簣簧簪簫簷簸簽簾簿籀籃籌籍籏籐籔籖籘籟籠籤籥籬米籵籾粁粂粃粉粋粍粐粒粕粗粘粛粟粡粢粤粥粧粨粫粭粮粱粲粳粹粽精糀糂糅糊糎糒糖糘糜糞糟糠糢糧糯糲糴糶糸糺系糾紀紂約紅紆紊紋納紐純紕紗紘紙級紛紜素紡索紫紬紮累細紲紳紵紹紺紿終絃組絅絆絋経絎絏結絖絛絞絡絢絣給絨絮統絲絳絵絶絹絽綉綏經継続綛綜綟綢綣綫綬維綮綯綰綱網綴綵綸綺綻綽綾綿緇緊緋総緑緒緕緘線緜緝緞締緡緤編緩緬緯緲練緻縁縄縅縉縊縋縒縛縞縟縡縢縣縦縫縮縱縲縵縷縹縺縻總績繁繃繆繊繋繍織繕繖繙繚繝繞繦繧繩繪繭繰繹繻繼繽繿纂纃纈纉續纎纏纐纒纓纔纖纛纜缶缸缺罅罌罍罎罐网罔罕罘罟罠罧罨罩罪罫置罰署罵罷罸罹羂羃羅羆羇羈羊羌美羔羚羝羞羣群羨義羮羯羲羶羸羹羽翁翅翆翊翌習翔翕翠翡翦翩翫翰翳翹翻翼耀老考耄者耆耋而耐耒耕耗耘耙耜耡耨耳耶耻耽耿聆聊聒聖聘聚聞聟聡聢聨聯聰聲聳聴聶職聹聽聾聿肄肅肆肇肉肋肌肓肖肘肚肛肝股肢肥肩肪肬肭肯肱育肴肺胃胄胆背胎胖胙胚胛胝胞" "胡胤胥胯胱胴胸胼能脂脅脆脇脈脉脊脚脛脣脩脯脱脳脹脾腆腋腎腐腑腓腔腕腟腥腦腫腮腰腱腴腸腹腺腿膀膂膃膈膊膏膓膕膚膜膝膠膣膤膨膩膰膳膵膸膺膽膾膿臀臂臆臈臉臍臑臓臘臙臚臟臠臣臥臧臨自臭至致臺臻臼臾舁舂舅與興舉舊舌舍舎舐舒舖舗舘舛舜舞舟舩航舫般舮舳舵舶舷舸船艀艇艘艙艚艝艟艢艤艦艨艪艫艮良艱色艶艷艸艾芋芍芒芙芝芟芥芦芫芬芭芯花芳芸芹芻芽苅苑苒苓苔苗苙苛苜苞苟苡苣若苦苧苫英苳苴苹苺苻茂范茄茅茆茉茎茖茗茘茜茣茨茫茯茱茲茴茵茶茸茹荀荅草荊荏荐荒荘荳荵荷荻荼莅莇莉莊莎莓莖莚莞莟莠莢莨莪莫莱莵莽菁菅菊菌菎菓菖菘菜菟菠菩菫華菰菱菲菴菷菻菽萃萄萇萋萌萍萎萓萠萢萩萪萬萱萵萸萼落葆葉葎著葛葡葢董葦葩葫葬葭葮葯葱葵葷葹葺蒂蒄蒋蒐蒔蒙蒜蒟蒡蒭蒲蒸蒹蒻蒼蒿蓁蓄蓆蓉蓊蓋蓍蓐蓑蓖蓙蓚蓬蓮蓴蓼蓿蔀蔆蔑蔓蔔蔕蔗蔘蔚蔟蔡蔦蔬蔭蔵蔽蕀蕁蕃蕈蕉蕊蕋蕎蕕蕗蕘蕚蕣蕨蕩蕪蕭蕷蕾薀薄薇薈薊薐薑薔薗薙薛薜薤薦薨薩薪薫薬薮薯薹薺藁藉藍藏藐藕藜藝藤藥藩藪藷藹藺藻藾蘂蘆蘇蘊蘋蘓蘖蘗蘚蘢蘭蘯蘰蘿虍虎虐虔處虚虜虞號虧虫虱虹虻蚊蚋蚌蚓蚕蚣蚤蚩蚪蚫蚯蚰蚶蛄蛆蛇蛉蛋蛍蛎蛔蛙蛛蛞蛟蛤蛩蛬蛭蛮蛯蛸蛹蛻蛾蜀蜂蜃蜆蜈蜉蜊蜍蜑蜒蜘蜚蜜蜥蜩蜴蜷蜻蜿蝉蝋蝌蝎蝓蝕蝗蝙蝟蝠蝣蝦蝨蝪蝮蝴蝶蝸蝿螂融螟螢螫螯螳螺螻螽蟀蟄蟆蟇蟋蟐蟒蟠蟯蟲蟶蟷蟹蟻蟾蠅蠍蠎蠏蠑蠕蠖蠡蠢蠣蠧蠱蠶蠹蠻血衂衄衆行衍衒術街衙衛衝衞衡衢衣表衫衰衲衵衷衽衾衿袁袂袈袋袍袒袖袗袙袞袢袤被袮袰袱袴袵袷袿裁裂裃裄装裏裔裕裘裙補裝裟裡裨裲裳裴裸裹裼製裾褂褄複褊褌褐褒褓褝褞褥褪褫褶褸褻襁襃襄襌襍襖襞襟襠襤襦襪襭襯襲襴襷襾西要覃覆覇覈覊見規覓視覗覘覚覡覦覧覩親覬覯覲観覺覽覿觀角觚觜觝解触觧觴觸言訂訃計訊訌討訐訓訖託記訛訝訟訣訥訪設許訳訴訶診註証詁詆詈詐詑詒詔評詛詞詠詢詣試詩詫詬詭詮詰話該詳詼誂誄誅誇誉誌認誑誓誕誘誚語誠誡誣誤誥誦誨説読誰課誹誼調諂諄談請諌諍諏諒論諚諛諜諞諠諡諢諤諦諧諫諭諮諱諳諷諸諺諾謀謁謂謄謇謌謎謐謔謖謗謙謚講謝謠謡謦謨謫謬謳謹謾譁證譌譎譏譖識譚譛譜譟警譫譬譯議譱譲譴護譽讀讃變讌讎讐讒讓讖讙讚谷谺谿豁豆豈豊豌豎豐豕豚象豢豪豫豬豸豹豺豼貂貅貉貊貌貍貎貔貘貝貞負財貢貧貨販貪貫責貭貮貯貰貲貳貴貶買貸費貼貽貿賀賁賂賃賄資賈賊賍賎賑賓賚賛賜賞賠賢賣賤賦質賭賺賻購賽贄贅贇贈贊贋贍贏贐贓贔贖赤赦赧赫赭走赱赳赴起趁超越趙趣趨足趺趾跂跋跌跏跖跚跛距跟跡跣跨跪跫路跳践跼跿踈踉踊踏踐踝踞踟踪踰踴踵蹂蹄蹇蹈蹉蹊蹌蹐蹕蹙蹟蹠蹣蹤蹲蹴蹶蹼躁躄躅躇躊躋躍躑躓躔躙躡躪身躬躯躰躱躾軅軆軈車軋軌軍軒軛軟転軣軫軸軻軼軽軾較輅載輊輌輒輓輔輕輙輛輜輝輟輦輩輪輯輳輸輹輻輾輿轂轄轅轆轉轌轍轎轗轜轟轡轢轣轤辛辜辞辟辣辧辨辭辮辯辰辱農辷辺辻込辿迂迄迅迎近返迚迢迥迦迩迪迫迭迯述迴迷迸迹迺追退送逃逅逆逋逍逎透逐逑逓途逕逖逗這通逝逞速造逡逢連逧逮週進逵逶逸逹逼逾遁遂遅遇遉遊運遍過遏遐遑遒道達違遖遘遙遜遞遠遡遣遥遨適遭遮遯遲遵遶遷選遺遼遽避邀邁邂邃還邇邉邊邏邑那邦邨邪邯邱邵邸郁郊郎郛郡郢郤部郭郵郷都鄂鄒鄙鄭鄰鄲酉酊酋酌配酎酒酔酖酘酢酣酥酩酪酬酲酳酵酷酸醂醇醉醋醍醐醒醗醜醢醤醪醫醯醴醵醸醺釀釁釆采釈釉釋里重野量釐金釖釘釛釜針釟釡釣釦釧釵釶釼釿鈍鈎鈑鈔鈕鈞鈩鈬鈴鈷鈿鉄鉅鉈鉉鉋鉐鉗鉚鉛鉞鉢鉤鉦鉱鉾銀銃銅銑銓銕銖銘銚銛銜銭銷銹鋏鋒鋤鋩鋪鋭鋲鋳鋸鋺鋼錆錏錐錘錙錚錠錢錣錦錨錫錬錮錯録錵錺錻鍄鍋鍍鍔鍖鍛鍜鍠鍬鍮鍵鍼鍾鎌鎔鎖鎗鎚鎧鎬鎭鎮鎰鎹鏃鏈鏐鏑鏖鏗鏘鏝鏡鏤鏥鏨鐃鐇鐐鐓鐔鐘鐙鐚鐡鐫鐵鐶鐸鐺鑁鑄鑑鑒鑓鑚鑛鑞鑠鑢鑪鑰鑵鑷鑼鑽鑾鑿钁長門閂閃閇閉閊開閏閑間閔閖閘閙閠関閣閤閥閧閨閭閲閹閻閼閾闃闇闊闌闍闔闕闖闘關闡闢闥阜阡阨阪阮阯防阻阿陀陂附陋陌降陏限陛陜陝" "陞陟院陣除陥陦陪陬陰陲陳陵陶陷陸険陽隅隆隈隊隋隍階随隔隕隗隘隙際障隠隣隧隨險隰隱隲隴隶隷隸隹隻隼雀雁雄雅集雇雉雋雌雍雎雑雕雖雙雛雜離難雨雪雫雰雲零雷雹電需霄霆震霈霊霍霎霏霑霓霖霙霜霞霤霧霪霰露霸霹霽霾靂靄靆靈靉青靖静靜非靠靡面靤靦靨革靫靭靱靴靹靺靼鞁鞄鞅鞆鞋鞍鞏鞐鞘鞜鞠鞣鞦鞨鞫鞭鞳鞴韃韆韈韋韓韜韭韮韲音韵韶韻響頁頂頃項順須頌頏預頑頒頓頗領頚頡頤頬頭頴頷頸頻頼頽顆顋題額顎顏顔顕願顛類顧顫顯顰顱顳顴風颪颯颱颶飃飄飆飛飜食飢飩飫飭飮飯飲飴飼飽飾餃餅餉養餌餐餒餓餔餘餝餞餠餡餤館餬餮餽餾饂饅饉饋饌饐饑饒饕饗首馗馘香馥馨馬馭馮馳馴馼駁駄駅駆駈駐駑駒駕駘駛駝駟駢駭駮駱駲駸駻駿騁騅騎騏騒験騙騨騫騰騷騾驀驂驃驅驍驕驗驚驛驟驢驤驥驩驪驫骨骭骰骸骼髀髄髏髑髓體高髞髟髢髣髦髪髫髭髮髯髱髴髷髻鬆鬘鬚鬟鬢鬣鬥鬧鬨鬩鬪鬮鬯鬱鬲鬻鬼魁魂魃魄魅魍魎魏魑魔魘魚魯魴鮃鮎鮑鮒鮓鮖鮗鮟鮠鮨鮪鮫鮭鮮鮴鮹鯀鯆鯉鯊鯏鯑鯒鯔鯖鯛鯡鯢鯣鯤鯨鯰鯱鯲鯵鰄鰆鰈鰉鰊鰌鰍鰐鰒鰓鰔鰕鰛鰡鰤鰥鰭鰮鰯鰰鰲鰹鰺鰻鰾鱆鱇鱈鱒鱗鱚鱠鱧鱶鱸鳥鳧鳩鳫鳬鳰鳳鳴鳶鴃鴆鴇鴈鴉鴎鴒鴕鴛鴟鴣鴦鴨鴪鴫鴬鴻鴾鴿鵁鵄鵆鵈鵐鵑鵙鵜鵝鵞鵠鵡鵤鵬鵯鵲鵺鶇鶉鶏鶚鶤鶩鶫鶯鶲鶴鶸鶺鶻鷁鷂鷄鷆鷏鷓鷙鷦鷭鷯鷲鷸鷹鷺鷽鸚鸛鸞鹵鹸鹹鹽鹿麁麈麋麌麑麒麓麕麗麝麟麥麦麩麪麭麸麹麺麻麼麾麿黄黌黍黎黏黐黒黔默黙黛黜黝點黠黥黨黯黴黶黷黹黻黼黽鼇鼈鼎鼓鼕鼠鼡鼬鼻鼾齊齋齎齏齒齔齟齠齡齢齣齦齧齪齬齲齶齷龍龕龜龝龠!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[ ]^_`abcdefghijklmnopqrstuvwxyz{|}~'’\"「」々。";
+
+const As3Class Registry_class = {
+	"Registry", NULL, (void *(*)(void))Registry_new,
+};
+
+Registry *Registry_new(void)
+{
+	if (!Registry_inited)
+		Registry_static_init();
+	Registry *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Registry_class;
+	Registry_ctor(self);
+	return self;
+}
+
+void Registry_ctor(Registry *self)
+{
+}
+
+/** END SERIALIZED **/
+/* 1, 2, 3... */
+/* Some XML that holds other data, but for now: */
+/** BEGIN HELPER FUNCTIONS **/
+bool Registry_all_bosses_dead(void)
+{
+	As3List *indices = NULL;
+	int32_t i = 0;
+	indices = LIST(any_num(Registry_GE_Apartment_Boss_Dead_Idx), any_num(Registry_GE_Bedroom_Boss_Dead_Idx), any_num(Registry_GE_Circus_Boss_Dead_Idx), any_num(Registry_GE_Crowd_Boss_Dead_Idx), any_num(Registry_GE_Hotel_Boss_Dead_Idx), any_num(Registry_GE_Redcave_Boss_Dead_Idx));
+	for (i = 0; i < 6; i++) {
+		if (!(any_to_bool(dyn_index_in(&Registry_class, any_obj(Registry_GE_States), List_get(indices, i))))) {
+			return false;
+		}
+	}
+	return true;
+	return false;
+}
+
+void Registry_set_all_bosses_dead(void)
+{
+	As3List *indices = NULL;
+	int32_t i = 0;
+	As3_traceOn ? as3_trace("Registry.as : set_all_bosses_dead") : (void)0;
+	indices = LIST(any_num(Registry_GE_Apartment_Boss_Dead_Idx), any_num(Registry_GE_Bedroom_Boss_Dead_Idx), any_num(Registry_GE_Circus_Boss_Dead_Idx), any_num(Registry_GE_Crowd_Boss_Dead_Idx), any_num(Registry_GE_Hotel_Boss_Dead_Idx), any_num(Registry_GE_Redcave_Boss_Dead_Idx));
+	for (i = 0; i < 6; i++) {
+		dyn_index_set_in(&Registry_class, any_obj(Registry_GE_States), List_get(indices, i), any_bool(true));
+	}
+}
+
+int32_t Registry_get_nr_keys(void)
+{
+	if (Registry_nr_keys == NULL) {
+		return 0;
+	}
+	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEDROOM")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 0)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "STREET")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 1)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 2)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "CROWD")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 3)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "APARTMENT")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 4)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "HOTEL")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 5)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "CIRCUS")) {
+		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 6)));
+	} else {
+		return 0;
+	}
+	return 0;
+}
+
+void Registry_change_nr_keys(int32_t amount)
+{
+	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEDROOM")) {
+		List_set(Registry_nr_keys, 0, any_add(List_get(Registry_nr_keys, 0), any_num(amount)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "STREET")) {
+		List_set(Registry_nr_keys, 1, any_add(List_get(Registry_nr_keys, 1), any_num(amount)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
+		List_set(Registry_nr_keys, 2, any_add(List_get(Registry_nr_keys, 2), any_num(amount)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "CROWD")) {
+		List_set(Registry_nr_keys, 3, any_add(List_get(Registry_nr_keys, 3), any_num(amount)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "APARTMENT")) {
+		List_set(Registry_nr_keys, 4, any_add(List_get(Registry_nr_keys, 4), any_num(amount)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "HOTEL")) {
+		List_set(Registry_nr_keys, 5, any_add(List_get(Registry_nr_keys, 5), any_num(amount)));
+	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "CIRCUS")) {
+		List_set(Registry_nr_keys, 6, any_add(List_get(Registry_nr_keys, 6), any_num(amount)));
+	}
+}
+
+void Registry_reset_events(void)
+{
+	Registry_EVENT_OPEN_BROOM = false;
+	Registry_EVENT_CHANGE_DARKNESS_ALPHA = false;
+	Registry_EVENT_OSCILLATE_DARKNESS_ALPHA = false;
+	Registry_EVENT_CHANGE_VOLUME_SCALE = false;
+	Registry_volume_scale = 1;
+	Registry_E_Enter_Whirlpool_Down = false;
+}
+
+/**
+ * Clear out any groups of specific objects used to
+ * speed up collisions (e.g., subgroup of dusts)
+ */
+void Registry_reset_subgroups(void)
+{
+	int32_t ctr = 0;
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_dust)->length) > (int64_t)0) {
+		List_pop(AS3_NN(As3List *, Registry_subgroup_dust));
+	}
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_propelled)->length) > (int64_t)0) {
+		List_pop(AS3_NN(As3List *, Registry_subgroup_propelled));
+	}
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_interactives)->length) > (int64_t)0) {
+		List_pop(AS3_NN(As3List *, Registry_subgroup_interactives));
+	}
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_on_off_lasers)->length) > (int64_t)0) {
+		List_pop(AS3_NN(As3List *, Registry_subgroup_on_off_lasers));
+	}
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_switch_pillars)->length) > (int64_t)0) {
+		List_pop(AS3_NN(As3List *, Registry_subgroup_switch_pillars));
+	}
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_spike_rollers)->length) > (int64_t)0) {
+		List_pop(AS3_NN(As3List *, Registry_subgroup_spike_rollers));
+	}
+	Registry_subgroup_spike_rollers = NULL;
+	Registry_subgroup_spike_rollers = List_new();
+	Registry_subgroup_gates = NULL;
+	Registry_subgroup_gates = List_new();
+	Registry_subgroup_dash_traps = NULL;
+	Registry_subgroup_dash_traps = List_new();
+	Registry_subgroup_gas = NULL;
+	Registry_subgroup_gas = List_new();
+	/* SHOULD ALL BE ZEROS */
+	As3_traceOn ? as3_trace(AS3_CAT(as3_num_str(AS3_NN(As3List *, Registry_subgroup_dust)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_propelled)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_interactives)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_on_off_lasers)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_switch_pillars)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_spike_rollers)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_gates)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_dash_traps)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_gas)->length))) : (void)0;
+}
+
+void Registry_checkDoorInfo(void)
+{
+	static As3DynSite _ds1;
+	bool door_debug = false;
+	int32_t i = 0;
+	door_debug = false;
+	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Registry_DOOR_INFO)->length); i++) {
+		if (!any_eq(dyn_get_site(&_ds1, &Registry_class, List_get(Registry_DOOR_INFO, i), "length"), any_num(0))) {
+			if (door_debug) {
+				As3_traceOn ? as3_trace(AS3_CAT("DOOR PAIR ", " ", as3_num_str(i), " ", ":")) : (void)0;
+				As3_traceOn ? as3_trace(any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(0)))) : (void)0;
+				if (!any_is_null(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(1)))) {
+					As3_traceOn ? as3_trace(any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(1)))) : (void)0;
+				}
+			}
+		}
+	}
+}
+
+/* Changes the DAME-exported XML into */
+/* Something grid-related for our game. */
+void Registry_embed2saveXML(void)
+{
+	static As3DynSite _ds1;
+	As3Xml *newMap = NULL;
+	As3Xml *o = NULL;
+	As3Xml *map = NULL;
+	As3Xml *grid = NULL;
+	bool grid_exists = false;
+	const char *name = NULL;
+	int32_t x = 0;
+	int32_t grid_x = 0;
+	int32_t y = 0;
+	int32_t grid_y = 0;
+	As3Bytes *ba = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	uint32_t _i2;
+	As3List *_l2;
+	As3List *_t3;
+	Number _t4;
+	uint32_t _i5;
+	As3List *_l5;
+	/* Will be a map node for our stateless/ful XML tree. */
+	/* Generic object XML */
+	/* For each "level" (house/dungeon/whatever) */
+	/* Represents a "grid" */
+	/* Set to true when an existing grid is found */
+	/* while iterating through some level's grids */
+	ba = As3Bytes_new();
+	Registry_embedXML = Xml_new(any_obj(Embed_bytes(Registry_EmbedXML)));
+	Registry_RAW_STATEFUL = Xml_parse("<root></root>");
+	Registry_RAW_STATELESS = Xml_parse("<root></root>");
+	Registry_statelessXML = Xml_parse("<root></root>");
+	Registry_statefulXML = Xml_parse("<root></root>");
+	/* Every level corresponds to a floor of a dungeon, */
+	/* a house, the world map, etc. */
+	for (_l1 = Xml_child(Registry_embedXML, "map"), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		map = any_to_xml(List_get(_l1, _i1));
+		newMap = Xml_parse("<map/>");
+		Xml_setAttr(newMap, "name", Xml_attr(map, "name"));
+		Xml_setAttr(newMap, "type", Xml_attr(map, "type"));
+		/* These are all the DAME objects. */
+		for (_l2 = Xml_child(map, "*"), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (!list_has_item(_l2, _i2))
+				continue;
+			o = any_to_xml(List_get(_l2, _i2));
+			/* convert XY into Grid X,Y. */
+			x = AS3_INT(parseInt(Xml_attr(o, "x")));
+			y = AS3_INT(parseInt(Xml_attr(o, "y")));
+			grid_x = AS3_INT(((Number)x / Registry_SCREEN_WIDTH_IN_PIXELS));
+			grid_y = AS3_INT(((Number)y / Registry_SCREEN_HEIGHT_IN_PIXELS));
+			y += Registry_HEADER_HEIGHT;
+			if (as3_streq(Xml_name(o), "Door")) {
+				dyn_callv_site(&_ds1, &Registry_class, (_t3 = Registry_DOOR_INFO, _t4 = parseInt(Xml_attr(o, "frame")), List_get(_t3, AS3_INT(_t4))), "push", 1, (Any[]){any_obj(LIST(any_num(x), any_num(y), any_str(Xml_attr(newMap, "name"))))});
+			}
+			/* Append the object "o" to the grid node if it already exists. */
+			grid_exists = false;
+			for (_l5 = Xml_child(newMap, "grid"), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+				if (!list_has_item(_l5, _i5))
+					continue;
+				grid = any_to_xml(List_get(_l5, _i5));
+				if (as3_streq(Xml_attr(grid, "grid_x"), as3_num_toString(grid_x, 10)) && as3_streq(Xml_attr(grid, "grid_y"), as3_num_toString(grid_y, 10))) {
+					Xml_appendChild(grid, any_obj(o));
+					grid_exists = true;
+					break;
+				}
+			}
+			/* Otherwise, create a new grid node and append "o" to it. */
+			if (!grid_exists) {
+				grid = Xml_parse("<grid/>");
+				Xml_setAttr(grid, "grid_x", as3_num_toString(grid_x, 10));
+				Xml_setAttr(grid, "grid_y", as3_num_toString(grid_y, 10));
+				Xml_appendChild(grid, any_obj(o));
+				Xml_appendChild(newMap, any_obj(grid));
+			}
+		}
+		/* Finally, append the transformed level node to the serialized XML. */
+		/* it's okay to just append references, */
+		/* because a save file will change the statelessXML ref */
+		/* This way we have a copy of what was in the game swf */
+		As3Bytes_clear(ba);
+		As3Bytes_writeObject(ba, any_obj(newMap));
+		AS3_NN(As3Bytes *, ba)->position = 0;
+		if (as3_streq(Xml_attr(newMap, "type"), "Stateless")) {
+			Xml_appendChild(Registry_RAW_STATELESS, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+			Xml_appendChild(Registry_statelessXML, any_obj(newMap));
+		} else {
+			Xml_appendChild(Registry_RAW_STATEFUL, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+			Xml_appendChild(Registry_statefulXML, any_obj(newMap));
+		}
+	}
+}
+
+/* Reads the embedded xml, compares it against the save file one. */
+void Registry_patch_xml(Any load)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	/* First convert it into a tree... poop! */
+	if ((Registry_RAW_STATEFUL != NULL) && (Registry_RAW_STATELESS != NULL)) {
+		Registry_patch_some_tree(Registry_RAW_STATEFUL, any_to_xml(dyn_get_site(&_ds1, &Registry_class, dyn_get_site(&_ds2, &Registry_class, load, "data"), "stateful")));
+		Registry_patch_some_tree(Registry_RAW_STATELESS, any_to_xml(dyn_get_site(&_ds3, &Registry_class, dyn_get_site(&_ds4, &Registry_class, load, "data"), "stateless")));
+	}
+	Registry_RAW_STATEFUL = NULL;
+	Registry_RAW_STATELESS = NULL;
+}
+
+void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
+{
+	As3Xml *map = NULL;
+	As3Xml *s_map = NULL;
+	As3Xml *grid = NULL;
+	As3Xml *s_grid = NULL;
+	As3Xml *o = NULL;
+	bool found_map_match = false;
+	bool found_obj_match = false;
+	const char *guid = NULL;
+	bool debug = false;
+	int32_t i = 0;
+	int32_t j = 0;
+	As3Bytes *ba = NULL;
+	bool foundgridmatch = false;
+	int32_t a = 0;
+	uint32_t _i1;
+	As3List *_l1;
+	uint32_t _i2;
+	As3List *_l2;
+	uint32_t _i3;
+	As3List *_l3;
+	uint32_t _i4;
+	As3List *_l4;
+	int32_t _t5;
+	int32_t _t8;
+	int32_t _t23;
+	int32_t _t26;
+	As3List *_t29;
+	uint32_t _t30;
+	As3Xml *_t31;
+	As3List *_t32;
+	uint32_t _i33;
+	As3List *_l33;
+	uint32_t _i34;
+	As3List *_l34;
+	uint32_t _i35;
+	As3List *_l35;
+	uint32_t _i36;
+	As3List *_l36;
+	const char *_t37;
+	As3List *_t38;
+	uint32_t _t39;
+	As3Xml *_t40;
+	As3List *_t41;
+	/* For each area */
+	/* For each grid: */
+	/* If SAVE has something but DISK doesn't, remove it from save. */
+	/* If DISK has something but SAVE doesn't, add to SAVE. */
+	/* Update SAVE's x,y to be DISK's x,y (I don't think I modify any object's x,y permanently? I hope o__o) */
+	/* Iterators for the children of root and maps */
+	found_map_match = false;
+	found_obj_match = false;
+	/* A guid for a dame object */
+	debug = false;
+	/* Iterators for objects in the grid xmls */
+	ba = As3Bytes_new();
+	/* resuable byte array for hard copying xml */
+	foundgridmatch = false;
+	if (debug) {
+		As3_traceOn ? as3_trace("Patching Stateful XML") : (void)0;
+	}
+	for (_l1 = Xml_child(disk, "map"), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		map = any_to_xml(List_get(_l1, _i1));
+		for (_l2 = Xml_child(save, "map"), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (!list_has_item(_l2, _i2))
+				continue;
+			s_map = any_to_xml(List_get(_l2, _i2));
+			if (as3_streq(Xml_attr(s_map, "name"), Xml_attr(map, "name"))) {
+				found_map_match = true;
+				break;
+			}
+		}
+		/* If we don't have this map from disk in the save, */
+		/* then add it to the save and continue. */
+		if (false == found_map_match) {
+			Xml_appendChild(save, any_obj(map));
+			if (debug) {
+				As3_traceOn ? as3_trace("added new map !**!*!*!*") : (void)0;
+			}
+			continue;
+		}
+		/* Otherwise we do have it, so let's check its grids. */
+		/* We assume maps won't change size (God help us) */
+		for (_l3 = Xml_child(map, "grid"), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			if (!list_has_item(_l3, _i3))
+				continue;
+			grid = any_to_xml(List_get(_l3, _i3));
+			for (_l4 = Xml_child(s_map, "grid"), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+				if (!list_has_item(_l4, _i4))
+					continue;
+				s_grid = any_to_xml(List_get(_l4, _i4));
+				if (as3_streq(Xml_attr(s_grid, "grid_x"), Xml_attr(grid, "grid_x")) && as3_streq(Xml_attr(s_grid, "grid_y"), Xml_attr(grid, "grid_y"))) {
+					foundgridmatch = true;
+					break;
+				}
+			}
+			if (foundgridmatch == false) {
+				s_grid = Xml_parse("<grid/>");
+				Xml_setAttr(s_grid, "grid_x", Xml_attr(grid, "grid_x"));
+				Xml_setAttr(s_grid, "grid_y", Xml_attr(grid, "grid_y"));
+			}
+			/* Look for DISK objs not in SAVE. */
+			for (i = 0; _t5 = i, (_t5 < Xml_childCount(grid, "*")); i++) {
+				o = Xml_childAt(grid, "*", i);
+				guid = Xml_attr(o, "guid");
+				for (j = 0; _t8 = j, (_t8 < Xml_childCount(s_grid, "*")); j++) {
+					/* If we find a match, then the SAVE obj should have its */
+					/* xy-coords the same as the DISK obj */
+					if (as3_streq(guid, Xml_attr(Xml_childAt(s_grid, "*", j), "guid"))) {
+						found_obj_match = true;
+						if (!as3_streq(Xml_attr(Xml_childAt(s_grid, "*", j), "x"), Xml_attr(o, "x")) || !as3_streq(Xml_attr(Xml_childAt(s_grid, "*", j), "y"), Xml_attr(o, "y"))) {
+							if (debug) {
+								As3_traceOn ? as3_trace("_----------------") : (void)0;
+							}
+							if (debug) {
+								As3_traceOn ? as3_trace(AS3_CAT("OLD ", Xml_toXMLString(Xml_childAt(s_grid, "*", j)))) : (void)0;
+							}
+							Xml_setAttr(Xml_childAt(s_grid, "*", j), "x", Xml_attr(o, "x"));
+							Xml_setAttr(Xml_childAt(s_grid, "*", j), "y", Xml_attr(o, "y"));
+							if (debug) {
+								As3_traceOn ? as3_trace(AS3_CAT("WHOA SHIT. CHANGING X AND Y: ", Xml_toXMLString(Xml_childAt(s_grid, "*", j)))) : (void)0;
+							}
+						}
+						break;
+					}
+				}
+				/* If not found in SAVE, add to SAVE. */
+				if (false == found_obj_match) {
+					As3Bytes_clear(ba);
+					AS3_NN(As3Bytes *, ba)->position = 0;
+					As3Bytes_writeObject(ba, any_obj(o));
+					AS3_NN(As3Bytes *, ba)->position = 0;
+					Xml_appendChild(s_grid, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+					if (debug) {
+						As3_traceOn ? as3_trace(AS3_CAT("ADDING OBJ ", Xml_toXMLString(o), "TO SAVE STATEFUL")) : (void)0;
+					}
+					if (debug) {
+						As3_traceOn ? as3_trace(Xml_toXMLString(s_grid)) : (void)0;
+					}
+				}
+				found_obj_match = false;
+			}
+			if (as3_streq(Xml_attr(s_map, "name"), "BEACH")) {
+				a = 3;
+				if (as3_streq(Xml_attr(s_grid, "grid_x"), "8") && as3_streq(Xml_attr(s_grid, "grid_y"), "3")) {
+				}
+				a += 2;
+			}
+			/* look for SAVE objs not in DISK */
+			for (i = 0; _t23 = i, (_t23 < Xml_childCount(s_grid, "*")); i++) {
+				o = Xml_childAt(s_grid, "*", i);
+				guid = Xml_attr(o, "guid");
+				for (j = 0; _t26 = j, (_t26 < Xml_childCount(grid, "*")); j++) {
+					if (as3_streq(guid, Xml_attr(Xml_childAt(grid, "*", j), "guid"))) {
+						found_obj_match = true;
+					}
+				}
+				/* If no match found in DISK, remove from SAVE */
+				if (false == found_obj_match) {
+					if (debug) {
+						As3_traceOn ? as3_trace(AS3_CAT("REMOVING OBJ", Xml_toXMLString(o), "FROM SAVE STATEFUL")) : (void)0;
+					}
+					_t29 = Xml_child(s_grid, "*");
+					_t32 = List_new();
+					for (_t30 = 0; _t29 != NULL && _t30 < _t29->length; _t30++) {
+						_t31 = (As3Xml *)any_to_obj(List_get(_t29, (int32_t)_t30));
+						if (_t31 != NULL && as3_streq(Xml_attr(_t31, "guid"), guid))
+							List_push(_t32, any_obj(_t31));
+					}
+					dyn_delete(any_obj(_t32), any_num(0));
+					/* fuck there is no way this works */
+					if (debug) {
+						As3_traceOn ? as3_trace(Xml_toXMLString(s_grid)) : (void)0;
+					}
+				}
+				found_obj_match = false;
+			}
+			if (foundgridmatch == false) {
+				As3Bytes_clear(ba);
+				AS3_NN(As3Bytes *, ba)->position = 0;
+				As3Bytes_writeObject(ba, any_obj(s_grid));
+				AS3_NN(As3Bytes *, ba)->position = 0;
+				Xml_appendChild(s_map, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+			}
+			foundgridmatch = false;
+		}
+		found_map_match = false;
+	}
+	/* In case we have objects in a grid in the save */
+	/* that aren't in a grid in the disk (and thus weren't caught earlier) */
+	/* we remove them from the save here. */
+	for (_l33 = Xml_child(save, "map"), _i33 = 0; _l33 != NULL && _i33 < _l33->length; _i33++) {
+		if (!list_has_item(_l33, _i33))
+			continue;
+		s_map = any_to_xml(List_get(_l33, _i33));
+		for (_l34 = Xml_child(disk, "map"), _i34 = 0; _l34 != NULL && _i34 < _l34->length; _i34++) {
+			if (!list_has_item(_l34, _i34))
+				continue;
+			map = any_to_xml(List_get(_l34, _i34));
+			if (as3_streq(Xml_attr(s_map, "name"), Xml_attr(map, "name"))) {
+				found_map_match = true;
+				break;
+			}
+		}
+		if (found_map_match == false) {
+			continue;
+		}
+		found_map_match = false;
+		for (_l35 = Xml_child(s_map, "grid"), _i35 = 0; _l35 != NULL && _i35 < _l35->length; _i35++) {
+			if (!list_has_item(_l35, _i35))
+				continue;
+			s_grid = any_to_xml(List_get(_l35, _i35));
+			for (_l36 = Xml_child(map, "grid"), _i36 = 0; _l36 != NULL && _i36 < _l36->length; _i36++) {
+				if (!list_has_item(_l36, _i36))
+					continue;
+				grid = any_to_xml(List_get(_l36, _i36));
+				if (as3_streq(Xml_attr(s_grid, "grid_x"), Xml_attr(grid, "grid_x")) && as3_streq(Xml_attr(s_grid, "grid_y"), Xml_attr(grid, "grid_y"))) {
+					foundgridmatch = true;
+					break;
+				}
+			}
+			/* DELETE ERRTHANG */
+			if (foundgridmatch == false) {
+				if (debug) {
+					_t37 = Xml_attr(s_map, "name"), (As3_traceOn ? as3_trace(AS3_CAT("ALLEGEDLY DELETING GHOST GRID", " ", _t37, " ", Xml_toString(s_grid))) : (void)0);
+				}
+				_t38 = Xml_child(s_map, "*");
+				_t41 = List_new();
+				for (_t39 = 0; _t38 != NULL && _t39 < _t38->length; _t39++) {
+					_t40 = (As3Xml *)any_to_obj(List_get(_t38, (int32_t)_t39));
+					if (_t40 != NULL && (as3_streq(Xml_attr(_t40, "grid_x"), Xml_attr(s_grid, "grid_x")) && as3_streq(Xml_attr(_t40, "grid_y"), Xml_attr(s_grid, "grid_y"))))
+						List_push(_t41, any_obj(_t40));
+				}
+				dyn_delete(any_obj(_t41), any_num(0));
+			}
+			foundgridmatch = false;
+		}
+	}
+}
+
+/**
+ * sets is_playstate param based on the next map to be loaded.
+ * distinguishes between dungeon and free-roaming areas
+ * @param	next_map_name
+ */
+void Registry_set_is_playstate(const char *next_map_name)
+{
+	int _s1;
+	const char *_t2;
+	_t2 = next_map_name;
+	_s1 = 0 ? 0 : 0;
+	switch (_s1) {
+	case 0:
+		/*case "FIELDS": case "NEXUS": case "REDSEA": case "BEACH":
+		 case "CLIFF": case "FOREST" : case "CELL": case "TERMINAL": case "WINDMILL":
+		 case "GO": case "HAPPY": case "BLUE": case "SUBURB": case "SPACE":
+		 is_playstate =  false;
+		 trace("Loading map ", next_map_name, " it's a RoamState");
+		 break;*/
+		Registry_is_playstate = true;
+		break;
+		;
+	}
+}
+
+void Registry_destroy_destroyems(void)
+{
+	static As3DynSite _ds1;
+	Any p = ANY_UNDEF;
+	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_destroyems)->length) > (int64_t)0) {
+		p = List_pop(AS3_NN(As3List *, Registry_subgroup_destroyems));
+		if (!any_is_null(p)) {
+			dyn_callv_site(&_ds1, &Registry_class, p, "destroy", 0, NULL);
+		}
+	}
+}
+
+bool Registry_is_dungeon(const char *n)
+{
+	int _s1;
+	const char *_t2;
+	_t2 = n;
+	_s1 = as3_streq(_t2, "BEDROOM") ? 0 : as3_streq(_t2, "STREET") ? 1 : as3_streq(_t2, "REDCAVE") ? 2 : as3_streq(_t2, "CROWD") ? 3 : as3_streq(_t2, "APARTMENT") ? 4 : as3_streq(_t2, "HOTEL") ? 5 : as3_streq(_t2, "CIRCUS") ? 6 : 7;
+	switch (_s1) {
+	case 0:
+	case 1:
+	case 2:
+	case 3:
+	case 4:
+	case 5:
+	case 6:
+		return true;
+		break;
+	case 7:
+		return false;
+		break;
+		;
+	}
+	return false;
+}
+
+void Registry_cleanup_on_map_change(void)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	if (Trade_NPC_cat_ref != NULL) {
+		dyn_callv_site(&_ds1, &Registry_class, dyn_get_site(&_ds2, &Registry_class, Registry_GAMESTATE, "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
+		dyn_callv_site(&_ds3, &Registry_class, dyn_get_site(&_ds4, &Registry_class, Registry_GAMESTATE, "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_dust_ref), any_bool(true)});
+		V_FlxBasic_destroy(Trade_NPC_cat_ref);
+		Trade_NPC_cat_ref = NULL;
+		V_FlxBasic_destroy(Trade_NPC_cat_dust_ref);
+		Trade_NPC_cat_dust_ref = NULL;
+	}
+	Registry_volume_scale = 1;
+	Registry_reset_events();
+	Registry_reset_subgroups();
+	/* Event_Nr_Suburb_Killed = 0; */
+	/* Reset other things? */
+	(DH_inited ? (void)0 : DH_static_init()), DH_reset_scenes_on_map_change();
+}
+
+bool Registry_inited;
+void Registry_static_init(void)
+{
+	if (Registry_inited)
+		return;
+	Registry_inited = true;
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Registry_DOOR_REFS = List_new();
+	Registry_DOOR_INFO = List_newLength(Registry_MAX_DOOR_PAIRS);
+	Registry_DUNGEON_ENTRANCES = (_t1 = any_point(Point_alloc(232, 737)), _t2 = any_point(Point_alloc(400, 765)), _t3 = any_point(Point_alloc(555, 764)), _t4 = any_point(Point_alloc(555, 1239)), _t5 = any_point(Point_alloc(391, 911)), _t6 = any_point(Point_alloc(394, 440)), _t7 = any_point(Point_alloc(715, 1396)), any_obj(Dict_of(8, "STREET", _t1, "BEDROOM", _t2, "REDCAVE", _t3, "CROWD", _t4, "APARTMENT", _t5, "HOTEL", _t6, "CIRCUS", _t7, "NEXUS", any_point(Point_alloc(710, 1090)))));
+	Registry_checkpoint = any_obj(Dict_of(3, "x", any_num(0), "y", any_num(0), "area", any_str("")));
+	Registry_subgroup_dust = List_new();
+	Registry_subgroup_propelled = List_new();
+	Registry_subgroup_interactives = List_new();
+	Registry_subgroup_on_off_lasers = List_new();
+	Registry_subgroup_switch_pillars = List_new();
+	Registry_subgroup_gates = List_new();
+	Registry_subgroup_dash_traps = List_new();
+	Registry_subgroup_gas = List_new();
+	Registry_subgroup_spike_rollers = List_new();
+	Registry_subgroup_destroyems = List_new();
+	Registry_GAMESTATE = any_obj(NULL);
+	Registry_GFX_WAVE_TABLE = LIST(any_num((-3)), any_num((-2)), any_num((-1)), any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1), any_num(0), any_num((-1)), any_num((-2)));
+	Registry_GFX_BUFFER = BitmapData_new(160, 180, true, 4294967295);
+	Registry_item_names = LIST(any_str("BROOM"), any_str("JUMP"), any_str("TRANSFORMER"), any_str("BAR"), any_str("WIDEN"), any_str("LENGTHEN"), any_str("keyg"), any_str("keyr"), any_str("keyb"), any_str("box"), any_str("bikeshoes"), any_str("poo"), any_str("spam"), any_str("missingno"), any_str("ausheart"), any_str("electric"), any_str("kitty"));
+	Registry_default_controls = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("C"), any_str("X"), any_str("Z"), any_str("ENTER"));
+	Registry_controls = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("C"), any_str("X"), any_str("Z"), any_str("ENTER"));
+	Registry_joybinds = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	Registry_inventory = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
+	Registry_achivement_state = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
+	Registry_card_states = List_ofNums(_table20, 49);
+	Registry_nr_keys = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	Registry_CUTSCENES_PLAYED = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	Registry_Big_Door_State = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false));
+	Registry_Nexus_Door_State = LIST(any_bool(false), any_bool(true), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
+	Registry_Big_Door_Reqs = LIST(any_num(1), any_num(3), any_num(10), any_num(15), any_num(20), any_num(25), any_num(32));
+	Registry_GE_States = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
+}
+

@@ -1,0 +1,150 @@
+141	Mitra: Hey Young, kart mı arıyorsun?\nOtelin sahibi sana bir şey bırakmış olabilir!
+142	Mitra: Hey Young, kart mı arıyorsun?\nKuzeybatıdaki o yıkık köprüler... oralara bak!
+143	...Ne?  Daha *hiç* kart bulmadın mı?  Yahu Young, bu delilik!  Hayatta bazen biraz maceracı olmak, birkaç sandık açmak gerekir, bilirsin işte.
+144	Dağlarda bir şey arayan o adamı buldun mu?
+145	Bisikletimin soyadı ne, biliyor musun?  ...Waldo!  Anladın mı?  Wares Waldo!  ...Şaka şaka, bisikletlerin soyadı olmaz.
+146	Sence bir U-kilit almalı mıyım?  Wares'i öyle bağlamaya kıyamam ama bu aralar çalınan bisiklet haberleri de çok duyuluyor...
+147	Peki, Briar ne?  Kayıp bir kültürden kalma kadim bir eser falan mı?
+148	Karanlık'ın geldiğine dair neden hiçbir şey duymadım, merak ediyorum.  Sanırım Diyar'daki çoğu insan kendi gündelik dertlerine dalmış durumda.
+149	Hey Young, sadece şunu söylemek istedim... saçların harika.
+150	Heykel: Sözde Köyün Yaşlısı; ne köylü ne de yaşlı.
+151	Heykel: Bir efsanede süpürge görmüştüm... bir hademe dolabının haritasındaydı.
+152	Heykel: Kart toplamak görevin için hayati önemde.  Kart toplamak başka görevler için de hayati; mesela kredi kazanmak ya da alkollü içki satın almak gibi.
+153	Heykel: Harika iş, Sage.  Böyle bayat bir laf edebilmek için sadece öfkeni değil, kendine olan saygını da yenmen gerekti!!!
+154	Daha stresli ve umursamaz biri olduğunda bu yol seni dondurmacıya götürecek.  Kilo kilo teselli, ezik!
+155	Edward: Bir gün bir adam geldi ve banyomuza bir ayna taktı.  İçinde gizli bir kamera olmasından korktum.  Kabloları kısa devre yaptırırım diye çatlaklara Merphi'nin Sabunlu Yağı'nı sıkarak ahşap çerçevenin her santimini taradım.  Elbette hiçbir şey bulamadım.
+156	Edward: Bu tapınak Gören'e adanmış.  Buraya neden geldiğimi bilmiyorum, içeri girmeye de çok korkuyorum.
+157	Edward: Zorlanıyor musun?  Tahmin etmiştim.  Elinde bir süpürgeden başka bir şey yok, süpürgeler de sadece toz oynatabilir.
+158	Edward: Gören'i yendiğini mi söylüyorsun?  Ha.  İşlerin öyle yürümediğini anlamıyor musun?  Sen sadece çatlaklara sabunlu yağ sıkıyorsun.
+159	Ah, ne tatlı, değil mi?  Kıymetli küçük Young kahramancılık oynuyor.  Ama \"Diyar\"da attığın her adımı gördüm ve sana bir şey söyleyeyim Young, buradaki herkes benim kadar dürüst değil.  Kime güvendiğine dikkat et!
+160	Yalnız kaldığın her an seninle olacağım, Young.  Küçük \"maceran\" hakkındaki tavsiyemi de unutma.
+161	Kaya: Göz ucu, iblislerin yuvasıdır.
+162	Kaya: Yapılacaklar: Nexus'a bir ulaşım yolu inşa et.  Durum: Durduruldu - Gören, girişimi mümkün kılacak parayı vermiyor.  Açıklanamaz kapı geçidi yöntemine geri dönmek zorunda kalacağız.
+163	Kaya: Burada tek başıma mahsur kaldım.  Bu tünelde iş düzenli ilerliyor; en azından her gün biraz ilerleme görebiliyorum.
+164	Bu çark barajı kaldırmak için kullanılır.
+165	24 Haziran 1957: Trapez kırılıyor.  Alice Rutgers yere fırlıyor, iki kaval kemiği çatlıyor.
+166	17 Temmuz 1957: Yedi palyaço ölümcül akciğer sorunlarıyla emekli oluyor.  LANDBLEND marka makyajdan şüpheleniliyor ama resmi bir soruşturma açılmıyor.
+167	21 Temmuz 1957: Bir kafes arızası yüzünden evcilleştirilmemiş bir aslan yüzümü ve böğrümü fena hırpalıyor.  Hayatta kalıyorum ama artık kendi yansımama bakmaya ürküyorum.
+168	5 Ağustos 1957: Rüyamda sert, parlak gözlü taştan bir yüz gördüm.  Bize varoluşumuzun gerçeğinden söz etti ve acıdan kurtuluşu sunan ilk kişi oldu.
+169	7 Ağustos 1957: Gören'in gerçeğini kabul etmeden önce kaçımız acı çekecek?
+170	8 Ağustos 1957: Kararımı verdim.  Diğerlerinden birkaçı beni takip edeceklerini söyledi.  Bu son kaydım olacak.  Gören hepimize lütufla baksın.
+171	(Okunamayan işaretler)
+172	7 Aralık 2010. (isim okunmuyor).  Burada bu aptal kayadan başka hiçbir şey yok!
+173	Tehlike!  Bu mağara keşfedilmemiş.
+174	Bu yamaçlar uzaklara ve yukarılara uzanıyor ama nereye çıktığını öğrenecek kadar yükseğe hiç çıkmadım.
+175	Kaya: Nasıl?
+176	Kaya: Uyarı!  Dik düşüş, atlarsan sorumluluk sende.
+177	Bu, kart kapıları için geçici bir animasyondu.  Kilitli ve açık animasyonları görmek için iki kere yaklaş!
+178	Neden vazgeçtiğimizi unuttum.  Belki fazla dramatikti.
+179	Burada çeşitli karo katmanları ve çarpışmalar için denemeler var!  Tek yönlü karoları iki taraftan da (yani duvar gibi) düzgün çalıştıramadım, ben de fikirden tamamen vazgeçtim... ya da öyle bir şey.
+180	Onları kullanmamamızın bir sebebi vardı.  Tasarımı sadeleştirmek; oyunu bitirebilmemiz için bu önemliydi.
+181	Eskiden düşmanlar anahtar düşürebiliyordu.  Biraz eğlenceli olsa da bu fikirden vazgeçtim.
+182	Denediğimiz başka bir fikir de meydan okuma kapılarıydı: bir zorlu yolun sonunda durur ve ancak hiç hasar almadan ulaşırsan açılırdı.
+183	Bütün zindanları buna göre tasarlayıp canı tamamen kaldırmak istedik ama bu çok fazla zor çıktı!
+184	HAPİSHANE!!!
+185	Kurtarın bizi!!!
+186	Lütfen!
+187	HATA AYIKLAMA DÜNYASI'na hoş geldin!  \"Diyar\"ın dışına adım attın, bu yüzden bu dünyayı (YÜZDE 90) \"resmi olmayan\" say.  Neyse.
+188	Birçok bölgenin karo setleri yokken kapıların yerini işaretlemek için böyle saçma karolar kullanıyordum.  Hatta bütün zindanların taslağı bu bölgenin karo setiyle yapıldı, sonra Marina onların üstünü kendi karo setleriyle döşedi.
+189	dolgu
+190	-ARŞİV-
+191	DİKKATLE İLERLEYİN
+192	Batı.  Yarık.  Gerçeklik!  Düşük emlak değerleri, kasırga, eski, köhne.  Dinlendirici.
+193	Hatırladığım kadarıyla Gören- hmrr,,,,,,Evde Güzel Vakit Geçirdik.
+194	SOĞUK DEPO\n\n^  -- YÖNETİM
+195	DEVAM
+196	Batı: Sahil\n\nDoğu: Orman\n\nGüneydoğu:\n  Yağmurlu Bölge\n\nKuzey: \nTapınak Arazisi\n\nKuzeybatı: Uçurum
+197	Batı: Diyar Gölü\nGüney, sonra doğu: Yamaçlar
+198	Dinlenme gölü.  Biraz kal, vaktin olduğunu biliyoruz.
+199	Korkarım bu küçük köşede sonsuza dek mahsur kalabilirim.
+200	Doğu: Yamaçlar
+201	Karanlık bekçi karoların yerine, aşağıdaki kare ızgarada ruh renklerindeki taşlar konduğunda yol açılacak.
+202	Mavi taştan heykel kayınca\nYeni bir yol çıktı ortaya\nYamaçları, garip boyutları aşınca\nBir yolcu oteli var orada\n\n\n\"Kimdir bekçisi?\" diye sorarım,\n\"Kim yönetir bu kalabalık yeri?\"\nBunca insan ruhuna rağmen\nYine de yalnızım ben.
+203	Kızıl ve paslı heykel kayınca\nDaha derin çukurlara yol açıldı\nArdından dolambaçlı bir zindan\nSonra kocaman bir sirk çadırı\n\n\n\"Kimdir bekçileri?\" diye sorarım,\n\"Kaçmak için kim verdi canını?\"\nOnlar gibi korkarım acıdan\nAma ölümden daha çok.
+204	Yeşil, madeni heykel kayınca\nDaha derin bir iz açıldı\nBanliyö evleri, kaldırımlar\nBir apartmana yol oldu.\n\n\n\"Kimdir bekçisi?\" diye sorarım,\n\"Kim avunur yıldızlara bakıp?\"\nYalnızken biri izliyor beni\nDost bir yıldız ışığı değil.
+205	Kaya: Burası sahipsiz bölge - henüz Diyar'ın parçası değil.
+206	Kaya: Bu -^ ben ve^ - daireler^ - söz veriyorum... ^ - iç içe^ - her şeyi bitirmeye gerçekten çalışacağım...^ - daireler.  Bzrt, bzrt.
+207	Kaya: Buradayken^ -...ama hep bir şekilde^  - adımına^ - yine ortaya çıkıyorum, değil mi?^ - dikkat et!
+208	Kaya: Buradan aşağı^ - Ve fark ettim ki:^ - bakınca, şunu- ^ ona aşığım.^ - görebilirsin... aslında hiçbir şey.
+209	Kaya: Buradaki dağınıklık^ - Ama evet, biz -^  için özür dilerim -^ görüşmeye devam etmeliyiz-^ ama o geçit seni^ - ben de sana fikirlerimi söylemeye çalışırım - ^ Diyar'a geri götürür.
+210	Bazen insanlarla birkaç kez konuşursan söyleyecek yeni şeyleri olur.
+211	Ama kayaların olmaz.  Kayalar öyle şey yapmaz.
+212	Kaya: Az kaldı!  Keşke...
+213	Kaya: Merak harika bir şeydir.
+214	Kaya: Ah!...?
+215	Bilgisayar terminalinde açık bir e-posta var.  Ekranın bazı yerleri bozuk; mesajın sadece kara lekelerin arasında kalan kısımları görünüyor.  E-postada şöyle yazıyor: \"Merhaba, Young!  Görünüşe göre [...] ellinci kart [...] belki de yapmamalısın... [...] üzerine düşünmeye değer!  Hazır olduğunu düşünüyor musun?  Uyan...\"
+216	Kaya: Bahse girerim bir kayayı okuyorsun çünkü hiç arkadaşın yok.
+217	Kaya: Dış Dünya İstasyonu'na hoş geldin.  Diyar'da güzel vakit geçirdiğini umuyoruz.
+218	Kaya: Bir kâşif sensin!
+219	Kaya: Lütfen güneye gitme.  Orada inşaat var.
+220	Kaya: Hazine 5,3'te!
+221	Kaya: Haha, kandırdım!
+222	ANNEMİZİN BEDENİNİN ÇÜRÜMESİYLE DOĞARIZ.
+223	BİR GÜN ANNEMİZ KENDİ ANNESİNİ BIRAKIP ZEHİRLİ SİSE DOĞRU YOLA ÇIKTI.
+224	BUNU BİZ İSTEMEDİK.  HAYATLARIMIZI ONUN ACISI PAHASINA SATIN ALMAZDIK.
+225	Kaya: İşaretler, ağaçların uzun zamandır hareketsiz olduğunu gösteriyor.
+226	Kaya: Güney: ???^   Kuzey: ???
+227	Kaya: Engebeli arazinin, bölge sakinlerinin ataları tarafından oluşturulduğu söylenir.
+228	Kaya: Barışçıl bir türe benziyorlar.
+229	Silinmez kalemle karalanmış gibi: Selamlar, UZAY ve ZAMAN'ın yolcusu.  YOUNG'ın yan yana duran bölgesinden çok uzakta bir yarığa adım attın.  Deyim yerindeyse bir iki OKYANUS aştın.  ZITLIK için endişelenme, birazdan normal maceranına dönebilirsin.  Bu yerden KORKMA; ÜRKÜTÜCÜ ve TEHLİKELİ görünse de sakinlerini oldukça DOST CANLISI bulacaksın.\n      -- YÖNETİM
+230	(Mesajın altında bir kazıma:) Burada ____ (okunmuyor) yatıyor.  Ormanda kayboldu.
+231	(Mesajın daha da altında:) (sadece çok güneye gitme.)
+232	Burada ____ (okunmuyor.  Bunu kim yazdı?) yatıyor.  Gökkuşaklarına saplandı!
+233	Başarımlar olsaydı daha iyi olurdu.
+234	Burada Burd yatıyor.  Yamaçlar pek dostça davranmadı.
+235	Burada çanta yatıyor.  Hiç şansı olmadı.
+236	Kendini beğenmiş!
+237	Burada Savitch yatıyor.  Bir keresinde garajda bilgisayarımı tamir etmeye çalıştı ve bunu yaparken pek yer kaplamadı.  Üç yıl sonra hâlâ bitirmemişti.  Sonra düşüp öldü.
+238	Burada Dave yatıyor.  Pek ilham verici biri değildi.
+239	---YOUNG KASABASI---^\nYoung Kasabası'na hoş geldiniz.  Lütfen bazı vatandaşlara dikkat edin.  Başkalarıyla iyi geçinmezler... dikkatli adım atın.  Young Kasabası 90'larda bir ara Belediye Başkanı Ying tarafından, süregelen konut projelerinin bir parçası olarak kuruldu; adı da Ying'in Ying adını taşıdığını inkâr edip Young adını taşıdığında ısrar etmesini yansıtmak için seçildi.  Konaklamanızdan keyif alırsınız umarız.
+240	Batıda Gören'in efsanevi tapınakları var.  Doğuda ise harika Belediye Başkanımız Ying'in apartmanı var; o zamandan beri halkın ziyaretine kapalı, izinsiz girenler dikkat.
+241	Beşinci ziyaretinde Belediye Başkanı Ying otopark eksikliğine sinirlendi.  Bu otopark Ying'in otopark eksikliğine duyduğu öfkeyi yansıtır.  Ying sonraki ziyaretlerinde ara sıra bu otoparka park etti.
+242	Eskiden yazdığım uzun cümleleri hatırlıyorum.  Ha!  Parçalı.
+243	TEHLİKELİ BİR DURUM
+244	Gören her şeyi bilir ve insanı aydınlanmaya götürür.  Aydınlanma yolunu hiçbir meşale aydınlatmaz.
+245	Gören'in yolundan sapma; labirentin en uzak köşelerinde yatan hazineler için bile.
+246	Yürü git.
+247	Kovalayanları şiddetle kızdırma.
+248	MANZARALI SİMGE YAPI: Ortak Kuleler.  Bir süre önce inşa edilen Ortak Kuleler uzaktaki dağlara bakar.  İlk kule bir süre önce hasar gördü ve o zamandan beri başka amaçla kullanılıyor.  İkincisi hâlâ doğuda, göğe uzanarak duruyor.  Güvenlik endişeleri nedeniyle kuleye giden yol yeni bir duyuruya kadar kapatılmıştır.
+249	HALK GÜVENLİĞİ DUYURUSU:^\nBu kulenin hasarlı olmasa da tepesinde boyutlar arası bir yarık olduğu söyleniyor.  Dikkatle ve açık fikirle ilerleyin.^\n      -- YÖNETİM
+250	Heykel yakın zamanda yerinden oynayacak gibi görünmüyor.
+251	Heykel yerinden oynadı.
+252	Bu heykel yerine sıkıca oturmuş gibi.
+253	Heykel yerinden oynadı.
+254	Bu heykel yerinden oynatılamaz gibi görünüyor.
+255	Heykel yerinden oynadı.
+256	Ateş güzel, değil mi?  Ne yazık ki sokak lambalarının ışığı ve parıltısı yıldızların ateşini saklıyor.
+257	Tamam, yıldızlar aslında ateşten yapılmış değil.  ^Kimin umurunda ki?
+258	Bugün nasılsın?  Ben uzayın bu bölümünün ve bu yorumunun hükümdarıyım.
+259	Neden burasının hükümdarı olduğumu mu bilmek istiyorsun?  Anlatırım ama biraz sürer.  Hem de uzun sürer.  Sinir bozucu derecede uzun.
+260	Yani epey sürer.  Hayır, ciddiyim, seni uyarıyorum!  Lafı uzatmaya meyilliyimdir.  Belki şuradaki sandığın içindekileri boşaltman daha iyi olur.  Ya da uzaktaki otele gitmen.  Oraya nasıl geldiğini bilmiyorum, fiyatlarının epey ucuz olduğunu duydum.  Gerçi burada paranın bir önemi yok.
+261	Neden hükümdar mıyım?^...Neden bilmiyorum ama buradaki arkadaşlarım, bu uzayın şu anki hâli yüzünden beni bu konuma koymayı uygun gördü.  Belki de küpler düz yüzeylerde kıpırdamadan oturmakta en iyisi olduğu içindir.  Birinin neden burada oturması gerektiğine gelince, işte onu ben de bilmiyorum!
+262	Ötekilerin - şuradaki arkadaşlarımın - kendilerine has meziyetleri var.  Gelecekte burada oturamayacak değiller, sadece şimdi oturamazlar.  Bazen hükümdarlığı değiştiriyoruz ama her seferinde uzayın bu bölgesini yeniden yorumlamamız gerekiyor!  Belki Bay ya da Bayan Piramit buraya çıkar, çünkü tahtı ona en uygun şekle sokmaya karar veririz; deyim yerindeyse bu dünyayı yeniden hayal ederek.  Saçma mı geliyor?  Olabilir.  Ama durum bu.  Çok hızlı oluyor.  Dakikalar, saatler - illa uzun bir saltanat değil.
+263	Gerçi hükümdar olduğumda biraz tuhaf hissediyorum... kendimi biraz yalnız, başkalarından kaçmak ister gibi hissediyorum...
+264	...ama yalnızlık doğru kelime değil, gerçi hissin bir kısmını karşılıyor.  Yalnız değilim, ötekilerden de hoşlanmıyor değilim.  Hepimiz kendimizi arkadaş sayıyoruz ama bilirsin, birkaç kelime söylemek dışında buraya kimse pek gelmiyor.  Ben de bir şeyler düşünmek zorundayım, yoksa delirebilirim!  Belki yalnızlığın bir kısmı budur.
+265	*Neden* burada bu uzayı işgal ettiğimize dair o saçma sorular bir yana, neden arkadaş olduğumuzu bile merak ediyorum.
+266	Hükmetmeye en uygun olanın ben olduğu yorumlara her girdiğimizde, bir sonraki yoruma kadar bu konumu ne kadar gerekirse koruyabileyim diye bana güç verdiklerini düşünmek hoşuma gidiyor.  Bilirsin, cesaret vermeleri falan, yanımda olmaları; bunlar teselli edici.
+267	Sanırım bu bana yeter, gerçi bir ikisinin hükümdar olmanın bende uyandırdığı hissi anlamaya çalışması güzel olurdu.  Cesaret verilmesinden şikâyet ediyor değilim ha!  Ama belki o zaman birden fazla hükümdarımız olabilirdi... ne düşünce ama!  Belki bu, hükümdar olmadığımda, bazen onların davranmasını dilediğim gibi davranmam gerektiği anlamına geliyordur... bunun yapılıp yapılamayacağını kim bilir.
+268	Fazla uzattım.  Öbür yöne gidersen uzayın benzer bir bölgesi daha var, gerçi sanırım biraz farklı kokuyor.
+269	Tanıştığımıza memnun oldum.
+270	Ah, hikâyemi tekrar mı dinlemek istiyorsun?
+271	Peki, rahatına bak.
+272	Merhaba.  Ben uzayın bu bölümünün hükümdarıyım.
+273	Ne dedin?  Neden burada olduğumu mu bilmek istiyorsun?  Emin misin?  Nedenini anlatmam epey laf alır!
+274	Peki, ısrar ediyorsan.  Gerçi uzaktaki o otele yürüyüp gitmen daha iyi olabilir.  Neden onu inşa etmekte direttiler bilmiyorum.  Vergilendirilecek param olsaydı kesin şikâyet ederdim!
+275	Neyse, uzayın bu bölümünün hükümdarı olsam da aslında kimseye hükmetmiyorum.
+276	O arkadaşlarım - hepsi uzayın kendi bölümlerinin hükümdarı.  Onlar da aslında kimseye hükmetmiyor; bu açıdan hepimiz yalnızız.  Ama birbirimizle konuştuğumuz için yalnız değiliz, başka açılardan da yalnız değiliz.  Burası var olduğum yerlerden sadece biri.
+277	Arkadaşlarım ve ben... uzaydaki bölümlerimizin neden var oldukları ve nasıl düzenlendikleri konusunda çok ortak noktası var.  Benzer ilgiler, arzular falan.  Nasıl hükmedileceği hakkında falan çok konuşmayı severiz.
+278	Ama işin acı tarafı, birbirimizle fiziksel olarak nadiren, belki hiç görüşemiyoruz.
+279	Yani aslında onların fiziksel bedenleriyle değil, onların holografik bir temsiliyle konuşuyorsun.
+280	Biliyorum, talihsiz bir durum.  Talihsiz, çünkü bu kadar çok ortak noktamız var ama birbirimize arkadaş olarak ancak bir yere kadar yardım edebiliyoruz.
+281	Her zaman yüz yüze konuşamayınca küçük bir şey eksik kalıyor işte.
+282	Ama şikâyet etmiyorum.  Hiç yoktan iyidir!  Aksi nasıl olurdu hayal bile edemiyorum.  Korkunç bir şey.
+283	Seninle konuşmak güzeldi, peşinde olduğun her neyse bol şans.
+284	Hâlâ burada mısın?  İstersen her şeyi sana tekrar anlatabilirim.
+285	Crickson: Hey seni koca zorba!  Senden korkmuyorum!
+286	Crickson: Seni koca kalın kafa!  Kaçmayacağım!  Bana sağlam bir yumruk atmaya kalksan bile!
+287	Crickson: Sen koca aptal bir süpürge donlusun, işte busun!  Kendinden utanmalısın!
+288	Toraks: Ben bir toraksım, arılar için konuşurum.\n^Akıbetleri belirsiz, durumları hiç iyi değil, görürsün!\n^Bazı kolonilerin işçileri hep birden uçup gitti!\n^O koloniler de öldü; hiç hoş değil, bitti!
+289	Toraks: Belki bir virüs ya da yeni bir ilaçtır,\n^belki de iğrenç sinek kurtçuklarıdır!\n^Bu bal arılarını böyle tuhaf yapan ne?\n^Her neyse, değişmeli, hem de hemen!
+290	Toraks: Peki, sorunun ne olduğunu tam bilmiyorum\n^Çabam boş laftan ibaret diye korkuyorum.\n^Ama nasıl oturup hiç yardım etmem?\n^Ben de Facebook'a, Twitter'a yazarım, yeter!

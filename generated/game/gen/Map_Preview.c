@@ -1,0 +1,95 @@
+/* entity/decoration/Map_Preview.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT Map_Preview_gvt = {
+	.FlxBasic_destroy = (void *)FlxSprite_destroy,
+	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
+	.FlxBasic_update = (void *)FlxBasic_update,
+	.FlxBasic_postUpdate = (void *)FlxSprite_postUpdate,
+	.FlxBasic_draw = (void *)Map_Preview_draw,
+	.FlxBasic_drawDebug = (void *)FlxObject_drawDebug,
+	.FlxBasic_kill = (void *)FlxBasic_kill,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsAt = (void *)FlxObject_overlapsAt,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_onScreen = (void *)FlxSprite_onScreen,
+	.FlxSprite_addAnimation = (void *)FlxSprite_addAnimation,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class Map_Preview_class = {
+	"Map_Preview", &FlxSprite_class, (void *(*)(void))Map_Preview_new,
+	.gvt = &Map_Preview_gvt,
+};
+
+Map_Preview *Map_Preview_new(void)
+{
+	if (!Map_Preview_inited)
+		Map_Preview_static_init();
+	Map_Preview *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Map_Preview_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->mass = NAN;
+	self->elasticity = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->pathSpeed = NAN;
+	self->pathAngle = NAN;
+	self->framePixels_y_push = 0;
+	self->gx = 0;
+	self->gy = 0;
+	self->has_tile_callbacks = true;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_alpha = NAN;
+	self->_bakedRotation = NAN;
+	self->rotate_angle = 0;
+	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	Map_Preview_ctor(self);
+	return self;
+}
+
+void Map_Preview_ctor(Map_Preview *self)
+{
+	int32_t i = 0;
+	AS3_STORE_WB(FlxSprite *, self->erase_mask, FlxSprite_new(0, 0, NULL));
+	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
+	FlxSprite_makeGraphic((FlxSprite *)self, 16, 16, 0xffff0000u, false, NULL);
+	FlxSprite_makeGraphic((FlxSprite *)self->erase_mask, 16, 16, AS3_UINT(0x00000000), false, NULL);
+	for (i = 0; i < 256; i++) {
+		if (as3_mod(i, 2) == 0) {
+			BitmapData_setPixel32((BitmapData *)(AS3_NN(FlxSprite *, self->erase_mask)->framePixels), AS3_INT(as3_mod(i, 16)), AS3_INT(((Number)i / 16)), 0xff000000u);
+		} else {
+			BitmapData_setPixel32((BitmapData *)(AS3_NN(FlxSprite *, self->erase_mask)->framePixels), AS3_INT(as3_mod(i, 16)), AS3_INT(((Number)i / 16)), AS3_UINT(0x00000000));
+		}
+	}
+	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, self->erase_mask)->blend, "erase");
+	V_FlxBasic_draw(self);
+}
+
+void Map_Preview_draw(Map_Preview *self)
+{
+	static As3DynSite _ds1;
+	AS3_SELF(self);
+	dyn_callv_site(&_ds1, NULL, any_obj(FlxSprite_get_pixels((FlxSprite *)self)), "copyChannel", 5, (Any[]){any_obj(AS3_NN(FlxSprite *, self->erase_mask)->framePixels), any_rect(as3_copy((Rectangle[]){BitmapData_get_rect(AS3_NN(FlxSprite *, self->erase_mask)->framePixels)}, sizeof(Rectangle))), any_point(Point_alloc(0, 0)), any_num(BitmapDataChannel_ALPHA), any_num(BitmapDataChannel_ALPHA)});
+	self->dirty = true;
+	SUPER(FlxSprite_draw((FlxSprite *)self));
+}
+
+bool Map_Preview_inited;
+void Map_Preview_static_init(void)
+{
+	if (Map_Preview_inited)
+		return;
+	Map_Preview_inited = true;
+	FlxSprite_static_init();
+}

@@ -1,0 +1,1778 @@
+### TURKISH DIALOGUE (Türkçe) ###
+
+####################
+### INSTRUCTIONS ###
+####################
+# 0. If you could comment out the english version when you translate that would be useful for me!
+#
+# 1.  - Any line starting with "#" doesn't need to be translated
+#
+# 2. SPECIAL KEYWORDS THAT SHOULDN'T BE TRANSLATED:
+# Any line starting with: (where "..." is some other keyword , usually an NPC name or area name)
+#
+# does reset 
+# LOOP 
+# TOP
+# npc ...
+# area ...
+# scene ...
+# end scene 
+# end npc 
+# end area
+# DONE
+#
+# 3. SPECIAL INSTRUCTIONS SYMBOLS 
+# ----------------------------
+# [SOMEKEY-C] means that this can change depending on what controls the user uses - it would be "C", "A", "ENTER", etc. Sometimes in the dialogue file I write
+# Press
+# [SOMEKEY-LEFT]
+#  set controls.
+#
+# And that implies that in-game, it will read "Press LEFT to set controls."
+#
+# 4. SPECIAL CHARACTERS IN DIALOGUE TO BE TRANSLATED
+# -----------------------------------------------
+# \" and \' are for escaping the quotation characters. You can leave them like that. 
+#
+# ^  Denotes the player will have to press the progress-dialogue-button again to continue the dialogue - you can leave it there (or move it around as needed in the translated sentence)
+# \n denotes newline, you can leave it there.
+
+##################
+# BEGIN DIALOGUE #
+##################
+
+### 'test' NPC - In DEBUG
+npc test
+does reset
+    area DEBUG
+        scene scene_1
+Müzik sever misin? Şu terminalle konuş!
+Acı sever misin? Doğruca güneye in!
+        end scene
+    end area
+end npc
+
+### 'arthur' - In CIRCUS
+npc arthur
+    area CIRCUS
+        scene alone
+Şu akrobat dengesini kaybediyor!  Güvenlik ağı nerede?
+...
+        end scene
+		
+		scene holyshit
+VAAAY
+		end scene
+    end area
+end npc
+
+### 'javiera' - In CIRCUS
+npc javiera
+    area CIRCUS
+        scene alone
+Aslanlar şu hokkabaza yaklaşıyor!
+...
+        end scene
+    end area
+end npc
+
+### 'briar' 
+
+npc briar
+	area GO
+		scene before_fight
+Briar: Yoruldum, Young.  Bu döngülerin hepsinden yoruldum.  Sanki aynı rüyayı, aynı kâbusu tekrar tekrar yaşıyorum.
+Briar: ...
+Briar: Bu değişmeyecek, Young.  Hep böyle olacağız.
+		end scene
+		
+		scene after_fight
+Briar:  Hoşça kal, Young.
+		end scene
+		
+		scene final
+Briar: Ahbap, Young.
+Briar: Ayaklarını çırp.  Kollarını oynat.  Tanrım, bensiz bir dakika bile dayanamazsın!
+Briar: Hadi gel, gidip bir sandviç falan yiyelim.
+Sage: Sen... sen idare edecek kadar iyiydin.  Tekrar görüşene dek.
+		end scene
+	end area
+end npc
+
+### 'sage'
+npc sage
+    area BLANK
+        scene intro
+Gizemli ses: Alo? ...Young?  ^HEY!  ... ah, beni duyabiliyor musun?  Güzel, şimdi dinle.  Uyanmak üzeresin.  Etrafta dolaşmak için yön tuşlarını kullanacaksın.
+# Note, these next two lines should be assumed to have the keybinding between them when translated (hence the single quotes)
+Çevrendeki eşyalarla ve insanlarla etkileşmek için \'
+\' tuşuna basacaksın.
+Menüyü açmak için de \'
+\' tuşuna basacaksın; menü sana kendin ve çevren hakkında bilgi verecek.
+        end scene
+    end area
+	
+	area GO
+	
+	
+		scene posthappy_sage
+Young...  Ben sadece senin için her şeyi düzeltmek istemiştim.
+Umarım... umarım sen benden daha iyisini yaparsın.
+		end scene
+		
+		scene posthappy_mitra
+Bol şans, Young.
+Sage bir bakıma haklı.  Her şeyin güzel olmasını, kusursuz yürümesini istiyorum, bu da bazen gerçeği görmezden gelmeme yol açıyor.
+Briar'a yardım etmek için ne yapman gerektiğini bilmiyorum.  Bu dünyanın nasıl işlediğini ya da her şeyin neden bu kadar tuhaf göründüğünü anlamıyorum.  Ama senin arkadaşın olmayı gerçekten istiyorum, Young.
+Mücadele ediyorsun, Young.  Anlamaya çalışıyorsun.  Umarım her şeyi yoluna koyarsın.
+		end scene
+		scene one
+TOP
+Sage: Young... bu son uyarım... dur, bu kim?
+Mitra: Adım Mitra, bu da bisikletim Wares!
+Sage: Bisikletinin adını sormadım, burada ne işin var?  Seni hatırlamıyorum.
+Mitra: Arkadaşım Young'a yardım etmeye geldim..
+Sage: Young'ın arkadaşı yok.  Young'ın Briar'ı bile yok.  Onu gaza getiriyorsan, dünyamdan defolup gitmeni istiyorum!
+Mitra: Ne demek istiyorsun?  Wares ve ben--
+Sage: KES ŞU APTAL BİSİKLETİNİN LAFINI!!!
+		end scene 
+		
+		scene hit
+TOP
+Sage: ...
+Mitra: Young!  İyi misin?  Az önce yaptığın şey çok güzeldi... Devam et ve bu son kahrolası bölgeyi bitir!  Yapabileceğini biliyoruz!
+Mitra: Wares!!!
+Mitra: Wares...
+Mitra: Bak, gizemli kapüşonlu tip, kendini ne sanıyorsun bilmiyorum ama neden bizi rahat bırakmıyorsun?
+Sage: Young'a yalan söyleyip derinlerde kusursuz olduğunu, her şeyin yoluna gireceğini söylediğin için onun arkadaşı olduğunu sanıyorsun.  Peki, istediğin buysa, TAMAM.  Çekil gözümün önünden, Young.
+Sage: Git \"arkadaşınla\" konuş.
+Mitra: Elimizden gelenin en iyisini yapıyoruz sadece...
+		end scene
+	end area
+	area NEXUS
+	
+	
+		scene enter_nexus
+TOP
+Pelerinli Adam: Eh, nihayet.  Şey...^yani...^ Selamlar, Young!  Ben Sage, Köyün Yaşlısı.  Buraya çağrıldın, çünkü Karanlık Diyar'ın dört bir yanına yayıldı.  Karanlık, Efsanevi Briar'ın peşinde; Briar'ın gücünü kötülük için kullanmak istiyor.  Ona ilk sen ulaşmalısın.  Briar'ı korumalısın.
+Görevine başlamak için solundaki etkin geçide gir.
+*Of* hâlâ burada oyalanıyor olman hiç iyiye işaret değil.  Görevine başlamak için geçide gir.  Briar ve onunla birlikte bütün dünya büyük tehlikede!
+LOOP
+Gir şu lanet kapıdan artık!
+		end scene
+		
+	# After entering STREET for the first time
+		scene after_ent_str
+Neden hâlâ buradasın?
+		end scene
+	# After finishing BEDROOM
+		scene after_bed
+Devam et, Young.  Bulduğun o anahtar gibi başkaları da olabilir, onları ara.
+Diyar'ın en uzak köşelerine yolculuk et, Young.  Karanlık'ı durdurmanın tek yolu bu.
+		end scene
+	# After finishing first 3 dungeons
+		scene before_windmill
+O üç anahtarı al, Young, ve Diyar'ın derinlerine giden yolun kilidini aç.
+		end scene
+#After windmill, but disappears after Sage fight
+		scene after_windmill
+Senden istediğimi yaptın, Young, ama daha yapılacak çok şey var.  Belki Diyar'ın derinlerini keşfedersen daha büyük şeyler anlarsın... belki Briar'ın gözünde bir değerin olur.
+		end scene
+		
+		scene all_card_first
+Aferin, Young.  Diyar'ın bir bölgesindeki bütün kartları buldun; bu yüzden o bölgenin geçidinin üstünde bir mücevher belirdi.
+		end scene
+	end area
+	
+	area OVERWORLD
+		scene bedroom_entrance
+Sage: Yakında yeteneklerin sınanacak, Young.  Bu tapınaktan sağ çıkmak için hem güce hem akla ihtiyacın olacak.  Bu noktada bir silah bulduğunu varsayıyorum?
+# Young swipes a few times
+Ne-??  ... Y-yani...  Elbette... bir süpürge!  Şey... tıpkı Efsane'de yazdığı gibi...
+*homur homur* ... bunca beceriksizin içinde--Hey!  Daha ne diye dikiliyorsun burada?
+LOOP
+Aklını başında tut, Young.
+		end scene
+	end area
+	
+	area BEDROOM
+		scene after_boss
+# Sage fades into room.	
+Sage: Şu an hâlâ zayıfsın.  Briar'ı Karanlık'tan korumayı umuyorsan, korkularınla yüzleşmelisin.  Bu sandıkta bulacağın kart ve onun gibi diğerleri büyümenin simgesidir; onları elde etmek görevin için hayati önem taşır.
+O anahtar da görevinde önemli bir rol oynayacak.  Başka anahtarlar da aramalısın.  Tapınağın girişine ışınlanmak için menüdeki haritayı seç ve kahramanca görevine devam et.
+Tapınağın arazisinden doğuya ve güneye git... o anahtarı kullanacak bir yer bulacaksın.
+LOOP
+Ne o, kapıya kadar sırtımda mı taşıyayım seni??
+		end scene
+	end area
+	
+	area TERMINAL
+		scene before_fight
+Sage: Neden beni dinlemiyorsun?!  Buna bir aptal gibi dalarsan Briar'ı, Diyar'ı ve uğruna emek verdiğim her şeyi tehlikeye atarsın!  Üzgünüm Young, ama beni dinlemeyeceksen seni başka bir yoldan ikna etmem gerekecek...
+		end scene
+		scene after_fight
+Sage: Young...  Ben bunu böyle istememiştim... Daha iyi bir insan olmanı istemiştim.  Briar'a yardım edebilmeni istemiştim.  Ama bütün bunlar aptalca bir oyun sadece...  Briar'a ulaşmanı engelleyemem.  Her şey berbat olduğunda söylediklerimi hatırla yeter.
+		end scene
+		scene entrance
+Sage: Merhaba, Young.  Daha güçlü ve daha bilge biri olduğunda bu yol seni Briar'a götürecek.
+Sage: Hazır değilsin Young, önce Diyar'da başka sınavlarla yüzleşmelisin.
+Sage: İlerleme kaydettin, Young, ama bu kapıdan geçmek için en az 36 kart toplamalısın.
+		end scene
+# non idlnig stuff
+		scene etc
+Sage: Ah... şey... en az 36 kartın mı var?  Ama gerçek sınava hazır olduğundan emin değilim.  Hatta bak, bu kapıyı yanlış okumuşuz, aslında gereken...\n...\n........\n36 değil, 92 kart!
+Sage: Young, oraya gitme, daha hazır değilsin!  Briar'ı düşün!  Diyar'ı!  Hazır değilsen bunların hepsi boşa gidecek!
+		end scene
+	end area
+	
+	
+	
+	area REDCAVE
+		scene one
+TOP
+Sage: Harika iş, Young.  Galip gelmek için sadece bu canavarı değil, kendi korkularını da yenmen gerekti!!!
+Sage: Tabii daha gidecek çok yolun var.  Diyar'ı keşfediyor musun?
+		end scene
+	end area
+	
+	area CROWD
+		scene one
+Sage: Aferin, Young.  Ama yüzleşilecek sınavlar hâlâ var.  Gardını düşürme.
+Sage: Bütün anahtarları buldun mu, Young?  Bulmadıysan sahile git.
+		end scene
+	end area
+	
+	
+
+end npc
+
+npc cliff_dog
+	area CLIFF
+		scene top_left
+Ben ötekiler gibi değilim! *hav* Sana zarar vermem...
+Burada yukarıda sessiz bir hayat var.
+Pazı gibi kokuyorsun.
+LOOP
+*hav*
+		end scene
+	end area
+end npc
+
+npc happy_npc
+	area HAPPY
+		scene beautiful
+Başardın, Young!  Karanlık'ı yendin!  Şu yere bak!  Çok güzel!
+Öyle güzel ki...
+		end scene
+		
+		scene dump
+Tanrıya şükür buradasın!  O karlı çöplükte mahsur kalırsın diye korktum... Orası feci iç karartıcı!  Ha!
+Hahaha. Hahahahaha. HAHAHAHAHAHAHA!
+		end scene
+		
+		scene drink
+Hey yakışıklı, sana bir içki ısmarlayayım!
+Bir içki daha iç, seni küçük velet!  Hahaha!
+		end scene
+		
+		scene hot
+Kahretsin, burası çok sıcak...  Çok sıcakladım... terledim de...
+Lanet olsun, spor yapmak beni azdırıyor!
+		end scene
+		
+		scene gold
+Burasının altından yapıldığını biliyor muydun?  Gerçek altından!  Birlikte kaçıp şu tuğlayla ömrümüzün sonuna kadar yaşayabiliriz!  Vahahahaha!
+Cidden, neden öylece dikiliyorsun?  Şu tuğlayı kapmama yardım et!
+		end scene
+		
+		scene briar
+???: Young... SonuNda başarDın!  BeNİ KurTARdın!  aRtIk hEr ŞeY YİNe YoLUnA GİreCeK!!!!!
+		end scene
+	end area
+end npc
+
+### 'mitra'
+npc mitra
+	area OVERWORLD
+		scene initial_overworld
+DİKKAT!
+#Mitra swerves to avoid you and crashes
+Kusura bakma... çok hızlı gidiyordum.  Ah, seni daha önce hiç görmedim!  Sen de mi yolcusun? ... Ha?  Briar'ı Kötü Karanlık'tan korumak mı istiyorsun?  ...  ^Şey... neden bahsettiğin hakkında hiçbir fikrim yok ama kulağa hoş geliyor galiba!
+Ben de öyle dolaşıyorum işte, Wares'imi gezdiriyorum.... Ne?  Yok, satıcı değilim.  Wares bisikletimin adı!
+#Plays if you talk 3 times, or if you leave the screen
+Belki bir gün yine karşılaşırız.  O Briar hakkında bir şey duyarsam sana haber veririm.
+#Mitra bikes away
+		end scene
+	end area
+	area BLUE
+		scene one
+DİKKAT!  Pekâlâ Wares, hadi yapalım şunu!
+Veee işte!
+Devam et, Young, arkandayız!
+		end scene
+	end area
+	
+	area FIELDS
+		scene init
+Beni hatırladın mı?  Geçen sefer kendimi tanıtmayı unuttum, sadece bisikletim Wares'i tanıttım.  Benim adım Mitra.
+Beni hatırladın mı?  Geçen sefer kendimi tanıtmayı unuttum; ben Mitra, bu genç ve yakışıklı bisikletin adı da Wares.
+LOOP
+Mitra: Nasılsın bakalım, Young?  ...ne?  Adını nereden bildim?  Tuhaf mı geldi, ha?  Kapüşonlunun arkasında yazıyordu.
+Mitra: Görüşürüz, Young!
+		end scene
+		scene quest_event
+Mitra: Hey, şimdi hatırladım; biri daha önce bir şey aradığını söylemişti.  Neden bahsettiğini tam anlamadım, dağlara gideceğini söyleyip aceleyle koşup gitti.
+		end scene
+		
+# Hints for the game - not cards
+		scene game_hints
+# The ordering matters in these (indexed in-game, so just keep them numbered)
+# 0 ignore this
+Hiçbir şey.
+# 1. Beach hint (no dungeons finshed)
+Kayboldun mu?  Sahilin oralara baktın mı?  Belki oradaki biri sana yardım eder.  Şu anahtarın bir takımın parçasına benziyor.  Belki daha fazlasını bulman gerekiyordur?
+# 2. Forest hint (no dungeons finished)
+Kayboldun mu?  Doğudaki ormana baktın mı?  Şu anahtarın bir takımın parçasına benziyor.  Belki diğerlerini bulman gerekiyordur?
+# 3. Windmill hint
+Şu anahtarlara bak!  Sanırım güneydoğuda birkaç kapı gördüm.  Belki onları orada kullanabilirsin?
+# 4. Generic hint to go past statues
+Hey, rüzgâr türbinini çalıştırdığını gördüm!  Diyar'a bir etkisi oldu mu, biliyor musun?
+# 5. finished 6 bosses, all 36...
+Selam Young.  Vay!  Kartları gerçekten topluyorsun!  Ne işe yaradıklarını çözdün mü?  Bu kadar kartla epey vurgun yapabilirsin gibi!
+# 6. hints for go things
+Süpürgendeki şu yeni ek parça ne?  Dünyanın yapısını değiştirmeni mi sağlıyor...?  Açıkçası bu çok korkutucu, Young.  Neyse ki her yerde işe yaramıyor gibi; belki sadece Diyar'ın en derin, en tuhaf köşelerinde
+# 7.  crowd finished but not redcave
+Zıplama ayakkabılarım nasıl, işini görüyor mu?  Epey şık, değil mi?  Yeni bisiklet ayakkabılarıma bayılıyorum.  Wares'le beni daha da iyi bir takım yapıyorlar!
+#8. redcave finished but not crowd
+Harika, Young, bir anahtar daha bulmuşsun!  Wares rengini beğendi!  Onları kullanacak bir yer buldun mu?
+		end scene
+# Hints for the cards. Play after the 6 dungeons are finished.		
+		scene card_hints
+Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağının çevresine baktın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağının arka çıkışında bir labirent varmış.
+Mitra: Hey Young, kart mı arıyorsun?\nGören'in ininin yakınında bir şey bulabilirsin.
+Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağında düşmanlarla dolu bir oda vardı, değil mi?
+Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağının her yerine baktın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nGören'in ininin arka çıkışına yakın, terk edilmiş bölgeye bir bak.
+Mitra: Hey Young, kart mı arıyorsun?\nBelki komşun bu konuda bir şey biliyordur.
+Mitra: Hey Young, kart mı arıyorsun?\nApartmanındaki adamın bir şey sakladığını biliyorum...
+Mitra: Hey Young, kart mı arıyorsun?\nApartmanının girişine yakın bir yerde... oralara bak!
+Mitra: Hey Young, kart mı arıyorsun?\nApartmanının *her yerine* baktın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nHemen güneyde bir ada var!  Ben gitmedim ama sen bir göz at.
+Mitra: Hey Young, kart mı arıyorsun?\nNehirleri takip edersen bulunacak çok şey var.  Etrafına bak!
+Mitra: Hey Young, kart mı arıyorsun?\nBirinin yel değirmeninin yakınına bir kart bıraktığını biliyorum.
+Mitra: Hey Young, kart mı arıyorsun?\nOrmandaki nehirlerin çevresine bak...
+Mitra: Hey Young, kart mı arıyorsun?\nDağların eteklerini bir kurcala.
+Mitra: Hey Young, kart mı arıyorsun?\nDağların zirvesine çıkmayı dene.
+Mitra: Hey Young, kart mı arıyorsun?\nSahilin öbür ucunda bir şey olabilir.
+Mitra: Hey Young, kart mı arıyorsun?\nKızıl ormanda bir yürüyüşe çık.
+Mitra: Hey Young, kart mı arıyorsun?\nO kızıl mağaralardan birinde bir sürü kilitli kapı vardı, değil mi?
+Mitra: Hey Young, kart mı arıyorsun?\nKuzeydeki kızıl mağaraya bak; nehri sonuna kadar takip et!
+Mitra: Hey Young, kart mı arıyorsun?\nKuzeydeki kızıl mağaraya git, nehrin kaynağına bir bak!
+Mitra: Hey Young, kart mı arıyorsun?\nHmm... o karanlık labirentin her yerine baktın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nBir yerlerde alev püskürtücülerle dolu, epey ürkütücü bir yol vardı.  Sonunda mutlaka bir şey vardır!
+Mitra: Hey Young, kart mı arıyorsun?\nO sirk ahalisi kesin bir şey saklıyor.  Her yere baktın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nO çiftin büyük çukurunun çevresine baktın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nBir çukurun başında takılmayı seven bir çift var.  Kesin bir şey saklıyorlardır.
+Mitra: Hey Young, kart mı arıyorsun?\nBazen uçurumların karşı yakasında saklı şeyler olur; özellikle dağ mağaralarında!
+Mitra: Hey Young, kart mı arıyorsun?\nDağ mağarasının en yüksek yerlerini didik didik aradın mı?
+Mitra: Hey Young, kart mı arıyorsun?\nO dağ mağarasının derinliklerinde bir şey var mı acaba?
+Mitra: Hey Young, kart mı arıyorsun?\nO tuhaf yerdeki rengârenk küpte büyük ihtimalle bir şey vardır!
+Mitra: Hey Young, kart mı arıyorsun?\nO çılgın görünüşlü yerdeki gri küple konuştun mu?  Belki bir şey biliyordur.
+Mitra: Hey Young, kart mı arıyorsun?\nO otelin en üst katı biraz harap ama kesin bir şey vardır!
+Mitra: Hey Young, kart mı arıyorsun?\nOtelin 3. katındaki bütün odalara girdin mi?
+Mitra: Hey Young, kart mı arıyorsun?\nBahse girerim biri otelin 2. katında bir şey unutmuştur.
+Mitra: Hey Young, kart mı arıyorsun?\nOtelin sahibi sana bir şey bırakmış olabilir!
+Mitra: Hey Young, kart mı arıyorsun?\nKuzeybatıdaki o yıkık köprüler... oralara bak!
+# and a bonus one if for some reason you make it this far without finding any...
+...Ne?  Daha *hiç* kart bulmadın mı?  Yahu Young, bu delilik!  Hayatta bazen biraz maceracı olmak, birkaç sandık açmak gerekir, bilirsin işte.
+		end scene
+		
+#General random stuff 
+		scene general_banter
+Dağlarda bir şey arayan o adamı buldun mu?
+Bisikletimin soyadı ne, biliyor musun?  ...Waldo!  Anladın mı?  Wares Waldo!  ...Şaka şaka, bisikletlerin soyadı olmaz.
+Sence bir U-kilit almalı mıyım?  Wares'i öyle bağlamaya kıyamam ama bu aralar çalınan bisiklet haberleri de çok duyuluyor...
+Peki, Briar ne?  Kayıp bir kültürden kalma kadim bir eser falan mı?
+Karanlık'ın geldiğine dair neden hiçbir şey duymadım, merak ediyorum.  Sanırım Diyar'daki çoğu insan kendi gündelik dertlerine dalmış durumda.
+Hey Young, sadece şunu söylemek istedim... saçların harika.
+		end scene
+		
+	end area
+end npc
+
+### Statue (wise crackin' statue) 
+npc statue
+	area NEXUS
+		scene enter_nexus
+Heykel: Sözde Köyün Yaşlısı; ne köylü ne de yaşlı.
+		end scene
+	end area
+	
+	area OVERWORLD
+		scene bedroom_entrance
+Heykel: Bir efsanede süpürge görmüştüm... bir hademe dolabının haritasındaydı.
+		end scene
+	end area
+	
+	area BEDROOM
+		scene after_boss
+Heykel: Kart toplamak görevin için hayati önemde.  Kart toplamak başka görevler için de hayati; mesela kredi kazanmak ya da alkollü içki satın almak gibi.
+		end scene
+	end area
+	area REDCAVE
+		scene one
+Heykel: Harika iş, Sage.  Böyle bayat bir laf edebilmek için sadece öfkeni değil, kendine olan saygını da yenmen gerekti!!!
+		end scene
+	end area
+	area TERMINAL
+		scene one
+Daha stresli ve umursamaz biri olduğunda bu yol seni dondurmacıya götürecek.  Kilo kilo teselli, ezik!
+		end scene
+	end area
+end npc
+
+### sadbro (outside of bedroom)
+npc sadbro
+	area OVERWORLD
+		scene initial_forced
+# This line must be played once before anything else can
+Edward: Bir gün bir adam geldi ve banyomuza bir ayna taktı.  İçinde gizli bir kamera olmasından korktum.  Kabloları kısa devre yaptırırım diye çatlaklara Merphi'nin Sabunlu Yağı'nı sıkarak ahşap çerçevenin her santimini taradım.  Elbette hiçbir şey bulamadım.
+LOOP
+Edward: Bu tapınak Gören'e adanmış.  Buraya neden geldiğimi bilmiyorum, içeri girmeye de çok korkuyorum.
+		end scene
+		
+		scene bedroom_not_done
+Edward: Zorlanıyor musun?  Tahmin etmiştim.  Elinde bir süpürgeden başka bir şey yok, süpürgeler de sadece toz oynatabilir.
+		end scene
+		
+		scene bedroom_done
+Edward: Gören'i yendiğini mi söylüyorsun?  Ha.  İşlerin öyle yürümediğini anlamıyor musun?  Sen sadece çatlaklara sabunlu yağ sıkıyorsun.
+		end scene
+		
+	end area
+end npc
+
+# sun_guy (Bedroom boss)
+npc sun_guy
+	area BEDROOM
+		scene before_fight
+Ah, ne tatlı, değil mi?  Kıymetli küçük Young kahramancılık oynuyor.  Ama \"Diyar\"da attığın her adımı gördüm ve sana bir şey söyleyeyim Young, buradaki herkes benim kadar dürüst değil.  Kime güvendiğine dikkat et!
+		end scene
+		scene after_fight
+Yalnız kaldığın her an seninle olacağım, Young.  Küçük \"maceran\" hakkındaki tavsiyemi de unutma.
+		end scene
+	end area
+end npc
+
+# rock (Rock with words)
+npc rock
+
+	area BEDROOM
+		scene one
+Kaya: Göz ucu, iblislerin yuvasıdır.
+		end scene
+		scene two
+Kaya: Yapılacaklar: Nexus'a bir ulaşım yolu inşa et.  Durum: Durduruldu - Gören, girişimi mümkün kılacak parayı vermiyor.  Açıklanamaz kapı geçidi yöntemine geri dönmek zorunda kalacağız.
+		end scene
+		scene three
+Kaya: Burada tek başıma mahsur kaldım.  Bu tünelde iş düzenli ilerliyor; en azından her gün biraz ilerleme görebiliyorum.
+		end scene
+	end area
+	
+	area BLUE
+		scene one
+Bu çark barajı kaldırmak için kullanılır.
+		end scene
+	end area
+	area CIRCUS
+
+		scene one
+24 Haziran 1957: Trapez kırılıyor.  Alice Rutgers yere fırlıyor, iki kaval kemiği çatlıyor.
+		end scene
+		scene two
+17 Temmuz 1957: Yedi palyaço ölümcül akciğer sorunlarıyla emekli oluyor.  LANDBLEND marka makyajdan şüpheleniliyor ama resmi bir soruşturma açılmıyor.
+		end scene
+		scene three
+21 Temmuz 1957: Bir kafes arızası yüzünden evcilleştirilmemiş bir aslan yüzümü ve böğrümü fena hırpalıyor.  Hayatta kalıyorum ama artık kendi yansımama bakmaya ürküyorum.
+		end scene
+		scene four
+5 Ağustos 1957: Rüyamda sert, parlak gözlü taştan bir yüz gördüm.  Bize varoluşumuzun gerçeğinden söz etti ve acıdan kurtuluşu sunan ilk kişi oldu.
+		end scene
+		scene five
+7 Ağustos 1957: Gören'in gerçeğini kabul etmeden önce kaçımız acı çekecek?
+		end scene
+		
+		scene six
+8 Ağustos 1957: Kararımı verdim.  Diğerlerinden birkaçı beni takip edeceklerini söyledi.  Bu son kaydım olacak.  Gören hepimize lütufla baksın.
+		end scene
+	end area
+	area CLIFF
+		scene one
+(Okunamayan işaretler)
+		end scene
+		scene two
+7 Aralık 2010. (isim okunmuyor).  Burada bu aptal kayadan başka hiçbir şey yok!
+		end scene
+		scene three
+Tehlike!  Bu mağara keşfedilmemiş.
+		end scene
+		scene four
+Bu yamaçlar uzaklara ve yukarılara uzanıyor ama nereye çıktığını öğrenecek kadar yükseğe hiç çıkmadım.
+		end scene
+	end area
+	
+	
+	area CROWD
+		scene one
+Kaya: Nasıl?
+		end scene
+		scene two
+Kaya: Uyarı!  Dik düşüş, atlarsan sorumluluk sende.
+		end scene
+	end area
+	
+	area DEBUG
+		scene one
+Bu, kart kapıları için geçici bir animasyondu.  Kilitli ve açık animasyonları görmek için iki kere yaklaş!
+Neden vazgeçtiğimizi unuttum.  Belki fazla dramatikti.
+		end scene
+		
+		scene two
+Burada çeşitli karo katmanları ve çarpışmalar için denemeler var!  Tek yönlü karoları iki taraftan da (yani duvar gibi) düzgün çalıştıramadım, ben de fikirden tamamen vazgeçtim... ya da öyle bir şey.
+Onları kullanmamamızın bir sebebi vardı.  Tasarımı sadeleştirmek; oyunu bitirebilmemiz için bu önemliydi.
+		end scene
+		
+		scene three
+Eskiden düşmanlar anahtar düşürebiliyordu.  Biraz eğlenceli olsa da bu fikirden vazgeçtim.
+Denediğimiz başka bir fikir de meydan okuma kapılarıydı: bir zorlu yolun sonunda durur ve ancak hiç hasar almadan ulaşırsan açılırdı.
+Bütün zindanları buna göre tasarlayıp canı tamamen kaldırmak istedik ama bu çok fazla zor çıktı!
+		end scene
+		
+		scene four
+HAPİSHANE!!!
+Kurtarın bizi!!!
+Lütfen!
+		end scene
+		
+		scene five
+HATA AYIKLAMA DÜNYASI'na hoş geldin!  \"Diyar\"ın dışına adım attın, bu yüzden bu dünyayı (YÜZDE 90) \"resmi olmayan\" say.  Neyse.
+Birçok bölgenin karo setleri yokken kapıların yerini işaretlemek için böyle saçma karolar kullanıyordum.  Hatta bütün zindanların taslağı bu bölgenin karo setiyle yapıldı, sonra Marina onların üstünü kendi karo setleriyle döşedi.
+		end scene
+		
+		scene six
+dolgu
+		end scene
+	end area
+	
+	area DRAWER
+		scene five
+-ARŞİV-
+DİKKATLE İLERLEYİN
+		end scene
+		scene four
+Batı.  Yarık.  Gerçeklik!  Düşük emlak değerleri, kasırga, eski, köhne.  Dinlendirici.
+		end scene
+		scene three
+Hatırladığım kadarıyla Gören- hmrr,,,,,,Evde Güzel Vakit Geçirdik.
+		end scene
+		scene two
+SOĞUK DEPO\n\n^  -- YÖNETİM
+		end scene
+		scene one
+DEVAM
+		end scene
+	end area
+	
+	area FIELDS
+		scene one
+Batı: Sahil\n\nDoğu: Orman\n\nGüneydoğu:\n  Yağmurlu Bölge\n\nKuzey: \nTapınak Arazisi\n\nKuzeybatı: Uçurum
+		end scene
+	end area
+	
+	area FOREST
+		scene one
+Batı: Diyar Gölü\nGüney, sonra doğu: Yamaçlar
+		end scene
+		scene two
+Dinlenme gölü.  Biraz kal, vaktin olduğunu biliyoruz.
+		end scene
+		scene three
+Korkarım bu küçük köşede sonsuza dek mahsur kalabilirim.
+		end scene
+		scene four
+Doğu: Yamaçlar
+		end scene
+	end area
+	
+	area GO
+		scene one
+Karanlık bekçi karoların yerine, aşağıdaki kare ızgarada ruh renklerindeki taşlar konduğunda yol açılacak.
+		end scene
+		
+		scene two
+Mavi taştan heykel kayınca\nYeni bir yol çıktı ortaya\nYamaçları, garip boyutları aşınca\nBir yolcu oteli var orada\n\n\n\"Kimdir bekçisi?\" diye sorarım,\n\"Kim yönetir bu kalabalık yeri?\"\nBunca insan ruhuna rağmen\nYine de yalnızım ben.
+		end scene
+		
+		scene three
+Kızıl ve paslı heykel kayınca\nDaha derin çukurlara yol açıldı\nArdından dolambaçlı bir zindan\nSonra kocaman bir sirk çadırı\n\n\n\"Kimdir bekçileri?\" diye sorarım,\n\"Kaçmak için kim verdi canını?\"\nOnlar gibi korkarım acıdan\nAma ölümden daha çok.
+		end scene
+		
+		scene four
+Yeşil, madeni heykel kayınca\nDaha derin bir iz açıldı\nBanliyö evleri, kaldırımlar\nBir apartmana yol oldu.\n\n\n\"Kimdir bekçisi?\" diye sorarım,\n\"Kim avunur yıldızlara bakıp?\"\nYalnızken biri izliyor beni\nDost bir yıldız ışığı değil.
+		end scene
+		
+
+	end area
+	
+	area BLANK
+	#initial entrance from windmill
+		scene one
+Kaya: Burası sahipsiz bölge - henüz Diyar'ın parçası değil.
+		end scene
+		#concentric circles
+		scene two
+Kaya: Bu -^ ben ve^ - daireler^ - söz veriyorum... ^ - iç içe^ - her şeyi bitirmeye gerçekten çalışacağım...^ - daireler.  Bzrt, bzrt.
+		end scene
+			#islands
+		scene three
+Kaya: Buradayken^ -...ama hep bir şekilde^  - adımına^ - yine ortaya çıkıyorum, değil mi?^ - dikkat et!
+		end scene
+		#mazeish place, not near the portal
+		scene four
+Kaya: Buradan aşağı^ - Ve fark ettim ki:^ - bakınca, şunu- ^ ona aşığım.^ - görebilirsin... aslında hiçbir şey.
+		end scene
+		#left part of the 48 gate
+		scene five
+Kaya: Buradaki dağınıklık^ - Ama evet, biz -^  için özür dilerim -^ görüşmeye devam etmeliyiz-^ ama o geçit seni^ - ben de sana fikirlerimi söylemeye çalışırım - ^ Diyar'a geri götürür.
+		end scene
+	end area
+	
+	
+	area NEXUS
+		scene one
+Bazen insanlarla birkaç kez konuşursan söyleyecek yeni şeyleri olur.
+Ama kayaların olmaz.  Kayalar öyle şey yapmaz.
+		end scene
+		#before 49 card agate
+		scene two
+Kaya: Az kaldı!  Keşke...
+		end scene
+		#door that goes nowhere
+		scene three
+Kaya: Merak harika bir şeydir.
+		end scene
+		#below treasure box
+		scene four
+Kaya: Ah!...?
+		end scene
+		scene five
+Bilgisayar terminalinde açık bir e-posta var.  Ekranın bazı yerleri bozuk; mesajın sadece kara lekelerin arasında kalan kısımları görünüyor.  E-postada şöyle yazıyor: \"Merhaba, Young!  Görünüşe göre [...] ellinci kart [...] belki de yapmamalısın... [...] üzerine düşünmeye değer!  Hazır olduğunu düşünüyor musun?  Uyan...\"
+		end scene
+	end area
+	
+	
+	area OVERWORLD
+		scene one
+Kaya: Bahse girerim bir kayayı okuyorsun çünkü hiç arkadaşın yok.
+		end scene
+		scene two
+Kaya: Dış Dünya İstasyonu'na hoş geldin.  Diyar'da güzel vakit geçirdiğini umuyoruz.
+		end scene
+		scene three
+Kaya: Bir kâşif sensin!
+Kaya: Lütfen güneye gitme.  Orada inşaat var.
+		end scene
+		scene four
+Kaya: Hazine 5,3'te!
+		end scene
+		scene five
+Kaya: Haha, kandırdım!
+		end scene
+	end area
+	
+	area REDCAVE
+		scene one
+ANNEMİZİN BEDENİNİN ÇÜRÜMESİYLE DOĞARIZ.
+		end scene
+		scene two
+BİR GÜN ANNEMİZ KENDİ ANNESİNİ BIRAKIP ZEHİRLİ SİSE DOĞRU YOLA ÇIKTI.
+		end scene
+		scene three
+BUNU BİZ İSTEMEDİK.  HAYATLARIMIZI ONUN ACISI PAHASINA SATIN ALMAZDIK.
+		end scene
+	end area
+# area for redsea
+	area REDSEA
+		scene one
+Kaya: İşaretler, ağaçların uzun zamandır hareketsiz olduğunu gösteriyor.
+		end scene
+		scene two
+Kaya: Güney: ???^   Kuzey: ???
+		end scene
+		scene three
+Kaya: Engebeli arazinin, bölge sakinlerinin ataları tarafından oluşturulduğu söylenir.
+		end scene
+		scene four
+Kaya: Barışçıl bir türe benziyorlar.
+		end scene
+	end area
+	
+	
+	area SPACE
+		#middle
+		scene one
+Silinmez kalemle karalanmış gibi: Selamlar, UZAY ve ZAMAN'ın yolcusu.  YOUNG'ın yan yana duran bölgesinden çok uzakta bir yarığa adım attın.  Deyim yerindeyse bir iki OKYANUS aştın.  ZITLIK için endişelenme, birazdan normal maceranına dönebilirsin.  Bu yerden KORKMA; ÜRKÜTÜCÜ ve TEHLİKELİ görünse de sakinlerini oldukça DOST CANLISI bulacaksın.\n      -- YÖNETİM
+(Mesajın altında bir kazıma:) Burada ____ (okunmuyor) yatıyor.  Ormanda kayboldu.
+(Mesajın daha da altında:) (sadece çok güneye gitme.)
+		end scene
+		# extra color
+		scene two
+Burada ____ (okunmuyor.  Bunu kim yazdı?) yatıyor.  Gökkuşaklarına saplandı!
+Başarımlar olsaydı daha iyi olurdu.
+		end scene
+		#grey graves
+		scene three
+Burada Burd yatıyor.  Yamaçlar pek dostça davranmadı.
+		end scene
+		scene four
+Burada çanta yatıyor.  Hiç şansı olmadı.
+Kendini beğenmiş!
+		end scene
+		# color graves
+		scene five
+Burada Savitch yatıyor.  Bir keresinde garajda bilgisayarımı tamir etmeye çalıştı ve bunu yaparken pek yer kaplamadı.  Üç yıl sonra hâlâ bitirmemişti.  Sonra düşüp öldü.
+		end scene
+		scene six
+Burada Dave yatıyor.  Pek ilham verici biri değildi.
+		end scene
+	
+	end area
+	
+	area SUBURB
+		scene one
+---YOUNG KASABASI---^\nYoung Kasabası'na hoş geldiniz.  Lütfen bazı vatandaşlara dikkat edin.  Başkalarıyla iyi geçinmezler... dikkatli adım atın.  Young Kasabası 90'larda bir ara Belediye Başkanı Ying tarafından, süregelen konut projelerinin bir parçası olarak kuruldu; adı da Ying'in Ying adını taşıdığını inkâr edip Young adını taşıdığında ısrar etmesini yansıtmak için seçildi.  Konaklamanızdan keyif alırsınız umarız.
+		end scene
+		
+		scene two
+Batıda Gören'in efsanevi tapınakları var.  Doğuda ise harika Belediye Başkanımız Ying'in apartmanı var; o zamandan beri halkın ziyaretine kapalı, izinsiz girenler dikkat.
+		end scene
+		
+		scene three
+Beşinci ziyaretinde Belediye Başkanı Ying otopark eksikliğine sinirlendi.  Bu otopark Ying'in otopark eksikliğine duyduğu öfkeyi yansıtır.  Ying sonraki ziyaretlerinde ara sıra bu otoparka park etti.
+		end scene
+		
+		scene four
+Eskiden yazdığım uzun cümleleri hatırlıyorum.  Ha!  Parçalı.
+		end scene
+		
+		scene five
+TEHLİKELİ BİR DURUM
+		end scene
+	end area
+	
+	
+# Area for TRAIN (it's actually CELL sorry)
+	area TRAIN
+		scene one
+Gören her şeyi bilir ve insanı aydınlanmaya götürür.  Aydınlanma yolunu hiçbir meşale aydınlatmaz.
+		end scene
+		scene two
+Gören'in yolundan sapma; labirentin en uzak köşelerinde yatan hazineler için bile.
+		end scene
+		scene three
+Yürü git.
+		end scene
+		scene four
+Kovalayanları şiddetle kızdırma.
+		end scene
+	end area
+	
+	area WINDMILL
+		scene one
+MANZARALI SİMGE YAPI: Ortak Kuleler.  Bir süre önce inşa edilen Ortak Kuleler uzaktaki dağlara bakar.  İlk kule bir süre önce hasar gördü ve o zamandan beri başka amaçla kullanılıyor.  İkincisi hâlâ doğuda, göğe uzanarak duruyor.  Güvenlik endişeleri nedeniyle kuleye giden yol yeni bir duyuruya kadar kapatılmıştır.
+		end scene
+		scene two
+HALK GÜVENLİĞİ DUYURUSU:^\nBu kulenin hasarlı olmasa da tepesinde boyutlar arası bir yarık olduğu söyleniyor.  Dikkatle ve açık fikirle ilerleyin.^\n      -- YÖNETİM
+		end scene
+	end area 
+end npc
+
+# dungeon statue (Dungeon statue)
+npc dungeon_statue
+	area BEDROOM
+		scene one
+Heykel yakın zamanda yerinden oynayacak gibi görünmüyor.
+		end scene
+		scene two
+Heykel yerinden oynadı.
+		end scene
+	end area
+	
+	area REDCAVE
+		scene one
+Bu heykel yerine sıkıca oturmuş gibi.
+		end scene
+		scene two
+Heykel yerinden oynadı.
+		end scene
+	end area
+	
+	area CROWD
+		scene one
+Bu heykel yerinden oynatılamaz gibi görünüyor.
+		end scene
+		scene two
+Heykel yerinden oynadı.
+		end scene
+	end area
+end npc
+
+# APT splitboss
+npc splitboss
+		area APARTMENT
+		scene before_fight
+Ateş güzel, değil mi?  Ne yazık ki sokak lambalarının ışığı ve parıltısı yıldızların ateşini saklıyor.
+		end scene
+		scene after_fight
+Tamam, yıldızlar aslında ateşten yapılmış değil.  ^Kimin umurunda ki?
+		end scene
+	end area
+end npc
+
+npc cube_king
+	area SPACE
+	# kings are supposed to offer info on 
+		scene color
+Bugün nasılsın?  Ben uzayın bu bölümünün ve bu yorumunun hükümdarıyım.
+Neden burasının hükümdarı olduğumu mu bilmek istiyorsun?  Anlatırım ama biraz sürer.  Hem de uzun sürer.  Sinir bozucu derecede uzun.
+Yani epey sürer.  Hayır, ciddiyim, seni uyarıyorum!  Lafı uzatmaya meyilliyimdir.  Belki şuradaki sandığın içindekileri boşaltman daha iyi olur.  Ya da uzaktaki otele gitmen.  Oraya nasıl geldiğini bilmiyorum, fiyatlarının epey ucuz olduğunu duydum.  Gerçi burada paranın bir önemi yok.
+			LOOP
+Neden hükümdar mıyım?^...Neden bilmiyorum ama buradaki arkadaşlarım, bu uzayın şu anki hâli yüzünden beni bu konuma koymayı uygun gördü.  Belki de küpler düz yüzeylerde kıpırdamadan oturmakta en iyisi olduğu içindir.  Birinin neden burada oturması gerektiğine gelince, işte onu ben de bilmiyorum!
+Ötekilerin - şuradaki arkadaşlarımın - kendilerine has meziyetleri var.  Gelecekte burada oturamayacak değiller, sadece şimdi oturamazlar.  Bazen hükümdarlığı değiştiriyoruz ama her seferinde uzayın bu bölgesini yeniden yorumlamamız gerekiyor!  Belki Bay ya da Bayan Piramit buraya çıkar, çünkü tahtı ona en uygun şekle sokmaya karar veririz; deyim yerindeyse bu dünyayı yeniden hayal ederek.  Saçma mı geliyor?  Olabilir.  Ama durum bu.  Çok hızlı oluyor.  Dakikalar, saatler - illa uzun bir saltanat değil.
+Gerçi hükümdar olduğumda biraz tuhaf hissediyorum... kendimi biraz yalnız, başkalarından kaçmak ister gibi hissediyorum...
+...ama yalnızlık doğru kelime değil, gerçi hissin bir kısmını karşılıyor.  Yalnız değilim, ötekilerden de hoşlanmıyor değilim.  Hepimiz kendimizi arkadaş sayıyoruz ama bilirsin, birkaç kelime söylemek dışında buraya kimse pek gelmiyor.  Ben de bir şeyler düşünmek zorundayım, yoksa delirebilirim!  Belki yalnızlığın bir kısmı budur.
+*Neden* burada bu uzayı işgal ettiğimize dair o saçma sorular bir yana, neden arkadaş olduğumuzu bile merak ediyorum.
+Hükmetmeye en uygun olanın ben olduğu yorumlara her girdiğimizde, bir sonraki yoruma kadar bu konumu ne kadar gerekirse koruyabileyim diye bana güç verdiklerini düşünmek hoşuma gidiyor.  Bilirsin, cesaret vermeleri falan, yanımda olmaları; bunlar teselli edici.
+Sanırım bu bana yeter, gerçi bir ikisinin hükümdar olmanın bende uyandırdığı hissi anlamaya çalışması güzel olurdu.  Cesaret verilmesinden şikâyet ediyor değilim ha!  Ama belki o zaman birden fazla hükümdarımız olabilirdi... ne düşünce ama!  Belki bu, hükümdar olmadığımda, bazen onların davranmasını dilediğim gibi davranmam gerektiği anlamına geliyordur... bunun yapılıp yapılamayacağını kim bilir.
+Fazla uzattım.  Öbür yöne gidersen uzayın benzer bir bölgesi daha var, gerçi sanırım biraz farklı kokuyor.
+Tanıştığımıza memnun oldum.
+Ah, hikâyemi tekrar mı dinlemek istiyorsun?
+Peki, rahatına bak.
+		end scene
+		
+		scene gray
+Merhaba.  Ben uzayın bu bölümünün hükümdarıyım.
+Ne dedin?  Neden burada olduğumu mu bilmek istiyorsun?  Emin misin?  Nedenini anlatmam epey laf alır!
+Peki, ısrar ediyorsan.  Gerçi uzaktaki o otele yürüyüp gitmen daha iyi olabilir.  Neden onu inşa etmekte direttiler bilmiyorum.  Vergilendirilecek param olsaydı kesin şikâyet ederdim!
+		LOOP
+Neyse, uzayın bu bölümünün hükümdarı olsam da aslında kimseye hükmetmiyorum.
+O arkadaşlarım - hepsi uzayın kendi bölümlerinin hükümdarı.  Onlar da aslında kimseye hükmetmiyor; bu açıdan hepimiz yalnızız.  Ama birbirimizle konuştuğumuz için yalnız değiliz, başka açılardan da yalnız değiliz.  Burası var olduğum yerlerden sadece biri.
+Arkadaşlarım ve ben... uzaydaki bölümlerimizin neden var oldukları ve nasıl düzenlendikleri konusunda çok ortak noktası var.  Benzer ilgiler, arzular falan.  Nasıl hükmedileceği hakkında falan çok konuşmayı severiz.
+Ama işin acı tarafı, birbirimizle fiziksel olarak nadiren, belki hiç görüşemiyoruz.
+Yani aslında onların fiziksel bedenleriyle değil, onların holografik bir temsiliyle konuşuyorsun.
+Biliyorum, talihsiz bir durum.  Talihsiz, çünkü bu kadar çok ortak noktamız var ama birbirimize arkadaş olarak ancak bir yere kadar yardım edebiliyoruz.
+Her zaman yüz yüze konuşamayınca küçük bir şey eksik kalıyor işte.
+Ama şikâyet etmiyorum.  Hiç yoktan iyidir!  Aksi nasıl olurdu hayal bile edemiyorum.  Korkunç bir şey.
+Seninle konuşmak güzeldi, peşinde olduğun her neyse bol şans.
+Hâlâ burada mısın?  İstersen her şeyi sana tekrar anlatabilirim.
+		end scene
+	end area
+end npc
+
+npc forest_npc
+	area FOREST
+		scene bunny
+Crickson: Hey seni koca zorba!  Senden korkmuyorum!
+Crickson: Seni koca kalın kafa!  Kaçmayacağım!  Bana sağlam bir yumruk atmaya kalksan bile!
+Crickson: Sen koca aptal bir süpürge donlusun, işte busun!  Kendinden utanmalısın!
+		end scene
+		
+		scene thorax
+Toraks: Ben bir toraksım, arılar için konuşurum.\n^Akıbetleri belirsiz, durumları hiç iyi değil, görürsün!\n^Bazı kolonilerin işçileri hep birden uçup gitti!\n^O koloniler de öldü; hiç hoş değil, bitti!
+Toraks: Belki bir virüs ya da yeni bir ilaçtır,\n^belki de iğrenç sinek kurtçuklarıdır!\n^Bu bal arılarını böyle tuhaf yapan ne?\n^Her neyse, değişmeli, hem de hemen!
+Toraks: Peki, sorunun ne olduğunu tam bilmiyorum\n^Çabam boş laftan ibaret diye korkuyorum.\n^Ama nasıl oturup hiç yardım etmem?\n^Ben de Facebook'a, Twitter'a yazarım, yeter!
+		end scene
+	end area
+end npc
+
+npc shopkeeper
+	area FIELDS
+		scene init
+Mallarımı al
+		end scene
+	end area
+end npc
+
+npc goldman
+	area FIELDS
+		scene outside
+TOP
+Ne işin var burada, serseri?  Defol!  Onu hakkıyla yakaladım!
+Bırakmayacağım!  Milyon yıl geçse bile!
+		end scene
+		
+		scene inside
+Ah, beni biraz daha korkutmaya mı geldin?
+Kediler tatlı ve tüylü diye onların tarafını tutuyorsun.
+		end scene
+		
+		scene etc
+TOP
+Ne işin var burada, serseri?  Defol!  Onu hakkıyla yakaladım!^  Vaaah!^  O da ne--?^  BİR KEDİ DAHA MI???^  VAAAHHH!!!
+Sen... sen evimi temizledin...  Çok duygulandım!  Al, sana en güzel eşyamı vermek istiyorum!
+Young kutuyu açıp alıyor.  İçinde bir şey var!
+Icky: Ah.  Selam Miao.^\n\nMiao: Güvende olduğuna çok sevindim!^\n\nIcky: Şey... yardımın için sağ ol, Young.
+LOOP
+Icky: Doğrusu, kutularda oturmayı biraz seviyorum.
+		end scene
+	end area
+end npc
+
+npc miao
+	area FIELDS
+	
+		scene init
+Ah!!  Sen Young'sın, Seçilmiş Kişi!!!  Aman tanrım, ne büyük onur!  Benim adım Miao Xiao Tuan Er, Seçilmiş Kişi adayı!
+Bir Seçilmiş Kişi'yi iş başında izlemek için biraz peşinden gelebilir miyim?
+LOOP
+Yine merhaba, Young!  Bugün de seni takip edebilir miyim?
+		end scene
+		
+		scene randoms
+# 0. after talk to shopkeep
+Miao: Hey, Young... hiç bir şey çaldın mı?
+# 1. AFter talk to mitra
+Miao: Mitra'yı seviyorum... Wares de çok yakışıklı bir bisiklet, değil mi?
+# 2. Nexus pad
+Miao: O havalı taş şey ne, Young?  Seni zamanda geri mi götürüyor?!
+# 3. Random if Icky not saved
+Miao: Icky için endişelenmeye başladım...  Young, son zamanlarda etrafta daha büyük bir kedi gördün mü?  Icky en son doğudaki küçük ormanda dolaşacağını söylemişti.
+# 4. leave map
+Miao: Icky güvenli olmayan yerlere gitmemem gerektiğini söyledi.  Sonra görüşürüz, Young.
+# 5, 6, 7 - only after you've seen 0, 1, 2
+Miao: Hiç bir yığın market poşetinin içinde oturdun mu?
+Miao: Hey Young, sence kedi otu kullanmak yanlış mı?
+Miao: Seçilmiş Kişi olmak çok emek istemiştir, değil mi Young?
+		end scene
+# musing after you save icky	
+		scene philosophy 
+Icky'nin başına gelen o korkutucu olay beni düşündürdü...  Sence öldükten sonra ne oluyor?  Hangimiz tek bir ömürde amacını tam olarak yerine getirebilir ki?
+Belki de kaderimizi gerçekleştirene kadar tekrar tekrar yeniden doğuyoruz.  Yoksa bu işleri fazla mı kolaylaştırırdı?
+Peki yolculuğumuzu tamamlamanın ödülü ne?  Öylece silinip gidiyor muyuz?
+LOOP
+Hmm...
+		end scene
+# icky talking after yoh save icky
+		scene icky
+Ah.  Selam, Young.
+Aslında adım Icky değil.  Ichabod.
+Umarım Miao Xiao Tuan Er başına fazla dert açmamıştır.
+Sonra görüşürüz, Young.
+		end scene
+	end area
+end npc
+
+npc generic_npc
+
+	area DEBUG
+		scene melos
+Ooo selam, nasıl gidiyor?  Beni buldun!  Ama ben burada kalacağım.  Dışarısı soğuk.
+O berbat odaların hepsi için beni suçlayabilirsin!  Onları DAME harita düzenleyicisiyle yaptım.
+Bu oyunu FlashDevelop IDE ve Flixel AS3 çatısıyla yaptım!
+Ha, bir de müziği REAPER DAW ile yaptım.  Bazen de Audacity ile.
+Aslında besinimi bütün bu bilgisayarların radyasyonundan alıyorum... ^ne demek biyolojik olarak doğru değil?
+Selam anne! ^Selam baba!
+Oyunu 20 dakikada nasıl bitireceğini bilmek ister misin?
+Ha!  Sanki söyleyeceğim!
+(...belki kibarca sorarsan...)
+		end scene
+		scene marina
+Vay, selam!
+Bu oyun için tonlarca diyalog yazdım!^ (...ama bu diyaloğu değil.  Bunu Melos yazıyor.)
+Çizimler için Adobe Photoshop CS5, Graphics Gale Free Edition ve Windows 7 Ekran Alıntısı Aracı'nı kullandım!
+		end scene
+	end area
+# both redsea done in Redsea_NPC.as
+	area REDSEA
+		scene first
+Buradaki nem cilde iyi geliyor ama saça kötü.
+Burada durmayı seviyorum.  Bu aralar insanlar bütün yazı bunaltıcı sıcakla buz gibi klima arasında koşturarak geçiriyor.  O ani sıcaklık değişimleri kemikleri zayıflatıyor.
+Buz küpü çiğneme gibi berbat bir alışkanlık gibi.  Annem yirmilerinin sonuna kadar buz küplerini çiğnedi.  Şimdi azı dişlerinin her yerinde kılcal çatlaklar var.
+		end scene
+
+		scene second
+O ayakkabıları çıkarmayı ve kurusunlar diye içlerini gazeteyle doldurmayı unutma.  Bakterilere üreme alanı yaratmak istemezsin.
+Açık büfelerde neden hep KIRMIZI jöle küpleri olur?  Sanki kanser olmamızı istiyorlar.
+		end scene	
+
+		scene bomb
+Uzak dur benden.
+Ciddiyim... artık beni rahat bırak.
+		end scene
+
+	end area
+    area BLUE
+		scene one
+Acımana ihtiyacım yok, Young.
+Tabii, sen o mutlu küçük dünyanda yaşamaya devam et, \"Seçilmiş Kişi\"...
+Biliyor musun Young, arkadaşlık insanların kendilerine oynadığı bir oyun sadece.  Hepimiz pisliğin tekiyiz ve sonunda hepimiz yalnızız.
+Hah, benden nefret ettiğini biliyordum, Young.
+İyiyim ben.
+Tabii ki umurunda değil, kimsenin umurunda değil.
+		end scene
+	end area
+
+	area HOTEL
+		scene one
+Şehirlerin kirli, kalabalık falan olabildiğini biliyorum ama buraya gelip bütün ışıkları seyretmeyi seviyorum.
+Kendine göre güzel.  Yıldızlar kadar sonsuz değil elbette ama insana dair bir yanı var ki ona harika bir karmaşıklık katıyor.
+Her ışığın ardında umutları, korkuları ve sırları olan bir insan var... dışarı bakmak hem korkunç derecede yalnız hem de son derece kişisel bir şey.
+Sanırım her penceredeki her insanı seviyorum.  Seni seviyorum ey insanlar, yıldızlarım olduğunuz için.  Hayatınız ne kadar berbat olursa olsun, ne kadar düştüğünüzü düşünürseniz düşünün, sizi seviyorum.  Bu gece için çok güzelsiniz...
+Kusura bakma, saçmalıyorum.  Dinlediğin için sağ ol.
+		end scene
+	end area
+	
+	area REDCAVE
+		scene easter_egg
+Heeeyyy, dostummm... rahatla biraz, biraz kaaal, ha?
+		end scene
+	end area
+	
+	area APARTMENT
+		scene easter_egg
+Ah!  Beni buldun!
+		end scene
+	end area
+	
+# quest_normal and quest_event are the dialogue quest (pseudo-trading) people.
+# quest_normal is what htey say normally, quest_event is what they say when it's their turn for a clue.
+	area CLIFF
+	
+		scene quest_normal
+Golem: Yukarı çıkarken sana kaya çarptı mı?  Sinirlenince bazen kaya fırlatırım.  Sana çarptıysa özür dilerim.
+Golem: Annem hep böyle devam edersem fırlatacak dağ kalmayacağını söylerdi.  Kırılıp parçalanmadan önce.
+		end scene
+		
+		scene second
+Golem: Kaya olunca insanların nesillerinin gelip gidişini görürsün.  Kadim olursun, insanların en bilgesinden bile bilge olursun.
+Golem: En azından fikir bu.  Bir süre önce dürbünümü kırdım, o yüzden neler olup bittiğini göremiyorum.
+Golem: Aslında insanları izlemeyi pek özlemiyorum, sıkıcı bir şey.
+		end scene
+		
+		scene quest_event
+Golem: Ha, evet, biraz kaybolmuş birine rastladım... sahilin oralara bakmaya gideceğini söyledi.
+		end scene
+	end area
+	
+	
+	area BEACH
+		scene quest_normal
+Ben ıstakoz değilim, kerevitim.  Adım Hews.
+LOOP
+Hews: Okyanusun en güzel yanı ne, biliyor musun?  Ufku görebilmek.
+Hews: Okyanus, sonsuzluğun tuzlu bir tadı gibidir.
+Hews: Kalabalık bir sahilin zarafeti çalınmıştır.
+		end scene
+		
+		scene second
+Hews: Peygamber devesi karidesini duydun mu?  Mor ötesi ışığı algılamasını sağlayan 16 ışık alıcısı var.  Daha geniş bir renk yelpazesi gördüğünü hayal edebiliyor musun?
+Hews: Belki güzel olurdu.  Öte yandan, sadece elimizdeki renklerle bile birbirimizden nefret etmenin bir sürü yolunu bulduk.
+		end scene
+		
+		scene quest_event
+Hews: Birini arıyorsun, ha?  Burada otururken güneşin önünden birkaç bulut geçmişti, hatırlıyorum.  Güneş örtülüyken biri yanıma gelip bir şeyin nerede olduğunu sordu.  Ne olduğunu hatırlamıyorum ama ormana gideceğini söyleyip koşarak uzaklaştı.
+		end scene
+	end area
+	
+	area FOREST
+		scene quest_normal	
+#npc james
+James: Böğürtlen iyi bir yiyecek.  Böğürtlen severim.
+James: Lütfen böğürtlenlerin üstüne dışkılamamaya dikkat et.
+James: Bu mevsim şimdiye kadar 18 kez cinsel ilişkiye girdim.  Ayrıca 389 pençe dolusu böğürtlen yedim.
+James: James için hiç böğürtlenin var mı?
+		end scene
+		
+		scene second
+James: Bir şiir yazdım:\n^Böğürtlen yemeyi severim\n^Beni neşeyle doldurur\n^Böğürtleni ne kadar severim?\n^Çok severim, öyle olur!
+James: Yaban mersinini mi daha çok seversin, ahududuyu mu?
+James: James için hiç böğürtlenin var mı?
+		end scene
+		
+		scene quest_event
+James: Biri geldi.  Böğürtlen istemedi.  Batıdaki gölün güneydoğusuna gitti.
+		end scene
+		
+	end area
+#npc rank
+#npc olive
+	area FIELDS
+		scene easter_egg
+Olive: Merhaba, ben tavşan Olive.
+Olive: Yiyecek o kadar çok mısır gevreğim kaldı ki!  Mısır gevreğine bayılırım.
+Olive: Kutu çok büyük.  Hiç bitmiyor!
+Olive: Bitmeyen mısır gevreği!
+Olive: Hmmm... belki o kadar da kötü bir şey değildir.
+		end scene
+		
+		scene bush
+Rank: Ehehe, saf Young!  Süpürge çalı kesecek alet değil ki!
+		end scene
+		scene quest_normal
+Rank: Ekmeğimi çalı keserek kazanıyorum.  Bazen çalı kesince altın buluyorsun!  Ehehe!
+Rank: Bu çalının altında ekonomi gerçekten zor durumda...
+Rank: Bazen çalı keserek karıyı, çocukları geçindirmek zor oluyor; her zaman yeterince yiyeceğimiz olmuyor... ama ocağımız hep gürül gürül yanıyor!  Ehehe!
+		end scene
+		scene quest_event
+Rank: Ha?  Evet!  Biri buradan geçti.  Yer altındaki bir labirente gideceğini söyledi... bahse girerim orada bir sürü çalı vardır, değil mi Young?  Ehehe!
+		end scene
+		
+		scene marvin
+Marvin: Ooo selam, nasıl hissediyorsun?
+Marvin: Justin nerede?
+Marvin: Etrafta hiç maytap yok...
+		end scene
+		
+		scene chikapu
+Çika Çi!
+Çika Çika!!
+ÇİİİİİİİÜ^\nKAAAA^\nPUUUUUUUUUU!!!!
+		end scene
+		
+		scene hamster
+Bob: Hamster Bob kendinden üçüncü şahıs olarak söz etmeyi sever.
+Bob: Kesme işaretleri bütün kötülüğün kök'üdür.
+Bob: sessiz ol!  Hamstersi bir hava yaymakla meşgulüm.
+Bob: ... Sanırım insan ancak yaparak gelişir... Ama... bir şeyi yanlış yaparsan, sadece onu yanlış yapmakta mı ustalaşırsın?
+Bob: Gerçek erkek asla ağlamaz... yani, belki kasksız ve gözlüksüz, rüzgârın savurduğu Mojave çölünü azılı Harley'siyle geçerken, güneşte yanmış yüzünde gözünün kenarından tek bir damla yaşın süzülmesine izin verir.  Ama asla ağlamaz.
+Bob: Bu oyun sonsuz sayıda daktiloda çalışan sonsuz sayıda maymun tarafından yapıldı.
+Bob: James'i özledim...
+		end scene
+		
+		scene electric
+Kuribu: Köri sarı ve acıdır!
+Kuribu: Akıllı rakip için hasar artırılır!
+Kuribu: 2 tecrübe kazandın!
+Kuribu: Sana telefon numaramı söylüyorum!  0*1-51*7-*4386
+		end scene
+		
+	end area
+	
+	
+	area TRAIN
+		scene quest_normal
+Burada NE mi yapıyorum?  İyi soru!  Buraya öylece denk geldim.  Saklanıyorum.  Çok uzaklara gitmez ve o herifler seni yakalamazsa burası güvenli.
+Görünüşe göre görece şanslıyım.  Her yere saçılmış bütün bu ölüler... nasıl öldüler?  Nasıl olduğunu düşünmeye çalışmak biraz büyüleyici.  Canavarlar mı saldırdı?  Tökezleyip dikenlerin üstüne mi düştüler?
+Biraz iç karartıcı.  Umarım benim başıma gelmez.  Fiziksel acı korkunç bir ihtimal.
+		end scene
+		scene quest_event
+Ah... şimdi aklıma geldi, bir süre önce buradan biri geçti.  Bir şey aradığını söyledi... hatta biraz sana benziyordu!  Ne zamandı hatırlamıyorum, kusura bakma.  Burada zamanı kestirmek zor.  Ama yakındaki bir kasabaya gideceğini söyledi.
+		end scene
+	end area
+	
+	area SUBURB
+		scene quest_normal
+Merhaba.
+Bir şey mi arıyorsun?
+Neye bakıyorsun?
+Hayır, bu kasabanın vatandaşı değilim.  Tuhafı şu: sen beni görüp benimle konuşabiliyorsun ama ben onların hiçbiriyle etkileşemiyorum.  Ortalıkta bunca katil dolaşıyor ve kimse fark etmiyor gibi.  Tuhaf.
+		end scene
+		scene quest_event
+Evet.  Birinin geçtiğini gördüm.  Bir şey arıyordu.  O 'şey' nerede olabilir bilmiyorum.  Aceleyle gitti.  Uzayın başka bir bölgesine gitmesi gerektiğini söyledi.  Kulağa havalı geliyor.
+		end scene
+	end area
+	
+	area SPACE
+		scene quest_normal
+VAY VAY VAY - - - SEN DE KİMSİN ? ? ?
+BEN BİR GEZGİNİM . . . BURASI A'DAN B'YE GİDEN YOLDAKİ EN SEVİLEN MOLA YERLERİNDEN BİRİ .
+'A' NE MİDİR ? ? ? MEMLEKETİM . . . B'DE ESKİ BİR DOSTU ZİYARETE GİDİYORUM . . . UZUN BİR YOLCULUK . . . AMA FEDAKÂRLIK YAPARIM . . . SEN YAPMAZ MISIN ? ? ? HAYATI DAHA HEYECANLI KILAR ! ! !
+		end scene
+		scene quest_event
+AHH - - - BAŞKA BİR İNSAN ARIYORSUN - - - ANLIYORUM . ^ BELLEĞİME ERİŞEYİM . . . READ ( 0X0C00400 , STDOUT , 100 ) ; \n . . . . . . \n . . . . . . \n A HA . . . \n O KİŞİNİN AKLINA BİRDEN BİR ŞEY GELDİ VE BAKIMLI BİR TARLADAKİ BİR KULÜBEYE GİDECEĞİNİ SÖYLEDİ. \n ŞİMDİ DÜŞÜNÜNCE . . . ONA BENZİYORSUN ! ! ! SEN OLMADIĞINDAN EMİN MİSİN ? ?  HA ? HM ?
+		end scene
+	end area
+	
+	area GO
+		scene quest_normal
+Sen gerçekten de... şey, ah.  Aferin.
+LOOP
+Parlak kaya odanın ışığının sadece birazını yansıtıyor.  Üstüne bir yazı kazınmış: \"Çabuk, tekrar gitmek zorunda kalmadan önce (burası çok aydınlanıyor, hep böyle oluyor) - mavi ormanın kuzeybatısı - hemen kuzeyde, o ağaçların ötesinde başka bir tapınak girişi gördüm - keşke oradan geçmek için her şeyi istediğim gibi değiştirebilseydim... belki bu dünyayı bir dahaki ziyaretimde yaparım.\"
+		end scene
+		scene quest_event
+Parlak kaya odanın ışığının sadece birazını yansıtıyor.  Üstüne bir yazı kazınmış: \"Çabuk, tekrar gitmek zorunda kalmadan önce (burası çok aydınlanıyor, hep böyle oluyor) - mavi ormanın kuzeybatısı - hemen kuzeyde, o ağaçların ötesinde başka bir tapınak girişi gördüm - keşke oradan geçmek için her şeyi istediğim gibi değiştirebilseydim... belki bu dünyayı bir dahaki ziyaretimde yaparım.\"
+		end scene
+	end area
+end npc
+npc geoms
+	area SPACE
+		scene gray1
+MERHABA.  küp İLE TANIŞTIN MI?
+küp UZAYIN BU BÖLÜMÜNÜN ÇOK İYİ BİR HÜKÜMDARIDIR.  BİZ DİĞER HÜKÜMDARLAR DA KENDİ UZAYLARIMIZDA ELİMİZDEN GELENİ YAPARIZ.
+		end scene
+		
+		scene gray2
+UZAYIN BU PARÇASI HAKKINDA NE DÜŞÜNÜYORSUN?  GÜZEL BİR DURAK, DEĞİL Mİ?
+DÜNYALARIN KESİŞİM NOKTASI!
+		end scene
+		scene gray3
+BİZ GRİ PİRAMİTLERİN HİÇBİRİ ASLINDA BURADA DEĞİL.  KENDİMİZİ BURAYA YANSITMAMIZI SAĞLAYAN ÖZEL CİHAZLAR KULLANIYORUZ.
+NEDEN Mİ?  ÇÜNKÜ ARKADAŞIMIZ küp İLE KONUŞMAK VE küp'E ARKADAŞLIK ETMEK İSTİYORUZ.
+		end scene
+		
+		
+		scene graydead
+*bzzzzzt*
+		end scene
+		
+		scene grayspin
+...HOLOGRAM CİHAZI DÜZGÜN ÇALIŞIYOR MU?
+HAYIR MI?^...^LANET OLSUN!
+		end scene
+		
+		
+		scene color1
+KÜP ile tanıştın mı?  Öyle havalı şeyler yapıyor ki!  Bir keresinde neredeyse on iki saniye boyunca bir kenarının üstünde durduğunu duydum.  Aman tanrım!  Bunun Kenarda Duranlar Birliği için ne anlama geldiğini biliyor musun?  Bilmiyor musun?  Çok şey!
+		end scene
+		
+		scene color2
+KÜP çok ilginç işler yapıyor!
+Duydun mu?  Görünüşe göre yakında hükmetme sırası bende!  Birkaç dakika içinde, sanırım.
+		end scene
+		
+		scene color3
+Ben Sugar Loaf'tanım, Taipei'ye gidiyorum.  Neden mi buradayım?  Ah, KÜP'e merhaba demek için uğradım!
+Öyle üzgün bakma!  Burası sadece bütün ziyaretçileri şoka sokmamak için tuhaf bir temsil.  Anladığımız kadarıyla büyük ölçüde zararsız.
+		end scene
+		
+		scene colordead
+(...şekerleme mi yapıyor?)
+		end scene
+	end area
+end npc
+
+npc redboss
+	area REDCAVE
+		scene before_fight
+HER NESİL ACIDAN DOĞAR, ACI İÇİNDE ÖLMEK İÇİN.  DÖNGÜYÜ SÜRDÜRMEK İÇİN ACI ÇEKMEYECEĞİZ.  DIŞARI ÇIKMAYACAĞIZ.
+		end scene
+		scene after_fight
+İSYANIMIZ İÇİN CEZAMIZ BU MU?
+		end scene
+	end area
+end npc
+
+npc circus_folks
+	area CIRCUS
+		scene before_fight
+Gören'i kurbanlarından neden mahrum bıraktın?  Kurtuluşumuzu bizden neden çaldın?
+		end scene
+		scene after_fight
+...Araya girdiğin için sana bedel ödetemedik.  Yine de... özgür olma şansımızı bize geri verdin.  Teşekkürler, Young.  Gören sana bir kez daha lütufla baksın.
+		end scene
+	end area
+end npc
+
+npc wallboss
+	area CROWD
+		scene before_fight
+Seni görmek ne güzel, Yang.  Uzun zaman oldu.  Hâlâ o nintendolarla oynuyorsun, görüyorum?
+		end scene
+		scene after_fight
+Tanrım Yon, ne zaman büyüyeceksin?  Biliyor musun, er ya da geç insanlarla başa çıkmayı öğrenmen gerekecek.
+		end scene
+	end area
+end npc
+
+npc eyeboss
+	area HOTEL
+		scene before_fight
+Burada en kaliteli olanakların hepsi var.  Havuzu nasıl buldun?
+		end scene
+		scene middle_fight
+Son teknoloji spor salonumuza ne dersin?
+		end scene
+		scene after_fight
+Konaklamanızdan memnun kaldığınızı umuyoruz!
+		end scene
+	end area
+end npc
+
+npc suburb_walker
+	area SUBURB
+		scene words_adult
+Bugün güzel bir gün.
+Boynumdaki o kaşıntıyı kaşıdığın için sağ ol, bir türlü uzanamıyorum.
+Buradaki lokantanın yumurtalarının çok iyi olduğunu duydum.  Onlar için bir kuponum da var.
+Bugünkü araba kazasını gördün mü?  Çok korkunç!  Mesajlaşıyormuş.  Çok yazık, o kadar gençti ki!
+Oğlum okul takımına giremedi.  Ne büyük hayal kırıklığı.  Spor kariyerine o kadar yatırım yaptık ki.
+Bugün Şükran Günü.  Bir sürü şeye şükrediyorum.  Yarın sabahki erken indirimleri iple çekiyorum.  Bir sürü kelepir kapacağım.
+Ah, sanırım işe geç kalacağım.
+Eve yetişmek için biraz acelem var, kayınvalidemler gelmeden ortalığı toplamam lazım.
+Garaj satışı yapıyoruz!
+Hoş geldin!
+		end scene
+		
+		scene words_teen
+Son çıkan filmi izlemedim.
+		end scene
+		
+		scene words_kid
+Yeni çizgi filmi hiç izleyemedim!
+		end scene
+		
+		scene family
+# inside of a house, parent (insightful kid) - 73
+Evimize hoş geldin, yabancı!  Tanıdık geliyorsun.  Burası huzurlu bir kasaba.  Epey sakin, pek ziyaretçi gelmez.
+#inside of house, younger kid
+Davement'ı sever misin?  Ağabeyim Dave onların çok havalı bir şarkısını dinletti!
+		end scene
+		
+		scene older_kid
+# inside of a house, olderkid
+Arkadaşlarım şu 'Rayhead'in 'None Surprises' şarkısını dinleyip buradan yakınmayı seviyor.  Tamam, burası biraz fanus gibi ama be adam, en azından biraz minnettar olun!  Ya da bir şey yapın!  Hepsi sadece... ah, kusura bakma.  Bazen böyle yapıyorum..
+Sanırım gidip blogumu yazacağım.
+Kafan iyice karışmış gibi görünüyorsun.
+Televizyonda spor falan açıkken düşüncelerimi duymakta zorlanıyorum ama annemle babam seviyor.
+		end scene
+		
+#inside of hanged man house 74
+		scene hanged
+Cesedin üstünde bir not: \"Kendimi bir daha tehlikeye atmıyorum.\"
+		end scene
+		
+		scene festive
+#Inside of another house, (festival people) - 75
+Ah, dışarıda bir şey mi oluyor?  Festival mi?  Geçit töreni mi?
+Dışarıda epey bir kargaşa var gibi!  Son zamanlarda pencereden baktın mı?  Ne olabilir merak ediyorum.
+		end scene
+#78 
+		scene paranoid
+Evimin bir sürü penceresi var.  Pencereleri sevmem.  Sanki biri hep içeri bakıyor gibi.  Hem dışarıda bir şeyler oluyor OLMALI, biliyorsun.  Her zaman öyle sessiz olamaz; o kadar sessiz, o kadar sakin ki beni rahatsız ediyor.
+Katiller mi?  Ne?  Dışarıda mı?  Neden bahsediyorsun?  Dalga mı geçiyorsun?  Bu kasabada daha önce hiç cinayet olmadı ama yine de... beni endişelendirmeye başladın... belki de gitsen iyi olur.
+Lütfen çık git.
+		end scene
+# 76
+		scene dead 
+Bu kadın kör bir aletle dövülerek öldürülmüş.
+Adam, açık konuşmak gerekirse, şey...
+		end scene
+		
+	end area
+end npc
+
+npc suburb_blocker
+	area SUBURB
+		scene one
+Ah, sensin!  Tanıdık geliyorsun... sen bu kasabalılardan daha fazlasını öldürmeye devam etmeden ben kıpırdayamam, hatırladın mı?  Biraz sonra gel.
+Bu broşüre göre... sadece birkaç kişi daha öldürmen gerekiyor!  Böyle devam et.
+Sadece bir ceset daha lazım, sonra devam edebiliriz.
+Aferin.  İçeri girmekte serbestsin.  Orada ne var hiç bilmiyorum.  Yarın aynı saatte yine görüşürüz, değil mi?  Ya da öbür gece?
+		end scene
+	end area
+end npc
+# dialogue for the cards
+# don't enclose in quotes
+npc card
+	area ETC
+		scene one
+#0 sadbro
+Ağaçların beni izlemesine aldırmıyorum.
+#1 Bat(?) - extra overworld area
+O nerede?!
+#2 sunguy
+Yalnız kaldığın her an seninle olacağım, Young.
+#3 Shieldy
+Sen bir Ookchot musun?  Annem beni hep Tehlikeli Ookchot'a karşı uyarırdı.
+#4 slime
+Jöleraba, Young!  Seninle nihayet tanıştığıma çok sevindim!  Neden bir dakika oturmuyorsun?  Ben de tam çayı muhallebiştiriyordum!
+#5 post-statue area in BEDROOM
+Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Sıra, Koro, Kürsü, Sunak, Vitray Pencereler...
+#6 SUBURB inside of house past blocker
+Sınırlı süre teklifi!  Bir alana bir bedava - sadece bugün!
+# 7 APT Boss
+Elektrikler kesildiğinde mum yaktığın zamanı hatırlıyor musun?
+# 8 APT Silverfish
+Mmmm, yastığın dün gece çok rahattı.
+# 9 APT gasguy
+Bu onlara beni ilaçlama-CI diye çağırmanın dersini verir.
+# 10 FIELDS 1 (island) - mitra 
+Wares'le ben iyi bir takımız.
+# 11 FIELDS 2 (alcove) - Miao
+Ben Seçilmiş Kişi adayıyım!!!
+#12 Base of WINDMILL windmill
+Hiç ne yaparsan yap dünyanın ölmesini durduramayacakmışsın gibi hissediyor musun?
+#13 Hidden up a river in FOREST
+Orman mantarlarına dikkat et...
+#14 Bottom of ladder-mini-maze on CLIFF
+Üzgünüm.  Doğam bu.
+#15 Top of Cliff
+Ne demek 'Sadece bir kaya'??  Kayalar da kartlarda olabilir, biliyor musun!
+#16 Western end of BEACH past spikes
+Bir adama balık verirsen bir gün doyar.  Balık tutmayı öğretirsen oğlu Jimmy ile güzel vakit geçirir.
+#17 At end of path through the woods in REDSEA
+Bazen cevap bir yürüyüşe çıkmaktır.
+#18 MOVER Redcave  - Past 2 locks in central redcave
+Sen ne zaman yanımdaysan yarasalar neden birden aşağı uçuyor?
+#19 SLASHER Redcave - West end of Northern redcveave
+HAYIR, *SENİN* DİŞ TELİNE İHTİYACIN VAR!
+#20 REDBOSS Redcave - post boss
+ŞİMDİ MUTLU MUSUN?
+#21 NW corner of CELL - chaser
+Yanımda şiddete başvurma.
+#22 FIRE PILLAR circus -  the field of fire pillars north of entrance
+Hep Iron Chef'e çıkmak istemişimdir.
+#23 CONTORT circus - contort + firepillar room in SW chunk
+Annem hep derdi ki: 'Öyle kamburlaşmaya devam edersen omurgan öyle kalır!'
+#24 LION circus - end of northern gauntlet bordering boss room
+Eğlendin mi artık, insan?
+#25 A+J BOSS circus - basement (post boss)
+...
+#26 FROG crowd - North of entrance
+Bilimsel olarak konuşursak karakurbağaları kurbağaların bir alt kümesidir.
+#27 CROWD GUY crowd - 2nd floor
+HAHAHAHA!  Evet!  Biliyorum!
+#28 WALL BOSS crowd - post boss
+Ah, sen de mi kart topluyorsun?  Çok klas, Ying.
+#29 end of grey end of space, for grey cube king
+Hep derlerdi ki: \"Bırak şu bilgisayarı!  Yoksa hiç arkadaşın olmaz!\"
+#30 end of colorful end of SPACE, for color cube king
+Ben sadece bir sohbet süresince hükümdarım.
+#31 DUSTER hotel - end of 4th floor moving platform area
+Bahse girerim 'işimi ilginçleştirdiğini' düşünüyorsun!
+#32 DASH TRAP hotel - Dash trap room on 3rd floor
+Çaprazlardan nefret ediyorum.
+#33 BURST PLANT hotel - SE corner floor 2
+O alerji ilacı numaralarını bana yapmaya kalkma bile.
+#34 EYE BOSS hotel - post-boss
+Odanın kapısını açmak için bu kartı okut!
+#35 end of left-most TERMINAL bridge - sage
+Harika iş çıkarıyorum.
+#36 Young (drawer APT)
+.......??
+#37 old BDRM (dialogue rock)
+Hepimizi kim oydu ki zaten?
+#38 hotel room
+Konaklamanızdan memnun kaldığınızı umarım.
+#39 end of debug minidungeon (old player sprite)
+Bu noktaya geldiğine göre epey İntra-resan biri olmalısın.
+#40 end of cell - Torch? 
+Ben sadece seni yoldan çıkarmak için buradayım.
+#41 end of SPACE - faces/entities
+Sen de bize piramit gibi görünüyorsun!
+#42 end uf suburb (killer)
+Her gece aynı lanet oyun, maaş da berbat.
+#43 GOldma's room - goldman
+Rahat bırak beni!  Soyadım Sachs değil!
+#44 blank, ISlands - Broom
+En azından çubuk değilim.
+#45 fields, bottom right - (Rank)
+Ne demek para ağaçta yetişmez?  Eheheheh!
+#46 street, bottom (Follower bro)
+Bir yanılsamadan başka bir şey değilim.
+#47 redsea, bottom eft (Bomb npc)
+ACISINI SENDEN ÇIKARACAĞIM.
+		end scene
+	end area
+end npc
+
+npc misc
+	area any
+	
+		scene controls 
+Tuşa bas:
+# [SOMEKEY-LEFT]
+kontrolleri ayarlamak için.
+# [SOMEKEY-ENTER]
+iptal etmek için.
+Yukarı
+Aşağı
+#5
+Sol
+Sağ
+Zıpla
+Saldır
+Menü
+#10
+Tuşa bas:
+# [SOMEKEY-ENTER]
+çıkmak için
+# [SOMEKEY-LEFT]
+kontrolleri ayarlamak için.
+		end scene 
+		
+		scene title
+Lütfen kenarlarda\nhiç siyah kalmayana\nkadar pencereyi\nyön tuşlarıyla\nboyutlandır.\n\n\nBitince
+# [SOMEKEY-C]
+tuşuna bas.
+ANODYNE
+Melos Han-Tani\nMarina Kittaka
+herhangi bir tuş
+#5
+Tuşa bas:
+# [SOMEKEY-C]
+başlamak için
+Sürüm
+Devam et
+Yeni oyun
+#10
+Emin misin?\nHayır\nEvet
+Gerçekten mi?\nYok\nHı hı
+Dönüşü yok!\nBoş ver\nBiliyorum
+ölüm
+kart
+#15
+Anodyne çoğu oyun\nkumandasını destekler.\n\nKullanacak mısın?\n\nEvet   Hayır\n\nÖyleyse şimdi bağla.\n\nYön tuşlarıyla gez\n\nSeçmek için\nC, BOŞLUK ya da ENTER\n\nVarsayılan evet:\n
+NOT\n\nOynarken tuşlar\ngecikiyorsa ana\nekrana dönüp\nAnodyne'ı yeniden\naç.\n\nDEVAM İÇİN C'YE BAS\n\nArayüz yanlış mı?\nAşağıdaki tuşa bas,\ncihazı yeniden çevir.
+Çıkmak için GERİ'ye\ntekrar bas.\nKaydedilmeyen\nilerleme kaybolur.
+		end scene
+		
+		scene gui
+# Note - this below one is a sprite that fits into the gui
+menü=enter
+# Shows up when you save at a checkpoint
+Kaydediliyor...
+		end scene
+		
+		scene map
+Harita
+Bu oda
+Kapı/Çıkış
+Harita yok
+Nexus'a\ndön
+Girişe\ndön
+		end scene
+		
+		scene items
+Eşyalar
+Normal
+Takas
+Uzat
+Genişlet
+#5
+Yaylı bir çift ayakkabı - zıplamak için
+# [SOMEKEY-X]
+tuşuna bas!
+Bisiklet sürmek için bir çift ayakkabı.
+Boş bir karton kutu.
+Gören'in Tapınağı'nda bulunan bir anahtar.
+#10
+Kızıl, yer altı bir mağarada bulunan bir anahtar.
+Bir dağ mağarasında bulunan bir anahtar.
+		end scene
+		
+		scene cards
+Kartlar
+kart
+		end scene
+		
+		scene save
+Kaydet
+Kaydedildi!
+HATA
+Kaydet, ana\nmenüye dön
+Ana menüye dön
+#5
+Kaydet ve çık
+Oyundan çık
+Ölüm:
+		end scene
+		
+		scene config
+Ayarlar
+Tuş ayarları
+Ses düzeyi
+Kayıt noktası\notokaydı:
+Açık
+# 5
+Kapalı
+Çözünürlüğü\ndeğiştir:
+Arayüz ayarı
+Dokunma+Yön
+Sadece Yön
+# 10
+Sadece Dokunma
+Hareket:
+Çözünürlük:
+Pencerede
+Tam katlı
+# 15
+Uzatılmış
+Ölçek:
+Dil:
+ja
+en
+# 20
+Düğmeleri\nbeğenene\nkadar\nsürükle.\n\nSonra, devam\netmek için\nmenüye dokun.\n\n
+Pencere boyutu
+Kumanda ayarı
+		end scene
+		
+		scene secrets
+Paraya boğuldun!
+Bir zamanlar ünlü bir Baloncuk Büyücüsü'ne aitti.
+Grafiklerin karışırsa resmi bir Pokemon'un pokedex kaydına bak.
+Bu kalbin bir adı yok.
+Lütfen elektrikli canavarların dünyasını ziyaret et.
+#5
+Bir kedi heykeli. Şirin ama işe yaramaz.
+Aman tanrım!!!!
+Olamaz!!!!
+Siyah.
+Kırmızı.
+#10
+Yeşil.
+Mavi.
+Beyaz.
+#SOMEKEY-C
+:Seç
+#SOMEKEY-X
+:Geri
+		end scene
+		
+		scene swap
+Üzgünüm!
+Takas burada işe yaramaz.
+Young takası burada kullanacak gücü toplayamadı.
+		end scene
+		
+		scene keyblock
+Bu kapı kilitli.
+		end scene
+		
+		scene treasure
+Garip bir güç bu hazine sandığının açılmasını engelliyor.
+Süpürgenin sapına kazınmış bir yazı var: Süpürmek için
+#SOMEKEY-C
+tuşuna bas.
+Bu anahtar kilitli bir engeli açmak için tek bir kez kullanılabilir.
+Gizemli bir çift botun üstünde markasından başka bir şey yok. Şöyle yazıyor: \"Bas:
+#SOMEKEY-X
+#5
+\".
+Süpürge uzantısının üstündeki birkaç kelime şöyle diyor: \"Süpürgenin sağa ve sola zararlı toz saçması için menüden GENİŞLET yükseltmesini kuşan.\"
+Süpürge uzantısının üstündeki birkaç kelime şöyle diyor: \"Süpürgenin normal erişiminin önüne zararlı toz saçması için menüden UZAT yükseltmesini kuşan.\"
+Süpürge uzantısının yanında bir not: \"Merhaba Young. İki karonun yerini değiştirmek için bu TAKAS yükseltmesini kullan. Her yerde kullanabilmen biraz zaman alabilir ama şimdilik işini görecektir.\"
+BİR KALP BULDUN!!! Azami can şu kadar arttı... sıfır.
+#10
+Goldman: Ne? Orada değil mi? O dükkâncı çalmış olmalı!
+		end scene
+		
+		scene dust
+Süpürgen artık tozla dolu!  Yere koymak için yine saldır.
+		end scene
+		
+		scene checkpoint
+Oyun kaydedilsin mi?\n  Evet\n  Hayır
+Bir kayıt noktasının üstündeyken
+#SOMEKEY-C
+tuşuna basarak ilerlemeni kaydedebilir, öldüğünde yeniden doğacağın yer yapabilirsin.
+		end scene
+		
+		scene rock
+Bu kayaya bir şeyler karalanmış:
+# YA AINT GOT NO FRIENDS		
+		end scene
+		
+		scene door
+Portal etkin görünmüyor.
+		end scene
+		
+		scene keyblockgate
+Kapı taş kesilmiş gibi bakıyor. Dört kart sezmeden açılmayacak...
+Dört kart sezen kapı açılmaya karar veriyor.
+Kapı inatla yerinde duruyor.
+Kapı kartların hepsini seziyor ve açılmaya karar veriyor.
+Kapı yeterince kart seziyor ve açılmaya karar veriyor.
+#5
+Açılıyor!
+Kapalı kalıyor.
+		end scene
+		
+		scene solidsprite
+Tabela doğuyu gösteriyor ama üstündeki yazılar silinmiş.
+Tabela batıyı gösteriyor ama üstündeki yazılar silinmiş.
+Tabeladaki yazılar silinmiş.
+		end scene
+		
+		scene mitra
+Hey, Young!
+Bu bisiklet ayakkabıları benim için mi?  Vay!  Sağ ol, Young!  Bunları almayı düşünüyordum, çünkü Wares'in pedallarına bisiklet ayakkabısı takılabiliyor.  Al Young, karşılığında benim botlarımı al!  Çok yükseğe zıplamanı sağlayan havalı yayları var! Onlar ayağındayken zıplamak için
+#[SOMEKEY-X] 
+tuşuna basıyorsun!
+Selam Young!  Yeni bir şey fark ettin mi? ^... ^... Ah, neyse, yeni bisiklet ayakkabıları aldım, bak!  Wares'in pedallarına takılıyorlar.  Eski botlarıma artık ihtiyacım olmayacağı için onları sana vermek istiyorum, Young!  Çok yükseğe zıplamanı sağlayan havalı yayları var! Onlar ayağındayken zıplamak için
+#[SOMEKEY-X] 
+tuşuna basıyorsun!
+#5
+Tamam, kendine iyi bak!
+Hadi, dene onları!  ...O KADAR da kokmuyorlar.
+Havalı, değil mi?
+Vay, bunlar Finty'nin dükkânındaki bisiklet ayakkabıları mı?  Onları bana mı veriyorsun?  Sağ ol Young, gerçekten minnettarım!  Al, karşılığında eski ayakkabılarımı dene; bence çok işine yarayacaklar!  Ayakkabıların üstünde şöyle bir yazı kazılı: \"Zıplamak için
+#somekey-x
+tuşuna bas\".  Bunu hiç anlamadım ama, çünkü ayakkabıların hiçbir yerinde \"
+#somekey-x
+#10
+\" diye bir şey yok...
+		end scene
+		
+		scene tradenpc
+Finty: Hoş geldin, hoş geldin dostum Young!  Adım Prasandhoff--Finty Prasandhoff!  Dükkânıma bir göz at, bakalım gözüne bir şey çarpacak mı!
+Finty: O kutu için hâlâ minnettarım!
+Finty: Ah, bir kutu! Çok teşekkürler! Artık bütün malımı akşamları eve, sabahları da geri taşıyabilirim!
+Bir dakika... burada değil! Ne oldu ona? Neyse, al, onun yerine yaralarını sarayım!
+Minnettarlığımın bir nişanesi olarak bu şık bisiklet ayakkabılarını al!
+# 5
+Güzel bir sabah, değil mi dostum?  Alışveriş için güzel bir sabah! Keşke malımı taşıyacak bir kutum olsaydı.
+Ne yazık, bu ürüne paran yetmiyor gibi!  Paran olunca yine gel!
+Finty: Ah, iyi bir gözün var! Daha iyi bir silaha ihtiyacın var, değil mi? Düşmanlarını sadece $499,99'a paramparça et!
+Finty: O para kesesi, Diyar'da bulduğun parayı biriktirmeni sağlar! Sadece $869,99'a senin!
+Finty: Ho ho ho, işte gerçekten özel bir ürün: hem hızlı HEM şık olman için takmalı bisiklet ayakkabıları! Şimdi indirimde, sadece $299,99!
+#10
+Finty: O cılız süpürgenle tozları itip kakmaktan bıktın mı?  Zararlı toz parçacıklarını bu son teknoloji elektrikli süpürgeyle yok et! Sadece $749,99 ya da ayda $199,99'dan dört kolay taksit!
+Minnettarlığımın bir nişanesi olarak bu çirkin--yani güzel, koleksiyonluk kartı al!^
+		end scene
+		
+		#(Translate as much or as little as you see fit - note this is a little different than normal dialogue, so you'll have to keep at most 19 characters on each line, delimited by newlines - if there are multiple newlines keep them there though, but if a translated line goes over, feel free to add a newline in the middle)
+		scene ending
+Anodyne\n-------\n\n\n\nYapımcılar\n\nMelos Han-Tani\n\nve\n\nMarina Kittaka\n\n-------------
+Yapım tarihi\n\nMart 2012\n\n-\n\nOcak 2013
+TASARIM\n-------\nİkisi
+PROGRAMLAMA\n-----------\nMelos; Actionscript 3\niçin Flixel\nkütüphanesiyle.\n\n\n\nGRAFİK\n------\nMarina\n
+MÜZİK/SES\n---------\nMelos; REAPER ve\nbirkaç ücretsiz\nsoundfont ile.\n\n\n\nDİYALOG\n--------------\nÇoğunlukla Marina\n
+HİKAYE\n------\nİkisi\nJaponca çeviri:\nKakehashi Games
+Sen çekmeyesin diye\nçile çeken test\nekibimize sonsuz\nteşekkürler!\n--------------\n\nMarina'ya, ilk\nhataların çoğuna\ngöğüs gerdiği için.\n\nEtan'a, en baştan\nberi süren desteği,\nbulduğu bir sürü\nhata için; oyunun\nçoğunu oynayan\nüçüncü insan\nolduğu için.
+O - sağ ol, kardeşim!\n\nRunnan, Nick Reineke,\nEmmett, Poe, AD1337,\n Dennis, Andrew,\nAndrew MM\n Carl, Max, Amidos,\nLyndsey, Nathan\n
+Melos şunlara\nteşekkür eder:\n\nAnnesine ve babasına,\nbu yoldaki sürekli\ndestekleri için.\n\nS\n\nYol boyunca tanıştığı\nnice TIGSource'çuya ve\ndiğer geliştiricilere!\n\nMarina'ya, bu oyunu\nmümkün kıldığı ve\nsayısız şekilde\ngeliştirdiği için.
+Adobe, Adam Saltsman,\nFlashDevelop ekibi,\nREAPER ekibi,\nDAME'in yapımcısı,\nDesura, Gamersgate,\nIndieDB, TIGSource\n\n\nVe desteklerini\ngösteren diğer\ndostlarıma. (Sağ olun!)\n\nVe son olarak ama\nen önemlisi,\nTina Chen'e, eski\ndostuma; destek olup\nbeni Marina'yla\ntanıştırdığı için.
+Marina şunlara\nteşekkür eder...\n\nColin Meloy'a,\nkelime dağarcığını\ngenişlettiği için\n\nTsugumo'ya, yazdığı\n\"So You Want to\nBe a Pixel Artist?\" için\n\nAilesine,\ndestek ve yemek için.\n\nDaniel'a, büyürken\nbenimle \"indie oyun\nyapımcısı\" olduğu için.
+Mo'ya, bana\n inandığı için.\n\nTina'ya, beni\nMelos'la\ntanıştırdığı için.\n\nMelos'a, bir oyun\nyaptığı ve onun\nbüyük bir parçası\nolacağıma güvendiği için.
+OYUNCULAR\n---------\n\n\nBalçık\n\n\nBaş Belası\n\n\nPiu Piu\n\n\nKalkancık\n\n\nKâhin
+Gezgin\n\n\nAçık Kapalı\n\n\nDörtlü Atıcı\n\n\nKesici\n\n\nHaydut\n
+Köpek\n\n\nKurbağa\n\n\nDöndürücü\n\n\nİnsan\n\n\nDuvar\n\n
+Fare\n\n\nGazcı\n\n\nGümüşçün\n\n\nAtılgan\n\n\nYuvarlanan\n\nGözcü\n\n\n
+Toz Hizmetçisi\n\n\nPatlayan Bitki\n\n\nYönetici\n\n\n
+Aslan\n\n\nBükük\n\n\nAlev Sütunu\n\n\nHizmetkârlar\nArthur\nJaviera
+Takipçi\n\n\nEdward\n\n\nBalıkçı\n\n\nKızıl Yürüyen\n\nHews
+Tavşan\n\n\nIcky\n\n\nDükkâncı\n\nMiao Xiao Tuan Er\n\nRank\n\nGoldman
+Toraks\n\nJames\n\nMantar\n\nCrickson\n\nGolem\n\nBanliyölüler
+Kovalayan\n\n\nVarlıklar\n\n\nUzay Yüzleri\n\nKüp Kralları
+Young\n\n\nMitra\n\n\nSage\n\n\nBriar
+Ve SANA da\nteşekkür ederiz!\nOyunumuzu oynadığın için!\n\n\nUmarız\nbeğenmişsindir.
+\n\n\n\n\n\n\n\n
+Artık takas\nsayesinde\nYoung'ın dünyasını\n(neredeyse) hiçbir\nsınır olmadan\nkeşfedebilirsin.\n
+		end scene
+		
+		scene elevator
+Kat?
+1\n
+2\n
+3\n
+4\n
+İptal
+		end scene
+	end area
+end npc
+
+# Tell the python script you're done.
+DONE

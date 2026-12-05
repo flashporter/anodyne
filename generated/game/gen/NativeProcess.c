@@ -1,0 +1,68 @@
+/* flash/desktop/NativeProcess.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT NativeProcess_gvt = {
+	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class NativeProcess_class = {
+	"NativeProcess", &EventDispatcher_class, (void *(*)(void))NativeProcess_new,
+	.gvt = &NativeProcess_gvt,
+};
+
+NativeProcess *NativeProcess_new(void)
+{
+	NativeProcess *self = as3_alloc_obj(sizeof *self);
+	self->klass = &NativeProcess_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	NativeProcess_fields((NativeProcess *)self);
+	NativeProcess_ctor(self);
+	return self;
+}
+
+void NativeProcess_ctor(NativeProcess *self)
+{
+	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
+}
+
+bool NativeProcess_get_isSupported(void)
+{
+	return false;
+	return false;
+}
+
+void NativeProcess_start(NativeProcess *self, NativeProcessStartupInfo *info)
+{
+	AS3_SELF(self);
+	as3_throw(any_obj(IllegalOperationError_new("Error #3219: The NativeProcess could not be started. 'Not supported in current profile.'", 3219)));
+}
+
+void NativeProcess_exit(NativeProcess *self, bool force)
+{
+	AS3_SELF(self);
+}
+
+void NativeProcess_closeInput(NativeProcess *self)
+{
+	AS3_SELF(self);
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void NativeProcess_fields(NativeProcess *self)
+{
+	AS3_STORE_WB(As3Bytes *, self->standardOutput, As3Bytes_new());
+	AS3_STORE_WB(As3Bytes *, self->standardError, As3Bytes_new());
+	AS3_STORE_WB(As3Bytes *, self->standardInput, As3Bytes_new());
+	self->running = false;
+}
+
+void NativeProcess_static_init(void)
+{
+}

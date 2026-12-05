@@ -1,0 +1,437 @@
+/* entity/enemy/bedroom/Slime.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char Slime_Slime_Sprite[] = "res/sprites/enemies/slime.png";
+const char Slime_Slime_Goo_Sprite[] = "res/sprites/enemies/bedroom/slime_goo.png";
+const char Slime_embed_slime_bullet[] = "res/sprites/enemies/slime_bullet.png";
+const char Slime_Slime_Hit_Sound[] = "_up/_up/sfx/hit_slime.mp3";
+int32_t Slime_NORMAL_T = 0;
+int32_t Slime_KEY_T = 1;
+int32_t Slime_RISE_T = 2;
+int32_t Slime_SUPER_T = 3;
+
+static const GameVT Slime_gvt = {
+	.FlxBasic_destroy = (void *)FlxSprite_destroy,
+	.FlxBasic_preUpdate = (void *)Slime_preUpdate,
+	.FlxBasic_update = (void *)Slime_update,
+	.FlxBasic_postUpdate = (void *)FlxSprite_postUpdate,
+	.FlxBasic_draw = (void *)FlxSprite_draw,
+	.FlxBasic_drawDebug = (void *)FlxObject_drawDebug,
+	.FlxBasic_kill = (void *)FlxBasic_kill,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsAt = (void *)FlxObject_overlapsAt,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_onScreen = (void *)FlxSprite_onScreen,
+	.FlxSprite_addAnimation = (void *)FlxSprite_addAnimation,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class Slime_class = {
+	"Slime", &FlxSprite_class, NULL,
+	.gvt = &Slime_gvt,
+};
+
+Slime *Slime_new(int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As3Xml *_xml, Player *_p, Any _parent)
+{
+	if (!Slime_inited)
+		Slime_static_init();
+	Slime *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Slime_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->mass = NAN;
+	self->elasticity = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->pathSpeed = NAN;
+	self->pathAngle = NAN;
+	self->framePixels_y_push = 0;
+	self->gx = 0;
+	self->gy = 0;
+	self->has_tile_callbacks = true;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_alpha = NAN;
+	self->_bakedRotation = NAN;
+	self->rotate_angle = 0;
+	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	self->gotHit = false;
+	self->hitTimer = 0;
+	self->deathTimer = 0;
+	self->HIT_TIMEOUT = 0.3;
+	self->state = 0;
+	self->s_dead = 1;
+	self->dropped_health = false;
+	self->played_rise = false;
+	self->has_key = false;
+	self->INCREMENTED_REGISTRY = false;
+	self->change_vel_timer = 0.5;
+	self->change_vel_timer_max = 0.5;
+	self->VEL = 20;
+	self->BULLET_VEL = 40;
+	self->t_shoot = 0;
+	self->tm_shoot = 1.8;
+	self->goo_collide_ticks = 4;
+	self->move_frame_sound_sync = false;
+	Slime_ctor(self, x, y, _local_id, frame_type, _xml, _p, _parent);
+	return self;
+}
+
+void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As3Xml *_xml, Player *_p, Any _parent)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	int32_t i = 0;
+	FlxSprite *goo = NULL;
+	As3List *_t1;
+	As3List *_t2;
+	int32_t _t3;
+	int32_t _t4;
+	FlxSprite *_t5;
+	Number _t6;
+	As3List *_t7;
+	As3List *_t8;
+	AS3_STORE_WB(FlxSound *, self->slime_hit_sound, FlxSound_new());
+	self->cid = CLASS_ID_SLIME;
+	AS3_STORE_WB(FlxGroup *, self->goo_group, FlxGroup_new(7));
+	AS3_STORE_WB(FlxGroup *, self->goo_bullets, FlxGroup_new(4));
+	SUPER(FlxSprite_ctor((FlxSprite *)self, x, y, NULL));
+	FlxSound_loadEmbedded((FlxSound *)self->slime_hit_sound, Slime_Slime_Hit_Sound, false, 0, 0);
+	self->health = 2;
+	FlxSprite_loadGraphic((FlxSprite *)self, Slime_Slime_Sprite, true, false, 16, 16, false);
+	if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
+		V_FlxSprite_addAnimation(self, "Move", LIST(any_num(2), any_num(3)), 3, true);
+		V_FlxSprite_addAnimation(self, "Hurt", LIST(any_num(2), any_num(8)), 15, true);
+		V_FlxSprite_addAnimation(self, "Dead", LIST(any_num(2), any_num(8), any_num(2), any_num(8), any_num(15), any_num(9), any_num(9)), 12, false);
+	} else {
+		V_FlxSprite_addAnimation(self, "Move", LIST(any_num(0), any_num(1)), 3, true);
+		V_FlxSprite_addAnimation(self, "Hurt", LIST(any_num(0), any_num(8)), 15, true);
+		V_FlxSprite_addAnimation(self, "Dead", LIST(any_num(0), any_num(8), any_num(0), any_num(8), any_num(15), any_num(9), any_num(9)), 12, false);
+	}
+	V_FlxSprite_addAnimation(self, "Rise", LIST(any_num(7), any_num(7), any_num(6), any_num(6), any_num(5), any_num(5), any_num(4), any_num(4), any_num(8), any_num(0), any_num(8), any_num(0)), 15, false);
+	self->width = (self->height = 12);
+	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
+	if (frame_type != Slime_RISE_T) {
+		FlxSprite_play((FlxSprite *)self, "Move", false);
+	} else {
+		self->visible = false;
+		FlxObject_set_solid((FlxObject *)self, true);
+	}
+	self->local_id = _local_id;
+	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	if (frame_type == Slime_KEY_T) {
+		self->has_key = true;
+	} else if (frame_type == Slime_SUPER_T) {
+		self->VEL = 40;
+	}
+	self->type = frame_type;
+	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_WB_ANY(self->parent, _parent);
+	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->goo_group)); i++) {
+		goo = FlxSprite_new(0, 0, NULL);
+		FlxSprite_loadGraphic((FlxSprite *)goo, Slime_Slime_Goo_Sprite, true, false, 6, 6, false);
+		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
+			_t1 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t1, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+		} else {
+			_t2 = LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(1), any_num(3), any_num(1), any_num(2), any_num(1), any_num(0)), V_FlxSprite_addAnimation(goo, "move", _t2, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+		}
+		FlxSprite_play((FlxSprite *)goo, "move", false);
+		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow, FlxSprite_new(0, 0, NULL));
+		FlxSprite_makeGraphic((FlxSprite *)(AS3_NN(FlxSprite *, goo)->my_shadow), 3, 3, 0xff010101u, false, NULL);
+		V_FlxGroup_add(self->goo_group, (FlxBasic *)goo);
+		dyn_callv_site(&_ds1, &Slime_class, dyn_get_site(&_ds2, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, goo)->my_shadow)});
+		AS3_NN(FlxSprite *, goo)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false);
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = ((Math_random() > 0.5) ? (_t3 = (-10), (_t3 - (5 * Math_random()))) : (10 + (5 * Math_random())));
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = ((Math_random() > 0.5) ? (_t4 = (-10), (_t4 - (5 * Math_random()))) : (10 + (5 * Math_random())));
+		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, goo)->parabola_thing, (_t5 = goo, _t6 = (0.8 + (0.3 * Math_random())), Parabola_Thing_new(_t5, 16, _t6, "offset", "y")));
+	}
+	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->goo_bullets)); i++) {
+		goo = FlxSprite_new(0, 0, NULL);
+		FlxSprite_loadGraphic((FlxSprite *)goo, Slime_Slime_Goo_Sprite, true, false, 6, 6, false);
+		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
+			_t7 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t7, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+		} else {
+			FlxSprite_loadGraphic((FlxSprite *)goo, Slime_embed_slime_bullet, true, false, 8, 8, false);
+			_t8 = LIST(any_num(0), any_num(1)), V_FlxSprite_addAnimation(goo, "move", _t8, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+		}
+		FlxSprite_play((FlxSprite *)goo, "move", false);
+		AS3_NN(FlxSprite *, goo)->exists = false;
+		V_FlxGroup_add(self->goo_bullets, (FlxBasic *)goo);
+	}
+	dyn_callv_site(&_ds3, &Slime_class, dyn_get_site(&_ds4, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->goo_group)});
+	dyn_callv_site(&_ds5, &Slime_class, dyn_get_site(&_ds6, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->goo_bullets)});
+	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
+		Registry_GRID_ENEMIES_DEAD++;
+		self->exists = false;
+	}
+	FlxSprite_add_sfx((FlxSprite *)self, "walk", any_obj(AS3_NN(SoundData *, Registry_sound_data)->slime_walk_group));
+	FlxSprite_add_sfx((FlxSprite *)self, "shoot", any_obj(AS3_NN(SoundData *, Registry_sound_data)->slime_shoot_group));
+	FlxSprite_add_sfx((FlxSprite *)self, "splash", any_obj(AS3_NN(SoundData *, Registry_sound_data)->slime_splash_group));
+}
+
+void Slime_preUpdate(Slime *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	AS3_SELF(self);
+	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Slime_class, self->parent, "map_bg_2"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds2, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
+	SUPER(FlxObject_preUpdate((FlxObject *)self));
+}
+
+void Slime_update(Slime *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	static As3DynSite _ds7;
+	static As3DynSite _ds8;
+	int32_t res = 0;
+	Key *key = NULL;
+	FlxSprite *goo = NULL;
+	int32_t _t1;
+	int32_t _t2;
+	uint32_t _i3;
+	As3List *_l3;
+	Any _t4;
+	Any _t5;
+	uint32_t _i6;
+	As3List *_l6;
+	AS3_SELF(self);
+	if (Registry_is_playstate) {
+		if (!any_eq(dyn_get_site(&_ds1, &Slime_class, self->parent, "state"), dyn_get_site(&_ds2, &Slime_class, self->parent, "S_TRANSITION"))) {
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
+		}
+	}
+	if (self->state == self->s_dead) {
+	} else {
+		if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)1) {
+			if (!self->move_frame_sound_sync) {
+				self->move_frame_sound_sync = true;
+				FlxSprite_play_sfx((FlxSprite *)self, "walk", false);
+			}
+		} else if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)0) {
+			self->move_frame_sound_sync = false;
+		}
+	}
+	/* Hurt logic */
+	if (as3_streq(Xml_attr(self->xml, "alive"), "true")) {
+		if (FlxG_overlap((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL), any_obj(NULL))) {
+			Player_touchDamage((Player *)self->player, 1, " ");
+		}
+		if (AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->visible && FlxG_overlap((FlxBasic *)self, (FlxBasic *)AS3_NN(Player *, self->player)->broom, any_obj(NULL), any_obj(NULL))) {
+			res = Slime_hit((Slime *)self, "broom", (int32_t)(FlxSprite_get_facing((FlxSprite *)AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->root)));
+			if (res == Registry_HIT_KEY) {
+				key = Key_new(AS3_INT(self->x), AS3_INT(self->y), self->player, self->parent, NULL);
+				dyn_callv_site(&_ds3, &Slime_class, dyn_get_site(&_ds4, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(key)});
+				if (Registry_is_playstate) {
+					/* bug with roamstate as is */
+					dyn_callv_site(&_ds5, &Slime_class, dyn_get_site(&_ds6, &Slime_class, self->parent, "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(Key *, key)->xml)});
+				}
+			}
+		}
+	}
+	/* Broken */
+	if (self->type == Slime_RISE_T) {
+		if (Registry_EVENT_OPEN_BROOM) {
+			if (!self->played_rise) {
+				FlxSprite_play((FlxSprite *)self, "Rise", false);
+				FlxObject_set_solid((FlxObject *)self, true);
+				self->visible = true;
+			}
+			if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)0) {
+				FlxSprite_play((FlxSprite *)self, "Move", false);
+			}
+		} else {
+			return;
+		}
+	}
+	/* If dead, disappear, otherwise, change direction */
+	if (self->health == 0) {
+		if (!self->dropped_health) {
+			self->dropped_health = true;
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_drop_small_health(AS3_INT(self->x), AS3_INT(self->y), 0.5);
+		}
+		Xml_setAttr(self->xml, "alive", "false");
+		if (((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)9) && (self->state != self->s_dead)) {
+			self->deathTimer += FlxG_elapsed;
+			if (self->deathTimer > 0.5) {
+				FlxObject_set_solid((FlxObject *)self, false);
+				self->state = self->s_dead;
+				FlxGroup_setAll((FlxGroup *)self->goo_group, "velocity", any_obj(FlxPoint_new(0, 0)), true);
+			}
+		}
+	} else {
+		self->change_vel_timer -= FlxG_elapsed;
+		if (!self->gotHit && (self->change_vel_timer < 0)) {
+			self->change_vel_timer = self->change_vel_timer_max;
+			AS3_NN(FlxPoint *, self->velocity)->x = ((_t1 = self->VEL, (_t1 * Math_random())) - ((Number)self->VEL / 2));
+			AS3_NN(FlxPoint *, self->velocity)->y = ((_t2 = self->VEL, (_t2 * Math_random())) - ((Number)self->VEL / 2));
+			if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)1) {
+				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			}
+		} else {
+			if (self->gotHit) {
+				self->hitTimer += FlxG_elapsed;
+			}
+			if (self->hitTimer > self->HIT_TIMEOUT) {
+				FlxSprite_play((FlxSprite *)self, "Move", false);
+				self->hitTimer = 0;
+				self->gotHit = false;
+			}
+		}
+	}
+	/* update goo effect */
+	for (_l3 = AS3_NN(FlxGroup *, self->goo_group)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (!list_has_item(_l3, _i3))
+			continue;
+		goo = ((FlxSprite *)List_getObj(_l3, _i3));
+		if ((goo != NULL) && AS3_NN(FlxSprite *, goo)->exists) {
+			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, goo)->parabola_thing)) != 0) {
+				if (FlxSprite_get_alpha(goo) == 1) {
+					FlxSprite_play_sfx((FlxSprite *)self, "splash", false);
+				}
+				FlxSprite_set_alpha(goo, (FlxSprite_get_alpha(goo) - 0.01));
+				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false;
+				AS3_STORE_WB(FlxAnim *, AS3_NN(FlxSprite *, goo)->_curAnim, NULL);
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
+			} else {
+				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->x = AS3_NN(FlxSprite *, goo)->x;
+				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->y = AS3_NN(FlxSprite *, goo)->y;
+				FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds7, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
+			}
+		}
+	}
+	/* do bullets, maybe */
+	(self->goo_collide_ticks < 0) ? (self->goo_collide_ticks = 3) : self->goo_collide_ticks--;
+	if (self->type == Slime_SUPER_T) {
+		self->t_shoot += FlxG_elapsed;
+		if (self->t_shoot > self->tm_shoot) {
+			self->t_shoot = 0;
+			goo = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->goo_bullets, NULL), FlxSprite);
+			/* Only shoot when alive */
+			if ((goo != NULL) && !as3_streq(Xml_attr(self->xml, "alive"), "false")) {
+				FlxSprite_set_alpha(goo, 1);
+				AS3_NN(FlxSprite *, goo)->exists = true;
+				AS3_NN(FlxSprite *, goo)->x = self->x;
+				AS3_NN(FlxSprite *, goo)->y = self->y;
+				FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
+				_t4 = any_point(Point_alloc(self->x, self->y)), _t5 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t4, _t5, any_obj(AS3_NN(FlxSprite *, goo)->velocity), self->BULLET_VEL));
+			}
+		}
+		for (_l6 = AS3_NN(FlxGroup *, self->goo_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+			if (!list_has_item(_l6, _i6))
+				continue;
+			goo = ((FlxSprite *)List_getObj(_l6, _i6));
+			if ((goo == NULL) || !(AS3_NN(FlxSprite *, goo)->exists)) {
+				continue;
+			}
+			if (self->goo_collide_ticks == 0) {
+				if (FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds8, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL))) {
+					AS3_NN(FlxSprite *, goo)->exists = false;
+				}
+			}
+			FlxSprite_set_alpha(goo, (FlxSprite_get_alpha(goo) - 0.013));
+			if (FlxSprite_get_alpha(goo) <= 0.3) {
+				AS3_NN(FlxSprite *, goo)->exists = false;
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = 0);
+			} else {
+				if ((!(AS3_NN(Player *, self->player)->invincible) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) && V_FlxObject_overlaps(goo, (FlxBasic *)self->player, false, NULL)) {
+					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
+					FlxSprite_set_alpha(goo, 0);
+					Player_touchDamage((Player *)self->player, 1, " ");
+				}
+			}
+		}
+	}
+	SUPER(FlxBasic_update((FlxBasic *)self));
+}
+
+/**
+ * Uh, getting hit. Type is what hits it. Dir is what direction.
+ * @param	type
+ * @param	dir
+ * @return HIT_NORMAL if died or normal. HIT_KEY if drops key...
+ */
+int32_t Slime_hit(Slime *self, const char *type, int32_t dir)
+{
+	int32_t i = 0;
+	FlxSprite *goo = NULL;
+	int _s1;
+	int32_t _t2;
+	AS3_SELF(self);
+	if (self->visible == false) {
+		return (-1);
+	}
+	if (as3_streq(type, "broom") && !self->gotHit) {
+		for (i = 0; i < 2; i++) {
+			goo = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->goo_group, NULL), FlxSprite);
+			AS3_NN(FlxSprite *, goo)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = true);
+			AS3_NN(FlxSprite *, goo)->x = self->x;
+			AS3_NN(FlxSprite *, goo)->y = self->y;
+		}
+		self->health -= 1;
+		FlxSound_play((FlxSound *)self->slime_hit_sound);
+		if (self->health == 0) {
+			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			if (!self->INCREMENTED_REGISTRY) {
+				self->INCREMENTED_REGISTRY = true;
+				Registry_GRID_ENEMIES_DEAD++;
+				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
+				self->visible = false;
+				FlxSprite_play((FlxSprite *)self, "Dead", false);
+			}
+			if (self->has_key) {
+				self->has_key = false;
+				self->gotHit = true;
+				return Registry_HIT_KEY;
+			}
+		} else {
+			FlxSprite_play((FlxSprite *)self, "Hurt", false);
+		}
+		_t2 = dir;
+		_s1 = ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 0 : ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 1 : ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 2 : ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 3 : -1;
+		switch (_s1) {
+		case 0:
+			AS3_NN(FlxPoint *, self->velocity)->x = (-100);
+			break;
+		case 1:
+			AS3_NN(FlxPoint *, self->velocity)->x = 100;
+			break;
+		case 2:
+			AS3_NN(FlxPoint *, self->velocity)->y = (-100);
+			break;
+		case 3:
+			AS3_NN(FlxPoint *, self->velocity)->y = 100;
+			break;
+			;
+		}
+	}
+	self->gotHit = true;
+	return Registry_HIT_NORMAL;
+	return 0;
+}
+
+bool Slime_inited;
+void Slime_static_init(void)
+{
+	if (Slime_inited)
+		return;
+	Slime_inited = true;
+	FlxSprite_static_init();
+}

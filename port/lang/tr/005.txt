@@ -1,0 +1,133 @@
+# 571-702: save, config, secrets, swap, treasure, checkpoint, gates, signs, Mitra, Finty, the credits, the elevator
+571	Kaydet
+572	Kaydedildi!
+573	HATA
+574	Kaydet, ana\nmenüye dön
+575	Ana menüye dön
+576	Kaydet ve çık
+577	Oyundan çık
+578	Ölüm:
+579	Ayarlar
+580	Tuş ayarları
+581	Ses düzeyi
+582	Kayıt noktası\notokaydı:
+583	Açık
+584	Kapalı
+585	Çözünürlüğü\ndeğiştir:
+586	Arayüz ayarı
+587	Dokunma+Yön
+588	Sadece Yön
+589	Sadece Dokunma
+590	Hareket:
+591	Çözünürlük:
+592	Pencerede
+593	Tam katlı
+594	Uzatılmış
+595	Ölçek:
+596	Dil:
+597	ja
+598	en
+599	Düğmeleri\nbeğenene\nkadar\nsürükle.\n\nSonra, devam\netmek için\nmenüye dokun.\n\n
+600	Pencere boyutu
+601	Kumanda ayarı
+602	Paraya boğuldun!
+603	Bir zamanlar ünlü bir Baloncuk Büyücüsü'ne aitti.
+604	Grafiklerin karışırsa resmi bir Pokemon'un pokedex kaydına bak.
+605	Bu kalbin bir adı yok.
+606	Lütfen elektrikli canavarların dünyasını ziyaret et.
+607	Bir kedi heykeli. Şirin ama işe yaramaz.
+608	Aman tanrım!!!!
+609	Olamaz!!!!
+610	Siyah.
+611	Kırmızı.
+612	Yeşil.
+613	Mavi.
+614	Beyaz.
+615	:Seç
+616	:Geri
+617	Üzgünüm!
+618	Takas burada işe yaramaz.
+619	Young takası burada kullanacak gücü toplayamadı.
+620	Bu kapı kilitli.
+621	Garip bir güç bu hazine sandığının açılmasını engelliyor.
+622	Süpürgenin sapına kazınmış bir yazı var: Süpürmek için
+623	tuşuna bas.
+624	Bu anahtar kilitli bir engeli açmak için tek bir kez kullanılabilir.
+625	Gizemli bir çift botun üstünde markasından başka bir şey yok. Şöyle yazıyor: \"Bas:
+626	\".
+627	Süpürge uzantısının üstündeki birkaç kelime şöyle diyor: \"Süpürgenin sağa ve sola zararlı toz saçması için menüden GENİŞLET yükseltmesini kuşan.\"
+628	Süpürge uzantısının üstündeki birkaç kelime şöyle diyor: \"Süpürgenin normal erişiminin önüne zararlı toz saçması için menüden UZAT yükseltmesini kuşan.\"
+629	Süpürge uzantısının yanında bir not: \"Merhaba Young. İki karonun yerini değiştirmek için bu TAKAS yükseltmesini kullan. Her yerde kullanabilmen biraz zaman alabilir ama şimdilik işini görecektir.\"
+630	BİR KALP BULDUN!!! Azami can şu kadar arttı... sıfır.
+631	Goldman: Ne? Orada değil mi? O dükkâncı çalmış olmalı!
+632	Süpürgen artık tozla dolu!  Yere koymak için yine saldır.
+633	Oyun kaydedilsin mi?\n  Evet\n  Hayır
+634	Bir kayıt noktasının üstündeyken
+635	tuşuna basarak ilerlemeni kaydedebilir, öldüğünde yeniden doğacağın yer yapabilirsin.
+636	Bu kayaya bir şeyler karalanmış:
+637	Portal etkin görünmüyor.
+638	Kapı taş kesilmiş gibi bakıyor. Dört kart sezmeden açılmayacak...
+639	Dört kart sezen kapı açılmaya karar veriyor.
+640	Kapı inatla yerinde duruyor.
+641	Kapı kartların hepsini seziyor ve açılmaya karar veriyor.
+642	Kapı yeterince kart seziyor ve açılmaya karar veriyor.
+643	Açılıyor!
+644	Kapalı kalıyor.
+645	Tabela doğuyu gösteriyor ama üstündeki yazılar silinmiş.
+646	Tabela batıyı gösteriyor ama üstündeki yazılar silinmiş.
+647	Tabeladaki yazılar silinmiş.
+648	Hey, Young!
+649	Bu bisiklet ayakkabıları benim için mi?  Vay!  Sağ ol, Young!  Bunları almayı düşünüyordum, çünkü Wares'in pedallarına bisiklet ayakkabısı takılabiliyor.  Al Young, karşılığında benim botlarımı al!  Çok yükseğe zıplamanı sağlayan havalı yayları var! Onlar ayağındayken zıplamak için
+650	tuşuna basıyorsun!
+651	Selam Young!  Yeni bir şey fark ettin mi? ^... ^... Ah, neyse, yeni bisiklet ayakkabıları aldım, bak!  Wares'in pedallarına takılıyorlar.  Eski botlarıma artık ihtiyacım olmayacağı için onları sana vermek istiyorum, Young!  Çok yükseğe zıplamanı sağlayan havalı yayları var! Onlar ayağındayken zıplamak için
+652	tuşuna basıyorsun!
+653	Tamam, kendine iyi bak!
+654	Hadi, dene onları!  ...O KADAR da kokmuyorlar.
+655	Havalı, değil mi?
+656	Vay, bunlar Finty'nin dükkânındaki bisiklet ayakkabıları mı?  Onları bana mı veriyorsun?  Sağ ol Young, gerçekten minnettarım!  Al, karşılığında eski ayakkabılarımı dene; bence çok işine yarayacaklar!  Ayakkabıların üstünde şöyle bir yazı kazılı: \"Zıplamak için
+657	tuşuna bas\".  Bunu hiç anlamadım ama, çünkü ayakkabıların hiçbir yerinde \"
+658	\" diye bir şey yok...
+659	Finty: Hoş geldin, hoş geldin dostum Young!  Adım Prasandhoff--Finty Prasandhoff!  Dükkânıma bir göz at, bakalım gözüne bir şey çarpacak mı!
+660	Finty: O kutu için hâlâ minnettarım!
+661	Finty: Ah, bir kutu! Çok teşekkürler! Artık bütün malımı akşamları eve, sabahları da geri taşıyabilirim!
+662	Bir dakika... burada değil! Ne oldu ona? Neyse, al, onun yerine yaralarını sarayım!
+663	Minnettarlığımın bir nişanesi olarak bu şık bisiklet ayakkabılarını al!
+664	Güzel bir sabah, değil mi dostum?  Alışveriş için güzel bir sabah! Keşke malımı taşıyacak bir kutum olsaydı.
+665	Ne yazık, bu ürüne paran yetmiyor gibi!  Paran olunca yine gel!
+666	Finty: Ah, iyi bir gözün var! Daha iyi bir silaha ihtiyacın var, değil mi? Düşmanlarını sadece $499,99'a paramparça et!
+667	Finty: O para kesesi, Diyar'da bulduğun parayı biriktirmeni sağlar! Sadece $869,99'a senin!
+668	Finty: Ho ho ho, işte gerçekten özel bir ürün: hem hızlı HEM şık olman için takmalı bisiklet ayakkabıları! Şimdi indirimde, sadece $299,99!
+669	Finty: O cılız süpürgenle tozları itip kakmaktan bıktın mı?  Zararlı toz parçacıklarını bu son teknoloji elektrikli süpürgeyle yok et! Sadece $749,99 ya da ayda $199,99'dan dört kolay taksit!
+670	Minnettarlığımın bir nişanesi olarak bu çirkin--yani güzel, koleksiyonluk kartı al!^
+671	Anodyne\n-------\n\n\n\nYapımcılar\n\nMelos Han-Tani\n\nve\n\nMarina Kittaka\n\n-------------
+672	Yapım tarihi\n\nMart 2012\n\n-\n\nOcak 2013
+673	TASARIM\n-------\nİkisi
+674	PROGRAMLAMA\n-----------\nMelos; Actionscript 3\niçin Flixel\nkütüphanesiyle.\n\n\n\nGRAFİK\n------\nMarina\n
+675	MÜZİK/SES\n---------\nMelos; REAPER ve\nbirkaç ücretsiz\nsoundfont ile.\n\n\n\nDİYALOG\n--------------\nÇoğunlukla Marina\n
+676	HİKAYE\n------\nİkisi\nJaponca çeviri:\nKakehashi Games
+677	Sen çekmeyesin diye\nçile çeken test\nekibimize sonsuz\nteşekkürler!\n--------------\n\nMarina'ya, ilk\nhataların çoğuna\ngöğüs gerdiği için.\n\nEtan'a, en baştan\nberi süren desteği,\nbulduğu bir sürü\nhata için; oyunun\nçoğunu oynayan\nüçüncü insan\nolduğu için.
+678	O - sağ ol, kardeşim!\n\nRunnan, Nick Reineke,\nEmmett, Poe, AD1337,\n Dennis, Andrew,\nAndrew MM\n Carl, Max, Amidos,\nLyndsey, Nathan\n
+679	Melos şunlara\nteşekkür eder:\n\nAnnesine ve babasına,\nbu yoldaki sürekli\ndestekleri için.\n\nS\n\nYol boyunca tanıştığı\nnice TIGSource'çuya ve\ndiğer geliştiricilere!\n\nMarina'ya, bu oyunu\nmümkün kıldığı ve\nsayısız şekilde\ngeliştirdiği için.
+680	Adobe, Adam Saltsman,\nFlashDevelop ekibi,\nREAPER ekibi,\nDAME'in yapımcısı,\nDesura, Gamersgate,\nIndieDB, TIGSource\n\n\nVe desteklerini\ngösteren diğer\ndostlarıma. (Sağ olun!)\n\nVe son olarak ama\nen önemlisi,\nTina Chen'e, eski\ndostuma; destek olup\nbeni Marina'yla\ntanıştırdığı için.
+681	Marina şunlara\nteşekkür eder...\n\nColin Meloy'a,\nkelime dağarcığını\ngenişlettiği için\n\nTsugumo'ya, yazdığı\n\"So You Want to\nBe a Pixel Artist?\" için\n\nAilesine,\ndestek ve yemek için.\n\nDaniel'a, büyürken\nbenimle \"indie oyun\nyapımcısı\" olduğu için.
+682	Mo'ya, bana\n inandığı için.\n\nTina'ya, beni\nMelos'la\ntanıştırdığı için.\n\nMelos'a, bir oyun\nyaptığı ve onun\nbüyük bir parçası\nolacağıma güvendiği için.
+683	OYUNCULAR\n---------\n\n\nBalçık\n\n\nBaş Belası\n\n\nPiu Piu\n\n\nKalkancık\n\n\nKâhin
+684	Gezgin\n\n\nAçık Kapalı\n\n\nDörtlü Atıcı\n\n\nKesici\n\n\nHaydut\n
+685	Köpek\n\n\nKurbağa\n\n\nDöndürücü\n\n\nİnsan\n\n\nDuvar\n\n
+686	Fare\n\n\nGazcı\n\n\nGümüşçün\n\n\nAtılgan\n\n\nYuvarlanan\n\nGözcü\n\n\n
+687	Toz Hizmetçisi\n\n\nPatlayan Bitki\n\n\nYönetici\n\n\n
+688	Aslan\n\n\nBükük\n\n\nAlev Sütunu\n\n\nHizmetkârlar\nArthur\nJaviera
+689	Takipçi\n\n\nEdward\n\n\nBalıkçı\n\n\nKızıl Yürüyen\n\nHews
+690	Tavşan\n\n\nIcky\n\n\nDükkâncı\n\nMiao Xiao Tuan Er\n\nRank\n\nGoldman
+691	Toraks\n\nJames\n\nMantar\n\nCrickson\n\nGolem\n\nBanliyölüler
+692	Kovalayan\n\n\nVarlıklar\n\n\nUzay Yüzleri\n\nKüp Kralları
+693	Young\n\n\nMitra\n\n\nSage\n\n\nBriar
+694	Ve SANA da\nteşekkür ederiz!\nOyunumuzu oynadığın için!\n\n\nUmarız\nbeğenmişsindir.
+695	\n\n\n\n\n\n\n\n
+696	Artık takas\nsayesinde\nYoung'ın dünyasını\n(neredeyse) hiçbir\nsınır olmadan\nkeşfedebilirsin.\n
+697	Kat?
+698	1\n
+699	2\n
+700	3\n
+701	4\n
+702	İptal

@@ -1,0 +1,11 @@
+# title screen: skip the names, skip the door scroll, open the menu, start a new game
+300 btn A down
+304 btn A up
+500 btn A down
+504 btn A up
+700 btn A down
+704 btn A up
+1100 btn A down
+1104 btn A up
+1400 btn A down
+1404 btn A up

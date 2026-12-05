@@ -1,0 +1,20 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the arrow keys to move around.",
+      "now": "Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the D-Pad to move around.",
+      "in": "NPC_Data_EN"
+    },
+    {
+      "was": "' key to interact with objects and people around you.",
+      "now": "' button to interact with objects and people around you.",
+      "in": "NPC_Data_EN"
+    },
+    {
+      "was": "' key to access the menu, which will provide you with information about yourself and your surroundings.",
+      "now": "' button to access the menu, which will provide you with information about yourself and your surroundings.",
+      "in": "NPC_Data_EN"
+    }
+  ]
+}

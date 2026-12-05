@@ -1,0 +1,22 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "anodyne",
+  "title": "Anodyne",
+  "description": "Anodyne (Flixel) for Nintendo 3DS",
+  "author": "Analgesic Productions (Sean Han Tani, Marina Kittaka)",
+  "original_repo": "analgesicproductions/Anodyne-1-Repo",
+  "asset_root": "original/intra/src",
+  "original_commit": "408967ddfa71975bd103bc47b246e149d694965d",
+  "3ds": {
+    "keys": [
+      ["LEFT", 37, null, null],
+      ["RIGHT", 39, null, null],
+      ["UP", 38, null, null],
+      ["DOWN", 40, null, null],
+      ["A", 67, null, null],
+      ["B", 88, null, null],
+      ["X", 13, null, null],
+      ["SELECT", 13, null, null]
+    ]
+  }
+}

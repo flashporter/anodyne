@@ -1,0 +1,702 @@
+1	Like music? Talk to that terminal!
+2	Like pain? Head on down south!
+3	That acrobat is losing balance!  Where is the safety net?
+4	...
+5	WOOAH
+6	The lions are closing in on that juggler!
+7	...
+8	Briar: I’m tired, Young.  I’m tired of all of these cycles.  I feel like I’m living the same dream, the same nightmare over and over again.
+9	Briar: ...
+10	Briar: It’s not going to change, Young.  This is all we’ll ever be.
+11	Briar:  Goodbye, Young.
+12	Briar: Dude, Young.
+13	Briar: Kick your feet.  Move your arms.  Jeez, you wouldn’t last a minute without me!
+14	Briar: Well, come on, let’s go get a sandwich or something.
+15	Sage: You... you did adequately.  Until we meet again.
+16	Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the arrow keys to move around.
+17	You will press the \'
+18	\' key to interact with objects and people around you.
+19	And you will press the \'
+20	\' key to access the menu, which will provide you with information about yourself and your surroundings.
+21	Young...  I just wanted to fix everything for you.
+22	I hope... I hope you can do better than me.
+23	Good luck, Young.
+24	Sage is right, in a way.  I want everything to be nice and work out perfectly, and sometimes that makes me ignore reality.
+25	I don’t know what you need to do to help The Briar.  I don’t understand how this world works or why everything seems so strange.  But I do want to be your friend, Young.
+26	You are fighting, Young.  You are trying to understand.  I hope you can work things out.
+27	Sage: Young... this is my final warning... wait, who is that?
+28	Mitra: My name is Mitra, and this is my bike, Wares!
+29	Sage: I didn’t ask the name of your bicycle, what are you doing here?  I don’t remember you.
+30	Mitra: I’m here to help my friend, Young..
+31	Sage: Young doesn’t have friends.  Young doesn’t even have Briar.  And if you’re egging him on, then I want you out of my world!
+32	Mitra: What do you mean?  Wares and I--
+33	Sage: SHUT UP ABOUT YOUR STUPID BICYCLE!!!
+34	Sage: ...
+35	Mitra: Young!  Are you okay?  That was a beautiful thing you just did... You go on and finish this final punk-ass area!  We know you can do it!
+36	Mitra: Wares!!!
+37	Mitra: Wares...
+38	Mitra: Look, mysterious hooded character, I don’t know who you think you are, but why don’t you just leave us alone?
+39	Sage: You think you’re Young’s friend because you’ll lie to him and tell him that deep down he’s just perfect and everything will work out.  Well, if that’s what you want, FINE.  Get out of my face, Young.
+40	Sage: Go talk to your \"friend\".
+41	Mitra: We're just doing the best we can...
+42	Cloaked Man: Well, it’s about time.  Er...^I mean...^ Greetings, Young!  I am Sage, the Village Elder.  You have been summoned here because The Darkness has spread across The Land.  The Darkness seeks The Legendary Briar, to use The Briar’s power for evil.  You must reach it first. You must protect The Briar.
+43	Enter the active portal on your left to begin your quest.
+44	*Sigh* it doesn’t bode well that you’re still dallying about here.  Enter the portal to begin your quest.  The Briar and, by extension, the world are in dire need!
+45	Just go in the damn door!
+46	Why are you still here?
+47	Continue on, Young. That key you have found, there may be others like it - seek them out.
+48	Travel to the far reaches of The Land, Young. This is the only way to stop The Darkness.
+49	Take those three keys, Young, and unlock the way to the deeper realms of The Land.
+50	You have done what I have asked, Young, though there is still much to be done.  Perhaps if you explore the deeper realms of The Land you will come to greater realizations... perhaps you'll be worth anything to Briar.
+51	Good work, Young. You have found all of the cards in one area of The Land, and as a result, a gem has appeared on top of the area's portal.
+52	Sage: Soon your skills will be put to the test, Young.  In order to make it through this temple alive, you will need both strength and intellect.  And I assume that by this point you have found a weapon?
+53	Wha-??  ... I-I mean...  Yes of course... a broom!  Er... just as was foretold in The Legend...
+54	*grumble grumble* ... of all the incompetent--Hey!  What are you still standing here for?
+55	Keep your wits about you, Young.
+56	Sage: At this point, you are still weak. If you hope to protect The Briar from The Darkness, you must face your fears.  The card you will find in this chest, and others like it, are symbols of your growth, so acquiring them is absolutely vital to your quest.
+57	That key will also play an important role in your quest. You must seek out other keys, as well.  Select the map on the menu screen to teleport back to the temple's entrance, and continue your heroic quest.
+58	Travel East and South through the temple grounds... you will find a use for that key.
+59	What, do you want a piggy back ride to the gate or something??
+60	Sage: Why won’t you listen to me?!  If you rush into this like an idiot, you’ll only endanger The Briar, The Land, and everything I’ve worked for!  I’m sorry Young, but if you won’t listen to me, then I’ll have to convince you another way...
+61	Sage: Young...  This is not how I mean things to be... I meant for you to become a better person.  I meant for you to be able to help The Briar.  But all of this is just a silly game...  I can’t stop you from reaching The Briar.  Just remember what I said when it all goes to hell.
+62	Sage: Hello, Young.  When you have become a stronger and wiser individual, this path will lead you to The Briar.
+63	Sage: You’re not ready Young, first you must face more trials in The Land.
+64	Sage: You have made progress, Young, but you must collect at least 36 cards to pass this gate.
+65	Sage: Oh... uh... you have at least 36 cards?  But I am not certain that you are ready for the true test.  In fact, look, we were reading this gate wrong, you actually need...\n...\n........\n92 cards to pass this gate, not 36!
+66	Sage: Young, don’t go there, you’re not ready yet!  Think of The Briar!  The Land!  All of this will be for nothing if you are not ready!
+67	Sage: Excellent work, Young.  You had to conquer not only this monster but also your own fears to prevail!!!
+68	Sage: Of course, you still have a long way to go.  Have you been exploring The Land?
+69	Sage: Well done, Young. However, there are still trials to face. Do not let your guard down.
+70	Sage: Have you found all of the keys yet, Young? If not, go to the beach.
+71	I'm not like the others! *woof* I won't harm you...
+72	It is a quiet existence up here.
+73	You smell like swiss chard.
+74	*woof*
+75	You did it, Young!  You defeated The Darkness!  Look at this place!  It’s beautiful!
+76	So beautiful...
+77	Oh thank god you’re here!  I was worried you’d get stuck in that snowy dump... It’s fucking depressing over there!  Ha!
+78	Hahaha. Hahahahaha. HAHAHAHAHAHAHA!
+79	Hey sexy, I’ll buy you a drink!
+80	Have another drink, you little shit!  Hahaha!
+81	Fuck, it’s hot here...  I’m so hot... and sweatyyy...
+82	Damn, working out makes me horny!
+83	Did you know this place is made of gold?  Like actual gold!  We could run away together and live off this brick right here!  Wahahahaha!
+84	Seriously, why are you just standing there?  Help me jack this brick!
+85	???: Young... You finally maDe IT!  YuO SsavED ME!  nOE EvERtyhinG WILL bE OKYA AGaIN!!!!!
+86	HEADS UP!
+87	Sorry about that... I was going way too fast.  Oh, I’ve never seen you before!  Are you a fellow traveller? ... Huh?  You want to protect the Briar from the Evil Darkness?  ...  ^Well... I have no clue what you’re talking about, but sounds cool, I guess!
+88	I’ve just been out and about, peddling my wares.... What?  No, I’m not a salesman.  Wares is the name of my bicycle!
+89	Well, maybe we’ll run into each other again sometime.  I’ll let you know if I hear anything about that Briar.
+90	HEADS UP!  All right Wares, let’s do this!
+91	Annnd presto!
+92	Keep going, Young, we’ve got your back!
+93	Remember me?  I forgot to introduce myself the last time, I only introduced my bicycle, Wares.  My name is Mitra.
+94	Remember me?  I forgot to introduce myself the last time, I’m Mitra, and this fine young bicycle is named Wares.
+95	Mitra: So how have you been, Young?  ...what?  How did I know your name?  You think it’s weird, eh?  Well, I saw it on the back of your hoodie.
+96	Mitra: See you around, Young!
+97	Mitra: Hey, I just remembered - someone said they were trying to find something earlier. I wasn't sure what they were talking about, so they said they were going to the mountains - ran off in a hurry.
+98	Nothing.
+99	Oh, you're lost? Have you looked around the beach? Maybe someone there can help you out. It looks like that key of yours comes in a set. Maybe you need to find more?
+100	Oh, you're lost? Have you looked in the forest to the east?  That key you have - it looks like it comes in a set. Maybe you need to find others?
+101	Look at all of those keys! I think I saw some gates to the southeast. Maybe you could use them there?
+102	Hey, I saw that you turned on the wind turbine!  Do you know if it had any effect on The Land?
+103	Hey Young.  Wow!  You've really been racking up those cards!  Have you figured out what they're for yet?  Seems like you could really cash in with all those!
+104	What is that new broom attachment you have?  It lets you alter the structure of the world...?  Honestly, that is really scary Young.  I'm glad it doesn't seem to work anywhere, perhaps just in the deepest, strangest recesses of the Land
+105	How are my jump shoes working for you?  Pretty nifty, eh?  I’m loving my new bike shoes.  They make Wares and I an even better team!
+106	Cool, Young, you found another key!  Wares likes the color!  Have you found a place to use them yet?
+107	Mitra: Hey Young, looking for a card?\nHave you checked around the area of the Seeing One's temple?
+108	Mitra: Hey Young, looking for a card?\nI heard there's a maze around the back exit of the Seeing One's temple.
+109	Mitra: Hey Young, looking for a card?\nYou might find something near the Seeing One's lair.
+110	Mitra: Hey Young, looking for a card?\nThere was a room filled with enemies in the Seeing One's temple, right?
+111	Mitra: Hey Young, looking for a card?\nHave you looked all over the Seeing One's temple?
+112	Mitra: Hey Young, looking for a card?\nTry looking in the vestigial area near the back exit of the Seeing One's lair.
+113	Mitra: Hey Young, looking for a card?\nMaybe your neighbor knows something about it.
+114	Mitra: Hey Young, looking for a card?\nI know the guy in your apartment was hiding something...
+115	Mitra: Hey Young, looking for a card?\nSomewhere near the entrance of your apartment...look around there!
+116	Mitra: Hey Young, looking for a card?\nHave you looked *everywhere* in your apartment?
+117	Mitra: Hey Young, looking for a card?\nJust south of here is an island! I haven't gone there, but you should check it out.
+118	Mitra: Hey Young, looking for a card?\nThere's a lot of stuff to be found if you follow the rivers. Look around!
+119	Mitra: Hey Young, looking for a card?\nI know someone left a card near the windmill.
+120	Mitra: Hey Young, looking for a card?\nLook around the rivers in the forest...
+121	Mitra: Hey Young, looking for a card?\nTry poking around the base of the mountains.
+122	Mitra: Hey Young, looking for a card?\nTry going to the summit of the mountains.
+123	Mitra: Hey Young, looking for a card?\nThe far end of the beach may hold something.
+124	Mitra: Hey Young, looking for a card?\nTake a walk in the crimson woods.
+125	Mitra: Hey Young, looking for a card?\nThere were a lot of locked doors in one of those red caves, right?
+126	Mitra: Hey Young, looking for a card?\nTry looking around the northern red cave - follow the river to its end!
+127	Mitra: Hey Young, looking for a card?\nGo to the northern red cave, check out the source of the river!
+128	Mitra: Hey Young, looking for a card?\nHmm...did you look all over that dark labyrinth?
+129	Mitra: Hey Young, looking for a card?\nI remember there was a pretty grim looking path of flamethrowers somewhere. Something's gotta be at the end of it!
+130	Mitra: Hey Young, looking for a card?\nThose circus folks have got to be hiding something. Did you look everywhere?
+131	Mitra: Hey Young, looking for a card?\nHave you looked around the area on the perimeter of that couple's large pit?
+132	Mitra: Hey Young, looking for a card?\nThere's this couple that like to hang around a pit. They must be hiding something.
+133	Mitra: Hey Young, looking for a card?\nSometimes there are things hidden across chasms - especially in mountain caves!
+134	Mitra: Hey Young, looking for a card?\nHave you scoured the highest parts of the mountain cave?
+135	Mitra: Hey Young, looking for a card?\nIs there anything in the depths of that mountain cave?
+136	Mitra: Hey Young, looking for a card?\nThat colorful cube in that weird place - it has probably got something!
+137	Mitra: Hey Young, looking for a card?\nHave you talked to that grayscale cube in that wild-lookin' area? Maybe it knows something.
+138	Mitra: Hey Young, looking for a card?\nThe top floor of that hotel is a little run down, but it's gotta have something!
+139	Mitra: Hey Young, looking for a card?\nDid you walk into all of the rooms on the 3rd floor of the hotel?
+140	Mitra: Hey Young, looking for a card?\nI bet someone left something lying around the 2nd floor of the hotel.
+141	Mitra: Hey Young, looking for a card?\nThe owner of the hotel might have left something for you!
+142	Mitra: Hey Young, looking for a card?\nThose broken bridges to the northwest...look around there!
+143	...What? You haven't found *any* cards? Man, Young, that's crazy! Sometimes in life you just need to be adventurous, open a few boxes, you know?
+144	Did you find that guy who was looking for something in the mountains?
+145	Do you know what my bike’s surname is?  …Waldo!  Get it?  Wares Waldo!  ...Just kidding, bicycles don’t have surnames.
+146	Do you think I should get a U-Lock?  I’d hate to tie up Wares like that, but you do hear a lot about stolen bikes these days...
+147	So what is The Briar?  Some sort of ancient artifact from a lost culture?
+148	I wonder why I haven't heard anything about The Darkness coming.  I guess most people in the land are just caught up in their own daily struggles.
+149	Hey Young, I just wanted to tell you... your hair is awesome.
+150	Statue: The Village Elder in name only, for he is neither.
+151	Statue: I’ve seen a broom in a legend... it was on the map of a janitor closet.
+152	Statue: Acquiring cards is vital to your quest.  Acquiring cards is also vital for other quests, such as earning credit or purchasing alcoholic beverages.
+153	Statue: Excellent work, Sage.  You had to conquer not only your temperament but also your own self-respect to deliver such a cheesy line!!!
+154	When you have become a more stressed and apathetic individual, this path will lead you to the Breyers.  Comfort by the pint, loser!
+155	Edward: Once a man came and installed a mirror in our bathroom.  I was afraid that there was a hidden camera inside of it.  I scoured every inch of the wooden frame, spraying Merphi’s Oil Soap into the cracks, thinking I might short-circuit the wires.  Of course, I never found anything.
+156	Edward: This temple is dedicated to The Seeing One.  I don’t know why I came here, and I’m too afraid to go inside.
+157	Edward: Having trouble?  Well I’d imagine so.  All you have is a broom, and all brooms can do is move dirt.
+158	Edward: You say you defeated the Seeing One?  Ha.  Don’t you get that it doesn’t work that way?  You’re just spraying oil soap in the cracks.
+159	Oh, isn’t it cute?  Precious little Young, playing the hero.  But I have witnessed every step you have taken in “The Land”, and let me tell you, Young, not everyone here is as honest as me.  Be careful who you trust!
+160	I will be with you, Young, whenever you are alone.  And remember my advice on your little “adventure”.
+161	Rock: Peripheral vision is the hive of demons.
+162	Rock: To-do: Construct method of transportation to Nexus. Progress: Halted - Seeing One will not give the required funds to make the venture possible. We will have to revert to the original method of the inexplicable door portal.
+163	Rock: I'm trapped here all by myself. Work is steady on this tunnel, and at least I can see a little bit of progress every day.
+164	This wheel is used to lift the dam.
+165	June 24th, 1957: Trapeze swing breaks.  Alice Rutgers is flung into the ground, resulting in two fractured shins.
+166	July 17th, 1957: Seven clowns retire with near fatal lung issues.  LANDBLEND brand makeup is suspect, but no formal investigation occurs.
+167	July 21st, 1957: Following a cage malfunction, my face and side are severely mauled by an untamed lion.  I survive, but now shudder to look at my own reflection.
+168	August 5th, 1957: In my dream, I saw a stone face with fierce, shining eyes.  He spoke of the truth of our existence and was the first to offer freedom from the pain.
+169	August 7th, 1957: How many of us will suffer before we accept the truth of the Seeing One?
+170	August 8th, 1957: I have come to my decision.  A few of the others have said they will follow me.  This will be my final entry.  May the Seeing One look favorably upon us all.
+171	(Indecipherable markings)
+172	December 7th, 2010. (name unreadable). There's nothing up here, except this stupid rock!
+173	Danger! This cave is unexplored.
+174	These cliffs extend far and upwards, though I've never gone high enough to find out where they lead.
+175	Rock: How?
+176	Rock: Warning! Vertical drop, jump at your own risk.
+177	This used to be a placeholder animation for the card gates. Approach it twice to see the locked and open animations!
+178	I forget why we ended up scrapping it. Perhaps too dramatic.
+179	Here are tests for various tile layers and collisions! I couldn't get one way tiles from both sides (i.e., walls) working very well so I just ended up scrapping the idea entirely...or something.
+180	There was some reason why we didn't use them. Simplifying design, which was important for us to finish the game.
+181	Enemies used to be able to drop keys. I scrapped this idea even though it was slightly amusing.
+182	Another idea we played with was having challenge gates, which lay at the end of a gauntlet, and only opened when you reached them without getting hurt.
+183	We wanted to model all dungeons around this and scrap health entirely, but that turned out to be far too hard!
+184	PRISON!!!
+185	Save us!!!
+186	Please!
+187	Welcome to the DEBUG WORLD! You've stepped outside of \"The Land\", so consider this world (90 PER-CENT) \"Non-canon\". Anyways.
+188	Before there were tilesets for many of the areas I used silly tiles like these to mark where doors went. In fact, every dungeon was mocked up in this area's tileset, and then Marina tiled over them with her tilesets.
+189	fille
+190	-ARCHIVES-
+191	PROCEED WITH CAUTION
+192	West. Rift. Reality! Low real estate values, hurricane, old, run down. Relaxing.
+193	The Seeing One from what I can rem- rmrr,,,,,,a Good Time At The Home.
+194	COLD STORAGE\n\n^  -- THE MGMT
+195	CONTINUE
+196	West: Beach\n\nEast: Forest\n\nSoutheast:\n  Rainy Area\n\nNorth: \nTemple Grounds\n\nNorthwest: Chasm
+197	West: Land Lake\nSouth, then east: Cliffs
+198	Relaxation pond. Stay a while, we know you have the time.
+199	I'm afraid I may be stuck on this tiny corner forever.
+200	East: Cliffs
+201	The path will open when the dark guardian tiles are replaced by the stone of their spirit color on the square grid below.
+202	When the blue stone statue shifted\nThere a new path was revealed\nPast the cliffs, through strange dimensions\nStands a travelers' hotel\n\n\n\"Who is the guardian?\" I ask,\n\"Who rules this crowded business place?\"\nDespite the many human souls\nI still feel alone.
+203	The red and rusty statue moved\nAnd paved the way to deeper pits\nA labyrinthine dungeon follows\nThen a big-top circus tent\n\n\n\"Who are the guardians?\" I ask,\n\"Who gave up life to flee this place?\"\nI fear the pain, the same as they\nBut fear it more to die.
+204	The green, metallic statue shifted\nOpening a deeper trail\nSuburban homes and sidewalks form\nA path to an apartment.\n\n\n\"Who is the guardian?\" I ask,\n\"Who looks for comfort in the stars?\"\nAlone, I feel like I am watched\nAnd not by friendly starlight.
+205	Rock: This is unclaimed territory - not yet a part of The Land.
+206	Rock: These -^ me and my^ - circles are^ - promises...I'll^ - concentric^ - really try to get everything done...^ - circles. Bzrt, bzrt.
+207	Rock: Watch^ -...but I always^  - your step^ - manage to reappear no?^ - when here!
+208	Rock: Looking down^ - And I realized:^ - from here, you- ^ I'm in love with him.^ - can see...nothing, really.
+209	Rock: My apologies -^ But yeah, we -^  on the mess here -^ ought to keep in touch-^ but that portal should^ - and I will try give you my opinions - ^ return you to to The Land.
+210	Sometimes if you talk to people multiple times, they have new things to say.
+211	But not rocks.  Rocks don’t do that.
+212	Rock: So close! If only...
+213	Rock: Curiosity is a great thing.
+214	Rock: Oh!...?
+215	The computer terminal has an e-mail open. Parts of the screen are broken, so only parts of the message are visible in between black blotches. The e-mail reads: \"Hello, Young! It seems that [...] fiftieth card [...] maybe you shouldn't... [...] worth thinking about! Do you think you're ready? Wake up...\"
+216	Rock: I’ll bet you’re reading a rock because you don’t have any friends.
+217	Rock: Welcome to Overworld Station. We hope you enjoyed your time in The Land.
+218	Rock: An explorer is you!
+219	Rock: Please don't go south. It's under construction.
+220	Rock: Treasure in 5,3!
+221	Rock: Haha, gotcha!
+222	WE ARE BORN INTO THE DECAY OF OUR MOTHER’S BODY.
+223	ONE DAY OUR MOTHER LEFT HER MOTHER AND VENTURED INTO THE POISONOUS FOG.
+224	WE NEVER ASKED FOR THIS.  WE WOULD NOT HAVE BOUGHT OUR LIVES WITH HER SUFFERING.
+225	Rock: Signs indicate the trees have not been active for an extended period of time.
+226	Rock: South: ???^   North: ???
+227	Rock: The uneven terrain is said to have been formed by the ancestors of the area's inhabitants.
+228	Rock: They appear to be a peaceful species.
+229	Scribbled in what appears to be permanent marker: Greetings, fellow traveler of SPACE and TIME. You have stepped into a rift far away from the juxtaposing area of YOUNG. You've crossed an OCEAN or two, so to speak. Don't worry about the CONTRAST, you can return to your normal adventure shortly. Do not FEAR this place, though it appears FORBODING and DANGEROUS you will find its denizens to be quite FRIENDLY.\n      -- The MGMT
+230	(Below the message, an engraving:) Here lies ____ (unreadable). He got lost in the woods.
+231	(Even further below the message:) (just don't go too far south.)
+232	Here lies ____ (unreadable. Who wrote this?). He was impaled by rainbows!
+233	Would've been better with achievements.
+234	Here lies Burd. The cliffs weren't feeling too friendly.
+235	Here lies bag. It never had a chance.
+236	Pretentious!
+237	Here lies Savitch. He tried to fix my computer in the garage once, and didn't take up much space while doing so. Three years later, he still hadn't finished. Then, he dropped dead.
+238	Here lies Dave. He wasn't very inspirational.
+239	---YOUNG TOWN---^\nWelcome to Young Town. Please beware of some of the citizens. They do not play well with others...tread carefully. Now, Young Town was founded sometime in the '90s by Mayor Ying as a part of a series of ongoing housing projects, the name chosen as a reflection of Ying's denial of possessing the name Ying, and assertion of possessing the name Young. We'll hope you enjoy your stay.
+240	To the west are the legendary temples of the Seeing One. To the east is our wonderful Mayor Ying's apartment, which has been since closed off from visits to the public - trespassers beware.
+241	On his fifth visit, Mayor Ying grew frustrated at the lack of parking lots. This parking lot reflects Ying's frustration of the lack of parking lots. Ying would occasionally park in this parking lot on subsequent visits.
+242	I remember the long sentences I used to write. Ha! Fragmented.
+243	A DANGEROUS SITUATION
+244	The Seeing One knows all and will lead one to enlightenment. The road to enlightenment is unlit by any torches.
+245	Do not stray from the way of the Seeing One, not even for the treasures lying at the far corners of the maze.
+246	Move along.
+247	Do not anger the Chasers with violence.
+248	SCENIC LANDMARK: Partner Towers. Built some time ago, the Partner Towers overlook the distant mountains. The first tower was damaged a while ago and has since been repurposed. The second still stands to the east, reaching into the sky. Due to safety concerns, the path to the tower has been cut off until further notice.
+249	PUBLIC SAFETY NOTICE:^\nThis tower, while not damaged, has been said to have a dimensional rift at the top. Proceed with caution and an open mind.^\n      -- The MGMT
+250	The statue does not look like it will be moving anytime soon.
+251	The statue has moved.
+252	It looks like this statue is firmly in place.
+253	The statue has moved.
+254	This statue does not seem to be movable.
+255	The statue has moved.
+256	Fire is beautiful, isn't it?  What a shame that the glow and glare of streetlights hides the fire of the stars.
+257	Okay, so stars aren't really made of fire.  ^Who gives a shit anyway?
+258	How are you today? I'm the ruler of this partition and interpretation of space.
+259	You want to know why I'm the ruler of this place? I'll tell you, but it will take a while. Like, a long while. An obnoxiously long while.
+260	Like, quite a while. No really, I'm warning you! I tend to ramble. Maybe you'd be better off just scooping out the contents of that chest over there. Or heading off to the hotel in the distance. Don't know how that got there, I heard they have relatively cheap rates. Not that money matters here.
+261	Why am I the ruler?^...I'm not sure why, but my friends around here saw it fit to put me in this position, because of the immediate state of this space. Maybe this is the case because cubes are best at sitting still on flat surfaces. As for why someone needs to sit up here - that's beyond me!
+262	The others - my friends over there - have merits of their own. It's not like they couldn't sit up here in the future, they just can't do it now. Sometimes, we switch off who is the ruler, but every time, we always have to reinterpret this region of space! Perhaps Mr. or Ms. Pyramid comes up here because we decide to make the throne shaped in a way that best fits them, by re-imagining this world, so to speak. Does that sound silly? It might be. But that's how it is. It happens quite fast. Minutes, hours - not necessarily a long reign.
+263	Though, when I am ruler, it feels slightly strange...I somewhat feel isolated, wanting to be avoidant of others...
+264	...but isolation is not the right word, though it covers parts of the feeling. I'm not isolated, and I don't dislike the others. We consider ourselves all friends, but you know, no one really comes up here except to say a few words. So I have to think about things or I might go crazy! Maybe that's part of the isolation.
+265	Outside of those inane questions about *why* we're here occupying this space, I'm curious as to why we're even friends.
+266	I like to think that whenever we're under the interpretations that I'm best to rule, that they give me comfort in being able to hold this position for as long as it takes to reach the next interpretation. You know, encouragement and the like, their physical presence, those are comforting.
+267	I suppose that's enough to satisfy me, though it would be nice to have one or two of them try and understand how I feel about being a ruler. Not that I'm complaining about encouragement! But maybe then, we could have multiple rulers...what a thought! Maybe that implies that when I am not ruler, I must act the same way I sometimes wish they would...who knows if that can be done.
+268	I've gone on too long. If you head off in the other direction, there's another similar region of space, though I think it smells a bit different.
+269	It was nice to meet you.
+270	Oh, you want to hear my story again?
+271	Okay, sit tight.
+272	Hello there. I'm the ruler of this part of space.
+273	What's that? You want to know why I'm here? Are you sure? It'll take me quite a few words to explain why!
+274	Well, if you insist. Though you might be better off just walking off to that hotel in the distance. Don't know why they went through with the construction of it. If I had any money to be taxed, I'd surely be complaining!
+275	Well, even though I'm the ruler of this part of space, I am not really ruling over anyone.
+276	Those friends of mine - they're all rulers of their own parts of space. Ruling no one really, either - we're all alone in that respect. But we're not alone in that we talk to each other, and in other ways we are not alone, too. This is just one place in which I exist.
+277	My friends and I - our parts of space have a lot of commonality to them in why they exist and how they're organized. Similar interests and desires, and the like. We like to talk a lot about how to rule, and so forth.
+278	But the tragic thing is that we rarely, if ever, get to meet eachother in the physical form.
+279	So you're not actually talking to their physical forms, but a representation of them in some holographic form.
+280	I know, it's unfortunate. It's unfortunate because we share so much in common, but we can only help eachother as friends so much.
+281	There's just a small thing lacking when you can't have a one-on-one physical conversation all the time.
+282	But I'm not complaining. It's better than nothing at all! I can't imagine what it would be like otherwise. Something terrible.
+283	It was nice talking at you, good luck with whatever you're up to.
+284	You're still here? I can tell you everything again, if you'd like.
+285	Crickson: Hey ya big bully!  I’m not afraid of you!
+286	Crickson: Ya big lunkhead!  I won’t run away!  Not even if you try to slug me a good one!
+287	Crickson: Yer just a big dumb broomy pants, that’s what you are!  You oughtta be ashamed of yourself!
+288	Thorax: I am the thorax, I speak for the bees.\n^Their fate is uncertain, it’s not the bee’s knees!\n^Some colonies’ workers have all took to flight!\n^These colonies die then, it’s no pretty sight!
+289	Thorax: Perhaps it’s a virus or new pesticide,\n^perhaps it’s the larva of foul phorid flies!\n^That’s making these honeybees all act so strange.\n^Whatever it is, it must certainly change!
+290	Thorax: Okay, so I don’t really know what’s the matter\n^I worry my efforts are nothing but chatter.\n^But how can I sit and do nothing to help?\n^So I’ll post it to Facebook and Twitter and Yelp!
+291	Buy my stuff
+292	What are you doing here, punk?  Get lost!  I caught it fair and square!
+293	I won’t let it go!  Not in a million years!
+294	Oh, did you come here to terrorize me some more?
+295	You’re just siding with the cats because they are cute and furry.
+296	What are you doing here, punk?  Get lost!  I caught it fair and square!^  Wauugh!^  Is that--?^  ANOTHER CAT???^  WAUUGHHH!!!
+297	You... you cleaned up my house...  I’m touched!  Here, I want to give you my most beautiful possession!
+298	Young opens and takes the box. Something is inside it!
+299	Icky: Oh.  Hey Miao.^\n\nMiao: I’m so glad you’re safe!^\n\nIcky: Uh... thanks for the hand, Young.
+300	Icky: To be honest, I kind of like sitting in boxes.
+301	Oh!!  You are Young, The Chosen One!!!  Omigosh, what an honor!  My name is Miao Xiao Tuan Er, Chosen One-in-training!
+302	Could I follow you around for a bit to watch a Chosen One in action?
+303	Hello again, Young!  Can I shadow you today?
+304	Miao: Hey, Young… have you ever stolen anything?
+305	Miao: I like Mitra... and isn’t Wares a handsome bike?
+306	Miao: What’s that cool stone thing, Young?  Does it make you go back in time?!
+307	Miao: I’m starting to get worried about Icky... Young, have you seen a bigger cat around recently? Icky last said he was going to walk around the small forest to the east.
+308	Miao: Icky said I shouldn’t go where it's unsafe. I’ll see you later, Young.
+309	Miao: Have you ever sat in a bunch of grocery bags?
+310	Miao: Hey Young, do you think it’s wrong to do catnip?
+311	Miao: I bet it must have taken a lot of work to become The Chosen One, huh, Young?
+312	That scary situation with Icky got me thinking...  What do you think happens after we die?  How could any of us fulfill our full purpose in the span of one life?
+313	Maybe we are reincarnated again and again until we fulfill our destiny.  Or would that make things too easy?
+314	And then what is our reward for completing our journey?  Do we just fade away?
+315	Hmm...
+316	Oh.  Hi, Young.
+317	My name’s not really Icky.  It’s Ichabod.
+318	I hope Miao Xiao Tuan Er hasn’t been too much trouble.
+319	See you later, Young.
+320	Oh howdy, how is it going? You found me! I'm going to stay here, though. It's cold outside.
+321	You can blame me for all of those awful rooms! I made them with the DAME map editor.
+322	I made this game with FlashDevelop IDE and the Flixel AS3 framework!
+323	Oh yeah, and I made the music using the REAPER DAW. And sometimes Audacity.
+324	I actually get my nutrition from the radiation from all of these computers... ^what do you mean that's not biologically accurate?
+325	Hi mom! ^And dad!
+326	Want to know how to finish the game in 20 minutes?
+327	Ha! Like I'd tell you!
+328	(...maybe if you ask me nicely...)
+329	Woah hey!
+330	I wrote a ton of dialogue for this game!^ (...but not this dialogue. Melos is doing this.)
+331	I used Adobe Photoshop CS5 , Graphics Gale Free Edition and Windows 7 Snipping Tool to do the art!
+332	The humidity here is good for your skin, but bad for your hair.
+333	I like standing here.  These days, people spend the whole summer rushing back and forth between sweltering heat and freezing cold AC.  Those quick temperature changes weaken your bones.
+334	It’s like that rotten habit of chewing your ice cubes.  My mother chewed her ice cubes into her late 20s.  Now she’s got hairline cracks all over her molars.
+335	Make sure you change out of those shoes and stuff them with newspapers to dry them out.  Wouldn’t want to create a breeding ground for bacteria.
+336	Why do buffets only ever have RED jello cubes?  It’s like they want us to get cancer.
+337	Get away from me.
+338	I’m serious... leave me alone now.
+339	I don’t need your pity, Young.
+340	Right, just go on living in your happy little world, “Chosen One”...
+341	You know, Young, friendship is just a trick people play on themselves.  We’re all assholes, and in the end, we’re all alone.
+342	Hah, I knew you hated me, Young.
+343	I’m doing fine.
+344	Of course you don’t care, no one does.
+345	I know cities can be dirty and crowded and everything, but I like to come out here and look out over all the lights.
+346	It's beautiful in its own way.  It’s not nearly as infinite as the stars, but there is something about its humanness that adds a layer of wonderful complexity.
+347	Behind every light is a person with hopes and fears and secrets... looking out is both terrifyingly lonely and fiercely personal.
+348	I think I love every person behind every window.  I love you, people, for being my stars.  I love you no matter how fucked up your life is or how far you think you’ve fallen.  You are lovely for tonight...
+349	I’m sorry, I’m babbling.  Thanks for listening.
+350	Heeyyyy, mannn...take a load off, stay a whilleee, eh?
+351	Ah! You found me!
+352	Golem: Did you get hit by a boulder on your way up?  Sometimes I throw boulders when I’m angry.  I’m sorry if I hit you.
+353	Golem: My mother always said that if I kept doing it, I’d run out of mountain to throw.  Back before she was fracked.
+354	Golem: When you’re a rock, you see many generations of people come and go.  You become ancient and wiser than the wisest among men.
+355	Golem: At least, that’s the idea.  I broke my binoculars a while back so I haven’t been able to tell what’s going on.
+356	Golem: Actually, I don’t miss watching people much, it’s a bore.
+357	Golem: Oh, yes, I met someone who was little lost...they told me they were going off to look around the beach.
+358	I’m not a lobster, I’m a langostino.  The name’s Hews.
+359	Hews: You know what the best part of the ocean is?  Being able to see the horizon.
+360	Hews: The ocean is like a salty taste of infinity.
+361	Hews: A crowded beach is robbed of its grace.
+362	Hews: Have you heard of the mantis shrimp?  It has 16 photoreceptors that allow it to perceive ultraviolet light.  Can you imagine seeing a wider range of colors?
+363	Hews: Maybe it would be beautiful.  Then again, we’ve found plenty of ways to hate each other with just the colors we have.
+364	Hews: You're looking for someone, huh? I remember I was sitting here when a few clouds passed by the sun. While the sun was occluded, someone walked up to me and asked where something was. I don't remember what it was, but the person ran off, saying they were heading to the forest.
+365	James: Berries are a good kind of food.  I like berries.
+366	James: Please make sure not to defecate on the berries.
+367	James: So far I have had sexual intercourse 18 times this season.  Also, I have eaten 389 pawfuls of berries.
+368	James: Do you have any berries for James?
+369	James: I wrote a poem:\n^I like to eat berries\n^They make me merry\n^How much do I like berries?\n^I would have to say very!
+370	James: Do you like blueberries or raspberries more?
+371	James: Do you have any berries for James?
+372	James: Someone came by. They did not want berries. Went to southeast part of lake to the west.
+373	Olive: Hi, I'm Olive the rabbit.
+374	Olive: I have so much cereal left to eat! I love cereal.
+375	Olive: The box is so big. It never ends!
+376	Olive: Neverending cereal!
+377	Olive: Hmmm...maybe that's not such a bad thing.
+378	Rank: Eheheh, silly Young! A broom’s no tool for cutting bushes!
+379	Rank: I cut down the bushes for a living.  Sometimes when you cut the bushes you find gold!  Eheheh!
+380	Rank: The economy has been really struggling under this bush...
+381	Rank: Sometimes it’s tough to support the wife and kids on bush cutting--we don’t always have enough to eat... but we’ve always got a roaring fireplace!  Eheheh!
+382	Rank: Eh? Yes! Someone came by here. Said they were going to an underground labyrinth...I bet they've got a lot of bushes there, eh Young? Eheheh!
+383	Marvin: Oh hey, how are you feeling?
+384	Marvin: Where is Justin?
+385	Marvin: There's no bottle rockets around...
+386	Chika Chi!
+387	Chika Chika!!
+388	CHIIIII^\nKAAAA^\nPUUUUUUUUUU!!!!
+389	Bob: Bob the Hamster likes to refer to himself in the third person.
+390	Bob: Apostrophes are the root of all e'vil.
+391	Bob: quiet! I am busy exuding an aura of hamstery ambiance.
+392	Bob: ... I suppose you only get better by doing... But... if you do something wrong, are you just getting better at doing it wrong?
+393	Bob: A real man never cries... well, maybe he lets a single tear slide back from the corner of his eye across his sun-hardened face as he rides his bad, bad, Harley across the wind-swept Mohave desert wearing no helmet or goggles. But he never cries.
+394	Bob: This game was created by an infinite number of monkeys working on an infinite number of typewriters.
+395	Bob: I miss James...
+396	Kuribu: Curry is yellow and spicy!
+397	Kuribu: For the clever opponent, injure increase!
+398	Kuribu: You got the experience of 2!
+399	Kuribu: I tell you my phone number!  0*1-51*7-*4386
+400	What AM I doing here? Good question! I just stumbled upon here. I'm in hiding. It's safe here, if you don't venture too far out and let those guys get you.
+401	It looks like I'm relatively fortunate. All these dead people strewn all over the place - how did they die? It's a little fascinating, to try and think of how it happened. Were they attacked by the monsters? Tripped and fell onto the spikes?
+402	It is a a bit grim. I hope it doesn't happen to me. Physical pain is a terrible prospect.
+403	Oh...now that I think about it, a person walked by here a while ago. Said they were looking for something...even looked a bit like you! I don't remember when, sorry. It's hard to tell the time in here. But they said they were going to head off to a nearby town.
+404	Hello.
+405	Are you looking for something?
+406	What are you looking at?
+407	No, I'm not a citizen of this town. What's weird is you can see and talk to me, but I can't interact with any of them. There are all of these killers running around, and no one seems to notice. It is strange.
+408	Yes. I observed a person walk by. They were looking for something. I don't know where their 'something' could be. The person went off in a hurry. Said they needed to head to an alternate area of space. Sounds fancy.
+409	WHOA WHOA WHOA - - - WHO ARE YOU ? ? ?
+410	I AM A DRIFTER . . . THIS IS ONE OF THE MORE POPULAR PIT STOPS ALONG THE JOURNEY FROM A TO B .
+411	WHAT IS 'A' ? ? ? IT'S MY HOME TOWN . . . I AM VISITING AN OLD FRIEND IN B . . . IT IS A LONG JOURNEY . . . BUT I MAKE SACRIFICES . . . DON'T YOU ? ? ? MAKES LIFE MORE EXCITING ! ! !
+412	OHH - - - LOOKING FOR ANOTHER HUMAN - - - I SEE . ^ LET ME ACCESS MY MEMORY . . . READ ( 0X0C00400 , STDOUT , 100 ) ; \n . . . . . . \n . . . . . . \n A HA . . . \n THE PERSON HAD A FLASH OF INSIGHT AND SAID THEY WERE HEADING OFF TO A SHED IN SOME WELL-KEPT FIELD. \n NOW THAT I THINK ABOUT IT . . . YOU LOOK SIMILAR TO THEM ! ! ! ARE YOU SURE IT WASN'T YOU ? ?  HUH ? MM ?
+413	You actually were...uh, ah. Well done.
+414	The shiny rock reflects only a bit of the light from the room. There is writing etched into it: \"Quickly, before I have to leave again (It is getting very light in here, this always happens) - the northwest part of the blue forest - I saw another temple entrance just to the north, past those trees - if only I could switch things at will to get through there...maybe I'll do this the next time I revisit this world.\"
+415	The shiny rock reflects only a bit of the light from the room. There is writing etched into it: \"Quickly, before I have to leave again (It is getting very light in here, this always happens) - the northwest part of the blue forest - I saw another temple entrance just to the north, past those trees - if only I could switch things at will to get through there...maybe I'll do this the next time I revisit this world.\"
+416	HELLO. HAVE YOU MET cube YET?
+417	cube IS A VERY GOOD RULER OF THIS PORTION OF SPACE. US OTHER RULERS DO OUR BEST IN OUR SPACES AS WELL.
+418	WHAT DO YOU THINK OF THIS CHUNK OF SPACE? IT IS A NICE WAYPOINT, NO?
+419	AN INTERSECTION OF WORLDS!
+420	NONE OF US GRAY PYRAMIDS ARE ACTUALLY HERE. WE USE SPECIAL DEVICES THAT LET US PROJECT OURSELVES HERE.
+421	WHY DO WE DO THAT? BECAUSE WE WANT TO TALK TO OUR FRIEND cube AND KEEP cube COMPANY.
+422	*bzrrrrt*
+423	...IS THE HOLOGRAM DEVICE WORKING CORRECTLY?
+424	NO?^...^DAMN!
+425	Have you met CUBE? It does such cool things! I heard once it stood on an edge for nearly twelve seconds. Oh man! Do you know what that means for the League of Edge Standers? No? Well, a lot!
+426	CUBE does a lot of interesting work!
+427	Did you hear? Apparently, it will be my turn to rule soon! In just a few minutes, I believe.
+428	I'm from Sugar Loaf, in transit to Taipei. Why am I here? Oh, I stopped by to say hi to CUBE!
+429	Don't look so down! This place is just an odd representation so as to not shock all of the visitors. It's mostly harmless, as far as we can tell.
+430	(...is it taking a nap?)
+431	EACH GENERATION IS BORN FROM PAIN TO DIE IN PAIN.  WE WILL NOT SUFFER TO REPRODUCE THE CYCLE.  WE WILL NOT GO OUTSIDE.
+432	IS THIS YOUR PUNISHMENT FOR OUR REBELLION?
+433	Why did you deprive the Seeing One of his sacrifices?  Why did you steal from us our salvation?
+434	...We have failed to make you pay for your interference.  And yet... you have given us back our chance to be free.  Thank you, Young.  May the Seeing One look upon you in favor once more.
+435	So good to see you, Yang.  Been too long.  Still playing those nintendos, I see?
+436	Jesus, Yon, when are you just going to grow up?  You know, you're going to have to learn to deal with people sooner or later.
+437	We have all the finest amenities here.  How do you like the Pool?
+438	How about our state-of-the-art fitness center?
+439	We hope you enjoyed your stay!
+440	Today is a nice day.
+441	Thanks for scratching that itch on my neck - I can't seem to reach it.
+442	I've heard the eggs at the local diner are quite good. I have a coupon for them, too.
+443	Did you see the car accident today? So horrible! He was texting. Such a shame, so young!
+444	My son did not make the junior varsity team. Such a disappointment. We invested so much in his sports career.
+445	Thanksgiving is today. I am thankful for a lot of things. Can't wait for tomorrow's early morning sales. Gonna get a lot of bargains.
+446	Ah, I think I might be late for work.
+447	I am in a bit of a rush to get home, I need to tidy up before the in-laws come over.
+448	We're having a garage sale!
+449	Welcome!
+450	I didn't see the latest movie.
+451	I never gotta see the new cartoon!
+452	Welcome to our house, stranger! You look familiar. This is a peaceful town. Pretty quiet, not many visitors.
+453	Do you like Davement? My brother Dave showed me this really cool song by them!
+454	My friends like to listen to that 'None Surprises' song by 'Rayhead' and complain about this place. Sure, it's a bit of a bubble, but hell, at least show some gratitude! Or do something about it! They're all just...oh, sorry. I tend to do that sometimes..
+455	I guess I'll just go write in my blog.
+456	You sure look like you're in a daze.
+457	I have trouble hearing my thoughts with sports and the like playing on the TV, but my parents like it.
+458	A note on the corpse: \"Placing myself in danger no more.\"
+459	Oh, is there something going on outside? A festival? A parade?
+460	There seems to be quite the commotion outside! Have you looked out the window recently? I wonder what it could be.
+461	My house has a lot of windows. I don't like windows. It's as if someone is always looking in. And you know there HAS to be something going on outside there. It can't just be that silent all the time, so silent and calm - it's disturbing to me.
+462	Murderers? What? Outside? What are you talking about? Are you kidding me? There haven't been any murders in this town before, but still...you're starting to worry me...maybe you should just leave.
+463	Please get out.
+464	The body of this woman has been beaten to death by a blunt weapon.
+465	The man, to put it bluntly, well...
+466	Oh, it's you! You look familiar...I can't move until you keep killing more of these townsfolk, remember? Come back in a bit.
+467	According to this pamphlet...you only need to kill a few more people! Keep it up.
+468	We only need one more body, and then we can keep going.
+469	Well done. Feel free to go inside. I have no idea what's there. I'll see you again, same time tomorrow, right? Or the night after?
+470	I don't mind being watched by the trees.
+471	Where is she?!
+472	I will be with you Young, whenever you are alone.
+473	Are you an Ookchot?  My mom always warned me about the Dangerous Ookchot.
+474	Jello there, Young!  So goo to flanly meet you!  Why don't you set for a minute?  I was just pudding on some tea!
+475	Pew, Pew, Pew, Pew, Pew, Pew, Pew, Pew, Pew, Pew, Pew, Pew, Chancel, Pulpit, Altar, Stained Glass Windows...
+476	Limited time offer! Buy one, get one free - only today!
+477	Remember the time that you lit a candle when the power was out?
+478	Mmmm, your pillow was cozy last night.
+479	This'll teach 'em for calling me the fumi-GAY-tion guy.
+480	Wares and I make a good team.
+481	I'm the Chosen One-in-training!!!
+482	Do you ever feel like, no matter what you do, you can't stop the world from dying?
+483	Beware the forest mushrooms...
+484	I am sorry.  It is my nature.
+485	What do you mean, 'Only a rock'??  Rocks can be on cards too, you know!
+486	Give a man a fish and he will eat for a day.  Teach a man to fish, and he will have bonding times with his son, Jimmy.
+487	Sometimes the answer is taking a walk.
+488	Why do bats suddenly fly down, every time you're around?
+489	NO, *YOU* NEED BRACES!
+490	ARE YOU HAPPY NOW?
+491	Don't get violent around me.
+492	I've always wanted to be on Iron Chef.
+493	My mom always told me, 'If you do that arch long enough, your spine will stay that way!'
+494	Are you amused yet, human?
+495	...
+496	Scientifically speaking, toads are a subset of frogs.
+497	HAHAHAHA!  Yeah!  I know!
+498	Oh, you collect cards, too?  Real classy, Ying.
+499	They always said, \"Get off the computer! Or you'll never make friends!\"
+500	I'm only the ruler for the extent of a conversation.
+501	I'll bet you think you're 'making my job interesting'!
+502	I hate diagonals.
+503	Don't even try that claritin clear shit with me.
+504	Swipe this card to unlock the door to your room!
+505	I'm doing a great job.
+506	.......??
+507	Who carved all of us anyways?
+508	I hope you enjoyed your stay.
+509	Seening as you've gotten to this point, you must be quite Intrasting.
+510	I'm just here to lead you astray.
+511	You like like a pyramid to us, too!
+512	It's the same damn play, night after night, and the pay sucks.
+513	Leave me alone! My last name isn't Sachs!
+514	At least I'm not a stick.
+515	What do you mean money doesn't grow on trees? Eheheheh!
+516	I'm nothing but an illusion.
+517	I'LL TAKE IT OUT ON YOU.
+518	Press
+519	to set controls.
+520	to cancel.
+521	Up
+522	Down
+523	Left
+524	Right
+525	Jump
+526	Attack
+527	Menu
+528	Press
+529	to exit
+530	to set controls.
+531	Please use the\narrow keys to resize\nthe window until\nyou cannot see\nany black around\n the borders.\n\nPress
+532	when done.
+533	ANODYNE
+534	Melos Han-Tani\nMarina Kittaka
+535	any key
+536	Press
+537	to start
+538	Version
+539	Continue
+540	New Game
+541	Are you sure?\nNo\nYes
+542	Really?\nNah\nYeah
+543	No going back!\nForget it\nI know
+544	deaths
+545	cards
+546	Anodyne supports\nmost controllers.\n\nWill you use one?\n\nYes   No\n\nIf so, connect it now.\n\nMove with arrow keys\n\nSelect with\nC, SPACE, or ENTER\n\nDefaulting to yes in\n
+547	NOTE\n\nIf you have input\nlag during gameplay,\nreturn to your\nhome screen and\nre-enter Anodyne.\n\nPRESS C TO CONTINUE\n\nGUI displaying wrong?\nPress button below\nthen reorient device.
+548	Press BACK again\nto exit.\nUnsaved progress\nwill be lost.
+549	menu=enter
+550	Saving...
+551	Map
+552	Current Room
+553	Door/Exit
+554	No Map
+555	Return to\nNexus
+556	Return to\nentrance
+557	Items
+558	Normal
+559	Swap
+560	Extend
+561	Widen
+562	A pair of spring-loaded shoes - press
+563	to jump!
+564	A pair of shoes for biking.
+565	An empty cardboard box.
+566	A key found in the Temple of the Seeing One.
+567	A key found in a red, underground cave.
+568	A key found in a mountain cave.
+569	Cards
+570	cards
+571	Save
+572	Saved!
+573	ERROR
+574	Save and go\nto title
+575	Go to title
+576	Save and quit
+577	Quit game
+578	Deaths:
+579	Config
+580	Set keybinds
+581	Set volume
+582	Autosave at\ncheckpoints:
+583	On
+584	Off
+585	Change\nResolution:
+586	Config UI
+587	Touch+D-Pad
+588	D-Pad Only
+589	Touch Only
+590	Move Input:
+591	Resolution:
+592	Windowed
+593	Int. Scaled
+594	Stretch
+595	Scaling:
+596	Language:
+597	ja
+598	en
+599	Drag the\nbuttons\nuntil you're\nsatisfied.\n\nThen, tap\nthe menu\nto continue.\n\n
+600	Resize Window
+601	Config Joypad
+602	You\'re rolling in it!
+603	Once the property of a famous Bubble Mage.
+604	If your graphics become scrambled, look at the pokedex entry of an official Pokemon.
+605	This heart has no name.
+606	Please visit the electric monsters\' world.
+607	A kitty statue. Cute, but useless.
+608	Oh my!!!!
+609	Oh no!!!!
+610	It\'s black.
+611	It\'s red.
+612	It\'s green.
+613	It\'s blue.
+614	It\'s white.
+615	:Select
+616	:Back
+617	Sorry!
+618	The swap won't work here.
+619	Young could not muster the strength to use the swap here.
+620	This door is locked.
+621	Some strange force stops this treasure box from being opened.
+622	An engraving on the broom handle reads: Press
+623	to sweep.
+624	This key may be used a single time to open up a locked barrier.
+625	A mysterious pair of boots has nothing but the branding on it, which says \"Press
+626	\".
+627	A few words on the broom extension read \"Equip the WIDEN upgrade in the menu to have the broom release harmful dust to the left and right.\"
+628	A few words on the broom extension read \"Equip the EXTEND upgrade in the menu for the broom to release harmful dust in front of the broom's normal reach.\"
+629	A note next to the broom extension: \"Hello, Young. Use this SWAP upgrade on two tiles to switch their places. It may be a while before you can use this everywhere, but it should serve you well for the time being.\"
+630	YOU FOUND A HEART!!! Maximum Health increased by...zero.
+631	Goldman: What? It's not there? That shopkeeper must have stolen it!
+632	Your broom is now full of dust!  Attack again to place it.
+633	Save game?\n  Yes\n  No
+634	While standing on a checkpoint, press
+635	to save your progress and set it as your respawn point if you die.
+636	There is writing scrawled on this rock:
+637	The portal does not appear to be active.
+638	The gate stares, petrified. It won't open until it senses four cards...
+639	Sensing four cards, the gate decides to open.
+640	The gate stubbornly remains in place.
+641	The gate senses all of the cards, and decides to open.
+642	The gate senses enough cards, and decides to open.
+643	It opens!
+644	It remains closed.
+645	The sign points to the east but the words on it are faded.
+646	The sign points to the west but the words on it are faded.
+647	The words on the sign are faded.
+648	Hey, Young!
+649	Are those bike shoes for me?  Wow!  Thanks, Young!  I\'ve been thinking about getting these, since Wares has those pedals where you can clip in bike shoes.  Here, Young, take my boots in exchange!  They have these cool springs that let you jump really high! You press
+650	to jump with them on!
+651	Hi Young!  Notice anything new? ^... ^... Oh, well, I got new biking shoes, see!  They clip into Wares' pedals.  Since I'll no longer be needing my old boots, I want you to have them, Young!  They have these cool springs that let you jump really high! You press
+652	to jump with them on!
+653	Alright, take care!
+654	Go on, try them out!  ...They're not THAT smelly.
+655	Cool, huh?
+656	Wow, are those the biking shoes from Finty's shop?  You're giving them to me?  Thanks, Young, I really appreciate it!  Here, try out my old shoes in return--I think you'll find them really useful!  There's an engraving on the shoes that says \"Press
+657	to jump\".  I've never understood that, though, because there's no \"
+658	\" anywhere on the shoes...
+659	Finty: Welcome, welcome, my friend Young!  The name's Prasandhoff--Finty Prasandhoff!  Take a look around at my shop and see if anything catches your eye!
+660	Finty: I still appreciate that box!
+661	Finty: Ah, a box! Thank you so much! Now I can carry all my inventory home at night and back in the morning!
+662	Wait a minute...it's not here! What happened to it? Well, here, let me ease your wounds instead!
+663	As a token of my gratitude, take these stylish biking shoes!
+664	Fine morning out, isn't it, my friend?  A fine morning for shopping! I just wish I had a box to carry my inventory around.
+665	Too bad, looks like you can't afford this item!  Come back later, when you have the cash!
+666	Finty: Ah, you have a fine eye! You need a better weapon, don't you? Blow your enemies to pieces for only $499.99!
+667	Finty: That money sack will allow you to accumulate money that you find in The Land! It's yours for a mere $869.99!
+668	Finty: Oh ho ho, here's a specialty item indeed: clip-in bike shoes so you can be speedy AND stylish! On sale now for just $299.99!
+669	Finty: Tired of shoving dust around with your piddling little broom?  Eradicate harmful dust particles with this state-of-The-Art vacuum cleaner! Just $749.99, or four easy, monthly payments of $199.99!
+670	As a token of my gratitude, take this ugly--I mean beautiful, collector's edition card!^
+671	Anodyne\n-------\n\n\n\nA game created by\n\nMelos Han-Tani\n\nand\n\nMarina Kittaka\n\n-------------
+672	Created from\n\nMarch, 2012\n\nto\n\nJanuary, 2013
+673	DESIGN\n------\nBoth
+674	PROGRAMMING\n-----------\nMelos, using the\nFlixel library for\nActionscript 3.\n\n\n\nART\n---\nMarina\n
+675	MUSIC/SFX\n---------\nMelos, using REAPER\nand number of free\nsoundfonts.\n\n\n\nDIALOGUE\n--------------\nMostly Marina\n
+676	STORY\n-----\nBoth\nJapanese Localization:\nKakehashi Games
+677	Massive thanks to\nour testers, who\nsuffered so you\ndon't have to!\n--------------\n\nMarina, for suffering\nthrough most of the\ninitial bugs.\n\nEtan, for constant\nsupport since the\nbeginning, with\nmany bugs found,\nand the third human\nto play through most\nof the game.
+678	O - thanks, sis!\n\nRunnan, Nick Reineke,\nEmmett, Poe, AD1337,\n Dennis, Andrew,\nAndrew MM\n Carl, Max, Amidos,\nLyndsey, Nathan\n
+679	Melos would like\nto thank:\n\nMom and Dad, for\ntheir constant support\nin this endeavor.\n\nS\n\nMany TIGSourcers and\nother devs met\nalong the way!\n\nMarina, for making\nthis game possible,\nand improving it in\ncountless ways.
+680	Adobe, Adam Saltsman,\nFlashDevelop devs,\nREAPER devs,\nDAME creator,\nDesura, Gamersgate,\nIndieDB, TIGSource\n\n\nAnd my other friends\nwho have shown their\nsupport. (Thanks!)\n\nAnd last, but\nnot least,\nTina Chen,\nlongtime friend,\nfor both support and\nintroducing me to Marina.
+681	Marina would like\nto thank...\n\nColin Meloy, for\nexpanding\nmy vocabulary\n\nTsugumo, for\n\"So You Want to\nBe a Pixel Artist?\"\n\nMy family,\nfor support and food.\n\nDaniel, for being an\n\"indie game dev\"\nwith me growing up.
+682	Mo, for believing\n in me.\n\nTina, for introducing\nme\nto Melos.\n\nMelos, for making\na game\nand trusting me to\nbe a big part of it.
+683	CAST\n----\n\n\nSlime\n\n\nAnnoyer\n\n\nPew Pew\n\n\nShieldy\n\n\nSeer
+684	Mover\n\n\nOn Off\n\n\nFour Shooter\n\n\nSlasher\n\n\nRogue\n
+685	Dog\n\n\nFrog\n\n\nRotator\n\n\nPerson\n\n\nWall\n\n
+686	Rat\n\n\nGasguy\n\n\nSilverfish\n\n\nDasher\n\n\nRoller\n\nWatcher\n\n\n
+687	Dustmaid\n\n\nBurst Plant\n\n\nManager\n\n\n
+688	Lion\n\n\nContort\n\n\nFlame Pillar\n\n\nServants\nArthur\nJaviera
+689	Follower\n\n\nEdward\n\n\nFisherman\n\n\nRed Walker\n\nHews
+690	Rabbit\n\n\nIcky\n\n\nShopkeeper\n\nMiao Xiao Tuan Er\n\nRank\n\nGoldman
+691	Thorax\n\nJames\n\nMushroom\n\nCrickson\n\nGolem\n\nSuburbanites
+692	Chaser\n\n\nEntities\n\n\nSpace Faces\n\n\Cube Kings
+693	Young\n\n\nMitra\n\n\nSage\n\n\nBriar
+694	And we'd like to\nthank YOU!\nFor playing our game!\n\n\nWe hope you\nenjoyed it.
+695	\n\n\n\n\n\n\n\n
+696	Now you have\nthe ability\nto explore Young's\nworld with (almost) no\nlimitations, via \nthe swap.\n
+697	Floor?
+698	1\n
+699	2\n
+700	3\n
+701	4\n
+702	Cancel

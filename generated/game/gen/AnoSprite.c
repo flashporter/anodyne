@@ -1,0 +1,95 @@
+/* org/flixel/AnoSprite.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT AnoSprite_gvt = {
+	.FlxBasic_destroy = (void *)AnoSprite_destroy,
+	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
+	.FlxBasic_update = (void *)FlxBasic_update,
+	.FlxBasic_postUpdate = (void *)FlxSprite_postUpdate,
+	.FlxBasic_draw = (void *)FlxSprite_draw,
+	.FlxBasic_drawDebug = (void *)FlxObject_drawDebug,
+	.FlxBasic_kill = (void *)FlxBasic_kill,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsAt = (void *)FlxObject_overlapsAt,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_onScreen = (void *)FlxSprite_onScreen,
+	.FlxSprite_addAnimation = (void *)FlxSprite_addAnimation,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class AnoSprite_class = {
+	"AnoSprite", &FlxSprite_class, NULL,
+	.gvt = &AnoSprite_gvt,
+};
+
+AnoSprite *AnoSprite_new(As3List *args)
+{
+	if (!AnoSprite_inited)
+		AnoSprite_static_init();
+	AnoSprite *self = as3_alloc_obj(sizeof *self);
+	self->klass = &AnoSprite_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->mass = NAN;
+	self->elasticity = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->pathSpeed = NAN;
+	self->pathAngle = NAN;
+	self->framePixels_y_push = 0;
+	self->gx = 0;
+	self->gy = 0;
+	self->has_tile_callbacks = true;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_alpha = NAN;
+	self->_bakedRotation = NAN;
+	self->rotate_angle = 0;
+	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	self->did_init = false;
+	AnoSprite_ctor(self, args);
+	return self;
+}
+
+/**
+ * Creates a flxsprite but with the args that most entities in anodyne have.
+ * Should be: [XML,Player ref,Parent,offset_the_y]
+ * offset_the_y is a boolean, if true then we add 20 to the DAME y- value
+ * @param	args
+ */
+void AnoSprite_ctor(AnoSprite *self, As3List *args)
+{
+	Number _t1;
+	AS3_STORE_WB(As3Xml *, self->xml, any_to_xml(List_get(args, 0)));
+	AS3_STORE_WB(Player *, self->player, ((Player *)List_getObj(args, 1)));
+	AS3_STORE_WB_ANY(self->parent, List_get(args, 2));
+	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
+	if ((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)3) {
+		any_to_bool(List_get(args, 3)) ? (self->y += Registry_HEADER_HEIGHT) : 1;
+	}
+	AS3_STORE_WB(Point *, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
+}
+
+void AnoSprite_destroy(AnoSprite *self)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(Point *, self->tl, NULL);
+	SUPER(FlxSprite_destroy((FlxSprite *)self));
+}
+
+bool AnoSprite_inited;
+void AnoSprite_static_init(void)
+{
+	if (AnoSprite_inited)
+		return;
+	AnoSprite_inited = true;
+	FlxSprite_static_init();
+}

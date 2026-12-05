@@ -1,0 +1,344 @@
+/* entity/enemy/circus/Contort.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char Contort_contort_small_sprite[] = "res/sprites/enemies/circus/contort_small.png";
+const char Contort_contort_big_sprite[] = "res/sprites/enemies/circus/contort_big.png";
+static const GameVT Contort_gvt = {
+	.FlxBasic_destroy = (void *)Contort_destroy,
+	.FlxBasic_preUpdate = (void *)Contort_preUpdate,
+	.FlxBasic_update = (void *)Contort_update,
+	.FlxBasic_postUpdate = (void *)FlxSprite_postUpdate,
+	.FlxBasic_draw = (void *)FlxSprite_draw,
+	.FlxBasic_drawDebug = (void *)FlxObject_drawDebug,
+	.FlxBasic_kill = (void *)FlxBasic_kill,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsAt = (void *)FlxObject_overlapsAt,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_onScreen = (void *)FlxSprite_onScreen,
+	.FlxSprite_addAnimation = (void *)FlxSprite_addAnimation,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class Contort_class = {
+	"Contort", &FlxSprite_class, NULL,
+	.gvt = &Contort_gvt,
+};
+
+Contort *Contort_new(As3Xml *_xml, Player *_player, Any _parent)
+{
+	if (!Contort_inited)
+		Contort_static_init();
+	Contort *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Contort_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->mass = NAN;
+	self->elasticity = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->pathSpeed = NAN;
+	self->pathAngle = NAN;
+	self->framePixels_y_push = 0;
+	self->gx = 0;
+	self->gy = 0;
+	self->has_tile_callbacks = true;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_alpha = NAN;
+	self->_bakedRotation = NAN;
+	self->rotate_angle = 0;
+	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	self->BIG_HEALTH = 3;
+	self->t_big_hit = 0;
+	self->tm_big_hit = 1.5;
+	self->just_hurt = false;
+	self->big_death_timeout = 1.0;
+	self->t_small_roll = 0;
+	self->tm_small_roll = 0.8;
+	self->state = 0;
+	self->s_big_roll = 0;
+	self->s_big_dying = 1;
+	self->s_big_dead = 2;
+	self->big_is_h_flipped = false;
+	self->big_is_v_flipped = false;
+	self->VEL = 35;
+	self->added_to_parent = false;
+	self->collide_ctr = 0;
+	self->did_normal = false;
+	Contort_ctor(self, _xml, _player, _parent);
+	return self;
+}
+
+void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	int32_t i = 0;
+	FlxSprite *ss = NULL;
+	Number _t1;
+	AS3_STORE_WB(FlxGroup *, self->small_sprites, FlxGroup_new(3));
+	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
+	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_WB_ANY(self->parent, _parent);
+	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
+	/* Add anims for the big sprite */
+	FlxSprite_loadGraphic((FlxSprite *)self, Contort_contort_big_sprite, true, false, 16, 32, false);
+	self->height = 12;
+	self->width = 12;
+	AS3_NN(FlxPoint *, self->offset)->x = 2;
+	AS3_NN(FlxPoint *, self->offset)->y = 20;
+	V_FlxSprite_addAnimation(self, "move", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 9, true);
+	FlxSprite_play((FlxSprite *)self, "move", false);
+	self->health = self->BIG_HEALTH;
+	self->tl->x = ((Number)Registry_CURRENT_GRID_X * 160);
+	self->tl->y = (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT);
+	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->small_sprites)); i++) {
+		ss = FlxSprite_new(0, 0, NULL);
+		FlxSprite_loadGraphic((FlxSprite *)ss, Contort_contort_small_sprite, true, false, 16, 16, false);
+		/* yellow purple blue */
+		switch (i) {
+		case 0:
+			V_FlxSprite_addAnimation(ss, "move", LIST(any_num(0), any_num(1)), 9, true);
+			/* b */
+			break;
+		case 1:
+			V_FlxSprite_addAnimation(ss, "move", LIST(any_num(4), any_num(5)), 9, true);
+			/* p */
+			break;
+		case 2:
+			/* y */
+			V_FlxSprite_addAnimation(ss, "move", LIST(any_num(2), any_num(3)), 9, true);
+			/* y */
+			break;
+			;
+		}
+		AS3_NN(FlxSprite *, ss)->visible = false;
+		FlxSprite_play((FlxSprite *)ss, "move", false);
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->offset)->y = ((Number)12 * i);
+		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, ss)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, ss)->parabola_thing, Parabola_Thing_new(ss, (16 + ((Number)8 * i)), 1.2, "offset", "y"));
+		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, ss)->parabola_thing), "get_big");
+		V_FlxGroup_add(self->small_sprites, (FlxBasic *)ss);
+		dyn_callv_site(&_ds1, &Contort_class, dyn_get_site(&_ds2, &Contort_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, ss)->my_shadow)});
+	}
+	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
+		self->exists = false;
+	}
+}
+
+void Contort_preUpdate(Contort *self)
+{
+	static As3DynSite _ds1;
+	AS3_SELF(self);
+	if (self->collide_ctr == 3) {
+		self->collide_ctr = 0;
+		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	} else {
+		self->collide_ctr++;
+	}
+	SUPER(FlxObject_preUpdate((FlxObject *)self));
+}
+
+void Contort_update(Contort *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	AS3_SELF(self);
+	if (!self->added_to_parent) {
+		if (any_eq(dyn_get_site(&_ds1, &Contort_class, self->parent, "state"), dyn_get_site(&_ds2, &Contort_class, self->parent, "S_NORMAL"))) {
+			self->added_to_parent = true;
+			dyn_callv_site(&_ds3, &Contort_class, dyn_get_site(&_ds4, &Contort_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->small_sprites)});
+			AS3_NN(FlxPoint *, self->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
+			AS3_NN(FlxPoint *, self->velocity)->y = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
+		}
+		return;
+	}
+	Contort_big_logic((Contort *)self);
+	SUPER(FlxBasic_update((FlxBasic *)self));
+}
+
+void Contort_big_logic(Contort *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	FlxSprite *ss = NULL;
+	int32_t sub_ctr = 0;
+	FlxSprite *_ss = NULL;
+	Number _t1;
+	Number _t2;
+	uint32_t _i3;
+	As3List *_l3;
+	Number _t4;
+	Number _t5;
+	uint32_t _i6;
+	As3List *_l6;
+	Number _t7;
+	Number _t8;
+	AS3_SELF(self);
+	if (self->did_normal && any_eq(dyn_get_site(&_ds1, &Contort_class, self->parent, "state"), dyn_get_site(&_ds2, &Contort_class, self->parent, "S_TRANSITION"))) {
+		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		FlxGroup_setAll((FlxGroup *)self->small_sprites, "velocity", any_obj(FlxPoint_new(0, 0)), true);
+		/* EventScripts.prevent_leaving_map(parent, this); */
+	} else {
+		self->did_normal = true;
+	}
+	if (self->state == self->s_big_roll) {
+		if (self->x < self->tl->x) {
+			self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT));
+		} else if ((self->x + self->width) > (self->tl->x + 160)) {
+			self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT));
+		} else if (self->y < self->tl->y) {
+			self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP));
+		} else if ((self->y + self->height) > (self->tl->y + 160)) {
+			self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN));
+		}
+		/* Bounce */
+		if (self->touching != FlxObject_NONE) {
+			if (((int32_t)(self->touching) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) != 0) {
+				AS3_NN(FlxPoint *, self->velocity)->x = (-(Number)self->VEL);
+			} else if (((int32_t)(self->touching) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) != 0) {
+				AS3_NN(FlxPoint *, self->velocity)->x = self->VEL;
+			}
+			if (((int32_t)(self->touching) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) != 0) {
+				AS3_NN(FlxPoint *, self->velocity)->y = self->VEL;
+			} else if (((int32_t)(self->touching) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) != 0) {
+				AS3_NN(FlxPoint *, self->velocity)->y = (-(Number)self->VEL);
+			}
+			AS3_NN(FlxPoint *, self->velocity)->x = (_t1 = (AS3_NN(FlxPoint *, self->velocity)->x - 10), (_t1 + (20 * Math_random())));
+			AS3_NN(FlxPoint *, self->velocity)->y = (_t2 = (AS3_NN(FlxPoint *, self->velocity)->y - 10), (_t2 + (20 * Math_random())));
+		}
+		/* Hit player */
+		if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL)) {
+			Player_touchDamage((Player *)self->player, 1, " ");
+		}
+		/* Damage logic */
+		if ((!self->just_hurt && AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->visible) && V_FlxObject_overlaps(AS3_NN(Player *, self->player)->broom, (FlxBasic *)self, false, NULL)) {
+			self->health--;
+			self->t_big_hit = 0;
+			FlxObject_flicker((FlxObject *)self, self->tm_big_hit);
+			self->just_hurt = true;
+		} else {
+			if (self->just_hurt) {
+				self->t_big_hit += FlxG_elapsed;
+				if (self->t_big_hit > self->tm_big_hit) {
+					self->just_hurt = false;
+				}
+			}
+		}
+		if (self->health == 0) {
+			FlxSprite_play((FlxSprite *)self, "release_smalls", false);
+			self->state = self->s_big_dying;
+			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		}
+	} else if (self->state == self->s_big_dying) {
+		self->big_death_timeout -= FlxG_elapsed;
+		if (self->big_death_timeout < 0) {
+			FlxObject_set_solid((FlxObject *)self, (self->visible = false));
+			self->state = self->s_big_dead;
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
+			/* Init small sprites */
+			FlxGroup_setAll((FlxGroup *)self->small_sprites, "visible", any_bool(true), true);
+			FlxGroup_setAll((FlxGroup *)self->small_sprites, "x", any_num((self->x + 2)), true);
+			FlxGroup_setAll((FlxGroup *)self->small_sprites, "y", any_num((self->y + 2)), true);
+			for (_l3 = AS3_NN(FlxGroup *, self->small_sprites)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+				if (!list_has_item(_l3, _i3))
+					continue;
+				ss = ((FlxSprite *)List_getObj(_l3, _i3));
+				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, ss)->my_shadow)->x = (AS3_NN(FlxSprite *, ss)->x + 4);
+				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, ss)->my_shadow)->y = (AS3_NN(FlxSprite *, ss)->y + 6);
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->y = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->x = (_t4 = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->x - 5), (_t4 + (10 * Math_random())));
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->y = (_t5 = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->y - 5), (_t5 + (10 * Math_random())));
+				AS3_NN(FlxSprite *, ss)->health = 1;
+				FlxObject_flicker((FlxObject *)ss, 1);
+				FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, ss)->my_shadow), "get_small", false);
+			}
+		}
+	} else if (self->state == self->s_big_dead) {
+		sub_ctr = 0;
+		for (_l6 = AS3_NN(FlxGroup *, self->small_sprites)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+			if (!list_has_item(_l6, _i6))
+				continue;
+			_ss = ((FlxSprite *)List_getObj(_l6, _i6));
+			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, _ss)->parabola_thing)) != 0) {
+				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->visible = false;
+			}
+			if (!any_eq(dyn_get_site(&_ds3, &Contort_class, self->parent, "state"), dyn_get_site(&_ds4, &Contort_class, self->parent, "S_TRANSITION"))) {
+				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), _ss);
+			}
+			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->x = (AS3_NN(FlxSprite *, _ss)->x + 4);
+			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->y = (AS3_NN(FlxSprite *, _ss)->y + 6);
+			FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds5, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)_ss, any_obj(NULL));
+			if (self->t_small_roll > self->tm_small_roll) {
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->y = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->x = (_t7 = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->x - 5), (_t7 + (10 * Math_random())));
+				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->y = (_t8 = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->y - 5), (_t8 + (10 * Math_random())));
+			}
+			if ((self->x < self->tl->x) || ((self->x + self->width) > (self->tl->x + 160))) {
+				AS3_NN(FlxPoint *, self->velocity)->x *= (-1);
+			} else if ((self->y < self->tl->y) || ((self->y + self->height) > (self->tl->y + 160))) {
+				AS3_NN(FlxPoint *, self->velocity)->y *= (-1);
+			}
+			if (AS3_NN(FlxSprite *, _ss)->health > 0) {
+				if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, (FlxBasic *)_ss, false, NULL)) {
+					Player_touchDamage((Player *)self->player, 1, " ");
+				}
+				if ((!(FlxObject_get_flickering((FlxObject *)self)) && AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->visible) && V_FlxObject_overlaps(AS3_NN(Player *, self->player)->broom, (FlxBasic *)_ss, false, NULL)) {
+					AS3_NN(FlxSprite *, _ss)->health--;
+					AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->exists = false;
+					(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_drop_small_health(AS3_INT(AS3_NN(FlxSprite *, _ss)->x), AS3_INT(AS3_NN(FlxSprite *, _ss)->y), 0.4);
+					(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound(_ss, 0, 0);
+				}
+			} else {
+				FlxSprite_set_alpha(_ss, (FlxSprite_get_alpha(_ss) - 0.07));
+				if (FlxSprite_get_alpha(_ss) == 0) {
+					sub_ctr++;
+				}
+			}
+		}
+		if (self->t_small_roll > self->tm_small_roll) {
+			self->t_small_roll = 0;
+		}
+		self->t_small_roll += FlxG_elapsed;
+		if (sub_ctr == 3) {
+			Registry_GRID_ENEMIES_DEAD++;
+			self->exists = false;
+		}
+		/* Keep track of the small guys */
+	}
+}
+
+void Contort_destroy(Contort *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	AS3_SELF(self);
+	dyn_callv_site(&_ds1, &Contort_class, dyn_get_site(&_ds2, &Contort_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->small_sprites), any_bool(true)});
+	AS3_STORE_WB(FlxGroup *, self->small_sprites, NULL);
+	SUPER(FlxSprite_destroy((FlxSprite *)self));
+}
+
+bool Contort_inited;
+void Contort_static_init(void)
+{
+	if (Contort_inited)
+		return;
+	Contort_inited = true;
+	FlxSprite_static_init();
+}

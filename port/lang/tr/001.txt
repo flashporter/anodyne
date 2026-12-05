@@ -1,0 +1,141 @@
+# Anodyne, Türkçe: satır numarası<TAB>çeviri (port/lang/lines_EN.txt sırasıyla)
+1	Müzik sever misin? Şu terminalle konuş!
+2	Acı sever misin? Doğruca güneye in!
+3	Şu akrobat dengesini kaybediyor!  Güvenlik ağı nerede?
+4	...
+5	VAAAY
+6	Aslanlar şu hokkabaza yaklaşıyor!
+7	...
+8	Briar: Yoruldum, Young.  Bu döngülerin hepsinden yoruldum.  Sanki aynı rüyayı, aynı kâbusu tekrar tekrar yaşıyorum.
+9	Briar: ...
+10	Briar: Bu değişmeyecek, Young.  Hep böyle olacağız.
+11	Briar:  Hoşça kal, Young.
+12	Briar: Ahbap, Young.
+13	Briar: Ayaklarını çırp.  Kollarını oynat.  Tanrım, bensiz bir dakika bile dayanamazsın!
+14	Briar: Hadi gel, gidip bir sandviç falan yiyelim.
+15	Sage: Sen... sen idare edecek kadar iyiydin.  Tekrar görüşene dek.
+16	Gizemli ses: Alo? ...Young?  ^HEY!  ... ah, beni duyabiliyor musun?  Güzel, şimdi dinle.  Uyanmak üzeresin.  Etrafta dolaşmak için yön tuşlarını kullanacaksın.
+17	Çevrendeki eşyalarla ve insanlarla etkileşmek için \'
+18	\' tuşuna basacaksın.
+19	Menüyü açmak için de \'
+20	\' tuşuna basacaksın; menü sana kendin ve çevren hakkında bilgi verecek.
+21	Young...  Ben sadece senin için her şeyi düzeltmek istemiştim.
+22	Umarım... umarım sen benden daha iyisini yaparsın.
+23	Bol şans, Young.
+24	Sage bir bakıma haklı.  Her şeyin güzel olmasını, kusursuz yürümesini istiyorum, bu da bazen gerçeği görmezden gelmeme yol açıyor.
+25	Briar'a yardım etmek için ne yapman gerektiğini bilmiyorum.  Bu dünyanın nasıl işlediğini ya da her şeyin neden bu kadar tuhaf göründüğünü anlamıyorum.  Ama senin arkadaşın olmayı gerçekten istiyorum, Young.
+26	Mücadele ediyorsun, Young.  Anlamaya çalışıyorsun.  Umarım her şeyi yoluna koyarsın.
+27	Sage: Young... bu son uyarım... dur, bu kim?
+28	Mitra: Adım Mitra, bu da bisikletim Wares!
+29	Sage: Bisikletinin adını sormadım, burada ne işin var?  Seni hatırlamıyorum.
+30	Mitra: Arkadaşım Young'a yardım etmeye geldim..
+31	Sage: Young'ın arkadaşı yok.  Young'ın Briar'ı bile yok.  Onu gaza getiriyorsan, dünyamdan defolup gitmeni istiyorum!
+32	Mitra: Ne demek istiyorsun?  Wares ve ben--
+33	Sage: KES ŞU APTAL BİSİKLETİNİN LAFINI!!!
+34	Sage: ...
+35	Mitra: Young!  İyi misin?  Az önce yaptığın şey çok güzeldi... Devam et ve bu son kahrolası bölgeyi bitir!  Yapabileceğini biliyoruz!
+36	Mitra: Wares!!!
+37	Mitra: Wares...
+38	Mitra: Bak, gizemli kapüşonlu tip, kendini ne sanıyorsun bilmiyorum ama neden bizi rahat bırakmıyorsun?
+39	Sage: Young'a yalan söyleyip derinlerde kusursuz olduğunu, her şeyin yoluna gireceğini söylediğin için onun arkadaşı olduğunu sanıyorsun.  Peki, istediğin buysa, TAMAM.  Çekil gözümün önünden, Young.
+40	Sage: Git \"arkadaşınla\" konuş.
+41	Mitra: Elimizden gelenin en iyisini yapıyoruz sadece...
+42	Pelerinli Adam: Eh, nihayet.  Şey...^yani...^ Selamlar, Young!  Ben Sage, Köyün Yaşlısı.  Buraya çağrıldın, çünkü Karanlık Diyar'ın dört bir yanına yayıldı.  Karanlık, Efsanevi Briar'ın peşinde; Briar'ın gücünü kötülük için kullanmak istiyor.  Ona ilk sen ulaşmalısın.  Briar'ı korumalısın.
+43	Görevine başlamak için solundaki etkin geçide gir.
+44	*Of* hâlâ burada oyalanıyor olman hiç iyiye işaret değil.  Görevine başlamak için geçide gir.  Briar ve onunla birlikte bütün dünya büyük tehlikede!
+45	Gir şu lanet kapıdan artık!
+46	Neden hâlâ buradasın?
+47	Devam et, Young.  Bulduğun o anahtar gibi başkaları da olabilir, onları ara.
+48	Diyar'ın en uzak köşelerine yolculuk et, Young.  Karanlık'ı durdurmanın tek yolu bu.
+49	O üç anahtarı al, Young, ve Diyar'ın derinlerine giden yolun kilidini aç.
+50	Senden istediğimi yaptın, Young, ama daha yapılacak çok şey var.  Belki Diyar'ın derinlerini keşfedersen daha büyük şeyler anlarsın... belki Briar'ın gözünde bir değerin olur.
+51	Aferin, Young.  Diyar'ın bir bölgesindeki bütün kartları buldun; bu yüzden o bölgenin geçidinin üstünde bir mücevher belirdi.
+52	Sage: Yakında yeteneklerin sınanacak, Young.  Bu tapınaktan sağ çıkmak için hem güce hem akla ihtiyacın olacak.  Bu noktada bir silah bulduğunu varsayıyorum?
+53	Ne-??  ... Y-yani...  Elbette... bir süpürge!  Şey... tıpkı Efsane'de yazdığı gibi...
+54	*homur homur* ... bunca beceriksizin içinde--Hey!  Daha ne diye dikiliyorsun burada?
+55	Aklını başında tut, Young.
+56	Sage: Şu an hâlâ zayıfsın.  Briar'ı Karanlık'tan korumayı umuyorsan, korkularınla yüzleşmelisin.  Bu sandıkta bulacağın kart ve onun gibi diğerleri büyümenin simgesidir; onları elde etmek görevin için hayati önem taşır.
+57	O anahtar da görevinde önemli bir rol oynayacak.  Başka anahtarlar da aramalısın.  Tapınağın girişine ışınlanmak için menüdeki haritayı seç ve kahramanca görevine devam et.
+58	Tapınağın arazisinden doğuya ve güneye git... o anahtarı kullanacak bir yer bulacaksın.
+59	Ne o, kapıya kadar sırtımda mı taşıyayım seni??
+60	Sage: Neden beni dinlemiyorsun?!  Buna bir aptal gibi dalarsan Briar'ı, Diyar'ı ve uğruna emek verdiğim her şeyi tehlikeye atarsın!  Üzgünüm Young, ama beni dinlemeyeceksen seni başka bir yoldan ikna etmem gerekecek...
+61	Sage: Young...  Ben bunu böyle istememiştim... Daha iyi bir insan olmanı istemiştim.  Briar'a yardım edebilmeni istemiştim.  Ama bütün bunlar aptalca bir oyun sadece...  Briar'a ulaşmanı engelleyemem.  Her şey berbat olduğunda söylediklerimi hatırla yeter.
+62	Sage: Merhaba, Young.  Daha güçlü ve daha bilge biri olduğunda bu yol seni Briar'a götürecek.
+63	Sage: Hazır değilsin Young, önce Diyar'da başka sınavlarla yüzleşmelisin.
+64	Sage: İlerleme kaydettin, Young, ama bu kapıdan geçmek için en az 36 kart toplamalısın.
+65	Sage: Ah... şey... en az 36 kartın mı var?  Ama gerçek sınava hazır olduğundan emin değilim.  Hatta bak, bu kapıyı yanlış okumuşuz, aslında gereken...\n...\n........\n36 değil, 92 kart!
+66	Sage: Young, oraya gitme, daha hazır değilsin!  Briar'ı düşün!  Diyar'ı!  Hazır değilsen bunların hepsi boşa gidecek!
+67	Sage: Harika iş, Young.  Galip gelmek için sadece bu canavarı değil, kendi korkularını da yenmen gerekti!!!
+68	Sage: Tabii daha gidecek çok yolun var.  Diyar'ı keşfediyor musun?
+69	Sage: Aferin, Young.  Ama yüzleşilecek sınavlar hâlâ var.  Gardını düşürme.
+70	Sage: Bütün anahtarları buldun mu, Young?  Bulmadıysan sahile git.
+71	Ben ötekiler gibi değilim! *hav* Sana zarar vermem...
+72	Burada yukarıda sessiz bir hayat var.
+73	Pazı gibi kokuyorsun.
+74	*hav*
+75	Başardın, Young!  Karanlık'ı yendin!  Şu yere bak!  Çok güzel!
+76	Öyle güzel ki...
+77	Tanrıya şükür buradasın!  O karlı çöplükte mahsur kalırsın diye korktum... Orası feci iç karartıcı!  Ha!
+78	Hahaha. Hahahahaha. HAHAHAHAHAHAHA!
+79	Hey yakışıklı, sana bir içki ısmarlayayım!
+80	Bir içki daha iç, seni küçük velet!  Hahaha!
+81	Kahretsin, burası çok sıcak...  Çok sıcakladım... terledim de...
+82	Lanet olsun, spor yapmak beni azdırıyor!
+83	Burasının altından yapıldığını biliyor muydun?  Gerçek altından!  Birlikte kaçıp şu tuğlayla ömrümüzün sonuna kadar yaşayabiliriz!  Vahahahaha!
+84	Cidden, neden öylece dikiliyorsun?  Şu tuğlayı kapmama yardım et!
+85	???: Young... SonuNda başarDın!  BeNİ KurTARdın!  aRtIk hEr ŞeY YİNe YoLUnA GİreCeK!!!!!
+86	DİKKAT!
+87	Kusura bakma... çok hızlı gidiyordum.  Ah, seni daha önce hiç görmedim!  Sen de mi yolcusun? ... Ha?  Briar'ı Kötü Karanlık'tan korumak mı istiyorsun?  ...  ^Şey... neden bahsettiğin hakkında hiçbir fikrim yok ama kulağa hoş geliyor galiba!
+88	Ben de öyle dolaşıyorum işte, Wares'imi gezdiriyorum.... Ne?  Yok, satıcı değilim.  Wares bisikletimin adı!
+89	Belki bir gün yine karşılaşırız.  O Briar hakkında bir şey duyarsam sana haber veririm.
+90	DİKKAT!  Pekâlâ Wares, hadi yapalım şunu!
+91	Veee işte!
+92	Devam et, Young, arkandayız!
+93	Beni hatırladın mı?  Geçen sefer kendimi tanıtmayı unuttum, sadece bisikletim Wares'i tanıttım.  Benim adım Mitra.
+94	Beni hatırladın mı?  Geçen sefer kendimi tanıtmayı unuttum; ben Mitra, bu genç ve yakışıklı bisikletin adı da Wares.
+95	Mitra: Nasılsın bakalım, Young?  ...ne?  Adını nereden bildim?  Tuhaf mı geldi, ha?  Kapüşonlunun arkasında yazıyordu.
+96	Mitra: Görüşürüz, Young!
+97	Mitra: Hey, şimdi hatırladım; biri daha önce bir şey aradığını söylemişti.  Neden bahsettiğini tam anlamadım, dağlara gideceğini söyleyip aceleyle koşup gitti.
+98	Hiçbir şey.
+99	Kayboldun mu?  Sahilin oralara baktın mı?  Belki oradaki biri sana yardım eder.  Şu anahtarın bir takımın parçasına benziyor.  Belki daha fazlasını bulman gerekiyordur?
+100	Kayboldun mu?  Doğudaki ormana baktın mı?  Şu anahtarın bir takımın parçasına benziyor.  Belki diğerlerini bulman gerekiyordur?
+101	Şu anahtarlara bak!  Sanırım güneydoğuda birkaç kapı gördüm.  Belki onları orada kullanabilirsin?
+102	Hey, rüzgâr türbinini çalıştırdığını gördüm!  Diyar'a bir etkisi oldu mu, biliyor musun?
+103	Selam Young.  Vay!  Kartları gerçekten topluyorsun!  Ne işe yaradıklarını çözdün mü?  Bu kadar kartla epey vurgun yapabilirsin gibi!
+104	Süpürgendeki şu yeni ek parça ne?  Dünyanın yapısını değiştirmeni mi sağlıyor...?  Açıkçası bu çok korkutucu, Young.  Neyse ki her yerde işe yaramıyor gibi; belki sadece Diyar'ın en derin, en tuhaf köşelerinde
+105	Zıplama ayakkabılarım nasıl, işini görüyor mu?  Epey şık, değil mi?  Yeni bisiklet ayakkabılarıma bayılıyorum.  Wares'le beni daha da iyi bir takım yapıyorlar!
+106	Harika, Young, bir anahtar daha bulmuşsun!  Wares rengini beğendi!  Onları kullanacak bir yer buldun mu?
+107	Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağının çevresine baktın mı?
+108	Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağının arka çıkışında bir labirent varmış.
+109	Mitra: Hey Young, kart mı arıyorsun?\nGören'in ininin yakınında bir şey bulabilirsin.
+110	Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağında düşmanlarla dolu bir oda vardı, değil mi?
+111	Mitra: Hey Young, kart mı arıyorsun?\nGören'in tapınağının her yerine baktın mı?
+112	Mitra: Hey Young, kart mı arıyorsun?\nGören'in ininin arka çıkışına yakın, terk edilmiş bölgeye bir bak.
+113	Mitra: Hey Young, kart mı arıyorsun?\nBelki komşun bu konuda bir şey biliyordur.
+114	Mitra: Hey Young, kart mı arıyorsun?\nApartmanındaki adamın bir şey sakladığını biliyorum...
+115	Mitra: Hey Young, kart mı arıyorsun?\nApartmanının girişine yakın bir yerde... oralara bak!
+116	Mitra: Hey Young, kart mı arıyorsun?\nApartmanının *her yerine* baktın mı?
+117	Mitra: Hey Young, kart mı arıyorsun?\nHemen güneyde bir ada var!  Ben gitmedim ama sen bir göz at.
+118	Mitra: Hey Young, kart mı arıyorsun?\nNehirleri takip edersen bulunacak çok şey var.  Etrafına bak!
+119	Mitra: Hey Young, kart mı arıyorsun?\nBirinin yel değirmeninin yakınına bir kart bıraktığını biliyorum.
+120	Mitra: Hey Young, kart mı arıyorsun?\nOrmandaki nehirlerin çevresine bak...
+121	Mitra: Hey Young, kart mı arıyorsun?\nDağların eteklerini bir kurcala.
+122	Mitra: Hey Young, kart mı arıyorsun?\nDağların zirvesine çıkmayı dene.
+123	Mitra: Hey Young, kart mı arıyorsun?\nSahilin öbür ucunda bir şey olabilir.
+124	Mitra: Hey Young, kart mı arıyorsun?\nKızıl ormanda bir yürüyüşe çık.
+125	Mitra: Hey Young, kart mı arıyorsun?\nO kızıl mağaralardan birinde bir sürü kilitli kapı vardı, değil mi?
+126	Mitra: Hey Young, kart mı arıyorsun?\nKuzeydeki kızıl mağaraya bak; nehri sonuna kadar takip et!
+127	Mitra: Hey Young, kart mı arıyorsun?\nKuzeydeki kızıl mağaraya git, nehrin kaynağına bir bak!
+128	Mitra: Hey Young, kart mı arıyorsun?\nHmm... o karanlık labirentin her yerine baktın mı?
+129	Mitra: Hey Young, kart mı arıyorsun?\nBir yerlerde alev püskürtücülerle dolu, epey ürkütücü bir yol vardı.  Sonunda mutlaka bir şey vardır!
+130	Mitra: Hey Young, kart mı arıyorsun?\nO sirk ahalisi kesin bir şey saklıyor.  Her yere baktın mı?
+131	Mitra: Hey Young, kart mı arıyorsun?\nO çiftin büyük çukurunun çevresine baktın mı?
+132	Mitra: Hey Young, kart mı arıyorsun?\nBir çukurun başında takılmayı seven bir çift var.  Kesin bir şey saklıyorlardır.
+133	Mitra: Hey Young, kart mı arıyorsun?\nBazen uçurumların karşı yakasında saklı şeyler olur; özellikle dağ mağaralarında!
+134	Mitra: Hey Young, kart mı arıyorsun?\nDağ mağarasının en yüksek yerlerini didik didik aradın mı?
+135	Mitra: Hey Young, kart mı arıyorsun?\nO dağ mağarasının derinliklerinde bir şey var mı acaba?
+136	Mitra: Hey Young, kart mı arıyorsun?\nO tuhaf yerdeki rengârenk küpte büyük ihtimalle bir şey vardır!
+137	Mitra: Hey Young, kart mı arıyorsun?\nO çılgın görünüşlü yerdeki gri küple konuştun mu?  Belki bir şey biliyordur.
+138	Mitra: Hey Young, kart mı arıyorsun?\nO otelin en üst katı biraz harap ama kesin bir şey vardır!
+139	Mitra: Hey Young, kart mı arıyorsun?\nOtelin 3. katındaki bütün odalara girdin mi?
+140	Mitra: Hey Young, kart mı arıyorsun?\nBahse girerim biri otelin 2. katında bir şey unutmuştur.

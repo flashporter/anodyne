@@ -1,0 +1,140 @@
+291	Mallarımı al
+292	Ne işin var burada, serseri?  Defol!  Onu hakkıyla yakaladım!
+293	Bırakmayacağım!  Milyon yıl geçse bile!
+294	Ah, beni biraz daha korkutmaya mı geldin?
+295	Kediler tatlı ve tüylü diye onların tarafını tutuyorsun.
+296	Ne işin var burada, serseri?  Defol!  Onu hakkıyla yakaladım!^  Vaaah!^  O da ne--?^  BİR KEDİ DAHA MI???^  VAAAHHH!!!
+297	Sen... sen evimi temizledin...  Çok duygulandım!  Al, sana en güzel eşyamı vermek istiyorum!
+298	Young kutuyu açıp alıyor.  İçinde bir şey var!
+299	Icky: Ah.  Selam Miao.^\n\nMiao: Güvende olduğuna çok sevindim!^\n\nIcky: Şey... yardımın için sağ ol, Young.
+300	Icky: Doğrusu, kutularda oturmayı biraz seviyorum.
+301	Ah!!  Sen Young'sın, Seçilmiş Kişi!!!  Aman tanrım, ne büyük onur!  Benim adım Miao Xiao Tuan Er, Seçilmiş Kişi adayı!
+302	Bir Seçilmiş Kişi'yi iş başında izlemek için biraz peşinden gelebilir miyim?
+303	Yine merhaba, Young!  Bugün de seni takip edebilir miyim?
+304	Miao: Hey, Young... hiç bir şey çaldın mı?
+305	Miao: Mitra'yı seviyorum... Wares de çok yakışıklı bir bisiklet, değil mi?
+306	Miao: O havalı taş şey ne, Young?  Seni zamanda geri mi götürüyor?!
+307	Miao: Icky için endişelenmeye başladım...  Young, son zamanlarda etrafta daha büyük bir kedi gördün mü?  Icky en son doğudaki küçük ormanda dolaşacağını söylemişti.
+308	Miao: Icky güvenli olmayan yerlere gitmemem gerektiğini söyledi.  Sonra görüşürüz, Young.
+309	Miao: Hiç bir yığın market poşetinin içinde oturdun mu?
+310	Miao: Hey Young, sence kedi otu kullanmak yanlış mı?
+311	Miao: Seçilmiş Kişi olmak çok emek istemiştir, değil mi Young?
+312	Icky'nin başına gelen o korkutucu olay beni düşündürdü...  Sence öldükten sonra ne oluyor?  Hangimiz tek bir ömürde amacını tam olarak yerine getirebilir ki?
+313	Belki de kaderimizi gerçekleştirene kadar tekrar tekrar yeniden doğuyoruz.  Yoksa bu işleri fazla mı kolaylaştırırdı?
+314	Peki yolculuğumuzu tamamlamanın ödülü ne?  Öylece silinip gidiyor muyuz?
+315	Hmm...
+316	Ah.  Selam, Young.
+317	Aslında adım Icky değil.  Ichabod.
+318	Umarım Miao Xiao Tuan Er başına fazla dert açmamıştır.
+319	Sonra görüşürüz, Young.
+320	Ooo selam, nasıl gidiyor?  Beni buldun!  Ama ben burada kalacağım.  Dışarısı soğuk.
+321	O berbat odaların hepsi için beni suçlayabilirsin!  Onları DAME harita düzenleyicisiyle yaptım.
+322	Bu oyunu FlashDevelop IDE ve Flixel AS3 çatısıyla yaptım!
+323	Ha, bir de müziği REAPER DAW ile yaptım.  Bazen de Audacity ile.
+324	Aslında besinimi bütün bu bilgisayarların radyasyonundan alıyorum... ^ne demek biyolojik olarak doğru değil?
+325	Selam anne! ^Selam baba!
+326	Oyunu 20 dakikada nasıl bitireceğini bilmek ister misin?
+327	Ha!  Sanki söyleyeceğim!
+328	(...belki kibarca sorarsan...)
+329	Vay, selam!
+330	Bu oyun için tonlarca diyalog yazdım!^ (...ama bu diyaloğu değil.  Bunu Melos yazıyor.)
+331	Çizimler için Adobe Photoshop CS5, Graphics Gale Free Edition ve Windows 7 Ekran Alıntısı Aracı'nı kullandım!
+332	Buradaki nem cilde iyi geliyor ama saça kötü.
+333	Burada durmayı seviyorum.  Bu aralar insanlar bütün yazı bunaltıcı sıcakla buz gibi klima arasında koşturarak geçiriyor.  O ani sıcaklık değişimleri kemikleri zayıflatıyor.
+334	Buz küpü çiğneme gibi berbat bir alışkanlık gibi.  Annem yirmilerinin sonuna kadar buz küplerini çiğnedi.  Şimdi azı dişlerinin her yerinde kılcal çatlaklar var.
+335	O ayakkabıları çıkarmayı ve kurusunlar diye içlerini gazeteyle doldurmayı unutma.  Bakterilere üreme alanı yaratmak istemezsin.
+336	Açık büfelerde neden hep KIRMIZI jöle küpleri olur?  Sanki kanser olmamızı istiyorlar.
+337	Uzak dur benden.
+338	Ciddiyim... artık beni rahat bırak.
+339	Acımana ihtiyacım yok, Young.
+340	Tabii, sen o mutlu küçük dünyanda yaşamaya devam et, \"Seçilmiş Kişi\"...
+341	Biliyor musun Young, arkadaşlık insanların kendilerine oynadığı bir oyun sadece.  Hepimiz pisliğin tekiyiz ve sonunda hepimiz yalnızız.
+342	Hah, benden nefret ettiğini biliyordum, Young.
+343	İyiyim ben.
+344	Tabii ki umurunda değil, kimsenin umurunda değil.
+345	Şehirlerin kirli, kalabalık falan olabildiğini biliyorum ama buraya gelip bütün ışıkları seyretmeyi seviyorum.
+346	Kendine göre güzel.  Yıldızlar kadar sonsuz değil elbette ama insana dair bir yanı var ki ona harika bir karmaşıklık katıyor.
+347	Her ışığın ardında umutları, korkuları ve sırları olan bir insan var... dışarı bakmak hem korkunç derecede yalnız hem de son derece kişisel bir şey.
+348	Sanırım her penceredeki her insanı seviyorum.  Seni seviyorum ey insanlar, yıldızlarım olduğunuz için.  Hayatınız ne kadar berbat olursa olsun, ne kadar düştüğünüzü düşünürseniz düşünün, sizi seviyorum.  Bu gece için çok güzelsiniz...
+349	Kusura bakma, saçmalıyorum.  Dinlediğin için sağ ol.
+350	Heeeyyy, dostummm... rahatla biraz, biraz kaaal, ha?
+351	Ah!  Beni buldun!
+352	Golem: Yukarı çıkarken sana kaya çarptı mı?  Sinirlenince bazen kaya fırlatırım.  Sana çarptıysa özür dilerim.
+353	Golem: Annem hep böyle devam edersem fırlatacak dağ kalmayacağını söylerdi.  Kırılıp parçalanmadan önce.
+354	Golem: Kaya olunca insanların nesillerinin gelip gidişini görürsün.  Kadim olursun, insanların en bilgesinden bile bilge olursun.
+355	Golem: En azından fikir bu.  Bir süre önce dürbünümü kırdım, o yüzden neler olup bittiğini göremiyorum.
+356	Golem: Aslında insanları izlemeyi pek özlemiyorum, sıkıcı bir şey.
+357	Golem: Ha, evet, biraz kaybolmuş birine rastladım... sahilin oralara bakmaya gideceğini söyledi.
+358	Ben ıstakoz değilim, kerevitim.  Adım Hews.
+359	Hews: Okyanusun en güzel yanı ne, biliyor musun?  Ufku görebilmek.
+360	Hews: Okyanus, sonsuzluğun tuzlu bir tadı gibidir.
+361	Hews: Kalabalık bir sahilin zarafeti çalınmıştır.
+362	Hews: Peygamber devesi karidesini duydun mu?  Mor ötesi ışığı algılamasını sağlayan 16 ışık alıcısı var.  Daha geniş bir renk yelpazesi gördüğünü hayal edebiliyor musun?
+363	Hews: Belki güzel olurdu.  Öte yandan, sadece elimizdeki renklerle bile birbirimizden nefret etmenin bir sürü yolunu bulduk.
+364	Hews: Birini arıyorsun, ha?  Burada otururken güneşin önünden birkaç bulut geçmişti, hatırlıyorum.  Güneş örtülüyken biri yanıma gelip bir şeyin nerede olduğunu sordu.  Ne olduğunu hatırlamıyorum ama ormana gideceğini söyleyip koşarak uzaklaştı.
+365	James: Böğürtlen iyi bir yiyecek.  Böğürtlen severim.
+366	James: Lütfen böğürtlenlerin üstüne dışkılamamaya dikkat et.
+367	James: Bu mevsim şimdiye kadar 18 kez cinsel ilişkiye girdim.  Ayrıca 389 pençe dolusu böğürtlen yedim.
+368	James: James için hiç böğürtlenin var mı?
+369	James: Bir şiir yazdım:\n^Böğürtlen yemeyi severim\n^Beni neşeyle doldurur\n^Böğürtleni ne kadar severim?\n^Çok severim, öyle olur!
+370	James: Yaban mersinini mi daha çok seversin, ahududuyu mu?
+371	James: James için hiç böğürtlenin var mı?
+372	James: Biri geldi.  Böğürtlen istemedi.  Batıdaki gölün güneydoğusuna gitti.
+373	Olive: Merhaba, ben tavşan Olive.
+374	Olive: Yiyecek o kadar çok mısır gevreğim kaldı ki!  Mısır gevreğine bayılırım.
+375	Olive: Kutu çok büyük.  Hiç bitmiyor!
+376	Olive: Bitmeyen mısır gevreği!
+377	Olive: Hmmm... belki o kadar da kötü bir şey değildir.
+378	Rank: Ehehe, saf Young!  Süpürge çalı kesecek alet değil ki!
+379	Rank: Ekmeğimi çalı keserek kazanıyorum.  Bazen çalı kesince altın buluyorsun!  Ehehe!
+380	Rank: Bu çalının altında ekonomi gerçekten zor durumda...
+381	Rank: Bazen çalı keserek karıyı, çocukları geçindirmek zor oluyor; her zaman yeterince yiyeceğimiz olmuyor... ama ocağımız hep gürül gürül yanıyor!  Ehehe!
+382	Rank: Ha?  Evet!  Biri buradan geçti.  Yer altındaki bir labirente gideceğini söyledi... bahse girerim orada bir sürü çalı vardır, değil mi Young?  Ehehe!
+383	Marvin: Ooo selam, nasıl hissediyorsun?
+384	Marvin: Justin nerede?
+385	Marvin: Etrafta hiç maytap yok...
+386	Çika Çi!
+387	Çika Çika!!
+388	ÇİİİİİİİÜ^\nKAAAA^\nPUUUUUUUUUU!!!!
+389	Bob: Hamster Bob kendinden üçüncü şahıs olarak söz etmeyi sever.
+390	Bob: Kesme işaretleri bütün kötülüğün kök'üdür.
+391	Bob: sessiz ol!  Hamstersi bir hava yaymakla meşgulüm.
+392	Bob: ... Sanırım insan ancak yaparak gelişir... Ama... bir şeyi yanlış yaparsan, sadece onu yanlış yapmakta mı ustalaşırsın?
+393	Bob: Gerçek erkek asla ağlamaz... yani, belki kasksız ve gözlüksüz, rüzgârın savurduğu Mojave çölünü azılı Harley'siyle geçerken, güneşte yanmış yüzünde gözünün kenarından tek bir damla yaşın süzülmesine izin verir.  Ama asla ağlamaz.
+394	Bob: Bu oyun sonsuz sayıda daktiloda çalışan sonsuz sayıda maymun tarafından yapıldı.
+395	Bob: James'i özledim...
+396	Kuribu: Köri sarı ve acıdır!
+397	Kuribu: Akıllı rakip için hasar artırılır!
+398	Kuribu: 2 tecrübe kazandın!
+399	Kuribu: Sana telefon numaramı söylüyorum!  0*1-51*7-*4386
+400	Burada NE mi yapıyorum?  İyi soru!  Buraya öylece denk geldim.  Saklanıyorum.  Çok uzaklara gitmez ve o herifler seni yakalamazsa burası güvenli.
+401	Görünüşe göre görece şanslıyım.  Her yere saçılmış bütün bu ölüler... nasıl öldüler?  Nasıl olduğunu düşünmeye çalışmak biraz büyüleyici.  Canavarlar mı saldırdı?  Tökezleyip dikenlerin üstüne mi düştüler?
+402	Biraz iç karartıcı.  Umarım benim başıma gelmez.  Fiziksel acı korkunç bir ihtimal.
+403	Ah... şimdi aklıma geldi, bir süre önce buradan biri geçti.  Bir şey aradığını söyledi... hatta biraz sana benziyordu!  Ne zamandı hatırlamıyorum, kusura bakma.  Burada zamanı kestirmek zor.  Ama yakındaki bir kasabaya gideceğini söyledi.
+404	Merhaba.
+405	Bir şey mi arıyorsun?
+406	Neye bakıyorsun?
+407	Hayır, bu kasabanın vatandaşı değilim.  Tuhafı şu: sen beni görüp benimle konuşabiliyorsun ama ben onların hiçbiriyle etkileşemiyorum.  Ortalıkta bunca katil dolaşıyor ve kimse fark etmiyor gibi.  Tuhaf.
+408	Evet.  Birinin geçtiğini gördüm.  Bir şey arıyordu.  O 'şey' nerede olabilir bilmiyorum.  Aceleyle gitti.  Uzayın başka bir bölgesine gitmesi gerektiğini söyledi.  Kulağa havalı geliyor.
+409	VAY VAY VAY - - - SEN DE KİMSİN ? ? ?
+410	BEN BİR GEZGİNİM . . . BURASI A'DAN B'YE GİDEN YOLDAKİ EN SEVİLEN MOLA YERLERİNDEN BİRİ .
+411	'A' NE MİDİR ? ? ? MEMLEKETİM . . . B'DE ESKİ BİR DOSTU ZİYARETE GİDİYORUM . . . UZUN BİR YOLCULUK . . . AMA FEDAKÂRLIK YAPARIM . . . SEN YAPMAZ MISIN ? ? ? HAYATI DAHA HEYECANLI KILAR ! ! !
+412	AHH - - - BAŞKA BİR İNSAN ARIYORSUN - - - ANLIYORUM . ^ BELLEĞİME ERİŞEYİM . . . READ ( 0X0C00400 , STDOUT , 100 ) ; \n . . . . . . \n . . . . . . \n A HA . . . \n O KİŞİNİN AKLINA BİRDEN BİR ŞEY GELDİ VE BAKIMLI BİR TARLADAKİ BİR KULÜBEYE GİDECEĞİNİ SÖYLEDİ. \n ŞİMDİ DÜŞÜNÜNCE . . . ONA BENZİYORSUN ! ! ! SEN OLMADIĞINDAN EMİN MİSİN ? ?  HA ? HM ?
+413	Sen gerçekten de... şey, ah.  Aferin.
+414	Parlak kaya odanın ışığının sadece birazını yansıtıyor.  Üstüne bir yazı kazınmış: \"Çabuk, tekrar gitmek zorunda kalmadan önce (burası çok aydınlanıyor, hep böyle oluyor) - mavi ormanın kuzeybatısı - hemen kuzeyde, o ağaçların ötesinde başka bir tapınak girişi gördüm - keşke oradan geçmek için her şeyi istediğim gibi değiştirebilseydim... belki bu dünyayı bir dahaki ziyaretimde yaparım.\"
+415	Parlak kaya odanın ışığının sadece birazını yansıtıyor.  Üstüne bir yazı kazınmış: \"Çabuk, tekrar gitmek zorunda kalmadan önce (burası çok aydınlanıyor, hep böyle oluyor) - mavi ormanın kuzeybatısı - hemen kuzeyde, o ağaçların ötesinde başka bir tapınak girişi gördüm - keşke oradan geçmek için her şeyi istediğim gibi değiştirebilseydim... belki bu dünyayı bir dahaki ziyaretimde yaparım.\"
+416	MERHABA.  küp İLE TANIŞTIN MI?
+417	küp UZAYIN BU BÖLÜMÜNÜN ÇOK İYİ BİR HÜKÜMDARIDIR.  BİZ DİĞER HÜKÜMDARLAR DA KENDİ UZAYLARIMIZDA ELİMİZDEN GELENİ YAPARIZ.
+418	UZAYIN BU PARÇASI HAKKINDA NE DÜŞÜNÜYORSUN?  GÜZEL BİR DURAK, DEĞİL Mİ?
+419	DÜNYALARIN KESİŞİM NOKTASI!
+420	BİZ GRİ PİRAMİTLERİN HİÇBİRİ ASLINDA BURADA DEĞİL.  KENDİMİZİ BURAYA YANSITMAMIZI SAĞLAYAN ÖZEL CİHAZLAR KULLANIYORUZ.
+421	NEDEN Mİ?  ÇÜNKÜ ARKADAŞIMIZ küp İLE KONUŞMAK VE küp'E ARKADAŞLIK ETMEK İSTİYORUZ.
+422	*bzzzzzt*
+423	...HOLOGRAM CİHAZI DÜZGÜN ÇALIŞIYOR MU?
+424	HAYIR MI?^...^LANET OLSUN!
+425	KÜP ile tanıştın mı?  Öyle havalı şeyler yapıyor ki!  Bir keresinde neredeyse on iki saniye boyunca bir kenarının üstünde durduğunu duydum.  Aman tanrım!  Bunun Kenarda Duranlar Birliği için ne anlama geldiğini biliyor musun?  Bilmiyor musun?  Çok şey!
+426	KÜP çok ilginç işler yapıyor!
+427	Duydun mu?  Görünüşe göre yakında hükmetme sırası bende!  Birkaç dakika içinde, sanırım.
+428	Ben Sugar Loaf'tanım, Taipei'ye gidiyorum.  Neden mi buradayım?  Ah, KÜP'e merhaba demek için uğradım!
+429	Öyle üzgün bakma!  Burası sadece bütün ziyaretçileri şoka sokmamak için tuhaf bir temsil.  Anladığımız kadarıyla büyük ölçüde zararsız.
+430	(...şekerleme mi yapıyor?)
