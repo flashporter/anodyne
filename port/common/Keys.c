@@ -10,9 +10,13 @@ static void rename_key(int32_t index, const char *from, const char *to)
 	}
 }
 
-/* as2c-base: d54c24747a4c */
+/* as2c-base: 529c5683b0f3 */
 void Keys_update(Keys *self)
 {
+	// the generated code sets up Registry at its first use, and this reads it before the base does
+	if (!Registry_inited) {
+		Registry_static_init();
+	}
 	rename_key(Keys_IDX_ACTION_1, "A", "C");
 	rename_key(Keys_IDX_ACTION_2, "B", "X");
 	rename_key(Keys_IDX_PAUSE, "START", "ENTER");
