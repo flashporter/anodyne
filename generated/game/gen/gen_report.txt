@@ -1,8 +1,8 @@
 as2c report
-classes written: 283
+classes written: 301
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 123
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 149
   AccessibilityProperties
   ApplicationDomain
   AsyncErrorEvent
@@ -16,12 +16,15 @@ classes not linked (nothing the document classes reach names them; the Flash com
   CenterSlideFX
   Challenge_Gate
   ColorMatrixFilter
+  Context3DCompareMode
+  Context3DTextureFormat
   ContextMenu
   ContextMenuBuiltInItems
   ContextMenuEvent
   ContextMenuItem
   ControlsDeity
   ConvolutionFilter
+  DatagramSocket
   DefinitionError
   DisplacementMapFilter
   DropShadowFilter
@@ -62,9 +65,11 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontStyle
   FontType
   FontWeight
+  GameInput
   GlitchFX
   GlowFilter
   GradientType
+  GraphicsTrianglePath
   Growth_Gate
   HTTPStatusEvent
   InvalidSWFError
@@ -79,8 +84,10 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LocalConnection
   MemoryError
   MouseCursor
+  MouseCursorData
   MouseSpring
   ObjectEncoding
+  Orientation3D
   PNGEncoder
   PixelSnapping
   PlasmaFX
@@ -96,6 +103,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   ShaderJob
   ShaderParameter
   Shape
+  SimpleButton
   SineWaveFX
   SpreadMethod
   StackOverflowError
@@ -106,10 +114,10 @@ classes not linked (nothing the document classes reach names them; the Flash com
   SyntaxError
   TextBlock
   TextElement
-  TextEvent
   TextFieldAutoSize
   TextFormatAlign
   TextLine
+  TriangleCulling
   URLLoader
   URLLoaderDataFormat
   URLRequestHeader
@@ -120,12 +128,30 @@ classes not linked (nothing the document classes reach names them; the Flash com
   VerifyError
   WowCopperFX
   XMLNode
+  pkgfn_casi32
   pkgfn_clearTimeout
   pkgfn_decodeURIComponent
+  pkgfn_domain
   pkgfn_encodeURIComponent
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
   pkgfn_registerClassAlias
+  pkgfn_scratch
   pkgfn_sendToURL
   pkgfn_setTimeout
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgvar__scratch
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 4
   FlxG.as:288: _game._requestedState = new (FlxU.getClass(FlxU.getClassName(_game._state,false)))();
@@ -150,5 +176,5 @@ embedded files written with another letter case than the file has (fixed; the 3D
   ../../sfx/enter_door.mp3 -> ../../sfx/enter_Door.mp3
   csv/Bedroom_BG.csv -> csv/BEDROOM_BG.csv
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 466
-  ALT ANY APARTMENT APARTMENTBOSS APARTMENT_water B BACKSLASH BACKSPACE BEACH BEDROOM BEDROOMBOSS BLANK BLUE BOSS BRIARFIGHT BROOM Big_Door_State C CAPSLOCK CELL CIRCUS CIRCUSBOSS CLIFF COMMA CONTROL CROWD CROWDBOSS D DELETE DOWN EIGHT END ENDING ENTER ERROR ESCAPE F F4 FIELDS FIVE FOREST FOUR G GO GRID_ENEMIES_DEAD GRID_PUZZLES_DONE HAPPY HAPPYINIT HOME HOTEL HOTELBOSS INSERT IS_SINKING JOYSTICK_ADDED JOYSTICK_AXES_UPDATED JOYSTICK_BUTTON_PUSHED JOYSTICK_BUTTON_RELEASED JOYSTICK_REMOVED L LBRACKET LEFT MINUS MITRA NEXUS NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE ON_CONVEYER ON_RAFT OVERWORLD PAGEDOWN PAGEUP PERIOD PLUS PRETERMINAL Point Q QUOTE R RBRACKET READ_THIS_IF_MODIFYING REDCAVE REDCAVEBOSS REDCAVE_water REDSEA RESPONSE_OnAchievementStored RESPONSE_OnUserStatsReceived RIGHT ROOF S SAGEFIGHT SEMICOLON SEVEN SHIFT SIX SLASH SOFT SPACE STREET SUBURB SWITCH_MAPS S_AIR S_DIALOGUE S_GROUND S_INTERACT S_NORMAL S_PAUSED S_TRANSITION T TAB TERMINAL THREE TITLE TRANSITION_IDLE TWO U UP V W WINDMILL WINDMILL_water X Y Z ZERO _curAnim _curFrame _state _tileObjects aaaaaaaaaaa aaaaaaaaaaaaaaaaaaaa accelerates acceleration action_latency_max actions_disabled activate active active_region add addAnimation addEventListener alive allowCollisions alpha amp angle angularVelocity anim_tiles_group any append appendChild applegouda apply area arthur artist attack auto autosave_icon autosave_on axes base_x_scale base_y_scale be_idle bg_sprites big_wave bitmapData black_overlay booklesporf bounce bowlofcereal briar broken broom buttons callback cancel card cards checkpoint cid circus_folks clear cliff_dog close code color conga connect controls copyChannel copyPixels ctr cube_king curLang curMapBuf cur_phase current darkness data dec_over destroy dialogue dialogue_latency dialogue_state dirty disabled door dpadonly draw_root dungeon_statue dust effect enabled enterFrame entities entrance erase every exists exit ext_make_anims eyeboss facing fall_pt fell_in_hole fffeeffe fg_sprites finished fire fjfjejfwe fkkekee flamingo flash flicker flickering foot_test forest_npc frame frameRate frame_x_px frame_y_px frames gameonly general_water generic_npc geom geoms getAxis getButton getRect getTile goldman gt gx gy h happy_npc has_dust has_tile_callbacks hasnt_stepped_off_the_door_yet header_group health health_bar height hit hooooops hurt i id id3 idle immovable in_death_room inactive indexOf init input inside intra_bg_bg2_sprites isFalling is_finished is_group item items javiera joybinds joysticks just_released_dust last last_song_time left leftBorder length loadGraphic load_dialogue locked log loop lowerBorder lr_1 lr_2 m makeGraphic map map_bg_2 map_fg maxVelocityX maxVelocityY members miao midpoint minimap minimap_strings misc mitra mml mmp mobile modify_health move_to_front mute my_shadow name nativeWindow no_jump_ticks numberOfJoysticks number_of_keys_text object offset on open otherObjects overlaps overlay p papertowel parabola_thing parent pause_state phase play played player player_group playing playtime pop pos progress pt push r radius raft read redboss remove render reset resize right rightBorder rock root rosemary rotate rotate_angle rv_1 rv_2 s_interact_shadow_visibility_override s_npc_states sadbro sage sampleData save scale scale_ctr scale_factor scene_1 screen scroll scrollFactor setAll setText setTileByIndex set_dialogue_box shader shoot shopkeeper slow_mul small_wave solid songName sortables sound spam splice split splitboss squirrel stage stageX stageY state stateful stateful_gridXML stateless statue stop suburb_blocker suburb_walker sun_guy t t_dash test text tick timer tm_dash top touchPointID touches touching two type ui_offsets unload update update_player_inventory upperBorder valid value velocity verynices visible volume volume_scale w wallboss watch width widthInTiles write writeObject x xAcceleration xGravity xml y yAcceleration yGravity y_bottom
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 472
+  A ALT ANY APARTMENT APARTMENTBOSS APARTMENT_water B BACKSLASH BACKSPACE BEACH BEDROOM BEDROOMBOSS BLANK BLUE BOSS BRIARFIGHT BROOM Big_Door_State C CAPSLOCK CELL CIRCUS CIRCUSBOSS CLIFF COMMA CONTROL CROWD CROWDBOSS D DELETE DOWN EIGHT END ENDING ENTER ERROR ESCAPE F F4 FIELDS FIVE FOREST FOUR G GO GRID_ENEMIES_DEAD GRID_PUZZLES_DONE HAPPY HAPPYINIT HOME HOTEL HOTELBOSS INSERT IS_SINKING JOYSTICK_ADDED JOYSTICK_AXES_UPDATED JOYSTICK_BUTTON_PUSHED JOYSTICK_BUTTON_RELEASED JOYSTICK_REMOVED L LBRACKET LEFT MINUS MITRA NEXUS NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE ON_CONVEYER ON_RAFT OVERWORLD PAGEDOWN PAGEUP PERIOD PLUS PRETERMINAL Point Q QUOTE R RBRACKET READ_THIS_IF_MODIFYING REDCAVE REDCAVEBOSS REDCAVE_water REDSEA RESPONSE_OnAchievementStored RESPONSE_OnUserStatsReceived RIGHT ROOF S SAGEFIGHT SEMICOLON SEVEN SHIFT SIX SLASH SOFT SPACE STREET SUBURB SWITCH_MAPS S_AIR S_DIALOGUE S_GROUND S_INTERACT S_NORMAL S_PAUSED S_TRANSITION T TAB TERMINAL THREE TITLE TRANSITION_IDLE TWO U UP V W WINDMILL WINDMILL_water X Y Z ZERO _curAnim _curFrame _state _tileObjects aaaaaaaaaaa aaaaaaaaaaaaaaaaaaaa accelerates acceleration action_latency_max actions_disabled activate active active_region add addAnimation addEventListener alive allowCollisions alpha amp angle angularVelocity anim_tiles_group any append appendChild applegouda apply area arthur artist attack auto autosave_icon autosave_on axes base_x_scale base_y_scale be_idle bg_sprites big_wave bitmapData black_overlay booklesporf bounce bowlofcereal briar broken broom buttons callback cancel card cards checkpoint cid circus_folks clear cliff_dog close code color conga connect controls copyChannel copyPixels ctr cube_king curLang curMapBuf cur_phase current darkness data dec_over destroy dialogue dialogue_latency dialogue_state dirty disabled door dpadonly draw_root dungeon_statue dust effect enabled enterFrame entities entrance erase every exists exit ext_make_anims eyeboss facing fall_pt fell_in_hole fffeeffe fg_sprites finished fire fjfjejfwe fkkekee flamingo flash flicker flickering foot_test forest_npc frame frameRate frame_x_px frame_y_px frames gameonly general_water generic_npc geom geoms getAxis getButton getRect getTile goldman gt gx gy happy_npc has_dust has_tile_callbacks hasnt_stepped_off_the_door_yet header_group health health_bar height hit hooooops hurt i id id3 idle immovable in_death_room inactive index indexOf init input inside intra_bg_bg2_sprites isFalling is_finished is_group item items javiera joybinds joysticks just_released_dust keyDown last last_song_time left leftBorder length loadGraphic load_dialogue locked log loop lowerBorder lr_1 lr_2 m makeGraphic map map_bg_2 map_fg maxVelocityX maxVelocityY members miao midpoint minimap minimap_strings misc mitra mml mmp mobile modify_health mouseDown mouseMove mouseUp move_to_front mute my_shadow name nativeWindow no_jump_ticks numberOfJoysticks number_of_keys_text object offset on open otherObjects overlaps overlay p papertowel parabola_thing parent pause_state phase play played player player_group playing playtime pop pos progress pt push r radius raft read redboss remove render reset resize right rightBorder rock root rosemary rotate rotate_angle round rv_1 rv_2 s_interact_shadow_visibility_override s_npc_states sadbro sage sampleData save scale scale_ctr scale_factor scene_1 screen scroll scrollFactor setAll setText setTileByIndex set_dialogue_box shader shoot shopkeeper slow_mul small_wave solid songName sortables sound spam splice split splitboss squirrel stage stageX stageY state stateful stateful_gridXML stateless statue stop suburb_blocker suburb_walker sun_guy t t_dash test text tick timer tm_dash top touchPointID touches touching two type ui_offsets unload update update_player_inventory upperBorder valid value velocity verynices visible volume volume_scale w wallboss watch width widthInTiles write writeObject x xAcceleration xGravity xml y yAcceleration yGravity y_bottom

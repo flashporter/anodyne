@@ -1,7 +1,23 @@
 /* entity/gadget/Console.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const const char *const _table16[37] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+
+static const const char *const _table17[37] = {
 	"TITLE", "BLANK", "NEXUS", "STREET", "OVERWORLD", "BEDROOM", "BEDROOMBOSS", "MITRA", "FIELDS", "BEACH", "REDSEA", "FOREST", "CLIFF", "REDCAVE", "REDCAVEBOSS", "CROWD",
 	"CROWDBOSS", "WINDMILL", "SUBURB", "SPACE", "APARTMENT", "APARTMENTBOSS", "ROOF", "HOTEL", "HOTELBOSS", "CELL", "CIRCUS", "CIRCUSBOSS", "PRETERMINAL", "SAGEFIGHT", "TERMINAL", "GO",
 	"HAPPYINIT", "HAPPY", "BLUE", "BRIARFIGHT", "ENDING",
@@ -126,12 +142,6 @@ void Console_ctor(Console *self, int32_t x, int32_t y, As3Xml *_xml, Player *_p)
 
 void Console_update(Console *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
 	if (self->state == self->S_SOUND) {
 		Console_sound_test((Console *)self);
@@ -145,8 +155,8 @@ void Console_update(Console *self)
 	}
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL") && !self->did_init) {
 		self->did_init = true;
-		dyn_callv_site(&_ds1, &Console_class, dyn_get_site(&_ds2, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-		dyn_callv_site(&_ds3, &Console_class, dyn_get_site(&_ds4, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx2, &Console_class, dyn_get_site(&_dx1, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+		dyn_callv_site(&_dx4, &Console_class, dyn_get_site(&_dx3, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 	}
 	if (!as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL")) {
 		FlxG_collide((FlxBasic *)self, (FlxBasic *)self->p, any_obj(NULL));
@@ -162,7 +172,7 @@ void Console_update(Console *self)
 			(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_rock, DH_scene_rock_five, "NEXUS", (-1), false);
 		} else if (self->do_sound_test) {
 			self->state = self->S_SOUND;
-			dyn_callv_site(&_ds5, &Console_class, dyn_get_site(&_ds6, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "be_idle", 0, NULL);
+			dyn_callv_site(&_dx6, &Console_class, dyn_get_site(&_dx5, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "be_idle", 0, NULL);
 		} else {
 			self->is_active = false;
 			Xml_setAttr(self->xml, "alive", "false");
@@ -174,14 +184,6 @@ void Console_update(Console *self)
 
 void Console_sound_test(Console *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	PlayState *p = NULL;
 	AS3_SELF(self);
 	if (self->soundtest_init == false) {
@@ -207,14 +209,14 @@ void Console_sound_test(Console *self)
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 && ((((self->snd_ctr == 1)) || ((self->snd_ctr == 2))))) {
 		AS3_NN(FlxSprite *, self->sound_bg)->visible = (AS3_NN(FlxBitmapFont *, self->sound_text)->visible = (AS3_NN(FlxSprite *, self->sound_select_1)->visible = false));
-		dyn_set_site(&_ds1, &Console_class, dyn_get_site(&_ds2, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "state", dyn_get_site(&_ds3, &Console_class, dyn_get_site(&_ds4, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "S_GROUND"));
+		dyn_set_site(&_dx10, &Console_class, dyn_get_site(&_dx9, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "state", dyn_get_site(&_dx8, &Console_class, dyn_get_site(&_dx7, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "S_GROUND"));
 		self->state = 0;
 		self->snd_ctr = 0;
 		return;
 	}
 	if (self->snd_ctr == 0) {
 		AS3_NN(FlxSprite *, self->sound_bg)->visible = (AS3_NN(FlxBitmapFont *, self->sound_text)->visible = (AS3_NN(FlxSprite *, self->sound_select_1)->visible = true));
-		dyn_set_site(&_ds5, &Console_class, dyn_get_site(&_ds6, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "state", dyn_get_site(&_ds7, &Console_class, dyn_get_site(&_ds8, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "S_INTERACT"));
+		dyn_set_site(&_dx14, &Console_class, dyn_get_site(&_dx13, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "state", dyn_get_site(&_dx12, &Console_class, dyn_get_site(&_dx11, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "S_INTERACT"));
 		self->snd_ctr = 1;
 	} else if (self->snd_ctr == 1) {
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_DOWN) {
@@ -245,7 +247,6 @@ void Console_sound_test(Console *self)
 
 void Console_do_sfx(Console *self)
 {
-	static As3DynSite _ds1;
 	SoundData *s = NULL;
 	AS3_SELF(self);
 	if (Console_sfxs == NULL) {
@@ -269,7 +270,7 @@ void Console_do_sfx(Console *self)
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		if (any_to_bool(List_get(Console_sfxs, self->snd_idx))) {
 			if (as3_streq("FlxSound", FlxU_getClassName(List_get(Console_sfxs, self->snd_idx), true))) {
-				dyn_callv_site(&_ds1, &Console_class, List_get(Console_sfxs, self->snd_idx), "play", 0, NULL);
+				dyn_callv_site(&_dx15, &Console_class, List_get(Console_sfxs, self->snd_idx), "play", 0, NULL);
 			} else {
 				SoundData_play_sound_group((SoundData *)Registry_sound_data, ((FlxGroup *)List_getObj(Console_sfxs, self->snd_idx)), 1);
 			}
@@ -281,7 +282,7 @@ void Console_do_music(Console *self)
 {
 	AS3_SELF(self);
 	if (Console_musicks == NULL) {
-		Console_musicks = List_ofStrs(_table16, 37);
+		Console_musicks = List_ofStrs(_table17, 37);
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2) {
 		self->snd_ctr = 1;

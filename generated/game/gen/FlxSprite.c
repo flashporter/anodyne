@@ -1,6 +1,14 @@
 /* org/flixel/FlxSprite.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+
 const char FlxSprite_ImgDefault[] = "org/flixel/data/default.png";
 static const GameVT FlxSprite_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -604,8 +612,6 @@ void FlxSprite_addAnimationCallback(FlxSprite *self, Any AnimationCallback)
  */
 void FlxSprite_play(FlxSprite *self, const char *AnimName, bool Force)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t i = 0;
 	uint32_t l = 0;
 	AS3_SELF(self);
@@ -619,10 +625,7 @@ void FlxSprite_play(FlxSprite *self, const char *AnimName, bool Force)
 	/* TODO this is null as dust playing unpoof? */
 	l = AS3_NN(As3List *, self->_animations)->length;
 	while (i < l) {
-		i = List_seek_site(&_ds1, NULL, self->_animations, i, l, "name", AnimName);
-		if (!(i < l))
-			break;
-		if (as3_streq(any_to_str(dyn_get_site(&_ds2, NULL, List_get(self->_animations, (int32_t)(i)), "name")), AnimName)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_get(self->_animations, (int32_t)(i)), "name")), AnimName)) {
 			AS3_STORE_WB(FlxAnim *, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(i))));
 			if (AS3_NN(FlxAnim *, self->_curAnim)->delay <= 0) {
 				self->finished = true;
@@ -987,24 +990,21 @@ bool FlxSprite_add_sfx(FlxSprite *self, const char *name, Any sound_or_sound_gro
 
 bool FlxSprite_play_sfx(FlxSprite *self, const char *name, bool is_multi)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any sound = ANY_UNDEF;
 	AS3_SELF(self);
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, self->sfx, any_str(name)))) {
 		FlxG_log(any_str(AS3_CAT("No such SFX \"", name, "\"")));
 		return false;
 	}
-	sound = dyn_get_site(&_ds1, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "sound");
-	if (dyn_bool_site(&_ds2, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "is_group")) {
+	sound = dyn_get_site(&_dx2, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "sound");
+	if (dyn_bool_site(&_dx3, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "is_group")) {
 		if (is_multi) {
 			SoundData_play_sound_group_randomly((SoundData *)Registry_sound_data, ((FlxGroup *)any_to_obj(sound)));
 		} else {
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, ((FlxGroup *)any_to_obj(sound)), 1);
 		}
 	} else {
-		dyn_callv_site(&_ds3, NULL, sound, "play", 0, NULL);
+		dyn_callv_site(&_dx4, NULL, sound, "play", 0, NULL);
 	}
 	return true;
 	return false;
@@ -1012,9 +1012,6 @@ bool FlxSprite_play_sfx(FlxSprite *self, const char *name, bool is_multi)
 
 bool FlxSprite_stop_sfx(FlxSprite *self, const char *name)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any sound = ANY_UNDEF;
 	FlxSound *g = NULL;
 	AS3_SELF(self);
@@ -1022,11 +1019,11 @@ bool FlxSprite_stop_sfx(FlxSprite *self, const char *name)
 		FlxG_log(any_str(AS3_CAT("No such SFX \"", name, "\"")));
 		return false;
 	}
-	sound = dyn_get_site(&_ds1, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "sound");
-	if (dyn_bool_site(&_ds2, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "is_group")) {
+	sound = dyn_get_site(&_dx5, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "sound");
+	if (dyn_bool_site(&_dx6, NULL, dyn_index_in(NULL, self->sfx, any_str(name)), "is_group")) {
 		return false;
 	} else {
-		dyn_callv_site(&_ds3, NULL, sound, "stop", 0, NULL);
+		dyn_callv_site(&_dx7, NULL, sound, "stop", 0, NULL);
 	}
 	return true;
 	return false;

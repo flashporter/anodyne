@@ -25,7 +25,7 @@ FlxEmitter *FlxEmitter_new(Number X, Number Y, Number Size)
 	self->y = 0;
 	self->y_bottom = 0;
 	self->x = NAN;
-	self->FlxEmitter__y = NAN;
+	self->y = NAN;
 	self->width = NAN;
 	self->height = NAN;
 	self->minRotation = NAN;
@@ -51,7 +51,7 @@ void FlxEmitter_ctor(FlxEmitter *self, Number X, Number Y, Number Size)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self, AS3_UINT(Size)));
 	self->x = X;
-	self->FlxEmitter__y = Y;
+	self->y = Y;
 	self->width = 0;
 	self->height = 0;
 	AS3_STORE_WB(FlxPoint *, self->minParticleSpeed, FlxPoint_new((-100), (-100)));
@@ -234,7 +234,7 @@ void FlxEmitter_emitParticle(FlxEmitter *self)
 	particle = AS3_AS((void *)FlxGroup_recycle((FlxGroup *)self, &FlxParticle_class), FlxParticle);
 	AS3_NN(FlxParticle *, particle)->lifespan = self->lifespan;
 	AS3_NN(FlxParticle *, particle)->elasticity = self->bounce;
-	_t2 = (_t1 = (self->x - (AS3_SAR(AS3_INT(AS3_NN(FlxParticle *, particle)->width), 1))), (_t1 + (FlxG_random() * self->width))), FlxObject_reset((FlxObject *)particle, _t2, (_t3 = (self->FlxEmitter__y - (AS3_SAR(AS3_INT(AS3_NN(FlxParticle *, particle)->height), 1))), (_t3 + (FlxG_random() * self->height))));
+	_t2 = (_t1 = (self->x - (AS3_SAR(AS3_INT(AS3_NN(FlxParticle *, particle)->width), 1))), (_t1 + (FlxG_random() * self->width))), FlxObject_reset((FlxObject *)particle, _t2, (_t3 = (self->y - (AS3_SAR(AS3_INT(AS3_NN(FlxParticle *, particle)->height), 1))), (_t3 + (FlxG_random() * self->height))));
 	AS3_NN(FlxParticle *, particle)->visible = true;
 	if (AS3_NN(FlxPoint *, self->minParticleSpeed)->x != AS3_NN(FlxPoint *, self->maxParticleSpeed)->x) {
 		AS3_NN(FlxPoint *, AS3_NN(FlxParticle *, particle)->velocity)->x = (_t4 = AS3_NN(FlxPoint *, self->minParticleSpeed)->x, (_t4 + (FlxG_random() * ((AS3_NN(FlxPoint *, self->maxParticleSpeed)->x - AS3_NN(FlxPoint *, self->minParticleSpeed)->x)))));
@@ -322,7 +322,7 @@ void FlxEmitter_at(FlxEmitter *self, FlxObject *Object)
 	AS3_SELF(self);
 	FlxObject_getMidpoint((FlxObject *)Object, self->_point);
 	self->x = (AS3_NN(FlxPoint *, self->_point)->x - (AS3_SAR(AS3_INT(self->width), 1)));
-	self->FlxEmitter__y = (AS3_NN(FlxPoint *, self->_point)->y - (AS3_SAR(AS3_INT(self->height), 1)));
+	self->y = (AS3_NN(FlxPoint *, self->_point)->y - (AS3_SAR(AS3_INT(self->height), 1)));
 }
 
 void FlxEmitter_static_init(void)

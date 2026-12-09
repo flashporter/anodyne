@@ -1,6 +1,20 @@
 /* entity/enemy/crowd/Dog.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 const char Dog_dog_sprite[] = "res/sprites/enemies/crowd/dog.png";
 static const GameVT Dog_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -124,26 +138,13 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Dog_preUpdate(Dog *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Dog_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Dog_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 
 void Dog_update(Dog *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	Switch_Pillar *sp = NULL;
 	Gate *g = NULL;
 	int32_t p_done = 0;
@@ -158,7 +159,7 @@ void Dog_update(Dog *self)
 	Any _t7;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
-		if (!any_eq(dyn_get_site(&_ds1, &Dog_class, self->parent, "state"), dyn_get_site(&_ds2, &Dog_class, self->parent, "S_TRANSITION"))) {
+		if (!any_eq(dyn_get_site(&_dx2, &Dog_class, self->parent, "state"), dyn_get_site(&_dx3, &Dog_class, self->parent, "S_TRANSITION"))) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
 		}
 	}
@@ -235,14 +236,14 @@ void Dog_update(Dog *self)
 			self->timer = 0;
 			AS3_NN(FlxPoint *, self->velocity)->y = 30;
 			/* Set up points for dog to dash to */
-			dyn_set_site(&_ds3, &Dog_class, List_get(self->attack_pts, 0), "x", any_num((_t3 = (AS3_NN(Player *, self->player)->x - 50), (_t3 + (12 * Math_random())))));
+			dyn_set_site(&_dx4, &Dog_class, List_get(self->attack_pts, 0), "x", any_num((_t3 = (AS3_NN(Player *, self->player)->x - 50), (_t3 + (12 * Math_random())))));
 			/* LEFT */
-			dyn_set_site(&_ds4, &Dog_class, List_get(self->attack_pts, 0), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
-			dyn_set_site(&_ds5, &Dog_class, List_get(self->attack_pts, 1), "x", any_num((_t4 = (AS3_NN(Player *, self->player)->x + 30), (_t4 + (12 * Math_random())))));
-			dyn_set_site(&_ds6, &Dog_class, List_get(self->attack_pts, 1), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
+			dyn_set_site(&_dx5, &Dog_class, List_get(self->attack_pts, 0), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
+			dyn_set_site(&_dx6, &Dog_class, List_get(self->attack_pts, 1), "x", any_num((_t4 = (AS3_NN(Player *, self->player)->x + 30), (_t4 + (12 * Math_random())))));
+			dyn_set_site(&_dx7, &Dog_class, List_get(self->attack_pts, 1), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
 			/* right */
-			dyn_set_site(&_ds7, &Dog_class, List_get(self->attack_pts, 2), "x", any_num((_t5 = (AS3_NN(Player *, self->player)->x - 50), (_t5 + (12 * Math_random())))));
-			dyn_set_site(&_ds8, &Dog_class, List_get(self->attack_pts, 2), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
+			dyn_set_site(&_dx8, &Dog_class, List_get(self->attack_pts, 2), "x", any_num((_t5 = (AS3_NN(Player *, self->player)->x - 50), (_t5 + (12 * Math_random())))));
+			dyn_set_site(&_dx9, &Dog_class, List_get(self->attack_pts, 2), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
 			/* DOWN */
 			_t6 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t6, List_get(self->attack_pts, 0), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, 0)))));
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
@@ -266,13 +267,13 @@ void Dog_update(Dog *self)
 			/* If SUPER dog,dynamically determine dash points */
 			if ((self->s_attack_phase <= 4) && (self->type == self->T_SUPER)) {
 				if (AS3_NN(Player *, self->player)->x > self->x) {
-					dyn_set_site(&_ds9, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "x", any_num((AS3_NN(Player *, self->player)->x + 25)));
+					dyn_set_site(&_dx10, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "x", any_num((AS3_NN(Player *, self->player)->x + 25)));
 					/* RIGHT */
-					dyn_set_site(&_ds10, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "y", any_num((AS3_NN(Player *, self->player)->y + 8)));
+					dyn_set_site(&_dx11, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "y", any_num((AS3_NN(Player *, self->player)->y + 8)));
 				} else {
-					dyn_set_site(&_ds11, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "x", any_num((AS3_NN(Player *, self->player)->x - 28)));
+					dyn_set_site(&_dx12, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "x", any_num((AS3_NN(Player *, self->player)->x - 28)));
 					/* LEFT */
-					dyn_set_site(&_ds12, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
+					dyn_set_site(&_dx13, &Dog_class, List_get(self->attack_pts, self->s_attack_phase), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
 				}
 			}
 			/* change the velocity if the dog doesn't need to stop */

@@ -1,6 +1,8 @@
 /* entity/enemy/hotel/Dustmaid.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Dustmaid_dustmaid_sprite[] = "res/sprites/enemies/hotel/dustmaid.png";
 static const GameVT Dustmaid_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -99,9 +101,8 @@ void Dustmaid_ctor(Dustmaid *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Dustmaid_preUpdate(Dustmaid *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Dustmaid_class, self->parent, "curMapBuf"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Dustmaid_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 

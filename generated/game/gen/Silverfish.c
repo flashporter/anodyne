@@ -1,6 +1,8 @@
 /* entity/enemy/apartment/Silverfish.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Silverfish_silverfish_sprite[] = "res/sprites/enemies/apartment/silverfish.png";
 static const GameVT Silverfish_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -122,12 +124,11 @@ void Silverfish_ctor(Silverfish *self, As3Xml *_xml, Player *_player, Any _paren
 
 void Silverfish_preUpdate(Silverfish *self)
 {
-	static As3DynSite _ds1;
 	Gate *gate = NULL;
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	if (FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Silverfish_class, self->parent, "curMapBuf"))), any_obj(NULL)) && (self->state == self->s_seen)) {
+	if (FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Silverfish_class, self->parent, "curMapBuf"))), any_obj(NULL)) && (self->state == self->s_seen)) {
 		self->state = self->s_turning;
 	}
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gates)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {

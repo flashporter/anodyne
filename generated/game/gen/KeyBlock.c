@@ -1,6 +1,13 @@
 /* entity/gadget/KeyBlock.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 const char KeyBlock_C_KEYBLOCK_SPRITE[] = "res/sprites/gadgets/keyhole.png";
 const char KeyBlock_green_gate_embed[] = "res/sprites/gadgets/gate_green.png";
 bool KeyBlock_sig_change = false;
@@ -191,10 +198,6 @@ void KeyBlock_unlock(KeyBlock *self)
 
 void KeyBlock_update(KeyBlock *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	bool open_the_gate = false;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
@@ -209,7 +212,7 @@ void KeyBlock_update(KeyBlock *self)
 				KeyBlock_unlock((KeyBlock *)self);
 				Xml_setAttr(self->xml, "alive", as3_bool_str(false));
 				(Registry_inited ? (void)0 : Registry_static_init()), Registry_change_nr_keys((-1));
-				dyn_set_site(&_ds1, &KeyBlock_class, dyn_get_site(&_ds2, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "number_of_keys_text"), "text", any_str(AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))));
+				dyn_set_site(&_dx2, &KeyBlock_class, dyn_get_site(&_dx1, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "number_of_keys_text"), "text", any_str(AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))));
 			} else if ((((self->t < 0) && as3_streq(Xml_attr(self->xml, "alive"), "true")) && self->alive) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
 				Player_be_idle((Player *)self->player);
 				(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup(((DH_inited ? (void)0 : DH_static_init()), DH_lk("keyblock", 0)));
@@ -224,7 +227,7 @@ void KeyBlock_update(KeyBlock *self)
 		FlxSprite_loadGraphic((FlxSprite *)self->explosion, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
 		AS3_NN(FlxSprite *, self->explosion)->x = (self->x + 4);
 		AS3_NN(FlxSprite *, self->explosion)->y = (self->y - 4);
-		dyn_callv_site(&_ds3, &KeyBlock_class, dyn_get_site(&_ds4, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(self->explosion)});
+		dyn_callv_site(&_dx4, &KeyBlock_class, dyn_get_site(&_dx3, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(self->explosion)});
 		V_FlxSprite_addAnimation(self->explosion, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
 		SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->enemy_explode_1_group, 1);
 		FlxSprite_play((FlxSprite *)self->explosion, "explode", false);
@@ -383,8 +386,6 @@ void KeyBlock_destroy(KeyBlock *self)
 
 void KeyBlock_unlock_anim(KeyBlock *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t sub_ctr = 0;
 	Number _t1;
 	AS3_SELF(self);
@@ -395,7 +396,7 @@ void KeyBlock_unlock_anim(KeyBlock *self)
 		AS3_STORE_WB(FlxSprite *, self->key_sprite, FlxSprite_new(AS3_NN(Player *, self->player)->x, (AS3_NN(Player *, self->player)->y - 16), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->key_sprite, NPC_key_green_embed, true, false, 16, 16, false);
 		FlxSprite_set_alpha(self->key_sprite, 0);
-		dyn_callv_site(&_ds1, &KeyBlock_class, dyn_get_site(&_ds2, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(self->key_sprite)});
+		dyn_callv_site(&_dx6, &KeyBlock_class, dyn_get_site(&_dx5, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(self->key_sprite)});
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL")) {
 			switch (FlxSprite_get_frame((FlxSprite *)self)) {
 			case 0:

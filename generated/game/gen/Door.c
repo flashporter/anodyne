@@ -1,6 +1,116 @@
 /* entity/gadget/Door.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+static As3DynSite _dx91; /* a dynamic access's site */
+static As3DynSite _dx92; /* a dynamic access's site */
+static As3DynSite _dx93; /* a dynamic access's site */
+static As3DynSite _dx94; /* a dynamic access's site */
+static As3DynSite _dx95; /* a dynamic access's site */
+static As3DynSite _dx96; /* a dynamic access's site */
+static As3DynSite _dx97; /* a dynamic access's site */
+static As3DynSite _dx98; /* a dynamic access's site */
+static As3DynSite _dx99; /* a dynamic access's site */
+static As3DynSite _dx100; /* a dynamic access's site */
+static As3DynSite _dx101; /* a dynamic access's site */
+static As3DynSite _dx102; /* a dynamic access's site */
+static As3DynSite _dx103; /* a dynamic access's site */
+static As3DynSite _dx104; /* a dynamic access's site */
+static As3DynSite _dx105; /* a dynamic access's site */
+static As3DynSite _dx106; /* a dynamic access's site */
+static As3DynSite _dx107; /* a dynamic access's site */
+static As3DynSite _dx108; /* a dynamic access's site */
+static As3DynSite _dx109; /* a dynamic access's site */
+
 const char Door_Door_Sprites[] = "res/sprites/gadgets/doors.png";
 const char Door_White_Portal_Sprite[] = "res/sprites/decoration/whiteportal.png";
 const char Door_Whirlpool_Door_Sprite[] = "res/sprites/decoration/whirlpool.png";
@@ -126,12 +236,6 @@ Door *Door_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 
 void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	As3List *doorPair = NULL;
 	const char *check_name = NULL;
 	AS3_STORE_WB(FlxSprite *, self->preview, FlxSprite_new(0, 0, NULL));
@@ -182,8 +286,8 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 			AS3_NN(FlxSprite *, self->preview)->visible = (AS3_NN(FlxSprite *, self->preview_fade)->visible = true);
 		}
 		self->is_nexus_door = true;
-		dyn_callv_site(&_ds1, &Door_class, dyn_get_site(&_ds2, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->preview)});
-		dyn_callv_site(&_ds3, &Door_class, dyn_get_site(&_ds4, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->preview_fade)});
+		dyn_callv_site(&_dx2, &Door_class, dyn_get_site(&_dx1, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->preview)});
+		dyn_callv_site(&_dx4, &Door_class, dyn_get_site(&_dx3, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->preview_fade)});
 		if ((any_is_null(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_)) || any_is_null(dyn_index_in(&Door_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_), any_num(0)))) || any_is_null(dyn_index_in(&Door_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_), any_num(1)))) {
 			self->exists = false;
 		} else {
@@ -191,7 +295,7 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 		}
 		if (true == Door_have_all_cards((Door *)self, check_name)) {
 			AS3_STORE_WB(FlxSprite *, self->nexus_gem, FlxSprite_new(self->x, (self->y + 2), Door_embed_nexus_cardgem));
-			dyn_callv_site(&_ds5, &Door_class, dyn_get_site(&_ds6, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->nexus_gem)});
+			dyn_callv_site(&_dx6, &Door_class, dyn_get_site(&_dx5, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->nexus_gem)});
 			/* trace(check_name, " has all cards."); */
 		} else {
 			/* trace(check_name, " not has all."); */
@@ -262,39 +366,6 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 
 void Door_update(Door *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
 	AS3_SELF(self);
 	if (self->start_nexus_door_outro) {
 		Door_nexus_outro((Door *)self);
@@ -313,58 +384,58 @@ void Door_update(Door *self)
 	}
 	/* Bugginess in FlxG.collide? When x values are aligned,
 	 * collide returns true even though they're separated by 48 pixels */
-	if (!self->is_nexus_door && any_to_bool(dyn_callv_site(&_ds1, &Door_class, dyn_get_site(&_ds2, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
-		if (!self->is_entered_door || ((self->is_entered_door && !(dyn_bool_site(&_ds3, &Door_class, dyn_get_site(&_ds4, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet"))))) {
-			if (Door_doorCallback((Door *)self, self, ((Player *)any_to_obj(dyn_get_site(&_ds5, &Door_class, self->parent, "player"))))) {
+	if (!self->is_nexus_door && any_to_bool(dyn_callv_site(&_dx8, &Door_class, dyn_get_site(&_dx7, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
+		if (!self->is_entered_door || ((self->is_entered_door && !(dyn_bool_site(&_dx10, &Door_class, dyn_get_site(&_dx9, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet"))))) {
+			if (Door_doorCallback((Door *)self, self, ((Player *)any_to_obj(dyn_get_site(&_dx11, &Door_class, self->parent, "player"))))) {
 				self->exists = false;
 			}
 		}
 		/* jesus christ look at that conditional */
 	} else if (self->is_nexus_door && !self->inactive) {
 		self->y += 3;
-		if (any_to_bool(dyn_callv_site(&_ds6, &Door_class, dyn_get_site(&_ds7, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
-			dyn_set_site(&_ds8, &Door_class, dyn_get_site(&_ds9, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
-			if ((any_eq(dyn_get_site(&_ds10, &Door_class, dyn_get_site(&_ds11, &Door_class, self->parent, "player"), "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) && !self->start_nexus_door_outro) {
+		if (any_to_bool(dyn_callv_site(&_dx13, &Door_class, dyn_get_site(&_dx12, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
+			dyn_set_site(&_dx15, &Door_class, dyn_get_site(&_dx14, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
+			if ((any_eq(dyn_get_site(&_dx17, &Door_class, dyn_get_site(&_dx16, &Door_class, self->parent, "player"), "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) && !self->start_nexus_door_outro) {
 				self->start_nexus_door_outro = true;
 			}
 		}
 		self->y -= 3;
 	} else {
 		self->y += 2;
-		if (self->is_entered_door && dyn_bool_site(&_ds12, &Door_class, dyn_get_site(&_ds13, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet")) {
-			dyn_set_site(&_ds14, &Door_class, dyn_get_site(&_ds15, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet", any_bool(false));
-		} else if (self->is_nexus_door && any_to_bool(dyn_callv_site(&_ds16, &Door_class, dyn_get_site(&_ds17, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
-			dyn_set_site(&_ds18, &Door_class, dyn_get_site(&_ds19, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
-			if (any_eq(dyn_get_site(&_ds20, &Door_class, dyn_get_site(&_ds21, &Door_class, self->parent, "player"), "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-				dyn_callv_site(&_ds22, &Door_class, dyn_get_site(&_ds23, &Door_class, self->parent, "player"), "be_idle", 0, NULL);
+		if (self->is_entered_door && dyn_bool_site(&_dx19, &Door_class, dyn_get_site(&_dx18, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet")) {
+			dyn_set_site(&_dx21, &Door_class, dyn_get_site(&_dx20, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet", any_bool(false));
+		} else if (self->is_nexus_door && any_to_bool(dyn_callv_site(&_dx23, &Door_class, dyn_get_site(&_dx22, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
+			dyn_set_site(&_dx25, &Door_class, dyn_get_site(&_dx24, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
+			if (any_eq(dyn_get_site(&_dx27, &Door_class, dyn_get_site(&_dx26, &Door_class, self->parent, "player"), "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+				dyn_callv_site(&_dx29, &Door_class, dyn_get_site(&_dx28, &Door_class, self->parent, "player"), "be_idle", 0, NULL);
 				/* DH.dialogue_popup("The portal does not appear to be active."); */
 				(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup(((DH_inited ? (void)0 : DH_static_init()), DH_lk("door", 0)));
 			}
 		}
 		self->y -= 2;
 	}
-	if (dyn_bool_site(&_ds24, &Door_class, self->parent, "SWITCH_MAPS")) {
+	if (dyn_bool_site(&_dx30, &Door_class, self->parent, "SWITCH_MAPS")) {
 		return;
 	}
 	if (self->is_nexus_door) {
 		if (!self->inactive) {
 			if (self->is_dimmed) {
-				if (V_FlxObject_overlaps(self->undim_region, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds25, &Door_class, self->parent, "player"))), false, NULL)) {
+				if (V_FlxObject_overlaps(self->undim_region, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx31, &Door_class, self->parent, "player"))), false, NULL)) {
 					self->is_dimmed = false;
 					FlxSprite_play((FlxSprite *)self->preview, "a", false);
 				}
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->preview_fade), "alpha", 0.5, 0.01);
 			} else {
-				if (!(V_FlxObject_overlaps(self->undim_region, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds26, &Door_class, self->parent, "player"))), false, NULL))) {
+				if (!(V_FlxObject_overlaps(self->undim_region, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx32, &Door_class, self->parent, "player"))), false, NULL))) {
 					self->is_dimmed = true;
 					FlxSprite_play((FlxSprite *)self->preview, "stop", false);
 				}
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->preview_fade), "alpha", 0, 0.01);
 			}
 		}
-		if ((Math_abs((self->x - any_to_num(dyn_get_site(&_ds27, &Door_class, dyn_get_site(&_ds28, &Door_class, self->parent, "player"), "x")))) < 48) && (Math_abs((self->y - any_to_num(dyn_get_site(&_ds29, &Door_class, dyn_get_site(&_ds30, &Door_class, self->parent, "player"), "y")))) < 48)) {
-			if (any_eq(dyn_get_site(&_ds31, &Door_class, self->parent, "state"), dyn_get_site(&_ds32, &Door_class, self->parent, "S_NORMAL"))) {
-				FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds33, &Door_class, self->parent, "player"))), (FlxBasic *)self, any_obj(NULL));
+		if ((Math_abs((self->x - any_to_num(dyn_get_site(&_dx34, &Door_class, dyn_get_site(&_dx33, &Door_class, self->parent, "player"), "x")))) < 48) && (Math_abs((self->y - any_to_num(dyn_get_site(&_dx36, &Door_class, dyn_get_site(&_dx35, &Door_class, self->parent, "player"), "y")))) < 48)) {
+			if (any_eq(dyn_get_site(&_dx37, &Door_class, self->parent, "state"), dyn_get_site(&_dx38, &Door_class, self->parent, "S_NORMAL"))) {
+				FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx39, &Door_class, self->parent, "player"))), (FlxBasic *)self, any_obj(NULL));
 			}
 		}
 	} else {
@@ -379,58 +450,18 @@ void Door_update(Door *self)
 /* this function does nothing but reinforce that fact. */
 void Door_nexus_outro(Door *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
 	Player *p = NULL;
 	AS3_SELF(self);
-	dyn_set_site(&_ds1, &Door_class, dyn_get_site(&_ds2, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
+	dyn_set_site(&_dx41, &Door_class, dyn_get_site(&_dx40, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
 	switch (self->nexus_ctr) {
 	case 0:
-		p = ((Player *)any_to_obj(dyn_get_site(&_ds3, &Door_class, self->parent, "player")));
+		p = ((Player *)any_to_obj(dyn_get_site(&_dx42, &Door_class, self->parent, "player")));
 		FlxObject_set_solid((FlxObject *)p, false);
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(((FlxSprite *)any_to_obj(dyn_get_site(&_ds4, &Door_class, self->parent, "player"))), 16, 0.5, "offset", "y"));
+		AS3_STORE_WB(Parabola_Thing *, AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(((FlxSprite *)any_to_obj(dyn_get_site(&_dx43, &Door_class, self->parent, "player"))), 16, 0.5, "offset", "y"));
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->visible = true;
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->x = (AS3_NN(Player *, p)->x + 2);
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->y = (AS3_NN(Player *, p)->y + 7);
-		dyn_callv_site(&_ds5, &Door_class, dyn_get_site(&_ds6, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Player *, p)->my_shadow)});
+		dyn_callv_site(&_dx45, &Door_class, dyn_get_site(&_dx44, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Player *, p)->my_shadow)});
 		FlxSprite_set_frame(AS3_NN(Player *, p)->my_shadow, 3);
 		AS3_NN(Player *, p)->s_interact_shadow_visibility_override = true;
 		AS3_NN(Player *, p)->state = AS3_NN(Player *, p)->S_INTERACT;
@@ -439,19 +470,19 @@ void Door_nexus_outro(Door *self)
 		FlxSprite_play((FlxSprite *)p, "jump_u", false);
 		break;
 	case 1:
-		dyn_set_site(&_ds7, &Door_class, dyn_get_site(&_ds8, &Door_class, self->parent, "player"), "y", any_num((any_to_num(dyn_get_site(&_ds9, &Door_class, dyn_get_site(&_ds10, &Door_class, self->parent, "player"), "y")) - 0.57)));
+		dyn_set_site(&_dx47, &Door_class, dyn_get_site(&_dx46, &Door_class, self->parent, "player"), "y", any_num((any_to_num(dyn_get_site(&_dx47, &Door_class, dyn_get_site(&_dx46, &Door_class, self->parent, "player"), "y")) - 0.57)));
 		self->nexus_jump_exit_d += 0.57;
 		if (self->nexus_jump_exit_d > 7) {
-			dyn_set_site(&_ds11, &Door_class, dyn_get_site(&_ds12, &Door_class, self->parent, "player"), "s_interact_shadow_visibility_override", any_bool(false));
+			dyn_set_site(&_dx49, &Door_class, dyn_get_site(&_dx48, &Door_class, self->parent, "player"), "s_interact_shadow_visibility_override", any_bool(false));
 		}
-		dyn_set_site(&_ds13, &Door_class, dyn_get_site(&_ds14, &Door_class, dyn_get_site(&_ds15, &Door_class, self->parent, "player"), "my_shadow"), "x", any_add(dyn_get_site(&_ds16, &Door_class, dyn_get_site(&_ds17, &Door_class, self->parent, "player"), "x"), any_num(2)));
-		dyn_set_site(&_ds18, &Door_class, dyn_get_site(&_ds19, &Door_class, dyn_get_site(&_ds20, &Door_class, self->parent, "player"), "my_shadow"), "y", any_add(dyn_get_site(&_ds21, &Door_class, dyn_get_site(&_ds22, &Door_class, self->parent, "player"), "y"), any_num(5)));
-		if (any_to_bool(dyn_callv_site(&_ds23, &Door_class, dyn_get_site(&_ds24, &Door_class, dyn_get_site(&_ds25, &Door_class, self->parent, "player"), "parabola_thing"), "tick", 0, NULL))) {
-			dyn_callv_site(&_ds26, &Door_class, dyn_get_site(&_ds27, &Door_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){dyn_get_site(&_ds28, &Door_class, dyn_get_site(&_ds29, &Door_class, self->parent, "player"), "my_shadow"), any_bool(true)});
-			dyn_set_site(&_ds30, &Door_class, dyn_get_site(&_ds31, &Door_class, self->parent, "player"), "state", dyn_get_site(&_ds32, &Door_class, dyn_get_site(&_ds33, &Door_class, self->parent, "player"), "S_GROUND"));
-			dyn_set_site(&_ds34, &Door_class, dyn_get_site(&_ds35, &Door_class, dyn_get_site(&_ds36, &Door_class, self->parent, "player"), "velocity"), "y", any_num(0));
-			dyn_set_site(&_ds37, &Door_class, dyn_get_site(&_ds38, &Door_class, dyn_get_site(&_ds39, &Door_class, self->parent, "player"), "my_shadow"), "visible", any_bool(false));
-			Door_doorCallback((Door *)self, self, ((Player *)any_to_obj(dyn_get_site(&_ds40, &Door_class, self->parent, "player"))));
+		dyn_set_site(&_dx54, &Door_class, dyn_get_site(&_dx53, &Door_class, dyn_get_site(&_dx52, &Door_class, self->parent, "player"), "my_shadow"), "x", any_add(dyn_get_site(&_dx51, &Door_class, dyn_get_site(&_dx50, &Door_class, self->parent, "player"), "x"), any_num(2)));
+		dyn_set_site(&_dx59, &Door_class, dyn_get_site(&_dx58, &Door_class, dyn_get_site(&_dx57, &Door_class, self->parent, "player"), "my_shadow"), "y", any_add(dyn_get_site(&_dx56, &Door_class, dyn_get_site(&_dx55, &Door_class, self->parent, "player"), "y"), any_num(5)));
+		if (any_to_bool(dyn_callv_site(&_dx62, &Door_class, dyn_get_site(&_dx61, &Door_class, dyn_get_site(&_dx60, &Door_class, self->parent, "player"), "parabola_thing"), "tick", 0, NULL))) {
+			dyn_callv_site(&_dx64, &Door_class, dyn_get_site(&_dx63, &Door_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){dyn_get_site(&_dx66, &Door_class, dyn_get_site(&_dx65, &Door_class, self->parent, "player"), "my_shadow"), any_bool(true)});
+			dyn_set_site(&_dx70, &Door_class, dyn_get_site(&_dx69, &Door_class, self->parent, "player"), "state", dyn_get_site(&_dx68, &Door_class, dyn_get_site(&_dx67, &Door_class, self->parent, "player"), "S_GROUND"));
+			dyn_set_site(&_dx73, &Door_class, dyn_get_site(&_dx72, &Door_class, dyn_get_site(&_dx71, &Door_class, self->parent, "player"), "velocity"), "y", any_num(0));
+			dyn_set_site(&_dx76, &Door_class, dyn_get_site(&_dx75, &Door_class, dyn_get_site(&_dx74, &Door_class, self->parent, "player"), "my_shadow"), "visible", any_bool(false));
+			Door_doorCallback((Door *)self, self, ((Player *)any_to_obj(dyn_get_site(&_dx77, &Door_class, self->parent, "player"))));
 		}
 		;
 	}
@@ -501,27 +532,6 @@ void Door_warp(Door *self, const char *a, const char *mid, const char *b, int32_
  * whereever ye want */
 void Door_getNextParams(Door *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
 	As3List *doorPair = NULL;
 	int32_t pairIndex = 0;
 	int32_t door_type = 0;
@@ -558,10 +568,10 @@ void Door_getNextParams(Door *self)
 			/* if ((Registry.CURRENT_GRID_X != 1 || Registry.CURRENT_GRID_Y != 5) && */
 			/* (Registry.CURRENT_GRID_X != 10 || Registry.CURRENT_GRID_Y != 8)) { */
 			/* 10 8 windmill */
-			dyn_set_site(&_ds1, &Door_class, dyn_get_site(&_ds2, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet", any_bool(true));
+			dyn_set_site(&_dx79, &Door_class, dyn_get_site(&_dx78, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet", any_bool(true));
 			/* DH.dialogue_popup("A voice: Sorry, but this area is as far as the demo goes! To proceed beyond, purchase the full version from www.anodynegame.com ! Thanks for playing!"); */
 			(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup("A voice: Sorry, but this area is blocked off in this demo! Buy the full version to explore more than these fields!");
-			dyn_callv_site(&_ds3, &Door_class, dyn_get_site(&_ds4, &Door_class, self->parent, "player"), "be_idle", 0, NULL);
+			dyn_callv_site(&_dx81, &Door_class, dyn_get_site(&_dx80, &Door_class, self->parent, "player"), "be_idle", 0, NULL);
 			return;
 			/* } */
 		}
@@ -634,14 +644,14 @@ void Door_getNextParams(Door *self)
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->enter_door));
 	} else if ((door_type == Door_INVISIBLE_TYPE_UP) || (door_type == Door_WIDE_5_DOOR_U)) {
 		next_y = AS3_INT((any_to_num(dyn_index_in(&Door_class, List_get(doorPair, pairIndex), any_num(self->YVAL))) - 20));
-		dyn_set_site(&_ds5, &Door_class, dyn_get_site(&_ds6, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_u"));
-		dyn_set_site(&_ds7, &Door_class, dyn_get_site(&_ds8, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
+		dyn_set_site(&_dx83, &Door_class, dyn_get_site(&_dx82, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_u"));
+		dyn_set_site(&_dx85, &Door_class, dyn_get_site(&_dx84, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->enter_door));
 	} else if ((door_type == Door_INVISIBLE_TYPE) || (door_type == Door_WIDE_5_DOOR_D)) {
 		As3_traceOn ? as3_trace("Door type: Invisible Down") : (void)0;
 		next_y += 16;
-		dyn_set_site(&_ds9, &Door_class, dyn_get_site(&_ds10, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_d"));
-		dyn_set_site(&_ds11, &Door_class, dyn_get_site(&_ds12, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
+		dyn_set_site(&_dx87, &Door_class, dyn_get_site(&_dx86, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_d"));
+		dyn_set_site(&_dx89, &Door_class, dyn_get_site(&_dx88, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->enter_door));
 	} else if (door_type == Door_BLANK_PORTAL_UP_TYPE) {
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->teleport_up));
@@ -665,40 +675,30 @@ void Door_getNextParams(Door *self)
 	} else if ((door_type == Door_RIGHT_DOOR) || (door_type == Door_TALL_5_DOOR_R)) {
 		next_x += 17;
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->enter_door));
-		dyn_set_site(&_ds13, &Door_class, dyn_get_site(&_ds14, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_r"));
-		dyn_set_site(&_ds15, &Door_class, dyn_get_site(&_ds16, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
+		dyn_set_site(&_dx91, &Door_class, dyn_get_site(&_dx90, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_r"));
+		dyn_set_site(&_dx93, &Door_class, dyn_get_site(&_dx92, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
 	} else if ((door_type == Door_LEFT_DOOR) || (door_type == Door_TALL_5_DOOR_L)) {
 		next_x -= 16;
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->enter_door));
-		dyn_set_site(&_ds17, &Door_class, dyn_get_site(&_ds18, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_l"));
-		dyn_set_site(&_ds19, &Door_class, dyn_get_site(&_ds20, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
+		dyn_set_site(&_dx95, &Door_class, dyn_get_site(&_dx94, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "TRANSITION_IDLE", any_str("idle_l"));
+		dyn_set_site(&_dx97, &Door_class, dyn_get_site(&_dx96, &Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
 	} else {
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->enter_door));
 		next_y += 20;
 	}
 	Registry_ENTRANCE_PLAYER_Y = next_y;
 	Registry_ENTRANCE_PLAYER_X = next_x;
-	dyn_set_site(&_ds21, &Door_class, self->parent, "SWITCH_MAPS", any_bool(true));
+	dyn_set_site(&_dx98, &Door_class, self->parent, "SWITCH_MAPS", any_bool(true));
 }
 
 void Door_change_stats(Door *self, int32_t amount, bool give_jump)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	AS3_SELF(self);
 	amount = ((amount > 16) ? 16 : amount);
 	if (Registry_MAX_HEALTH < amount) {
-		dyn_callv_site(&_ds1, &Door_class, dyn_get_site(&_ds2, &Door_class, self->parent, "header_group"), "remove", 2, (Any[]){dyn_get_site(&_ds3, &Door_class, dyn_get_site(&_ds4, &Door_class, self->parent, "player"), "health_bar"), any_bool(true)});
-		dyn_set_site(&_ds5, &Door_class, dyn_get_site(&_ds6, &Door_class, self->parent, "player"), "health_bar", any_obj(HealthBar_new(155, 2, amount)));
-		dyn_callv_site(&_ds7, &Door_class, dyn_get_site(&_ds8, &Door_class, self->parent, "header_group"), "add", 1, (Any[]){dyn_get_site(&_ds9, &Door_class, dyn_get_site(&_ds10, &Door_class, self->parent, "player"), "health_bar")});
+		dyn_callv_site(&_dx100, &Door_class, dyn_get_site(&_dx99, &Door_class, self->parent, "header_group"), "remove", 2, (Any[]){dyn_get_site(&_dx102, &Door_class, dyn_get_site(&_dx101, &Door_class, self->parent, "player"), "health_bar"), any_bool(true)});
+		dyn_set_site(&_dx104, &Door_class, dyn_get_site(&_dx103, &Door_class, self->parent, "player"), "health_bar", any_obj(HealthBar_new(155, 2, amount)));
+		dyn_callv_site(&_dx106, &Door_class, dyn_get_site(&_dx105, &Door_class, self->parent, "header_group"), "add", 1, (Any[]){dyn_get_site(&_dx108, &Door_class, dyn_get_site(&_dx107, &Door_class, self->parent, "player"), "health_bar")});
 	}
 	if (give_jump) {
 		Registry_bound_item_2 = "JUMP";
@@ -802,7 +802,6 @@ void Door_load_nexus_preview_graphics(Door *self, int32_t key)
 
 bool Door_have_all_cards(Door *self, const char *map)
 {
-	static As3DynSite _ds1;
 	int32_t id = 0;
 	Any o = ANY_NULL;
 	uint32_t _i1;
@@ -822,7 +821,7 @@ bool Door_have_all_cards(Door *self, const char *map)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		o = List_get(_l1, _i1);
-		id = AS3_INT(any_to_num(dyn_get_site(&_ds1, &Door_class, o, "id")));
+		id = AS3_INT(any_to_num(dyn_get_site(&_dx109, &Door_class, o, "id")));
 		if ((id < 36) || (id == 43)) {
 			if (any_eq(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), id), any_num(0))) {
 				return false;

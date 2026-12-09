@@ -1,6 +1,38 @@
 /* entity/enemy/crowd/WallBoss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+
 const char WallBoss_wall_sprite[] = "res/sprites/enemies/crowd/wallboss_wall.png";
 const char WallBoss_laser_sprite[] = "res/sprites/enemies/crowd/wallboss_laser.png";
 const char WallBoss_bullet_sprite[] = "res/sprites/enemies/crowd/wallboss_bullet.png";
@@ -115,30 +147,6 @@ WallBoss *WallBoss_new(As3Xml *_x, Player *_p, Any _s)
 /* N.B. all interactive entities added and removed directly in this code */
 void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
 	int32_t ctr = 0;
 	FlxSprite *de = NULL;
 	FlxSprite *b = NULL;
@@ -206,7 +214,7 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 		V_FlxSprite_addAnimation(b, "get_small", LIST(any_num(4), any_num(3), any_num(2), any_num(1), any_num(0)), 12, false);
 		V_FlxSprite_addAnimation(b, "get_big", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_small", false);
-		dyn_callv_site(&_ds1, &WallBoss_class, dyn_get_site(&_ds2, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
+		dyn_callv_site(&_dx2, &WallBoss_class, dyn_get_site(&_dx1, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
 		V_FlxGroup_add(self->face_bullets, (FlxBasic *)b);
 	}
 	FlxGroup_setAll((FlxGroup *)self->face_bullets, "exists", any_bool(false), true);
@@ -258,17 +266,17 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 		Registry_GRID_ENEMIES_DEAD++;
 		self->exists = false;
 	} else {
-		dyn_callv_site(&_ds3, &WallBoss_class, dyn_get_site(&_ds4, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, self->lhand)->my_shadow)});
-		dyn_callv_site(&_ds5, &WallBoss_class, dyn_get_site(&_ds6, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, self->rhand)->my_shadow)});
-		dyn_callv_site(&_ds7, &WallBoss_class, dyn_get_site(&_ds8, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->wall)});
-		dyn_callv_site(&_ds9, &WallBoss_class, dyn_get_site(&_ds10, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_laser)});
-		dyn_callv_site(&_ds11, &WallBoss_class, dyn_get_site(&_ds12, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->face)});
-		dyn_callv_site(&_ds13, &WallBoss_class, dyn_get_site(&_ds14, &WallBoss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->face_bullets)});
-		dyn_callv_site(&_ds15, &WallBoss_class, dyn_get_site(&_ds16, &WallBoss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->death_explosions)});
-		dyn_callv_site(&_ds17, &WallBoss_class, dyn_get_site(&_ds18, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->lhand)});
-		dyn_callv_site(&_ds19, &WallBoss_class, dyn_get_site(&_ds20, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->rhand)});
-		dyn_callv_site(&_ds21, &WallBoss_class, dyn_get_site(&_ds22, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->rhand_poof)});
-		dyn_callv_site(&_ds23, &WallBoss_class, dyn_get_site(&_ds24, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->lhand_poof)});
+		dyn_callv_site(&_dx4, &WallBoss_class, dyn_get_site(&_dx3, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, self->lhand)->my_shadow)});
+		dyn_callv_site(&_dx6, &WallBoss_class, dyn_get_site(&_dx5, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, self->rhand)->my_shadow)});
+		dyn_callv_site(&_dx8, &WallBoss_class, dyn_get_site(&_dx7, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->wall)});
+		dyn_callv_site(&_dx10, &WallBoss_class, dyn_get_site(&_dx9, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_laser)});
+		dyn_callv_site(&_dx12, &WallBoss_class, dyn_get_site(&_dx11, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->face)});
+		dyn_callv_site(&_dx14, &WallBoss_class, dyn_get_site(&_dx13, &WallBoss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->face_bullets)});
+		dyn_callv_site(&_dx16, &WallBoss_class, dyn_get_site(&_dx15, &WallBoss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->death_explosions)});
+		dyn_callv_site(&_dx18, &WallBoss_class, dyn_get_site(&_dx17, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->lhand)});
+		dyn_callv_site(&_dx20, &WallBoss_class, dyn_get_site(&_dx19, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->rhand)});
+		dyn_callv_site(&_dx22, &WallBoss_class, dyn_get_site(&_dx21, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->rhand_poof)});
+		dyn_callv_site(&_dx24, &WallBoss_class, dyn_get_site(&_dx23, &WallBoss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->lhand_poof)});
 	}
 	if (Registry_FUCK_IT_MODE_ON) {
 		self->s_face = self->s_face_dying;
@@ -881,7 +889,6 @@ void WallBoss_set_shadow_size(WallBoss *self, FlxSprite *fist)
  */
 int32_t WallBoss_break_ground(WallBoss *self)
 {
-	static As3DynSite _ds1;
 	As3List *tile_indices = NULL;
 	int32_t cracked_index = 0;
 	bool is_broken = false;
@@ -897,7 +904,7 @@ int32_t WallBoss_break_ground(WallBoss *self)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		index_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
-		tm = ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &WallBoss_class, self->parent, "curMapBuf")));
+		tm = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx25, &WallBoss_class, self->parent, "curMapBuf")));
 		if ((int64_t)(FlxTilemap_getTileByIndex((FlxTilemap *)tm, AS3_UINT(index_))) != (int64_t)cracked_index) {
 			FlxTilemap_setTileByIndex((FlxTilemap *)tm, AS3_UINT(index_), AS3_UINT(cracked_index), true);
 		} else {
@@ -929,16 +936,10 @@ void WallBoss_set_next_push(WallBoss *self)
 
 void WallBoss_destroy(WallBoss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &WallBoss_class, dyn_get_site(&_ds2, &WallBoss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->face), any_bool(true)});
-	dyn_callv_site(&_ds3, &WallBoss_class, dyn_get_site(&_ds4, &WallBoss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->lhand), any_bool(true)});
-	dyn_callv_site(&_ds5, &WallBoss_class, dyn_get_site(&_ds6, &WallBoss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->rhand), any_bool(true)});
+	dyn_callv_site(&_dx27, &WallBoss_class, dyn_get_site(&_dx26, &WallBoss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->face), any_bool(true)});
+	dyn_callv_site(&_dx29, &WallBoss_class, dyn_get_site(&_dx28, &WallBoss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->lhand), any_bool(true)});
+	dyn_callv_site(&_dx31, &WallBoss_class, dyn_get_site(&_dx30, &WallBoss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->rhand), any_bool(true)});
 	AS3_STORE_WB(As3List *, self->max_nr_falls, NULL);
 	AS3_STORE_WB(As3List *, self->p_double_push, NULL);
 	AS3_STORE_WB(As3List *, self->push_y_vel, NULL);

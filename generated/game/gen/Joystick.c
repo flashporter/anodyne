@@ -1,6 +1,18 @@
 /* extension/JoyQuery/Joystick.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
 typedef struct Joystick_main_env Joystick_main_env;
 struct Joystick_main_env {
 	void *up;
@@ -40,9 +52,6 @@ void Joystick_ctor(Joystick *self, Any mainWindowObject, const char *joystickExt
 /* Main handler for the extension. */
 void Joystick_main(Joystick *self, const char *command)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	NativeProcessStartupInfo *processInfo = NULL;
 	As3List *commandSplit = NULL;
 	As3List *args = NULL;
@@ -69,18 +78,16 @@ void Joystick_main(Joystick *self, const char *command)
 	NativeProcess_start((NativeProcess *)self->process, processInfo);
 	V_EventDispatcher_addEventListener(self->process, NativeProcessExitEvent_EXIT, onExit, false, 0, false);
 	V_EventDispatcher_addEventListener(self->process, ProgressEvent_STANDARD_OUTPUT_DATA, onOutputData, false, 0, false);
-	dyn_callv_site(&_ds1, &Joystick_class, dyn_get_site(&_ds2, &Joystick_class, dyn_get_site(&_ds3, &Joystick_class, self->callerObject, "stage"), "nativeWindow"), "addEventListener", 2, (Any[]){any_str(Event_CLOSING), onCloseOut});
+	dyn_callv_site(&_dx9, &Joystick_class, dyn_get_site(&_dx8, &Joystick_class, dyn_get_site(&_dx7, &Joystick_class, self->callerObject, "stage"), "nativeWindow"), "addEventListener", 2, (Any[]){any_str(Event_CLOSING), onCloseOut});
 }
 
 /* Initialize extension. */
 void Joystick_init(Joystick *self, Any speed)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	/* If no output speed set for the extension, create one from the frame rate. */
 	if (as3_streq(any_to_str(speed), "auto")) {
-		speed = any_num(((Number)(floor((((Number)1 / (any_to_num(dyn_get_site(&_ds1, &Joystick_class, dyn_get_site(&_ds2, &Joystick_class, self->callerObject, "stage"), "frameRate")))) * 1000))) / 1000));
+		speed = any_num(((Number)(as3_floor((((Number)1 / (any_to_num(dyn_get_site(&_dx11, &Joystick_class, dyn_get_site(&_dx10, &Joystick_class, self->callerObject, "stage"), "frameRate")))) * 1000))) / 1000));
 	}
 	AS3_STORE_WB(As3List *, self->capable, NULL);
 	AS3_STORE_WB(As3List *, self->inputStatus, NULL);
@@ -295,11 +302,11 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 				return;
 			}
 			/* Array for each joystick string. */
-			inputArray = ((As3List *)any_to_obj(dyn_callv_in(&Joystick_class, List_get(as3_str_split(AS3_NN(const char *, input), ":", 0x7fffffff), 1), "split", 1, (Any[]){any_str("|")})));
+			inputArray = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Joystick_class, List_get(as3_str_split(AS3_NN(const char *, input), ":", 0x7fffffff), 1), "split", 1, (Any[]){any_str("|")})));
 			/* Split up axis positions and button states for each axis. */
 			loc_inputStatus = List_newLength((Number)(AS3_NN(As3List *, inputArray)->length));
 			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, inputArray)->length); i++) {
-				_t2 = loc_inputStatus, _t3 = i, _t4 = dyn_callv_in(&Joystick_class, List_get(inputArray, i), "split", 1, (Any[]){any_str("~")}), List_set(_t2, _t3, _t4);
+				_t2 = loc_inputStatus, _t3 = i, _t4 = dyn_callv_site(&_dx2, &Joystick_class, List_get(inputArray, i), "split", 1, (Any[]){any_str("~")}), List_set(_t2, _t3, _t4);
 			}
 			/* Set total joysticks. */
 			if (as3_streq(any_to_str(List_get(inputArray, 0)), "none")) {
@@ -309,15 +316,15 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 			}
 			/* Index each axis and button. */
 			for (i = 0; i < self->total; i++) {
-				_t5 = List_get(loc_inputStatus, i), _t6 = dyn_callv_in(&Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(0)), "split", 1, (Any[]){any_str(",")}), dyn_index_set_in(&Joystick_class, _t5, any_num(0), _t6);
-				_t7 = List_get(loc_inputStatus, i), _t8 = dyn_callv_in(&Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(1)), "split", 1, (Any[]){any_str(",")}), dyn_index_set_in(&Joystick_class, _t7, any_num(1), _t8);
+				_t5 = List_get(loc_inputStatus, i), _t6 = dyn_callv_site(&_dx3, &Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(0)), "split", 1, (Any[]){any_str(",")}), dyn_index_set_in(&Joystick_class, _t5, any_num(0), _t6);
+				_t7 = List_get(loc_inputStatus, i), _t8 = dyn_callv_site(&_dx4, &Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(1)), "split", 1, (Any[]){any_str(",")}), dyn_index_set_in(&Joystick_class, _t7, any_num(1), _t8);
 			}
 			/* Set each joystick axis and button capabilities. */
 			loc_capable = List_newLength(self->total);
 			for (i = 0; i < self->total; i++) {
 				_t9 = loc_capable, _t10 = i, _t11 = List_newLength(2), List_set(_t9, _t10, any_obj(_t11));
-				dyn_index_set_in(&Joystick_class, List_get(loc_capable, i), any_num(0), dyn_get_in(&Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(0)), "length"));
-				dyn_index_set_in(&Joystick_class, List_get(loc_capable, i), any_num(1), dyn_get_in(&Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(1)), "length"));
+				dyn_index_set_in(&Joystick_class, List_get(loc_capable, i), any_num(0), dyn_get_site(&_dx5, &Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(0)), "length"));
+				dyn_index_set_in(&Joystick_class, List_get(loc_capable, i), any_num(1), dyn_get_site(&_dx6, &Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(1)), "length"));
 			}
 			/* Set the arrays. */
 			AS3_STORE_WB(As3List *, self->capable, loc_capable);

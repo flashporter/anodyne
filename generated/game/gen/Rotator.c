@@ -1,6 +1,9 @@
 /* entity/enemy/crowd/Rotator.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char Rotator_rotator_sprite[] = "res/sprites/enemies/crowd/f_rotator.png";
 const char Rotator_rotator_ball_sprite[] = "res/sprites/enemies/crowd/f_rotator_ball.png";
 static const GameVT Rotator_gvt = {
@@ -98,15 +101,13 @@ void Rotator_ctor(Rotator *self, As3Xml *_xml, Player *_player)
 
 void Rotator_update(Rotator *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->r < 59) {
 		self->r += 0.5;
 	}
 	(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_rotate_about_center_of_sprite((FlxSprite *)self, any_obj(self->sprite_ball), self->r, self->avel, 8, 8);
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
-	if ((!any_eq(dyn_get_site(&_ds1, &Rotator_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_ds2, &Rotator_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_TRANSITION")) && V_FlxObject_overlaps(self->sprite_ball, (FlxBasic *)self->player, false, NULL)) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) {
+	if ((!any_eq(dyn_get_site(&_dx1, &Rotator_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_dx2, &Rotator_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_TRANSITION")) && V_FlxObject_overlaps(self->sprite_ball, (FlxBasic *)self->player, false, NULL)) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) {
 		Player_touchDamage((Player *)self->player, 1, " ");
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));

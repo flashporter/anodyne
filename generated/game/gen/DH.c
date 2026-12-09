@@ -1,6 +1,31 @@
 /* helper/DH.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+
 Any DH_RAW_DIALOGUE_STATE = {.tag = ANY_T_NULL};
 const char *DH_name_card = "card";
 const char *DH_name_arthur = "arthur";
@@ -174,23 +199,11 @@ void DH_ctor(DH *self)
  */
 bool DH_start_dialogue(const char *name, const char *scene, const char *_area, int32_t pos, bool has_alternate)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	const char *area = NULL;
 	Any cur_scene_state = ANY_NULL;
 	As3List *cur_scene_dialogue = NULL;
 	Number _t1;
-	if ((true == DH_a_chunk_is_playing()) || ((!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))) && (any_to_num(dyn_get_site(&_ds1, &DH_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency")) > 0)))) {
+	if ((true == DH_a_chunk_is_playing()) || ((!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))) && (any_to_num(dyn_get_site(&_dx1, &DH_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency")) > 0)))) {
 		return false;
 	}
 	DH_recently_finished_chunk = false;
@@ -202,8 +215,8 @@ bool DH_start_dialogue(const char *name, const char *scene, const char *_area, i
 	area = ((as3_streq(_area, "")) ? Registry_CURRENT_MAP_NAME : _area);
 	/* Grab the scene associated with this area */
 	cur_scene_state = dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(area)), any_str(scene));
-	cur_scene_dialogue = ((As3List *)any_to_obj(dyn_get_site(&_ds2, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(area)), any_str(scene)), "dialogue")));
-	dyn_set_site(&_ds3, &DH_class, cur_scene_state, "dirty", any_bool(true));
+	cur_scene_dialogue = ((As3List *)any_to_obj(dyn_get_site(&_dx2, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(area)), any_str(scene)), "dialogue")));
+	dyn_set_site(&_dx3, &DH_class, cur_scene_state, "dirty", any_bool(true));
 	/* Make the box at top or bottom */
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, cur_scene_state, any_str("top"))) {
 		(DialogueState_inited ? (void)0 : DialogueState_static_init()), DialogueState_set_dialogue_box_align((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)));
@@ -212,12 +225,12 @@ bool DH_start_dialogue(const char *name, const char *scene, const char *_area, i
 	}
 	/* Grab the dialogue chunk, if we hit the end, loop, otherwise increment position counter */
 	if (pos == (-1)) {
-		DH_most_recently_played_chunk_pos = AS3_INT(any_to_num(dyn_get_site(&_ds4, &DH_class, cur_scene_state, "pos")));
-		Registry_cur_dialogue = any_coerce_str(dyn_index_in(&DH_class, any_obj(cur_scene_dialogue), dyn_get_site(&_ds5, &DH_class, cur_scene_state, "pos")));
-		if (any_eq(dyn_get_site(&_ds6, &DH_class, cur_scene_state, "pos"), any_num(((int64_t)(AS3_NN(As3List *, cur_scene_dialogue)->length) - 1)))) {
-			dyn_set_site(&_ds7, &DH_class, cur_scene_state, "pos", dyn_get_site(&_ds8, &DH_class, cur_scene_state, "loop"));
+		DH_most_recently_played_chunk_pos = AS3_INT(any_to_num(dyn_get_site(&_dx4, &DH_class, cur_scene_state, "pos")));
+		Registry_cur_dialogue = any_coerce_str(dyn_index_in(&DH_class, any_obj(cur_scene_dialogue), dyn_get_site(&_dx5, &DH_class, cur_scene_state, "pos")));
+		if (any_eq(dyn_get_site(&_dx6, &DH_class, cur_scene_state, "pos"), any_num(((int64_t)(AS3_NN(As3List *, cur_scene_dialogue)->length) - 1)))) {
+			dyn_set_site(&_dx8, &DH_class, cur_scene_state, "pos", dyn_get_site(&_dx7, &DH_class, cur_scene_state, "loop"));
 		} else {
-			_t1 = any_to_num(dyn_get_site(&_ds9, &DH_class, cur_scene_state, "pos")), dyn_set_site(&_ds10, &DH_class, cur_scene_state, "pos", any_add(dyn_get_site(&_ds11, &DH_class, cur_scene_state, "pos"), any_num(1))), _t1;
+			_t1 = any_to_num(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos")), dyn_set_site(&_dx9, &DH_class, cur_scene_state, "pos", any_add(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos"), any_num(1))), _t1;
 		}
 	} else {
 		DH_most_recently_played_chunk_pos = pos;
@@ -228,7 +241,7 @@ bool DH_start_dialogue(const char *name, const char *scene, const char *_area, i
 		List_push(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change), cur_scene_state);
 	}
 	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)))) {
-		dyn_set_site(&_ds12, &DH_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue", any_bool(true));
+		dyn_set_site(&_dx10, &DH_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue", any_bool(true));
 	}
 	DH_current_active_scene = cur_scene_state;
 	DH_current_active_dialogue = cur_scene_dialogue;
@@ -248,9 +261,8 @@ void DH_dialogue_popup_misc_any(const char *scene, int32_t pos)
  */
 void DH_dialogue_popup(const char *words)
 {
-	static As3DynSite _ds1;
 	Registry_cur_dialogue = words;
-	dyn_set_site(&_ds1, &DH_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue", any_bool(true));
+	dyn_set_site(&_dx11, &DH_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue", any_bool(true));
 }
 
 /**
@@ -262,9 +274,8 @@ void DH_dialogue_popup(const char *words)
  */
 int32_t DH_get_scene_position(const char *name, const char *scene, const char *_area)
 {
-	static As3DynSite _ds1;
 	_area = ((as3_streq(_area, "")) ? Registry_CURRENT_MAP_NAME : _area);
-	return AS3_INT(any_to_num(dyn_get_site(&_ds1, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(_area)), any_str(scene)), "pos")));
+	return AS3_INT(any_to_num(dyn_get_site(&_dx12, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(_area)), any_str(scene)), "pos")));
 	return 0;
 }
 
@@ -279,9 +290,8 @@ int32_t DH_get_scene_position(const char *name, const char *scene, const char *_
  */
 bool DH_scene_is_dirty(const char *name, const char *scene, const char *_area)
 {
-	static As3DynSite _ds1;
 	_area = ((as3_streq(_area, "")) ? Registry_CURRENT_MAP_NAME : _area);
-	return dyn_bool_site(&_ds1, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(_area)), any_str(scene)), "dirty");
+	return dyn_bool_site(&_dx13, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(_area)), any_str(scene)), "dirty");
 	return false;
 }
 
@@ -294,9 +304,8 @@ bool DH_scene_is_dirty(const char *name, const char *scene, const char *_area)
  */
 bool DH_scene_is_finished(const char *name, const char *scene, const char *_area)
 {
-	static As3DynSite _ds1;
 	_area = ((as3_streq(_area, "")) ? Registry_CURRENT_MAP_NAME : _area);
-	return dyn_bool_site(&_ds1, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(_area)), any_str(scene)), "finished");
+	return dyn_bool_site(&_dx14, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(_area)), any_str(scene)), "finished");
 	return false;
 }
 
@@ -306,12 +315,11 @@ bool DH_scene_is_finished(const char *name, const char *scene, const char *_area
  */
 void DH_update_current_scene_on_chunk_finish(void)
 {
-	static As3DynSite _ds1;
 	if (any_is_null(DH_current_active_scene)) {
 		return;
 	}
 	if (DH_most_recently_played_chunk_pos == ((int64_t)(AS3_NN(As3List *, DH_current_active_dialogue)->length) - 1)) {
-		dyn_set_site(&_ds1, &DH_class, DH_current_active_scene, "finished", any_bool(true));
+		dyn_set_site(&_dx15, &DH_class, DH_current_active_scene, "finished", any_bool(true));
 	}
 	DH_current_active_dialogue = NULL;
 	DH_current_active_scene = any_obj(NULL);
@@ -321,10 +329,8 @@ void DH_update_current_scene_on_chunk_finish(void)
 
 int32_t DH_get_scene_length(const char *name, const char *scene, const char *_area)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	_area = ((as3_streq(_area, "")) ? Registry_CURRENT_MAP_NAME : _area);
-	return AS3_INT(any_to_num(dyn_get_site(&_ds1, &DH_class, dyn_get_site(&_ds2, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(_area)), any_str(scene)), "dialogue"), "length")));
+	return AS3_INT(any_to_num(dyn_get_site(&_dx17, &DH_class, dyn_get_site(&_dx16, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(_area)), any_str(scene)), "dialogue"), "length")));
 	return 0;
 }
 
@@ -333,11 +339,10 @@ int32_t DH_get_scene_length(const char *name, const char *scene, const char *_ar
  */
 void DH_reset_scenes_on_map_change(void)
 {
-	static As3DynSite _ds1;
 	Any scene = ANY_NULL;
 	while ((int64_t)(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change)->length) > (int64_t)0) {
 		scene = List_pop(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change));
-		dyn_set_site(&_ds1, &DH_class, scene, "pos", any_num(0));
+		dyn_set_site(&_dx18, &DH_class, scene, "pos", any_num(0));
 	}
 }
 
@@ -639,11 +644,10 @@ void DH_disable_menu(void)
  */
 int32_t DH_set_scene_to_pos(const char *name, const char *scene, int32_t pos)
 {
-	static As3DynSite _ds1;
 	if (any_is_null(dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)))) {
 		return (-1);
 	}
-	dyn_set_site(&_ds1, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)), "pos", any_num(pos));
+	dyn_set_site(&_dx19, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)), "pos", any_num(pos));
 	return pos;
 	return 0;
 }
@@ -655,15 +659,12 @@ int32_t DH_set_scene_to_pos(const char *name, const char *scene, int32_t pos)
  */
 int32_t DH_set_scene_to_end(const char *name, const char *scene)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t new_pos = 0;
 	if (any_is_null(dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)))) {
 		return (-1);
 	}
-	new_pos = AS3_INT((any_to_num(dyn_get_site(&_ds1, &DH_class, dyn_get_site(&_ds2, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)), "dialogue"), "length")) - 1));
-	dyn_set_site(&_ds3, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)), "pos", any_num(new_pos));
+	new_pos = AS3_INT((any_to_num(dyn_get_site(&_dx21, &DH_class, dyn_get_site(&_dx20, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)), "dialogue"), "length")) - 1));
+	dyn_set_site(&_dx22, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(Registry_CURRENT_MAP_NAME)), any_str(scene)), "pos", any_num(new_pos));
 	return new_pos;
 	return 0;
 }
@@ -686,18 +687,16 @@ bool DH_nc(Player *player, FlxObject *active_region)
 
 const char *DH_lookup_string(const char *name, const char *map, const char *scene, int32_t pos)
 {
-	static As3DynSite _ds1;
 	const char *retval = NULL;
-	retval = any_coerce_str(dyn_index_in(&DH_class, dyn_get_site(&_ds1, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(map)), any_str(scene)), "dialogue"), any_num(pos)));
+	retval = any_coerce_str(dyn_index_in(&DH_class, dyn_get_site(&_dx23, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str(name)), any_str(map)), any_str(scene)), "dialogue"), any_num(pos)));
 	return retval;
 	return NULL;
 }
 
 const char *DH_lk(const char *scene, int32_t pos)
 {
-	static As3DynSite _ds1;
 	const char *retval = NULL;
-	retval = any_coerce_str(dyn_index_in(&DH_class, dyn_get_site(&_ds1, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str("misc")), any_str("any")), any_str(scene)), "dialogue"), any_num(pos)));
+	retval = any_coerce_str(dyn_index_in(&DH_class, dyn_get_site(&_dx24, &DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE, any_str("misc")), any_str("any")), any_str(scene)), "dialogue"), any_num(pos)));
 	return retval;
 	return NULL;
 }

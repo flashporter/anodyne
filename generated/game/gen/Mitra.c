@@ -1,6 +1,27 @@
 /* entity/interactive/npc/Mitra.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+
 typedef struct Mitra_overworld_logic_env Mitra_overworld_logic_env;
 struct Mitra_overworld_logic_env {
 	void *up;
@@ -89,12 +110,6 @@ Mitra *Mitra_new(Player *_player, Any _parent, As3Xml *_xml)
 
 void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number _t1;
 	int _s2;
 	const char *_t3;
@@ -133,7 +148,7 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 	AS3_NN(FlxSprite *, self->bike)->height = 10;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bike)->offset)->x = 2;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bike)->offset)->y = 11;
-	dyn_callv_site(&_ds1, &Mitra_class, dyn_get_site(&_ds2, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bike)});
+	dyn_callv_site(&_dx2, &Mitra_class, dyn_get_site(&_dx1, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bike)});
 	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
 	AS3_STORE_WB(FlxObject *, self->sage_active_region, FlxObject_new(self->x, self->y, 20, 20));
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
@@ -194,12 +209,12 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 		V_FlxSprite_addAnimation(self->sage, "idle_l", LIST(any_num(7)), 0, true);
 		V_FlxSprite_addAnimation(self->sage, "idle_u", LIST(any_num(8)), 0, true);
 		AS3_NN(FlxSprite *, self->sage)->visible = false;
-		dyn_callv_site(&_ds3, &Mitra_class, dyn_get_site(&_ds4, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->sage)});
+		dyn_callv_site(&_dx4, &Mitra_class, dyn_get_site(&_dx3, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->sage)});
 		AS3_STORE_WB(FlxSprite *, self->bullet, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->bullet, Sage_Boss_embed_sage_attacks, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self->bullet, "a", LIST(any_num(0), any_num(1)), 8, true);
 		FlxSprite_play((FlxSprite *)self->bullet, "a", false);
-		dyn_callv_site(&_ds5, &Mitra_class, dyn_get_site(&_ds6, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bullet)});
+		dyn_callv_site(&_dx6, &Mitra_class, dyn_get_site(&_dx5, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bullet)});
 		AS3_STORE_WB_ANY(self->logic, any_fn(self, (void *)Mitra_go_logic));
 		if (any_eq(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_go_mitra), any_bool(true))) {
 			self->GO_STATE = self->GO_STATE_AFTER;
@@ -221,20 +236,17 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 
 void Mitra_preUpdate(Mitra *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (FlxObject_get_solid((FlxObject *)self)) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Mitra_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx7, &Mitra_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 
 void Mitra_update(Mitra *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_ds1, &Mitra_class, self->parent, "state"), dyn_get_site(&_ds2, &Mitra_class, self->parent, "S_NORMAL"))) {
+	if (any_eq(dyn_get_site(&_dx8, &Mitra_class, self->parent, "state"), dyn_get_site(&_dx9, &Mitra_class, self->parent, "S_NORMAL"))) {
 		any_callv(self->logic, 0, NULL);
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
@@ -242,11 +254,6 @@ void Mitra_update(Mitra *self)
 
 void Mitra_go_logic(Mitra *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	AS3_SELF(self);
 	if (self->GO_STATE == self->GO_STATE_BEFORE) {
 		if (((self->ctr == 0) && (AS3_NN(Player *, self->player)->x < (self->tl->x + ((Number)7 * 16)))) && (AS3_NN(Player *, self->player)->y < (self->tl->y + ((Number)7 * 16)))) {
@@ -348,7 +355,7 @@ void Mitra_go_logic(Mitra *self)
 		} else if (self->ctr == 1) {
 			FlxSprite_play((FlxSprite *)self->player, "idle_l", false);
 			if (((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) {
-				dyn_set_site(&_ds1, &Mitra_class, self->parent, "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx10, &Mitra_class, self->parent, "dialogue_latency", any_num((-1)));
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, "one", "", (-1), false);
 				self->repeats++;
 				if (self->repeats == 6) {
@@ -395,7 +402,7 @@ void Mitra_go_logic(Mitra *self)
 			self->ctr = 5;
 		} else if (self->ctr == 5) {
 			if (((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) {
-				dyn_set_site(&_ds2, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx11, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				self->ctr = 9;
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, "hit", "", 1, false);
 			}
@@ -411,7 +418,7 @@ void Mitra_go_logic(Mitra *self)
 				FlxSprite_play((FlxSprite *)self, "idle_u", false);
 				AS3_NN(FlxPoint *, self->velocity)->x = 0;
 				AS3_NN(FlxPoint *, self->scale)->x = 1;
-				dyn_set_site(&_ds3, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx12, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, "hit", "", 3, false);
 				self->ctr++;
 			}
@@ -419,13 +426,13 @@ void Mitra_go_logic(Mitra *self)
 			if (((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) {
 				FlxSprite_play((FlxSprite *)self, "idle_l", false);
 				AS3_NN(FlxPoint *, self->scale)->x = (-1);
-				dyn_set_site(&_ds4, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx13, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, "hit", "", 4, false);
 				self->ctr++;
 			}
 		} else if (self->ctr == 9) {
 			if (((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) {
-				dyn_set_site(&_ds5, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx14, &Mitra_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, "hit", "", 5, false);
 				self->ctr = 10;
 				self->GO_STATE = self->GO_STATE_AFTER;
@@ -902,23 +909,17 @@ void Mitra_on_anim_change(Mitra *self, const char *name, int32_t frame, int32_t 
 
 void Mitra_destroy(Mitra *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &Mitra_class, dyn_get_site(&_ds2, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bike), any_bool(true)});
+	dyn_callv_site(&_dx16, &Mitra_class, dyn_get_site(&_dx15, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bike), any_bool(true)});
 	V_FlxBasic_destroy(self->bike);
 	AS3_STORE_WB(FlxSprite *, self->bike, NULL);
 	if (self->sage != NULL) {
-		dyn_callv_site(&_ds3, &Mitra_class, dyn_get_site(&_ds4, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->sage), any_bool(true)});
+		dyn_callv_site(&_dx18, &Mitra_class, dyn_get_site(&_dx17, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->sage), any_bool(true)});
 		V_FlxBasic_destroy(self->sage);
 		AS3_STORE_WB(FlxSprite *, self->sage, NULL);
 	}
 	if (self->bullet != NULL) {
-		dyn_callv_site(&_ds5, &Mitra_class, dyn_get_site(&_ds6, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bullet), any_bool(true)});
+		dyn_callv_site(&_dx20, &Mitra_class, dyn_get_site(&_dx19, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bullet), any_bool(true)});
 		V_FlxBasic_destroy(self->bullet);
 		AS3_STORE_WB(FlxSprite *, self->bullet, NULL);
 	}

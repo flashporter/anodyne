@@ -1,6 +1,117 @@
 /* Intra.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+static As3DynSite _dx91; /* a dynamic access's site */
+static As3DynSite _dx92; /* a dynamic access's site */
+static As3DynSite _dx93; /* a dynamic access's site */
+static As3DynSite _dx94; /* a dynamic access's site */
+static As3DynSite _dx95; /* a dynamic access's site */
+static As3DynSite _dx96; /* a dynamic access's site */
+static As3DynSite _dx97; /* a dynamic access's site */
+static As3DynSite _dx98; /* a dynamic access's site */
+static As3DynSite _dx99; /* a dynamic access's site */
+static As3DynSite _dx100; /* a dynamic access's site */
+static As3DynSite _dx101; /* a dynamic access's site */
+static As3DynSite _dx102; /* a dynamic access's site */
+static As3DynSite _dx103; /* a dynamic access's site */
+static As3DynSite _dx104; /* a dynamic access's site */
+static As3DynSite _dx105; /* a dynamic access's site */
+static As3DynSite _dx106; /* a dynamic access's site */
+static As3DynSite _dx107; /* a dynamic access's site */
+static As3DynSite _dx108; /* a dynamic access's site */
+static As3DynSite _dx109; /* a dynamic access's site */
+static As3DynSite _dx110; /* a dynamic access's site */
+
 typedef struct Intra_position_ui_env Intra_position_ui_env;
 struct Intra_position_ui_env {
 	void *up;
@@ -611,13 +722,6 @@ void Intra_handle_swipe(Intra *self, TransformGestureEvent *e)
 
 void Intra_handle_touch_move(Intra *self, Any e)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	int32_t x = 0;
 	int32_t y = 0;
 	uint32_t flags = 0;
@@ -628,8 +732,8 @@ void Intra_handle_touch_move(Intra *self, Any e)
 	Number _t3;
 	Number _t4;
 	AS3_SELF(self);
-	x = AS3_INT(any_to_num(dyn_get_site(&_ds1, &Intra_class, e, "stageX")));
-	y = AS3_INT(any_to_num(dyn_get_site(&_ds2, &Intra_class, e, "stageY")));
+	x = AS3_INT(any_to_num(dyn_get_site(&_dx1, &Intra_class, e, "stageX")));
+	y = AS3_INT(any_to_num(dyn_get_site(&_dx2, &Intra_class, e, "stageY")));
 	/* For testing touch movemnet without using the phone */
 	/* if (1) { */
 	/* var mx:Number = icon_dpad.x + (icon_dpad.width / 2); */
@@ -647,7 +751,7 @@ void Intra_handle_touch_move(Intra *self, Any e)
 	}
 	/* If this is a in-game-area-move id, try to move around the screen */
 	/* if (e.type == TouchEvent.TOUCH_MOVE) { */
-	if (Rectangle_contains((Rectangle *)self->no_zone, x, y) && (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_ds3, &Intra_class, e, "touchPointID")) != (-1))) {
+	if (Rectangle_contains((Rectangle *)self->no_zone, x, y) && (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx3, &Intra_class, e, "touchPointID")) != (-1))) {
 		/* trace("NO ZONE!", x, y); */
 		/* Keys.FORCE_RIGHT = false; */
 		/* set_dpad_frame(4); */
@@ -655,11 +759,11 @@ void Intra_handle_touch_move(Intra *self, Any e)
 		Intra_move_from_touching_game_area((Intra *)self, x, y);
 		return;
 		/* otherwise if we're still in the array then don't move elsewhere */
-	} else if (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_ds4, &Intra_class, e, "touchPointID")) != (-1)) {
+	} else if (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx4, &Intra_class, e, "touchPointID")) != (-1)) {
 		return;
 	}
 	/* Don't let move events cancel movnig on the dpad */
-	if (List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_ds5, &Intra_class, e, "touchPointID")) == (-1)) {
+	if (List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_dx5, &Intra_class, e, "touchPointID")) == (-1)) {
 		return;
 		if ((Intra_inside((Intra *)self, x, y, any_obj(self->a1_sprite)) || Intra_inside((Intra *)self, x, y, any_obj(self->a2_sprite))) || Intra_inside((Intra *)self, x, y, any_obj(self->pause_sprite))) {
 			return;
@@ -702,8 +806,8 @@ void Intra_handle_touch_move(Intra *self, Any e)
 		Keys_FORCE_RIGHT = (Keys_FORCE_LEFT = false);
 	}
 	if ((int64_t)flags != (int64_t)0) {
-		if (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_ds6, &Intra_class, e, "touchPointID")) == (-1)) {
-			List_push(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_ds7, &Intra_class, e, "touchPointID"));
+		if (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx6, &Intra_class, e, "touchPointID")) == (-1)) {
+			List_push(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx7, &Intra_class, e, "touchPointID"));
 		}
 		mx = (AS3_NN(Bitmap *, Intra_icon_dpad)->x + (((Number)(V_DisplayObject_get_width(Intra_icon_dpad)) / 2)));
 		my = (AS3_NN(Bitmap *, Intra_icon_dpad)->y + (((Number)(V_DisplayObject_get_height(Intra_icon_dpad)) / 2)));
@@ -750,22 +854,12 @@ void Intra_handle_touch_move(Intra *self, Any e)
 /* f ucking FUCK */
 bool Intra_inside(Intra *self, int32_t x, int32_t y, Any s)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	int32_t _t1;
 	int32_t _t2;
 	int32_t _t3;
 	int32_t _t4;
 	AS3_SELF(self);
-	if ((((_t1 = x, (_t1 >= any_to_num(dyn_get_site(&_ds1, &Intra_class, dyn_callv_site(&_ds2, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "x")))) && (_t2 = x, (_t2 <= any_to_num((any_add(dyn_get_site(&_ds3, &Intra_class, dyn_callv_site(&_ds4, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "x"), dyn_get_site(&_ds5, &Intra_class, s, "width"))))))) && (_t3 = y, (_t3 >= any_to_num(dyn_get_site(&_ds6, &Intra_class, dyn_callv_site(&_ds7, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "y"))))) && (_t4 = y, (_t4 <= any_to_num((any_add(dyn_get_site(&_ds8, &Intra_class, dyn_callv_site(&_ds9, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "y"), dyn_get_site(&_ds10, &Intra_class, s, "height"))))))) {
+	if ((((_t1 = x, (_t1 >= any_to_num(dyn_get_site(&_dx9, &Intra_class, dyn_callv_site(&_dx8, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "x")))) && (_t2 = x, (_t2 <= any_to_num((any_add(dyn_get_site(&_dx11, &Intra_class, dyn_callv_site(&_dx10, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "x"), dyn_get_site(&_dx12, &Intra_class, s, "width"))))))) && (_t3 = y, (_t3 >= any_to_num(dyn_get_site(&_dx14, &Intra_class, dyn_callv_site(&_dx13, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "y"))))) && (_t4 = y, (_t4 <= any_to_num((any_add(dyn_get_site(&_dx16, &Intra_class, dyn_callv_site(&_dx15, &Intra_class, s, "getRect", 1, (Any[]){any_obj(DisplayObject_get_stage((DisplayObject *)self))}), "y"), dyn_get_site(&_dx17, &Intra_class, s, "height"))))))) {
 		return true;
 	}
 	return false;
@@ -774,86 +868,6 @@ bool Intra_inside(Intra *self, int32_t x, int32_t y, Any s)
 
 void Intra_handle_mouse_click(Intra *self, Any e)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
-	static As3DynSite _ds58;
-	static As3DynSite _ds59;
-	static As3DynSite _ds60;
-	static As3DynSite _ds61;
-	static As3DynSite _ds62;
-	static As3DynSite _ds63;
-	static As3DynSite _ds64;
-	static As3DynSite _ds65;
-	static As3DynSite _ds66;
-	static As3DynSite _ds67;
-	static As3DynSite _ds68;
-	static As3DynSite _ds69;
-	static As3DynSite _ds70;
-	static As3DynSite _ds71;
-	static As3DynSite _ds72;
-	static As3DynSite _ds73;
-	static As3DynSite _ds74;
-	static As3DynSite _ds75;
-	static As3DynSite _ds76;
-	static As3DynSite _ds77;
-	static As3DynSite _ds78;
-	static As3DynSite _ds79;
-	static As3DynSite _ds80;
 	bool ismoveid = false;
 	Rectangle *myrect = NULL;
 	Number scaleOK = NAN;
@@ -865,43 +879,43 @@ void Intra_handle_mouse_click(Intra *self, Any e)
 		return;
 	}
 	if (MobileConfig_in_progress) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds1, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_ds2, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
-			Intra_config_on_touch_down((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds3, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds4, &Intra_class, e, "stageY"))));
-		} else if (as3_streq(any_to_str(dyn_get_site(&_ds5, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_ds6, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
-			Intra_config_on_touch_up((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds7, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds8, &Intra_class, e, "stageY"))));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx18, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_dx19, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
+			Intra_config_on_touch_down((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx20, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx21, &Intra_class, e, "stageY"))));
+		} else if (as3_streq(any_to_str(dyn_get_site(&_dx22, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_dx23, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
+			Intra_config_on_touch_up((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx24, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx25, &Intra_class, e, "stageY"))));
 		}
 		return;
 	}
 	/* If hitboxes of dpad and actions overlap and we're moving, */
 	/* Don't let a tap cancel movement */
 	ismoveid = false;
-	if (as3_streq(any_to_str(dyn_get_site(&_ds9, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_ds10, &Intra_class, e, "type")), TouchEvent_TOUCH_END)) {
-		ismoveid = (List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_ds11, &Intra_class, e, "touchPointID")) != (-1));
+	if (as3_streq(any_to_str(dyn_get_site(&_dx26, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_dx27, &Intra_class, e, "type")), TouchEvent_TOUCH_END)) {
+		ismoveid = (List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_dx28, &Intra_class, e, "touchPointID")) != (-1));
 	}
-	if (as3_streq(any_to_str(dyn_get_site(&_ds12, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN)) {
+	if (as3_streq(any_to_str(dyn_get_site(&_dx29, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN)) {
 		if (TitleState_mobile_message_done == false) {
 			if (self->oriented_landscape) {
 				myrect = Rectangle_alloc(((((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game) + (480 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game)) - (((Number)80 * 3) * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game)), ((((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->y * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game) + (540 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game)) - (((Number)40 * 3) * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game)), (((Number)16 * 3) * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), (((Number)16 * 3) * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game));
-				if (Rectangle_containsPoint((Rectangle *)myrect, (const Point *)Point_alloc(any_to_num(dyn_get_site(&_ds13, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_ds14, &Intra_class, e, "stageY"))))) {
+				if (Rectangle_containsPoint((Rectangle *)myrect, (const Point *)Point_alloc(any_to_num(dyn_get_site(&_dx30, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx31, &Intra_class, e, "stageY"))))) {
 					Intra_backwards = !Intra_backwards;
 					FlxG_flash(0xffff0000u, 0.5, any_obj(NULL), false);
 				}
 			} else {
 				scaleOK = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game;
 				myrect = Rectangle_alloc(((((AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x * scaleOK) + (480 * scaleOK)) - (((Number)80 * 3) * scaleOK)), ((((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->y * scaleOK) + (540 * scaleOK)) - (((Number)40 * 3) * scaleOK)), (((Number)16 * 3) * scaleOK), (((Number)16 * 3) * scaleOK));
-				if (Rectangle_containsPoint((Rectangle *)myrect, (const Point *)Point_alloc(any_to_num(dyn_get_site(&_ds15, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_ds16, &Intra_class, e, "stageY"))))) {
+				if (Rectangle_containsPoint((Rectangle *)myrect, (const Point *)Point_alloc(any_to_num(dyn_get_site(&_dx32, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx33, &Intra_class, e, "stageY"))))) {
 					Intra_backwards = !Intra_backwards;
 					FlxG_flash(0xffff0000u, 0.5, any_obj(NULL), false);
 				}
 			}
 		}
 	}
-	if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds17, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds18, &Intra_class, e, "stageY"))), any_obj(self->a1_sprite))) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds19, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_ds20, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
+	if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx34, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx35, &Intra_class, e, "stageY"))), any_obj(self->a1_sprite))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx36, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_dx37, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
 			Keys_FORCE_ACTION_1 = true;
 			return;
 		}
-		if (as3_streq(any_to_str(dyn_get_site(&_ds21, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_ds22, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx38, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_dx39, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
 			if (!ismoveid) {
 				return;
 			} else if (ismoveid) {
@@ -912,12 +926,12 @@ void Intra_handle_mouse_click(Intra *self, Any e)
 				Intra_set_dpad_frame(4);
 			}
 		}
-	} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds23, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds24, &Intra_class, e, "stageY"))), any_obj(self->a2_sprite))) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds25, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_ds26, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
+	} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx40, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx41, &Intra_class, e, "stageY"))), any_obj(self->a2_sprite))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx42, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_dx43, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
 			Keys_FORCE_ACTION_2 = true;
 			return;
 		}
-		if (as3_streq(any_to_str(dyn_get_site(&_ds27, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_ds28, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx44, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_dx45, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
 			if (!ismoveid) {
 				return;
 			} else if (ismoveid) {
@@ -928,12 +942,12 @@ void Intra_handle_mouse_click(Intra *self, Any e)
 				Intra_set_dpad_frame(4);
 			}
 		}
-	} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds29, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds30, &Intra_class, e, "stageY"))), any_obj(self->pause_sprite))) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds31, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_ds32, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
+	} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx46, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx47, &Intra_class, e, "stageY"))), any_obj(self->pause_sprite))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx48, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_dx49, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
 			AS3_NN(Keys *, Registry_keywatch)->JUST_PRESSED_PAUSE = true;
 			return;
 		}
-		if (as3_streq(any_to_str(dyn_get_site(&_ds33, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_ds34, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx50, &Intra_class, e, "type")), TouchEvent_TOUCH_END) || as3_streq(any_to_str(dyn_get_site(&_dx51, &Intra_class, e, "type")), MouseEvent_MOUSE_UP)) {
 			if (!ismoveid) {
 				return;
 			} else if (ismoveid) {
@@ -945,89 +959,89 @@ void Intra_handle_mouse_click(Intra *self, Any e)
 			}
 		}
 	}
-	if (as3_streq(any_to_str(dyn_get_site(&_ds35, &Intra_class, e, "type")), TouchEvent_TOUCH_END)) {
+	if (as3_streq(any_to_str(dyn_get_site(&_dx52, &Intra_class, e, "type")), TouchEvent_TOUCH_END)) {
 		/* if the movement caused movement via the dpad */
 		/* then if it is released it should stop all movement */
-		if ((Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_ds36, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_ds37, &Intra_class, e, "stageY"))) || (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_ds38, &Intra_class, e, "touchPointID")) != (-1))) || (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_ds39, &Intra_class, e, "touchPointID")) != (-1))) {
+		if ((Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_dx53, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx54, &Intra_class, e, "stageY"))) || (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx55, &Intra_class, e, "touchPointID")) != (-1))) || (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx56, &Intra_class, e, "touchPointID")) != (-1))) {
 			Keys_FORCE_DOWN = (Keys_FORCE_LEFT = (Keys_FORCE_RIGHT = (Keys_FORCE_UP = false)));
 		}
-		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds40, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds41, &Intra_class, e, "stageY"))), any_obj(self->left_sprite))) {
+		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx57, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx58, &Intra_class, e, "stageY"))), any_obj(self->left_sprite))) {
 			Keys_FORCE_LEFT = false;
 			Intra_set_dpad_frame(4);
-		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds42, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds43, &Intra_class, e, "stageY"))), any_obj(self->right_sprite))) {
+		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx59, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx60, &Intra_class, e, "stageY"))), any_obj(self->right_sprite))) {
 			Keys_FORCE_RIGHT = false;
 			Intra_set_dpad_frame(4);
 		}
-		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds44, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds45, &Intra_class, e, "stageY"))), any_obj(self->up_sprite))) {
+		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx61, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx62, &Intra_class, e, "stageY"))), any_obj(self->up_sprite))) {
 			Keys_FORCE_UP = false;
 			Intra_set_dpad_frame(4);
-		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds46, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds47, &Intra_class, e, "stageY"))), any_obj(self->down_sprite))) {
+		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx63, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx64, &Intra_class, e, "stageY"))), any_obj(self->down_sprite))) {
 			Keys_FORCE_DOWN = false;
 			Intra_set_dpad_frame(4);
 		}
 		abc = 0;
 		for (abc = 0; abc < 5; abc++) {
-			if (List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_ds48, &Intra_class, e, "touchPointID")) != (-1)) {
-				List_spliceDrop(AS3_NN(As3List *, self->move_ids), List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_ds49, &Intra_class, e, "touchPointID")), 1, NULL);
+			if (List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_dx65, &Intra_class, e, "touchPointID")) != (-1)) {
+				List_spliceDrop(AS3_NN(As3List *, self->move_ids), List_indexOf(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_dx66, &Intra_class, e, "touchPointID")), 1, NULL);
 			}
-			if (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_ds50, &Intra_class, e, "touchPointID")) != (-1)) {
-				List_spliceDrop(AS3_NN(As3List *, self->game_move_ids), List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_ds51, &Intra_class, e, "touchPointID")), 1, NULL);
+			if (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx67, &Intra_class, e, "touchPointID")) != (-1)) {
+				List_spliceDrop(AS3_NN(As3List *, self->game_move_ids), List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx68, &Intra_class, e, "touchPointID")), 1, NULL);
 			}
-			if (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_ds52, &Intra_class, e, "touchPointID")) != (-1)) {
-				List_spliceDrop(AS3_NN(As3List *, self->actually_moved_ids), List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_ds53, &Intra_class, e, "touchPointID")), 1, NULL);
+			if (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx69, &Intra_class, e, "touchPointID")) != (-1)) {
+				List_spliceDrop(AS3_NN(As3List *, self->actually_moved_ids), List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx70, &Intra_class, e, "touchPointID")), 1, NULL);
 			}
 		}
 		return;
 	}
 	/* Tapping - fire just-pressed event for menu, */
 	/* then also call handle_touch_move to start the player moving. */
-	if (as3_streq(any_to_str(dyn_get_site(&_ds54, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_ds55, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
+	if (as3_streq(any_to_str(dyn_get_site(&_dx71, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN) || as3_streq(any_to_str(dyn_get_site(&_dx72, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
 		et = any_obj(Dict_new());
-		dyn_index_set_in(&Intra_class, et, any_str("stageX"), dyn_get_site(&_ds56, &Intra_class, e, "stageX"));
-		dyn_index_set_in(&Intra_class, et, any_str("stageY"), dyn_get_site(&_ds57, &Intra_class, e, "stageY"));
-		if (as3_streq(any_to_str(dyn_get_site(&_ds58, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN)) {
-			dyn_index_set_in(&Intra_class, et, any_str("touchPointID"), dyn_get_site(&_ds59, &Intra_class, e, "touchPointID"));
+		dyn_index_set_in(&Intra_class, et, any_str("stageX"), dyn_get_site(&_dx73, &Intra_class, e, "stageX"));
+		dyn_index_set_in(&Intra_class, et, any_str("stageY"), dyn_get_site(&_dx74, &Intra_class, e, "stageY"));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx75, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN)) {
+			dyn_index_set_in(&Intra_class, et, any_str("touchPointID"), dyn_get_site(&_dx76, &Intra_class, e, "touchPointID"));
 			/* test android with and then without */
 			/* et["type"] = TouchEvent.TOUCH_MOVE; */
 		}
 		/* Any touch that doens't start in X/C/Pause should be "able" to become */
 		doreturn = false;
-		if (as3_streq(any_to_str(dyn_get_site(&_ds60, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
-			if (Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_ds61, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_ds62, &Intra_class, e, "stageY")))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx77, &Intra_class, e, "type")), MouseEvent_MOUSE_DOWN)) {
+			if (Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_dx78, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx79, &Intra_class, e, "stageY")))) {
 				Keys_FORCE_ACTION_2 = true;
 			}
 		}
-		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds63, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds64, &Intra_class, e, "stageY"))), any_obj(self->left_sprite))) {
+		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx80, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx81, &Intra_class, e, "stageY"))), any_obj(self->left_sprite))) {
 			AS3_NN(Keys *, Registry_keywatch)->SIG_JP_LEFT = true;
 			doreturn = true;
-		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds65, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds66, &Intra_class, e, "stageY"))), any_obj(self->right_sprite))) {
+		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx82, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx83, &Intra_class, e, "stageY"))), any_obj(self->right_sprite))) {
 			AS3_NN(Keys *, Registry_keywatch)->SIG_JP_RIGHT = true;
 			doreturn = true;
 		}
-		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds67, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds68, &Intra_class, e, "stageY"))), any_obj(self->up_sprite))) {
+		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx84, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx85, &Intra_class, e, "stageY"))), any_obj(self->up_sprite))) {
 			AS3_NN(Keys *, Registry_keywatch)->SIG_JP_UP = true;
 			doreturn = true;
-		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds69, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds70, &Intra_class, e, "stageY"))), any_obj(self->down_sprite))) {
+		} else if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx86, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx87, &Intra_class, e, "stageY"))), any_obj(self->down_sprite))) {
 			AS3_NN(Keys *, Registry_keywatch)->SIG_JP_DOWN = true;
 			doreturn = true;
 		}
 		/* If it starts in nothing, then it can become a movement */
-		if (as3_streq(any_to_str(dyn_get_site(&_ds71, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN)) {
-			if (!(Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_ds72, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_ds73, &Intra_class, e, "stageY"))))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx88, &Intra_class, e, "type")), TouchEvent_TOUCH_BEGIN)) {
+			if (!(Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_dx89, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx90, &Intra_class, e, "stageY"))))) {
 				doreturn = true;
 			}
 			if (doreturn) {
 				if (Intra_allow_dpad_move) {
-					List_push(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_ds74, &Intra_class, e, "touchPointID"));
+					List_push(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_dx91, &Intra_class, e, "touchPointID"));
 					Intra_handle_touch_move((Intra *)self, et);
 				}
 				et = any_obj(NULL);
 				return;
 			}
-			if (Intra_allow_game_move && Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_ds75, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_ds76, &Intra_class, e, "stageY")))) {
-				List_push(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_ds77, &Intra_class, e, "touchPointID"));
-				List_push(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_ds78, &Intra_class, e, "touchPointID"));
-				Intra_move_from_touching_game_area((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_ds79, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_ds80, &Intra_class, e, "stageY"))));
+			if (Intra_allow_game_move && Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_dx92, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx93, &Intra_class, e, "stageY")))) {
+				List_push(AS3_NN(As3List *, self->move_ids), dyn_get_site(&_dx94, &Intra_class, e, "touchPointID"));
+				List_push(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx95, &Intra_class, e, "touchPointID"));
+				Intra_move_from_touching_game_area((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx96, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx97, &Intra_class, e, "stageY"))));
 			}
 		}
 		et = any_obj(NULL);
@@ -1044,12 +1058,6 @@ void Intra_force_window(int32_t sclfctr)
 
 void Intra_resize(Intra *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number ratio = NAN;
 	int32_t ssp = 0;
 	AS3_SELF(self);
@@ -1058,8 +1066,8 @@ void Intra_resize(Intra *self)
 	}
 	if (!self->did_init_window_fix) {
 		self->did_init_window_fix = true;
-		dyn_set_site(&_ds1, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_add(dyn_get_site(&_ds2, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width"), any_num(Intra_frame_x_px)));
-		dyn_set_site(&_ds3, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_add(dyn_get_site(&_ds4, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height"), any_num(Intra_frame_y_px)));
+		dyn_set_site(&_dx98, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_add(dyn_get_site(&_dx98, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width"), any_num(Intra_frame_x_px)));
+		dyn_set_site(&_dx99, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_add(dyn_get_site(&_dx99, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height"), any_num(Intra_frame_y_px)));
 	}
 	if (Intra_scale_factor <= 0) {
 		Intra_scale_factor = 3;
@@ -1069,8 +1077,8 @@ void Intra_resize(Intra *self)
 		/* Windowed */
 		ratio = ((Number)Intra_scale_factor / 3);
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_NORMAL);
-		dyn_set_site(&_ds5, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
-		dyn_set_site(&_ds6, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
+		dyn_set_site(&_dx100, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
+		dyn_set_site(&_dx101, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
 		AS3_NN(DisplayObject *, Preloader_display)->scaleX = ratio;
 		AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio;
 		self->x = (self->y = 0);
@@ -1306,15 +1314,6 @@ void Intra_fit_game_zone(Intra *self)
 
 void Intra_update_controller(Intra *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	int32_t fuckme = 0;
 	AS3_SELF(self);
 	if (Intra_IS_WINDOWS && (Main_joy != NULL)) {
@@ -1352,7 +1351,7 @@ void Intra_update_controller(Intra *self)
 	}
 	if (Intra_IS_MAC && !any_is_null(Main_mac_joy_manager)) {
 		if ((false == Keys_has_joypad) && Main_macmanexists) {
-			if ((any_to_num(dyn_callv_site(&_ds1, &Intra_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) > 0) && !any_is_null(dyn_index_in(&Intra_class, dyn_get_site(&_ds2, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(0)))) {
+			if ((any_to_num(dyn_callv_site(&_dx102, &Intra_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) > 0) && !any_is_null(dyn_index_in(&Intra_class, dyn_get_site(&_dx103, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(0)))) {
 				As3_traceOn ? as3_trace("JOYPAD DETECTED!") : (void)0;
 				Keys_has_joypad = true;
 				(Keys_inited ? (void)0 : Keys_static_init()), Keys_init_joypad();
@@ -1365,20 +1364,20 @@ void Intra_update_controller(Intra *self)
 		if (self->win_joy_remove_timer < 0) {
 			self->win_joy_remove_timer = 1.5;
 			if (Keys_has_joypad) {
-				if (any_to_num(dyn_callv_site(&_ds3, &Intra_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) < 1) {
+				if (any_to_num(dyn_callv_site(&_dx104, &Intra_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) < 1) {
 					As3_traceOn ? as3_trace("JOYPAD DISCONNECTED") : (void)0;
 					Keys_has_joypad = false;
 					Keys_FORCE_PAUSE = true;
 				}
 			} else {
-				if (any_to_num(dyn_callv_site(&_ds4, &Intra_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) > 0) {
+				if (any_to_num(dyn_callv_site(&_dx105, &Intra_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) > 0) {
 					/* Only re-activate controller if */
 					/* we've configured, to not confuse user */
 					As3_traceOn ? as3_trace("JOYPAD RECONNECTED") : (void)0;
 					/* if (Registry.GE_States[Registry.GE_DID_JOYPAD_CONFIG_ONCE]) { */
-					for (fuckme = 0; fuckme < any_to_num(dyn_get_site(&_ds5, &Intra_class, dyn_get_site(&_ds6, &Intra_class, Main_mac_joy_manager, "joysticks"), "length")); fuckme++) {
-						if (!any_is_null(dyn_index_in(&Intra_class, dyn_get_site(&_ds7, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(fuckme)))) {
-							dyn_index_set_in(&Intra_class, dyn_get_site(&_ds8, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(0), dyn_index_in(&Intra_class, dyn_get_site(&_ds9, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(fuckme)));
+					for (fuckme = 0; fuckme < any_to_num(dyn_get_site(&_dx107, &Intra_class, dyn_get_site(&_dx106, &Intra_class, Main_mac_joy_manager, "joysticks"), "length")); fuckme++) {
+						if (!any_is_null(dyn_index_in(&Intra_class, dyn_get_site(&_dx108, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(fuckme)))) {
+							dyn_index_set_in(&Intra_class, dyn_get_site(&_dx110, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(0), dyn_index_in(&Intra_class, dyn_get_site(&_dx109, &Intra_class, Main_mac_joy_manager, "joysticks"), any_num(fuckme)));
 							break;
 						}
 					}

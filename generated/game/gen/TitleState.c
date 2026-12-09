@@ -1,6 +1,15 @@
 /* states/TitleState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 const char TitleState_embed_nexus_image[] = "res/title/door.png";
 const char TitleState_embed_door_glow[] = "res/title/door_glow.png";
 const char TitleState_embed_spin_glow1[] = "res/title/door_spinglow1.png";
@@ -360,8 +369,9 @@ void TitleState_name_blur_state(TitleState *self)
 	BitmapData *_t1;
 	BitmapData *_t2;
 	Rectangle _t3;
-	Point _t4;
-	BlurFilter *_t5;
+	Rectangle *_t4;
+	Point _t5;
+	BlurFilter *_t6;
 	AS3_SELF(self);
 	FlxSprite_set_alpha(self->other_fade, (FlxSprite_get_alpha(self->other_fade) - 0.008));
 	FlxSprite_set_alpha((FlxSprite *)self->name_buffer, (FlxSprite_get_alpha((FlxSprite *)self->name_buffer) - 0.006));
@@ -369,7 +379,9 @@ void TitleState_name_blur_state(TitleState *self)
 	self->name_timer_max = 0.1;
 	if ((self->name_timer < 0) && (FlxSprite_get_alpha((FlxSprite *)self->name_buffer) < 0.64)) {
 		self->name_timer = self->name_timer_max;
-		_t1 = FlxSprite_get_pixels((FlxSprite *)self->name_buffer), _t2 = AS3_NN(FlxBitmapFont *, self->name_buffer)->framePixels, _t3 = BitmapData_get_rect(AS3_NN(FlxBitmapFont *, self->name_buffer)->framePixels), _t4 = Rectangle_get_topLeft((Rectangle[]){BitmapData_get_rect(AS3_NN(FlxBitmapFont *, self->name_buffer)->framePixels)}), _t5 = BlurFilter_new(2, 2, 1), V_BitmapFilter_applyTo(_t5, _t1, _t2, &_t3, &_t4);
+		_t4 = as3_alloc(sizeof(Rectangle));
+		*_t4 = BitmapData_get_rect(AS3_NN(FlxBitmapFont *, self->name_buffer)->framePixels);
+		_t1 = FlxSprite_get_pixels((FlxSprite *)self->name_buffer), _t2 = AS3_NN(FlxBitmapFont *, self->name_buffer)->framePixels, _t3 = BitmapData_get_rect(AS3_NN(FlxBitmapFont *, self->name_buffer)->framePixels), _t5 = Rectangle_get_topLeft(_t4), _t6 = BlurFilter_new(2, 2, 1), V_BitmapFilter_applyTo(_t6, _t1, _t2, &_t3, &_t5);
 	}
 	AS3_NN(FlxBitmapFont *, self->name_buffer)->dirty = true;
 	if (FlxSprite_get_alpha((FlxSprite *)self->name_buffer) < 0.2) {
@@ -409,12 +421,6 @@ void TitleState_draw(TitleState *self)
 
 void TitleState_update(TitleState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int32_t lineHeightCont = 0;
 	int32_t lineHeightDel = 0;
 	int _s1;
@@ -711,10 +717,10 @@ void TitleState_update(TitleState *self)
 		FlxSprite_set_alpha(self->other_fade, (FlxSprite_get_alpha(self->other_fade) + 0.012));
 		if (FlxSprite_get_alpha(self->other_fade) >= 1) {
 			if (self->state == self->S_CONTINUE) {
-				Registry_CURRENT_MAP_NAME = any_coerce_str(dyn_get_site(&_ds1, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
+				Registry_CURRENT_MAP_NAME = any_coerce_str(dyn_get_site(&_dx1, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
 				(Registry_inited ? (void)0 : Registry_static_init()), Registry_set_is_playstate(Registry_CURRENT_MAP_NAME);
-				Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds2, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
-				Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds3, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
+				Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx2, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
+				Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx3, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
 				if (Registry_is_playstate) {
 					FlxG_switchState((FlxState *)PlayState_new());
 					Registry_MOBILE_OKAY_TO_EXIT_WITH_BACK = false;
@@ -725,9 +731,9 @@ void TitleState_update(TitleState *self)
 				FlxG_switchState((FlxState *)IntroScene_new());
 				Registry_MAX_HEALTH = (Registry_CUR_HEALTH = 6);
 				Registry_CURRENT_MAP_NAME = "BLANK";
-				dyn_set_site(&_ds4, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x", any_num((Registry_ENTRANCE_PLAYER_X = 23)));
-				dyn_set_site(&_ds5, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y", any_num((Registry_ENTRANCE_PLAYER_Y = 130)));
-				dyn_set_site(&_ds6, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area", any_str("BLANK"));
+				dyn_set_site(&_dx4, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x", any_num((Registry_ENTRANCE_PLAYER_X = 23)));
+				dyn_set_site(&_dx5, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y", any_num((Registry_ENTRANCE_PLAYER_Y = 130)));
+				dyn_set_site(&_dx6, &TitleState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area", any_str("BLANK"));
 			}
 		}
 		SUPER(FlxGroup_update((FlxGroup *)self));
@@ -905,8 +911,6 @@ void TitleState_destroy(TitleState *self)
  */
 void TitleState_window_config_logic(Keys *_keywatch)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	if (AS3_NN(Keys *, _keywatch)->JP_DOWN) {
 		if (Intra_frame_y_px < 50) {
 			Intra_frame_y_px++;
@@ -926,8 +930,8 @@ void TitleState_window_config_logic(Keys *_keywatch)
 		}
 	}
 	if (((AS3_NN(Keys *, _keywatch)->JP_RIGHT || AS3_NN(Keys *, _keywatch)->JP_LEFT) || AS3_NN(Keys *, _keywatch)->JP_DOWN) || AS3_NN(Keys *, _keywatch)->JP_UP) {
-		dyn_set_site(&_ds1, &TitleState_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_num(((int64_t)480 + Intra_frame_x_px)));
-		dyn_set_site(&_ds2, &TitleState_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_num(((int64_t)540 + Intra_frame_y_px)));
+		dyn_set_site(&_dx7, &TitleState_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_num(((int64_t)480 + Intra_frame_x_px)));
+		dyn_set_site(&_dx8, &TitleState_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_num(((int64_t)540 + Intra_frame_y_px)));
 	}
 }
 

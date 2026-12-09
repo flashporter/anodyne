@@ -1,7 +1,76 @@
 /* entity/enemy/etc/Briar_Boss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table15[100] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+
+static const Number _table16[100] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 171, 172, 172, 173, 0,
@@ -113,10 +182,6 @@ Briar_Boss *Briar_Boss_new(As3List *args)
 
 void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t iter = 0;
 	FlxSprite *thorn = NULL;
 	FlxSprite *bthorn = NULL;
@@ -232,14 +297,14 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 		AS3_NN(FlxSprite *, ice_ex)->exists = false;
 		V_FlxGroup_add(self->ice_exs, (FlxBasic *)ice_ex);
 	}
-	dyn_callv_site(&_ds1, &Briar_Boss_class, dyn_get_site(&_ds2, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->ice_exs)});
+	dyn_callv_site(&_dx2, &Briar_Boss_class, dyn_get_site(&_dx1, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->ice_exs)});
 	/* Check game states - if we haven't finishe */
 	/* happy and blue, then don't start hte fight. DUH */
 	/* Registry.GE_States[Registry.GE_Briar_Blue_Done] = true; */
 	/* Registry.GE_States[Registry.GE_Briar_Happy_Done]  = true; */
 	if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Briar_Blue_Done)) && any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Briar_Happy_Done))) {
 		self->state = self->S_INTRO;
-		dyn_callv_site(&_ds3, &Briar_Boss_class, dyn_get_site(&_ds4, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->briar)});
+		dyn_callv_site(&_dx4, &Briar_Boss_class, dyn_get_site(&_dx3, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->briar)});
 	} else {
 		self->state = self->S_PRE;
 	}
@@ -254,46 +319,20 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 
 void Briar_Boss_destroy(Briar_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
 	AS3_SELF(self);
-	dyn_set_site(&_ds1, &Briar_Boss_class, dyn_get_site(&_ds2, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(true));
-	dyn_callv_site(&_ds3, &Briar_Boss_class, dyn_get_site(&_ds4, &Briar_Boss_class, self->parent, "anim_tiles_group"), "setAll", 2, (Any[]){any_str("visible"), any_bool(true)});
-	dyn_callv_site(&_ds5, &Briar_Boss_class, dyn_get_site(&_ds6, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->happy_thorn), any_bool(true)});
-	dyn_callv_site(&_ds7, &Briar_Boss_class, dyn_get_site(&_ds8, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->blue_thorn), any_bool(true)});
-	dyn_callv_site(&_ds9, &Briar_Boss_class, dyn_get_site(&_ds10, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->body), any_bool(true)});
-	dyn_callv_site(&_ds11, &Briar_Boss_class, dyn_get_site(&_ds12, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->thorns), any_bool(true)});
-	dyn_callv_site(&_ds13, &Briar_Boss_class, dyn_get_site(&_ds14, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->ice_crystal), any_bool(true)});
-	dyn_callv_site(&_ds15, &Briar_Boss_class, dyn_get_site(&_ds16, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->fireballs), any_bool(true)});
-	dyn_callv_site(&_ds17, &Briar_Boss_class, dyn_get_site(&_ds18, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->dust_explosions), any_bool(true)});
-	dyn_callv_site(&_ds19, &Briar_Boss_class, dyn_get_site(&_ds20, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->pre_thorn), any_bool(true)});
-	dyn_callv_site(&_ds21, &Briar_Boss_class, dyn_get_site(&_ds22, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bullet_thorns), any_bool(true)});
-	dyn_callv_site(&_ds23, &Briar_Boss_class, dyn_get_site(&_ds24, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->briar), any_bool(true)});
-	dyn_callv_site(&_ds25, &Briar_Boss_class, dyn_get_site(&_ds26, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->overhang), any_bool(true)});
+	dyn_set_site(&_dx6, &Briar_Boss_class, dyn_get_site(&_dx5, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(true));
+	dyn_callv_site(&_dx8, &Briar_Boss_class, dyn_get_site(&_dx7, &Briar_Boss_class, self->parent, "anim_tiles_group"), "setAll", 2, (Any[]){any_str("visible"), any_bool(true)});
+	dyn_callv_site(&_dx10, &Briar_Boss_class, dyn_get_site(&_dx9, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->happy_thorn), any_bool(true)});
+	dyn_callv_site(&_dx12, &Briar_Boss_class, dyn_get_site(&_dx11, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->blue_thorn), any_bool(true)});
+	dyn_callv_site(&_dx14, &Briar_Boss_class, dyn_get_site(&_dx13, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->body), any_bool(true)});
+	dyn_callv_site(&_dx16, &Briar_Boss_class, dyn_get_site(&_dx15, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->thorns), any_bool(true)});
+	dyn_callv_site(&_dx18, &Briar_Boss_class, dyn_get_site(&_dx17, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->ice_crystal), any_bool(true)});
+	dyn_callv_site(&_dx20, &Briar_Boss_class, dyn_get_site(&_dx19, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->fireballs), any_bool(true)});
+	dyn_callv_site(&_dx22, &Briar_Boss_class, dyn_get_site(&_dx21, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->dust_explosions), any_bool(true)});
+	dyn_callv_site(&_dx24, &Briar_Boss_class, dyn_get_site(&_dx23, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->pre_thorn), any_bool(true)});
+	dyn_callv_site(&_dx26, &Briar_Boss_class, dyn_get_site(&_dx25, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bullet_thorns), any_bool(true)});
+	dyn_callv_site(&_dx28, &Briar_Boss_class, dyn_get_site(&_dx27, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->briar), any_bool(true)});
+	dyn_callv_site(&_dx30, &Briar_Boss_class, dyn_get_site(&_dx29, &Briar_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->overhang), any_bool(true)});
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 	/* Need to be null-chcked since not allocate din the constructor */
 	if (self->dust_explosions != NULL) {
@@ -337,22 +376,6 @@ void Briar_Boss_destroy(Briar_Boss *self)
 
 void Briar_Boss_update(Briar_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
 	int _s1;
 	int32_t _t2;
 	AS3_SELF(self);
@@ -362,14 +385,14 @@ void Briar_Boss_update(Briar_Boss *self)
 	if (!self->did_init) {
 		if ((self->state != self->S_PRE) && (false == self->intro_add_lock)) {
 			self->did_init = true;
-			dyn_callv_site(&_ds1, &Briar_Boss_class, dyn_get_site(&_ds2, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->happy_thorn)});
-			dyn_callv_site(&_ds3, &Briar_Boss_class, dyn_get_site(&_ds4, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->blue_thorn)});
-			dyn_callv_site(&_ds5, &Briar_Boss_class, dyn_get_site(&_ds6, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->body)});
-			dyn_callv_site(&_ds7, &Briar_Boss_class, dyn_get_site(&_ds8, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->thorns)});
-			dyn_callv_site(&_ds9, &Briar_Boss_class, dyn_get_site(&_ds10, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->ice_crystal)});
-			dyn_callv_site(&_ds11, &Briar_Boss_class, dyn_get_site(&_ds12, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bullet_thorns)});
-			dyn_callv_site(&_ds13, &Briar_Boss_class, dyn_get_site(&_ds14, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->overhang)});
-			dyn_callv_site(&_ds15, &Briar_Boss_class, dyn_get_site(&_ds16, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->core)});
+			dyn_callv_site(&_dx32, &Briar_Boss_class, dyn_get_site(&_dx31, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->happy_thorn)});
+			dyn_callv_site(&_dx34, &Briar_Boss_class, dyn_get_site(&_dx33, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->blue_thorn)});
+			dyn_callv_site(&_dx36, &Briar_Boss_class, dyn_get_site(&_dx35, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->body)});
+			dyn_callv_site(&_dx38, &Briar_Boss_class, dyn_get_site(&_dx37, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->thorns)});
+			dyn_callv_site(&_dx40, &Briar_Boss_class, dyn_get_site(&_dx39, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->ice_crystal)});
+			dyn_callv_site(&_dx42, &Briar_Boss_class, dyn_get_site(&_dx41, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bullet_thorns)});
+			dyn_callv_site(&_dx44, &Briar_Boss_class, dyn_get_site(&_dx43, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->overhang)});
+			dyn_callv_site(&_dx46, &Briar_Boss_class, dyn_get_site(&_dx45, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->core)});
 			/* ??? */
 			AS3_NN(FlxSprite *, self->pre_thorn)->y = (self->tl->y + ((Number)16 * 9));
 		}
@@ -443,9 +466,6 @@ void Briar_Boss_state_pre(Briar_Boss *self)
 
 void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	As3List *during = NULL;
 	FlxTilemap *t = NULL;
 	int32_t j = 0;
@@ -455,8 +475,8 @@ void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 	int32_t _t2;
 	uint32_t _t3;
 	AS3_SELF(self);
-	during = List_ofNums(_table15, 100);
-	t = ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &Briar_Boss_class, self->parent, "curMapBuf")));
+	during = List_ofNums(_table16, 100);
+	t = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx47, &Briar_Boss_class, self->parent, "curMapBuf")));
 	if (self->saved_old == false) {
 		self->saved_old = true;
 		for (j = 0; j < 100; j++) {
@@ -465,7 +485,7 @@ void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 	}
 	p = ((PlayState *)any_to_obj(self->parent));
 	if (done == false) {
-		dyn_set_site(&_ds2, &Briar_Boss_class, dyn_get_site(&_ds3, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(false));
+		dyn_set_site(&_dx49, &Briar_Boss_class, dyn_get_site(&_dx48, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(false));
 		FlxGroup_setAll((FlxGroup *)(AS3_NN(PlayState *, p)->anim_tiles_group), "visible", any_bool(false), true);
 		for (i = 0; i < 100; i++) {
 			FlxTilemap_setTileByIndex((FlxTilemap *)t, AS3_UINT(i), AS3_UINT(any_to_num(List_get(during, i))), true);
@@ -480,17 +500,13 @@ void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 
 void Briar_Boss_state_intro(Briar_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	switch (self->intro_ctr) {
 	case 0:
 		((Registry_volume_scale > 0)) ? (Registry_volume_scale -= 0.01) : 1;
 		if (AS3_NN(Player *, self->player)->y < (self->tl->y + ((Number)16 * 6))) {
 			Player_be_idle((Player *)self->player);
-			dyn_set_site(&_ds1, &Briar_Boss_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+			dyn_set_site(&_dx50, &Briar_Boss_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 			(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_briar, DH_scene_briar_go_before_fight, "", (-1), false);
 			/* Hi! */
 			self->intro_ctr += 1;
@@ -527,10 +543,10 @@ void Briar_Boss_state_intro(Briar_Boss *self)
 			Registry_volume_scale = 1;
 			FlxG_flash(0xffffffffu, 1, any_obj(NULL), false);
 			Briar_Boss_update_parent_map((Briar_Boss *)self, false);
-			dyn_callv_site(&_ds2, &Briar_Boss_class, dyn_get_site(&_ds3, &Briar_Boss_class, self->parent, "anim_tiles_group"), "setAll", 2, (Any[]){any_str("visible"), any_bool(false)});
+			dyn_callv_site(&_dx52, &Briar_Boss_class, dyn_get_site(&_dx51, &Briar_Boss_class, self->parent, "anim_tiles_group"), "setAll", 2, (Any[]){any_str("visible"), any_bool(false)});
 			AS3_NN(FlxSprite *, self->briar)->visible = false;
 			self->intro_ctr += 1;
-			dyn_set_site(&_ds4, &Briar_Boss_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+			dyn_set_site(&_dx53, &Briar_Boss_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 		}
 		break;
 	case 5:
@@ -860,16 +876,6 @@ void Briar_Boss_state_atk_blue(Briar_Boss *self)
 
 void Briar_Boss_state_atk_happy(Briar_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	int32_t i = 0;
 	FlxSprite *fireball = NULL;
 	Dust *dust = NULL;
@@ -904,7 +910,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		V_FlxSprite_addAnimation(self->fire_eye, "grow", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 10, false);
 		V_FlxSprite_addAnimation(self->fire_eye, "ungrow", LIST(any_num(5), any_num(4), any_num(3), any_num(2), any_num(1), any_num(0)), 10, false);
 		FlxSprite_play((FlxSprite *)self->fire_eye, "shoot", false);
-		dyn_callv_site(&_ds1, &Briar_Boss_class, dyn_get_site(&_ds2, &Briar_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->fire_eye)});
+		dyn_callv_site(&_dx55, &Briar_Boss_class, dyn_get_site(&_dx54, &Briar_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->fire_eye)});
 		/* Fireballs init MARINA_ANIMS_FIREBALLS */
 		AS3_STORE_WB(FlxGroup *, self->fireballs, FlxGroup_new(12));
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->fireballs)); i++) {
@@ -917,7 +923,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, fireball)->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, fireball)->offset)->y = 5);
 			V_FlxGroup_add(self->fireballs, (FlxBasic *)fireball);
 		}
-		dyn_callv_site(&_ds3, &Briar_Boss_class, dyn_get_site(&_ds4, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->fireballs)});
+		dyn_callv_site(&_dx57, &Briar_Boss_class, dyn_get_site(&_dx56, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->fireballs)});
 		/* Dusts init */
 		AS3_STORE_WB(FlxGroup *, self->dusts, FlxGroup_new(4));
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->dusts)); i++) {
@@ -925,7 +931,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			AS3_NN(Dust *, dust)->exists = false;
 			V_FlxGroup_add(self->dusts, (FlxBasic *)dust);
 		}
-		dyn_callv_site(&_ds5, &Briar_Boss_class, dyn_get_site(&_ds6, &Briar_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dusts)});
+		dyn_callv_site(&_dx59, &Briar_Boss_class, dyn_get_site(&_dx58, &Briar_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dusts)});
 		/* Explosions init MARINA_ANIMS_DUST_EXPLOSIONS */
 		AS3_STORE_WB(FlxGroup *, self->dust_explosions, FlxGroup_new(4));
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->dust_explosions)); i++) {
@@ -935,7 +941,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			V_FlxGroup_add(self->dust_explosions, (FlxBasic *)dust_explos);
 			AS3_NN(FlxSprite *, dust_explos)->exists = false;
 		}
-		dyn_callv_site(&_ds7, &Briar_Boss_class, dyn_get_site(&_ds8, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->dust_explosions)});
+		dyn_callv_site(&_dx61, &Briar_Boss_class, dyn_get_site(&_dx60, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->dust_explosions)});
 		/* Mists init MARINA_ANIMS_MIST */
 		AS3_STORE_WB(FlxGroup *, self->mists, FlxGroup_new(3));
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->mists)); i++) {
@@ -946,7 +952,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			AS3_NN(FlxSprite *, mist)->exists = false;
 			V_FlxGroup_add(self->mists, (FlxBasic *)mist);
 		}
-		dyn_callv_site(&_ds9, &Briar_Boss_class, dyn_get_site(&_ds10, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->mists)});
+		dyn_callv_site(&_dx63, &Briar_Boss_class, dyn_get_site(&_dx62, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->mists)});
 	}
 	for (_l1 = AS3_NN(FlxGroup *, self->fireballs)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
@@ -1211,9 +1217,6 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 
 void Briar_Boss_state_dying(Briar_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int _s1;
 	int32_t _t2;
 	AS3_SELF(self);
@@ -1282,7 +1285,7 @@ void Briar_Boss_state_dying(Briar_Boss *self)
 				AS3_NN(FlxSprite *, self->core)->visible = false;
 				Briar_Boss_update_parent_map((Briar_Boss *)self, true);
 				AS3_NN(FlxSprite *, self->overhang)->visible = false;
-				dyn_set_site(&_ds1, &Briar_Boss_class, dyn_get_site(&_ds2, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(true));
+				dyn_set_site(&_dx65, &Briar_Boss_class, dyn_get_site(&_dx64, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(true));
 				AS3_NN(FlxSprite *, self->briar)->exists = true;
 				AS3_NN(FlxSprite *, self->briar)->visible = true;
 			}
@@ -1306,7 +1309,7 @@ void Briar_Boss_state_dying(Briar_Boss *self)
 		AS3_NN(FlxGroup *, self->bullet_thorns)->exists = (AS3_NN(FlxGroup *, self->thorns)->exists = false);
 		AS3_NN(FlxSprite *, self->body)->exists = (AS3_NN(FlxSprite *, self->blue_thorn)->exists = (AS3_NN(FlxSprite *, self->happy_thorn)->exists = (AS3_NN(FlxSprite *, self->pre_thorn)->exists = (AS3_NN(FlxSprite *, self->core)->exists = false))));
 		self->t_atk_big = 0;
-		dyn_set_site(&_ds3, &Briar_Boss_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+		dyn_set_site(&_dx66, &Briar_Boss_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_briar, DH_scene_briar_go_after_fight, "", (-1), false);
 		break;
 	case 7:
@@ -1359,8 +1362,6 @@ void Briar_Boss_state_dead(Briar_Boss *self)
 
 void Briar_Boss_init_pre_thorn(Briar_Boss *self, int32_t x, int32_t y)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	AS3_STORE_WB(FlxSprite *, self->pre_thorn, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->pre_thorn, Briar_Boss_embed_ground_thorn, false, false, 32, 16, false);
@@ -1368,7 +1369,7 @@ void Briar_Boss_init_pre_thorn(Briar_Boss *self, int32_t x, int32_t y)
 	FlxSprite_play((FlxSprite *)self->pre_thorn, "move", false);
 	AS3_NN(FlxSprite *, self->pre_thorn)->x = (self->tl->x + x);
 	AS3_NN(FlxSprite *, self->pre_thorn)->y = (self->tl->y + y);
-	dyn_callv_site(&_ds1, &Briar_Boss_class, dyn_get_site(&_ds2, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->pre_thorn)});
+	dyn_callv_site(&_dx68, &Briar_Boss_class, dyn_get_site(&_dx67, &Briar_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->pre_thorn)});
 	AS3_NN(FlxSprite *, self->pre_thorn)->immovable = true;
 }
 

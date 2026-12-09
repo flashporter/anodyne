@@ -1,6 +1,29 @@
 /* entity/gadget/Big_Door.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+
 const char Big_Door_big_door_sprite[] = "res/sprites/gadgets/big_door.png";
 int32_t Big_Door_bd_nexus1 = 0;
 
@@ -114,39 +137,6 @@ void Big_Door_ctor(Big_Door *self, As3Xml *_xml, Player *_player)
 
 void Big_Door_update(Big_Door *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
 	int32_t i = 0;
 	int32_t text_move_ctr = 0;
 	int32_t j = 0;
@@ -207,12 +197,12 @@ void Big_Door_update(Big_Door *self)
 		}
 		for (i = 0; i < self->s_locked_ctr; i++) {
 			if (i < Registry_nr_growths) {
-				dyn_callv_site(&_ds1, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0xff000000u)});
+				dyn_callv_site(&_dx1, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0xff000000u)});
 			}
-			dyn_set_site(&_ds2, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "alpha", any_add(dyn_get_site(&_ds3, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "alpha"), any_num(0.03)));
-			if (any_to_num(dyn_get_site(&_ds4, &Big_Door_class, dyn_get_site(&_ds5, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x")) >= 1) {
-				dyn_set_site(&_ds6, &Big_Door_class, dyn_get_site(&_ds7, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x", any_num((any_to_num(dyn_get_site(&_ds8, &Big_Door_class, dyn_get_site(&_ds9, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x")) - 0.04)));
-				dyn_set_site(&_ds10, &Big_Door_class, dyn_get_site(&_ds11, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "y", any_num((any_to_num(dyn_get_site(&_ds12, &Big_Door_class, dyn_get_site(&_ds13, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "y")) - 0.04)));
+			dyn_set_site(&_dx2, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "alpha", any_add(dyn_get_site(&_dx2, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "alpha"), any_num(0.03)));
+			if (any_to_num(dyn_get_site(&_dx4, &Big_Door_class, dyn_get_site(&_dx3, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x")) >= 1) {
+				dyn_set_site(&_dx6, &Big_Door_class, dyn_get_site(&_dx5, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x", any_num((any_to_num(dyn_get_site(&_dx6, &Big_Door_class, dyn_get_site(&_dx5, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x")) - 0.04)));
+				dyn_set_site(&_dx8, &Big_Door_class, dyn_get_site(&_dx7, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "y", any_num((any_to_num(dyn_get_site(&_dx8, &Big_Door_class, dyn_get_site(&_dx7, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "y")) - 0.04)));
 			}
 		}
 		text_move_ctr = 0;
@@ -222,7 +212,7 @@ void Big_Door_update(Big_Door *self)
 		if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->score_text_2), "x", ((Number)Registry_SCREEN_WIDTH_IN_PIXELS / 2), 4)) {
 			text_move_ctr++;
 		}
-		if ((text_move_ctr == 2) && (any_to_num(dyn_get_site(&_ds14, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, (int32_t)(uint32_t)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha")) >= 1)) {
+		if ((text_move_ctr == 2) && (any_to_num(dyn_get_site(&_dx9, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, (int32_t)(uint32_t)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha")) >= 1)) {
 			FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) + 0.05));
 			if (FlxSprite_get_alpha(self->white_flash) == 1) {
 				text_move_ctr++;
@@ -240,25 +230,25 @@ void Big_Door_update(Big_Door *self)
 			self->s_locked_ctr++;
 		}
 		for (j = 0; j < self->s_locked_ctr; j++) {
-			dyn_set_site(&_ds15, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "angularVelocity", any_add(dyn_get_site(&_ds16, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "angularVelocity"), any_num(5)));
-			if (any_to_num(dyn_get_site(&_ds17, &Big_Door_class, dyn_get_site(&_ds18, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "x")) > 0.02) {
-				dyn_set_site(&_ds19, &Big_Door_class, dyn_get_site(&_ds20, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "x", any_num((any_to_num(dyn_get_site(&_ds21, &Big_Door_class, dyn_get_site(&_ds22, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "x")) - 0.01)));
-				dyn_set_site(&_ds23, &Big_Door_class, dyn_get_site(&_ds24, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "y", any_num((any_to_num(dyn_get_site(&_ds25, &Big_Door_class, dyn_get_site(&_ds26, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "y")) - 0.01)));
+			dyn_set_site(&_dx10, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "angularVelocity", any_add(dyn_get_site(&_dx10, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "angularVelocity"), any_num(5)));
+			if (any_to_num(dyn_get_site(&_dx12, &Big_Door_class, dyn_get_site(&_dx11, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "x")) > 0.02) {
+				dyn_set_site(&_dx14, &Big_Door_class, dyn_get_site(&_dx13, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "x", any_num((any_to_num(dyn_get_site(&_dx14, &Big_Door_class, dyn_get_site(&_dx13, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "x")) - 0.01)));
+				dyn_set_site(&_dx16, &Big_Door_class, dyn_get_site(&_dx15, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "y", any_num((any_to_num(dyn_get_site(&_dx16, &Big_Door_class, dyn_get_site(&_dx15, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "scale"), "y")) - 0.01)));
 			}
-			dyn_set_site(&_ds27, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "alpha", any_num((any_to_num(dyn_get_site(&_ds28, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "alpha")) - 0.03)));
+			dyn_set_site(&_dx17, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "alpha", any_num((any_to_num(dyn_get_site(&_dx17, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, j), "alpha")) - 0.03)));
 		}
 		FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) - 0.05));
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->score_text_1), "x", (Number)(((int64_t)Registry_SCREEN_WIDTH_IN_PIXELS + 20)), 3);
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->score_text_2), "x", (-20), 3);
 		FlxSprite_set_alpha((FlxSprite *)self->score_text_1, (FlxSprite_get_alpha((FlxSprite *)self->score_text_1) - 0.02));
 		FlxSprite_set_alpha((FlxSprite *)self->score_text_2, (FlxSprite_get_alpha((FlxSprite *)self->score_text_2) - 0.02));
-		if ((((FlxSprite_get_alpha((FlxSprite *)self->score_text_1) == 0) && (FlxSprite_get_alpha((FlxSprite *)self->score_text_2) == 0))) && any_eq(dyn_get_site(&_ds29, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, (int32_t)(uint32_t)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha"), any_num(0))) {
+		if ((((FlxSprite_get_alpha((FlxSprite *)self->score_text_1) == 0) && (FlxSprite_get_alpha((FlxSprite *)self->score_text_2) == 0))) && any_eq(dyn_get_site(&_dx18, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, (int32_t)(uint32_t)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha"), any_num(0))) {
 			FlxGroup_setAll((FlxGroup *)self->locked_squares, "angularVelocity", any_num(0), true);
 			FlxGroup_setAll((FlxGroup *)self->locked_squares, "angle", any_num(0), true);
 			FlxGroup_setAll((FlxGroup *)self->locked_squares, "alpha", any_num(0), true);
 			for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->locked_squares)); i++) {
-				dyn_set_site(&_ds30, &Big_Door_class, dyn_get_site(&_ds31, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x", any_num(2));
-				dyn_set_site(&_ds32, &Big_Door_class, dyn_get_site(&_ds33, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "y", any_num(2));
+				dyn_set_site(&_dx20, &Big_Door_class, dyn_get_site(&_dx19, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "x", any_num(2));
+				dyn_set_site(&_dx22, &Big_Door_class, dyn_get_site(&_dx21, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), "scale"), "y", any_num(2));
 			}
 			self->state = self->s_wait_to_not_overlap;
 			self->s_locked_ctr = 0;

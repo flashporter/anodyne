@@ -1,6 +1,11 @@
 /* entity/enemy/hotel/Burst_Plant.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char Burst_Plant_burst_plant_sprite[] = "res/sprites/enemies/hotel/burst_plant.png";
 const char Burst_Plant_burst_plant_bullet_sprite[] = "res/sprites/enemies/hotel/burst_plant_bullet.png";
 static const GameVT Burst_Plant_gvt = {
@@ -123,10 +128,6 @@ void Burst_Plant_ctor(Burst_Plant *self, As3Xml *_xml, Player *_player, Any _par
 
 void Burst_Plant_update(Burst_Plant *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	FlxSprite *b = NULL;
 	int32_t subctr = 0;
 	FlxSprite *bullet = NULL;
@@ -147,12 +148,12 @@ void Burst_Plant_update(Burst_Plant *self)
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
-		dyn_callv_site(&_ds1, &Burst_Plant_class, dyn_get_site(&_ds2, &Burst_Plant_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->bullets)});
+		dyn_callv_site(&_dx2, &Burst_Plant_class, dyn_get_site(&_dx1, &Burst_Plant_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->bullets)});
 		for (_l1 = AS3_NN(FlxGroup *, self->bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			b = ((FlxSprite *)List_getObj(_l1, _i1));
-			dyn_callv_site(&_ds3, &Burst_Plant_class, dyn_get_site(&_ds4, &Burst_Plant_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
+			dyn_callv_site(&_dx4, &Burst_Plant_class, dyn_get_site(&_dx3, &Burst_Plant_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
 		}
 	}
 	if (self->init_latency > 0) {

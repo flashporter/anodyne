@@ -1,6 +1,8 @@
 /* org/flixel/plugin/photonstorm/BaseTypes/Bullet.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT Bullet_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
 	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
@@ -194,7 +196,6 @@ void Bullet_fireFromAngle(Bullet *self, int32_t fromX, int32_t fromY, int32_t fi
 
 void Bullet_postFire(Bullet *self)
 {
-	static As3DynSite _ds1;
 	uint32_t _t1;
 	AS3_SELF(self);
 	if (self->animated) {
@@ -210,7 +211,7 @@ void Bullet_postFire(Bullet *self)
 		self->expiresTime = (uint32_t)(((int64_t)(as3_getTimer()) + self->lifespan));
 	}
 	if (as3_is(any_to_inst(AS3_NN(FlxWeapon *, self->weapon)->onFireCallback), &As3Closure_class)) {
-		dyn_callv_site(&_ds1, &Bullet_class, AS3_NN(FlxWeapon *, self->weapon)->onFireCallback, "apply", 0, NULL);
+		dyn_callv_site(&_dx1, &Bullet_class, AS3_NN(FlxWeapon *, self->weapon)->onFireCallback, "apply", 0, NULL);
 	}
 	if (AS3_NN(FlxWeapon *, self->weapon)->onFireSound != NULL) {
 		FlxSound_play((FlxSound *)(AS3_NN(FlxWeapon *, self->weapon)->onFireSound));

@@ -1,6 +1,8 @@
 /* entity/enemy/redcave/Mover.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Mover_mover_sprite[] = "res/sprites/enemies/redcave/f_mover.png";
 static const GameVT Mover_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -85,9 +87,8 @@ void Mover_ctor(Mover *self, int32_t _x, int32_t _y, FlxSprite *_target, Number 
 
 void Mover_preUpdate(Mover *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Mover_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Mover_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 

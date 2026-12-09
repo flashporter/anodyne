@@ -45,8 +45,6 @@ Video *Video_new(int32_t width, int32_t height)
 void Video_ctor(Video *self, int32_t width, int32_t height)
 {
 	SUPER(DisplayObject_ctor((DisplayObject *)self));
-	self->w = width;
-	self->h = height;
 }
 
 void Video_attachNetStream(Video *self, Any netStream)
@@ -71,8 +69,6 @@ void Video_fields(Video *self)
 	self->smoothing = false;
 	self->videoWidth = 0;
 	self->videoHeight = 0;
-	self->w = NAN;
-	self->h = NAN;
 }
 
 bool Video_inited;

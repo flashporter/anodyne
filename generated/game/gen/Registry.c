@@ -1,7 +1,19 @@
 /* global/Registry.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table20[49] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
+static const Number _table21[49] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -352,12 +364,11 @@ void Registry_reset_subgroups(void)
 
 void Registry_checkDoorInfo(void)
 {
-	static As3DynSite _ds1;
 	bool door_debug = false;
 	int32_t i = 0;
 	door_debug = false;
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Registry_DOOR_INFO)->length); i++) {
-		if (!any_eq(dyn_get_site(&_ds1, &Registry_class, List_get(Registry_DOOR_INFO, i), "length"), any_num(0))) {
+		if (!any_eq(dyn_get_site(&_dx1, &Registry_class, List_get(Registry_DOOR_INFO, i), "length"), any_num(0))) {
 			if (door_debug) {
 				As3_traceOn ? as3_trace(AS3_CAT("DOOR PAIR ", " ", as3_num_str(i), " ", ":")) : (void)0;
 				As3_traceOn ? as3_trace(any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(0)))) : (void)0;
@@ -373,7 +384,6 @@ void Registry_checkDoorInfo(void)
 /* Something grid-related for our game. */
 void Registry_embed2saveXML(void)
 {
-	static As3DynSite _ds1;
 	As3Xml *newMap = NULL;
 	As3Xml *o = NULL;
 	As3Xml *map = NULL;
@@ -426,7 +436,7 @@ void Registry_embed2saveXML(void)
 			grid_y = AS3_INT(((Number)y / Registry_SCREEN_HEIGHT_IN_PIXELS));
 			y += Registry_HEADER_HEIGHT;
 			if (as3_streq(Xml_name(o), "Door")) {
-				dyn_callv_site(&_ds1, &Registry_class, (_t3 = Registry_DOOR_INFO, _t4 = parseInt(Xml_attr(o, "frame")), List_get(_t3, AS3_INT(_t4))), "push", 1, (Any[]){any_obj(LIST(any_num(x), any_num(y), any_str(Xml_attr(newMap, "name"))))});
+				dyn_callv_site(&_dx2, &Registry_class, (_t3 = Registry_DOOR_INFO, _t4 = parseInt(Xml_attr(o, "frame")), List_get(_t3, AS3_INT(_t4))), "push", 1, (Any[]){any_obj(LIST(any_num(x), any_num(y), any_str(Xml_attr(newMap, "name"))))});
 			}
 			/* Append the object "o" to the grid node if it already exists. */
 			grid_exists = false;
@@ -469,14 +479,10 @@ void Registry_embed2saveXML(void)
 /* Reads the embedded xml, compares it against the save file one. */
 void Registry_patch_xml(Any load)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	/* First convert it into a tree... poop! */
 	if ((Registry_RAW_STATEFUL != NULL) && (Registry_RAW_STATELESS != NULL)) {
-		Registry_patch_some_tree(Registry_RAW_STATEFUL, any_to_xml(dyn_get_site(&_ds1, &Registry_class, dyn_get_site(&_ds2, &Registry_class, load, "data"), "stateful")));
-		Registry_patch_some_tree(Registry_RAW_STATELESS, any_to_xml(dyn_get_site(&_ds3, &Registry_class, dyn_get_site(&_ds4, &Registry_class, load, "data"), "stateless")));
+		Registry_patch_some_tree(Registry_RAW_STATEFUL, any_to_xml(dyn_get_site(&_dx4, &Registry_class, dyn_get_site(&_dx3, &Registry_class, load, "data"), "stateful")));
+		Registry_patch_some_tree(Registry_RAW_STATELESS, any_to_xml(dyn_get_site(&_dx6, &Registry_class, dyn_get_site(&_dx5, &Registry_class, load, "data"), "stateless")));
 	}
 	Registry_RAW_STATEFUL = NULL;
 	Registry_RAW_STATELESS = NULL;
@@ -752,12 +758,11 @@ void Registry_set_is_playstate(const char *next_map_name)
 
 void Registry_destroy_destroyems(void)
 {
-	static As3DynSite _ds1;
 	Any p = ANY_UNDEF;
 	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_destroyems)->length) > (int64_t)0) {
 		p = List_pop(AS3_NN(As3List *, Registry_subgroup_destroyems));
 		if (!any_is_null(p)) {
-			dyn_callv_site(&_ds1, &Registry_class, p, "destroy", 0, NULL);
+			dyn_callv_site(&_dx7, &Registry_class, p, "destroy", 0, NULL);
 		}
 	}
 }
@@ -788,13 +793,9 @@ bool Registry_is_dungeon(const char *n)
 
 void Registry_cleanup_on_map_change(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	if (Trade_NPC_cat_ref != NULL) {
-		dyn_callv_site(&_ds1, &Registry_class, dyn_get_site(&_ds2, &Registry_class, Registry_GAMESTATE, "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
-		dyn_callv_site(&_ds3, &Registry_class, dyn_get_site(&_ds4, &Registry_class, Registry_GAMESTATE, "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_dust_ref), any_bool(true)});
+		dyn_callv_site(&_dx9, &Registry_class, dyn_get_site(&_dx8, &Registry_class, Registry_GAMESTATE, "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
+		dyn_callv_site(&_dx11, &Registry_class, dyn_get_site(&_dx10, &Registry_class, Registry_GAMESTATE, "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_dust_ref), any_bool(true)});
 		V_FlxBasic_destroy(Trade_NPC_cat_ref);
 		Trade_NPC_cat_ref = NULL;
 		V_FlxBasic_destroy(Trade_NPC_cat_dust_ref);
@@ -844,7 +845,7 @@ void Registry_static_init(void)
 	Registry_joybinds = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
 	Registry_inventory = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 	Registry_achivement_state = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
-	Registry_card_states = List_ofNums(_table20, 49);
+	Registry_card_states = List_ofNums(_table21, 49);
 	Registry_nr_keys = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
 	Registry_CUTSCENES_PLAYED = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
 	Registry_Big_Door_State = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false));

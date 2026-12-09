@@ -1,6 +1,31 @@
 /* entity/gadget/Propelled.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+
 const char Propelled_moving_platform_sprite[] = "res/sprites/gadgets/moving_platform.png";
 const char Propelled_moving_platform_poof_sprite[] = "res/sprites/gadgets/moving_platform_poof.png";
 static const GameVT Propelled_gvt = {
@@ -140,14 +165,6 @@ void Propelled_ctor(Propelled *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Propelled_update(Propelled *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	int _s1;
 	uint32_t _t2;
 	AS3_SELF(self);
@@ -155,10 +172,10 @@ void Propelled_update(Propelled *self)
 	if (!self->pushed_to_front) {
 		/* noooo */
 		self->pushed_to_front = true;
-		dyn_callv_site(&_ds1, &Propelled_class, dyn_get_site(&_ds2, &Propelled_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->active_region)});
-		dyn_callv_site(&_ds3, &Propelled_class, dyn_get_site(&_ds4, &Propelled_class, self->parent, "bg_sprites"), "move_to_front", 1, (Any[]){any_obj(self->active_region)});
-		dyn_callv_site(&_ds5, &Propelled_class, dyn_get_site(&_ds6, &Propelled_class, self->parent, "bg_sprites"), "move_to_front", 1, (Any[]){any_obj(self)});
-		dyn_callv_site(&_ds7, &Propelled_class, dyn_get_site(&_ds8, &Propelled_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dust_poof)});
+		dyn_callv_site(&_dx2, &Propelled_class, dyn_get_site(&_dx1, &Propelled_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->active_region)});
+		dyn_callv_site(&_dx4, &Propelled_class, dyn_get_site(&_dx3, &Propelled_class, self->parent, "bg_sprites"), "move_to_front", 1, (Any[]){any_obj(self->active_region)});
+		dyn_callv_site(&_dx6, &Propelled_class, dyn_get_site(&_dx5, &Propelled_class, self->parent, "bg_sprites"), "move_to_front", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx8, &Propelled_class, dyn_get_site(&_dx7, &Propelled_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dust_poof)});
 		self->init_pt->x = self->x;
 		self->init_pt->y = self->y;
 	}
@@ -230,27 +247,17 @@ void Propelled_update(Propelled *self)
 
 void Propelled_turn_on(Propelled *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	AS3_SELF(self);
 	if (!self->is_active) {
 		/* dont make a noise with the already-activated platforms */
 		/* when entering map */
 		if (any_is_null(self->parent)) {
-			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_ds1, &Propelled_class, dyn_get_site(&_ds2, &Propelled_class, dyn_get_site(&_ds3, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
-			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_ds4, &Propelled_class, dyn_get_site(&_ds5, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
-			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_ds6, &Propelled_class, dyn_get_site(&_ds7, &Propelled_class, dyn_get_site(&_ds8, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
+			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_dx11, &Propelled_class, dyn_get_site(&_dx10, &Propelled_class, dyn_get_site(&_dx9, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
+			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_dx13, &Propelled_class, dyn_get_site(&_dx12, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
+			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_dx16, &Propelled_class, dyn_get_site(&_dx15, &Propelled_class, dyn_get_site(&_dx14, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
 			self->exists = false;
 		}
-		if (!any_eq(dyn_get_site(&_ds9, &Propelled_class, self->parent, "state"), dyn_get_site(&_ds10, &Propelled_class, self->parent, "S_TRANSITION"))) {
+		if (!any_eq(dyn_get_site(&_dx17, &Propelled_class, self->parent, "state"), dyn_get_site(&_dx18, &Propelled_class, self->parent, "S_TRANSITION"))) {
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->dash_pad_2));
 		}
 		if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)self->H_UP_OFF) {
@@ -370,18 +377,12 @@ void Propelled_stop_from_stop_marker(Propelled *self, Stop_Marker *stop_marker)
 
 void Propelled_destroy(Propelled *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
 	AS3_STORE_WB(FlxSprite *, self->dust_poof, NULL);
 	AS3_STORE_WB(Point *, self->init_pt, NULL);
-	dyn_callv_site(&_ds1, &Propelled_class, dyn_get_site(&_ds2, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-	dyn_callv_site(&_ds3, &Propelled_class, dyn_get_site(&_ds4, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self->active_region), any_bool(true)});
-	dyn_callv_site(&_ds5, &Propelled_class, dyn_get_site(&_ds6, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self->dust_poof), any_bool(true)});
+	dyn_callv_site(&_dx20, &Propelled_class, dyn_get_site(&_dx19, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+	dyn_callv_site(&_dx22, &Propelled_class, dyn_get_site(&_dx21, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self->active_region), any_bool(true)});
+	dyn_callv_site(&_dx24, &Propelled_class, dyn_get_site(&_dx23, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self->dust_poof), any_bool(true)});
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

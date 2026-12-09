@@ -1,6 +1,8 @@
 /* entity/enemy/suburb/Suburb_Killer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Suburb_Killer_embed_suburb_killer[] = "res/sprites/npcs/suburb_killers.png";
 static const GameVT Suburb_Killer_gvt = {
 	.FlxBasic_destroy = (void *)AnoSprite_destroy,
@@ -89,10 +91,9 @@ void Suburb_Killer_ctor(Suburb_Killer *self, As3List *args)
 
 void Suburb_Killer_preUpdate(Suburb_Killer *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->state == self->s_move) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Suburb_Killer_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Suburb_Killer_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }

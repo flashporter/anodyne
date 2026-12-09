@@ -1,6 +1,204 @@
 /* data/TileData.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+static As3DynSite _dx91; /* a dynamic access's site */
+static As3DynSite _dx92; /* a dynamic access's site */
+static As3DynSite _dx93; /* a dynamic access's site */
+static As3DynSite _dx94; /* a dynamic access's site */
+static As3DynSite _dx95; /* a dynamic access's site */
+static As3DynSite _dx96; /* a dynamic access's site */
+static As3DynSite _dx97; /* a dynamic access's site */
+static As3DynSite _dx98; /* a dynamic access's site */
+static As3DynSite _dx99; /* a dynamic access's site */
+static As3DynSite _dx100; /* a dynamic access's site */
+static As3DynSite _dx101; /* a dynamic access's site */
+static As3DynSite _dx102; /* a dynamic access's site */
+static As3DynSite _dx103; /* a dynamic access's site */
+static As3DynSite _dx104; /* a dynamic access's site */
+static As3DynSite _dx105; /* a dynamic access's site */
+static As3DynSite _dx106; /* a dynamic access's site */
+static As3DynSite _dx107; /* a dynamic access's site */
+static As3DynSite _dx108; /* a dynamic access's site */
+static As3DynSite _dx109; /* a dynamic access's site */
+static As3DynSite _dx110; /* a dynamic access's site */
+static As3DynSite _dx111; /* a dynamic access's site */
+static As3DynSite _dx112; /* a dynamic access's site */
+static As3DynSite _dx113; /* a dynamic access's site */
+static As3DynSite _dx114; /* a dynamic access's site */
+static As3DynSite _dx115; /* a dynamic access's site */
+static As3DynSite _dx116; /* a dynamic access's site */
+static As3DynSite _dx117; /* a dynamic access's site */
+static As3DynSite _dx118; /* a dynamic access's site */
+static As3DynSite _dx119; /* a dynamic access's site */
+static As3DynSite _dx120; /* a dynamic access's site */
+static As3DynSite _dx121; /* a dynamic access's site */
+static As3DynSite _dx122; /* a dynamic access's site */
+static As3DynSite _dx123; /* a dynamic access's site */
+static As3DynSite _dx124; /* a dynamic access's site */
+static As3DynSite _dx125; /* a dynamic access's site */
+static As3DynSite _dx126; /* a dynamic access's site */
+static As3DynSite _dx127; /* a dynamic access's site */
+static As3DynSite _dx128; /* a dynamic access's site */
+static As3DynSite _dx129; /* a dynamic access's site */
+static As3DynSite _dx130; /* a dynamic access's site */
+static As3DynSite _dx131; /* a dynamic access's site */
+static As3DynSite _dx132; /* a dynamic access's site */
+static As3DynSite _dx133; /* a dynamic access's site */
+static As3DynSite _dx134; /* a dynamic access's site */
+static As3DynSite _dx135; /* a dynamic access's site */
+static As3DynSite _dx136; /* a dynamic access's site */
+static As3DynSite _dx137; /* a dynamic access's site */
+static As3DynSite _dx138; /* a dynamic access's site */
+static As3DynSite _dx139; /* a dynamic access's site */
+static As3DynSite _dx140; /* a dynamic access's site */
+static As3DynSite _dx141; /* a dynamic access's site */
+static As3DynSite _dx142; /* a dynamic access's site */
+static As3DynSite _dx143; /* a dynamic access's site */
+static As3DynSite _dx144; /* a dynamic access's site */
+static As3DynSite _dx145; /* a dynamic access's site */
+static As3DynSite _dx146; /* a dynamic access's site */
+static As3DynSite _dx147; /* a dynamic access's site */
+static As3DynSite _dx148; /* a dynamic access's site */
+static As3DynSite _dx149; /* a dynamic access's site */
+static As3DynSite _dx150; /* a dynamic access's site */
+static As3DynSite _dx151; /* a dynamic access's site */
+static As3DynSite _dx152; /* a dynamic access's site */
+static As3DynSite _dx153; /* a dynamic access's site */
+static As3DynSite _dx154; /* a dynamic access's site */
+static As3DynSite _dx155; /* a dynamic access's site */
+static As3DynSite _dx156; /* a dynamic access's site */
+static As3DynSite _dx157; /* a dynamic access's site */
+static As3DynSite _dx158; /* a dynamic access's site */
+static As3DynSite _dx159; /* a dynamic access's site */
+static As3DynSite _dx160; /* a dynamic access's site */
+static As3DynSite _dx161; /* a dynamic access's site */
+static As3DynSite _dx162; /* a dynamic access's site */
+static As3DynSite _dx163; /* a dynamic access's site */
+static As3DynSite _dx164; /* a dynamic access's site */
+static As3DynSite _dx165; /* a dynamic access's site */
+static As3DynSite _dx166; /* a dynamic access's site */
+static As3DynSite _dx167; /* a dynamic access's site */
+static As3DynSite _dx168; /* a dynamic access's site */
+static As3DynSite _dx169; /* a dynamic access's site */
+static As3DynSite _dx170; /* a dynamic access's site */
+static As3DynSite _dx171; /* a dynamic access's site */
+static As3DynSite _dx172; /* a dynamic access's site */
+static As3DynSite _dx173; /* a dynamic access's site */
+static As3DynSite _dx174; /* a dynamic access's site */
+static As3DynSite _dx175; /* a dynamic access's site */
+static As3DynSite _dx176; /* a dynamic access's site */
+static As3DynSite _dx177; /* a dynamic access's site */
+static As3DynSite _dx178; /* a dynamic access's site */
+static As3DynSite _dx179; /* a dynamic access's site */
+static As3DynSite _dx180; /* a dynamic access's site */
+static As3DynSite _dx181; /* a dynamic access's site */
+static As3DynSite _dx182; /* a dynamic access's site */
+static As3DynSite _dx183; /* a dynamic access's site */
+static As3DynSite _dx184; /* a dynamic access's site */
+static As3DynSite _dx185; /* a dynamic access's site */
+static As3DynSite _dx186; /* a dynamic access's site */
+static As3DynSite _dx187; /* a dynamic access's site */
+static As3DynSite _dx188; /* a dynamic access's site */
+static As3DynSite _dx189; /* a dynamic access's site */
+static As3DynSite _dx190; /* a dynamic access's site */
+static As3DynSite _dx191; /* a dynamic access's site */
+static As3DynSite _dx192; /* a dynamic access's site */
+static As3DynSite _dx193; /* a dynamic access's site */
+static As3DynSite _dx194; /* a dynamic access's site */
+static As3DynSite _dx195; /* a dynamic access's site */
+static As3DynSite _dx196; /* a dynamic access's site */
+static As3DynSite _dx197; /* a dynamic access's site */
+
 const char TileData_Debug_Tiles[] = "res/tilemaps/mockup_tiles.png";
 const char TileData__Apartment_Tiles[] = "res/tilemaps/apartment_tilemap.png";
 const char TileData__Bedroom_Tiles[] = "res/tilemaps/bedroom_tilemap.png";
@@ -136,12 +334,11 @@ void TileData_setTileset(const char *MapName)
  */
 int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, int32_t tileType, int32_t x, int32_t y)
 {
-	static As3DynSite _ds1;
 	FlxSprite *anim_tile = NULL;
 	/* Check if this map even has animated tiles */
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, TileData_animtiles_indices_dict, any_str(MapName))) {
 		/* Check whether this tile type doesn't need an animated tile */
-		if (any_eq(dyn_callv_site(&_ds1, &TileData_class, dyn_index_in(&TileData_class, TileData_animtiles_indices_dict, any_str(MapName)), "indexOf", 1, (Any[]){any_num(tileType)}), any_num((-1)))) {
+		if (any_eq(dyn_callv_site(&_dx1, &TileData_class, dyn_index_in(&TileData_class, TileData_animtiles_indices_dict, any_str(MapName)), "indexOf", 1, (Any[]){any_num(tileType)}), any_num((-1)))) {
 			return 0;
 		}
 	} else {
@@ -633,7 +830,6 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 
 void TileData_set_tile_properties(FlxTilemap *curMapBuf)
 {
-	static As3DynSite _ds1;
 	int32_t j = 0;
 	As3List *no_tiles_yet = NULL;
 	Number _t1;
@@ -915,7 +1111,7 @@ void TileData_set_tile_properties(FlxTilemap *curMapBuf)
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "GO")) {
 		FlxTilemap_setTileProperties((FlxTilemap *)curMapBuf, 90, FlxObject_NONE, any_obj(NULL), NULL, 40);
 		/* 50 rdlu */
-		if (any_eq(any_obj(curMapBuf), dyn_get_site(&_ds1, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "curMapBuf"))) {
+		if (any_eq(any_obj(curMapBuf), dyn_get_site(&_dx2, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "curMapBuf"))) {
 			FlxTilemap_setTileProperties((FlxTilemap *)curMapBuf, 0, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY)), any_obj(NULL), NULL, 1);
 		}
 		FlxTilemap_setTileProperties((FlxTilemap *)curMapBuf, 50, FlxObject_NONE, any_fn(NULL, (void *)TileData_conveyer), NULL, 4);
@@ -929,207 +1125,81 @@ void TileData_set_tile_properties(FlxTilemap *curMapBuf)
 
 void TileData_conveyer(FlxTile *tile, Any o)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
-	static As3DynSite _ds58;
-	static As3DynSite _ds59;
-	static As3DynSite _ds60;
-	static As3DynSite _ds61;
-	static As3DynSite _ds62;
-	static As3DynSite _ds63;
-	static As3DynSite _ds64;
-	static As3DynSite _ds65;
-	static As3DynSite _ds66;
-	static As3DynSite _ds67;
-	static As3DynSite _ds68;
-	static As3DynSite _ds69;
-	static As3DynSite _ds70;
-	static As3DynSite _ds71;
-	static As3DynSite _ds72;
-	static As3DynSite _ds73;
-	static As3DynSite _ds74;
-	static As3DynSite _ds75;
-	static As3DynSite _ds76;
-	static As3DynSite _ds77;
-	static As3DynSite _ds78;
-	static As3DynSite _ds79;
-	static As3DynSite _ds80;
-	static As3DynSite _ds81;
-	static As3DynSite _ds82;
-	static As3DynSite _ds83;
-	static As3DynSite _ds84;
-	static As3DynSite _ds85;
-	static As3DynSite _ds86;
-	static As3DynSite _ds87;
-	static As3DynSite _ds88;
-	static As3DynSite _ds89;
-	static As3DynSite _ds90;
-	static As3DynSite _ds91;
-	static As3DynSite _ds92;
-	static As3DynSite _ds93;
-	static As3DynSite _ds94;
-	static As3DynSite _ds95;
-	static As3DynSite _ds96;
-	static As3DynSite _ds97;
-	static As3DynSite _ds98;
-	static As3DynSite _ds99;
-	static As3DynSite _ds100;
-	static As3DynSite _ds101;
-	static As3DynSite _ds102;
-	static As3DynSite _ds103;
-	static As3DynSite _ds104;
-	static As3DynSite _ds105;
-	static As3DynSite _ds106;
-	static As3DynSite _ds107;
-	static As3DynSite _ds108;
-	static As3DynSite _ds109;
-	static As3DynSite _ds110;
-	static As3DynSite _ds111;
-	static As3DynSite _ds112;
-	static As3DynSite _ds113;
-	static As3DynSite _ds114;
-	static As3DynSite _ds115;
-	static As3DynSite _ds116;
-	static As3DynSite _ds117;
-	static As3DynSite _ds118;
-	static As3DynSite _ds119;
-	static As3DynSite _ds120;
-	static As3DynSite _ds121;
-	static As3DynSite _ds122;
-	static As3DynSite _ds123;
-	static As3DynSite _ds124;
-	static As3DynSite _ds125;
-	static As3DynSite _ds126;
-	if (!(dyn_bool_site(&_ds1, &TileData_class, o, "has_tile_callbacks"))) {
+	if (!(dyn_bool_site(&_dx3, &TileData_class, o, "has_tile_callbacks"))) {
 		return;
 	}
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, o, any_str("cid")))) {
 		return;
 	}
 	if (TileData_CUR_MAP_HAS_CONVEYERS) {
-		if (any_eq(dyn_get_site(&_ds2, &TileData_class, o, "cid"), any_num(CLASS_ID_PLAYER))) {
-			if (!(TileData_pt_in_tile(AS3_INT(any_to_num(dyn_get_site(&_ds3, &TileData_class, dyn_get_site(&_ds4, &TileData_class, o, "midpoint"), "x"))), AS3_INT(any_to_num(dyn_get_site(&_ds5, &TileData_class, dyn_get_site(&_ds6, &TileData_class, o, "midpoint"), "y"))), tile))) {
+		if (any_eq(dyn_get_site(&_dx4, &TileData_class, o, "cid"), any_num(CLASS_ID_PLAYER))) {
+			if (!(TileData_pt_in_tile(AS3_INT(any_to_num(dyn_get_site(&_dx6, &TileData_class, dyn_get_site(&_dx5, &TileData_class, o, "midpoint"), "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx8, &TileData_class, dyn_get_site(&_dx7, &TileData_class, o, "midpoint"), "y"))), tile))) {
 				return;
 			}
-			if (!(dyn_bool_site(&_ds7, &TileData_class, o, "ON_RAFT"))) {
+			if (!(dyn_bool_site(&_dx9, &TileData_class, o, "ON_RAFT"))) {
 				/* If we're not on the raft we're sinking. set in dust collision */
-				dyn_set_site(&_ds8, &TileData_class, o, "IS_SINKING", any_bool(true));
-				dyn_set_site(&_ds9, &TileData_class, o, "slow_mul", any_num(0.5));
+				dyn_set_site(&_dx10, &TileData_class, o, "IS_SINKING", any_bool(true));
+				dyn_set_site(&_dx11, &TileData_class, o, "slow_mul", any_num(0.5));
 			}
 			TileData_tilecompare = (int32_t)(AS3_NN(FlxTile *, tile)->index_);
 			TileData_mapcompare = Registry_CURRENT_MAP_NAME;
 			if (as3_streq(TileData_mapcompare, "WINDMILL")) {
 				if (TileData_tilecompare == 130) {
-					dyn_set_site(&_ds10, &TileData_class, o, "IS_SINKING", any_bool(false));
-					dyn_set_site(&_ds11, &TileData_class, o, "slow_mul", any_num(1));
-					dyn_set_site(&_ds12, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx12, &TileData_class, o, "IS_SINKING", any_bool(false));
+					dyn_set_site(&_dx13, &TileData_class, o, "slow_mul", any_num(1));
+					dyn_set_site(&_dx14, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 				}
 			} else if (as3_streq(TileData_mapcompare, "FOREST")) {
 				if (TileData_tilecompare == 110) {
-					dyn_set_site(&_ds13, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx15, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 				} else if (TileData_tilecompare == 134) {
-					dyn_set_site(&_ds14, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
+					dyn_set_site(&_dx16, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
 				} else if (TileData_tilecompare == 135) {
-					dyn_set_site(&_ds15, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
+					dyn_set_site(&_dx17, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
 				} else if (TileData_tilecompare == 136) {
-					dyn_set_site(&_ds16, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
+					dyn_set_site(&_dx18, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
 				} else if (TileData_tilecompare == 137) {
-					dyn_set_site(&_ds17, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
+					dyn_set_site(&_dx19, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
 				}
 			} else if (as3_streq(TileData_mapcompare, "REDCAVE") || as3_streq(TileData_mapcompare, "DEBUG")) {
 				switch (TileData_tilecompare) {
 				case 16:
-					dyn_set_site(&_ds18, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
+					dyn_set_site(&_dx20, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
 					break;
 				case 17:
-					dyn_set_site(&_ds19, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
+					dyn_set_site(&_dx21, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
 					break;
 				case 18:
-					dyn_set_site(&_ds20, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
+					dyn_set_site(&_dx22, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
 					break;
 				case 19:
-					dyn_set_site(&_ds21, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
+					dyn_set_site(&_dx23, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
 					break;
 				case 20:
-					dyn_set_site(&_ds22, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx24, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 					break;
 				case 26:
 				case 28:
-					dyn_set_site(&_ds23, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx25, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 					break;
 					;
 				}
 			} else if (as3_streq(TileData_mapcompare, "CIRCUS")) {
 				switch (TileData_tilecompare) {
 				case 110:
-					dyn_set_site(&_ds24, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx26, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 					break;
 				case 111:
-					dyn_set_site(&_ds25, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
+					dyn_set_site(&_dx27, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
 					break;
 				case 112:
-					dyn_set_site(&_ds26, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
+					dyn_set_site(&_dx28, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
 					break;
 				case 113:
-					dyn_set_site(&_ds27, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
+					dyn_set_site(&_dx29, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
 					break;
 				case 114:
-					dyn_set_site(&_ds28, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
+					dyn_set_site(&_dx30, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
 					break;
 					;
 				}
@@ -1137,156 +1207,156 @@ void TileData_conveyer(FlxTile *tile, Any o)
 				switch (TileData_tilecompare) {
 				case 206:
 				case 231:
-					dyn_set_site(&_ds29, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx31, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 					break;
 					;
 				}
 			} else if (as3_streq(TileData_mapcompare, "HOTEL")) {
 				switch (TileData_tilecompare) {
 				case 180:
-					dyn_set_site(&_ds30, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
+					dyn_set_site(&_dx32, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
 					break;
 				case 181:
-					dyn_set_site(&_ds31, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
+					dyn_set_site(&_dx33, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
 					break;
 				case 182:
-					dyn_set_site(&_ds32, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
+					dyn_set_site(&_dx34, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
 					break;
 				case 183:
-					dyn_set_site(&_ds33, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
+					dyn_set_site(&_dx35, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
 					break;
 				case 131:
-					dyn_set_site(&_ds34, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx36, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 					break;
 					;
 				}
 			} else if (as3_streq(TileData_mapcompare, "BEACH")) {
-				dyn_set_site(&_ds35, &TileData_class, o, "IS_SINKING", any_bool(false));
-				dyn_set_site(&_ds36, &TileData_class, o, "slow_mul", any_num(1));
-				dyn_set_site(&_ds37, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+				dyn_set_site(&_dx37, &TileData_class, o, "IS_SINKING", any_bool(false));
+				dyn_set_site(&_dx38, &TileData_class, o, "slow_mul", any_num(1));
+				dyn_set_site(&_dx39, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 			} else if (as3_streq(TileData_mapcompare, "FIELDS")) {
 				if (TileData_tilecompare == 250) {
-					dyn_set_site(&_ds38, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx40, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 				} else if (TileData_tilecompare == 270) {
-					dyn_set_site(&_ds39, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
+					dyn_set_site(&_dx41, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
 				} else if (TileData_tilecompare == 271) {
-					dyn_set_site(&_ds40, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
+					dyn_set_site(&_dx42, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))));
 				} else if (TileData_tilecompare == 272) {
-					dyn_set_site(&_ds41, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
+					dyn_set_site(&_dx43, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
 				} else if (TileData_tilecompare == 273) {
-					dyn_set_site(&_ds42, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
+					dyn_set_site(&_dx44, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))));
 				}
 			} else if (as3_streq(TileData_mapcompare, "GO")) {
 				if ((TileData_tilecompare == 130) || (TileData_tilecompare == 194)) {
-					dyn_set_site(&_ds43, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+					dyn_set_site(&_dx45, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 				}
 			} else if (as3_streq(TileData_mapcompare, "TERMINAL")) {
-				dyn_set_site(&_ds44, &TileData_class, o, "IS_SINKING", any_bool(false));
-				dyn_set_site(&_ds45, &TileData_class, o, "slow_mul", any_num(1));
-				dyn_set_site(&_ds46, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+				dyn_set_site(&_dx46, &TileData_class, o, "IS_SINKING", any_bool(false));
+				dyn_set_site(&_dx47, &TileData_class, o, "slow_mul", any_num(1));
+				dyn_set_site(&_dx48, &TileData_class, o, "ON_CONVEYER", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 			}
-		} else if (any_eq(dyn_get_site(&_ds47, &TileData_class, o, "cid"), any_num(CLASS_ID_DUST))) {
-			if (!(TileData_pt_in_tile(AS3_INT(any_to_num(dyn_get_site(&_ds48, &TileData_class, dyn_get_site(&_ds49, &TileData_class, o, "midpoint"), "x"))), AS3_INT(any_to_num(dyn_get_site(&_ds50, &TileData_class, dyn_get_site(&_ds51, &TileData_class, o, "midpoint"), "y"))), tile))) {
+		} else if (any_eq(dyn_get_site(&_dx49, &TileData_class, o, "cid"), any_num(CLASS_ID_DUST))) {
+			if (!(TileData_pt_in_tile(AS3_INT(any_to_num(dyn_get_site(&_dx51, &TileData_class, dyn_get_site(&_dx50, &TileData_class, o, "midpoint"), "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx53, &TileData_class, dyn_get_site(&_dx52, &TileData_class, o, "midpoint"), "y"))), tile))) {
 				return;
 			}
-			dyn_set_site(&_ds52, &TileData_class, o, "ON_CONVEYER", any_bool(true));
+			dyn_set_site(&_dx54, &TileData_class, o, "ON_CONVEYER", any_bool(true));
 			/* Set this to true. It gets reset at the end of the dust's update call. */
 			if (as3_streq(Registry_CURRENT_MAP_NAME, "CIRCUS")) {
-				dyn_set_site(&_ds53, &TileData_class, dyn_get_site(&_ds54, &TileData_class, o, "velocity"), "x", dyn_set_site(&_ds55, &TileData_class, dyn_get_site(&_ds56, &TileData_class, o, "velocity"), "y", any_num(0)));
+				dyn_set_site(&_dx58, &TileData_class, dyn_get_site(&_dx57, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx56, &TileData_class, dyn_get_site(&_dx55, &TileData_class, o, "velocity"), "y", any_num(0)));
 				/* rdlu */
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 111:
-					dyn_set_site(&_ds57, &TileData_class, dyn_get_site(&_ds58, &TileData_class, o, "velocity"), "x", any_num(10));
+					dyn_set_site(&_dx60, &TileData_class, dyn_get_site(&_dx59, &TileData_class, o, "velocity"), "x", any_num(10));
 					break;
 				case 112:
-					dyn_set_site(&_ds59, &TileData_class, dyn_get_site(&_ds60, &TileData_class, o, "velocity"), "y", any_num(10));
+					dyn_set_site(&_dx62, &TileData_class, dyn_get_site(&_dx61, &TileData_class, o, "velocity"), "y", any_num(10));
 					break;
 				case 113:
-					dyn_set_site(&_ds61, &TileData_class, dyn_get_site(&_ds62, &TileData_class, o, "velocity"), "x", any_num((-10)));
+					dyn_set_site(&_dx64, &TileData_class, dyn_get_site(&_dx63, &TileData_class, o, "velocity"), "x", any_num((-10)));
 					break;
 				case 114:
-					dyn_set_site(&_ds63, &TileData_class, dyn_get_site(&_ds64, &TileData_class, o, "velocity"), "y", any_num((-10)));
+					dyn_set_site(&_dx66, &TileData_class, dyn_get_site(&_dx65, &TileData_class, o, "velocity"), "y", any_num((-10)));
 					break;
 					;
 				}
 			} else if (as3_streq(Registry_CURRENT_MAP_NAME, "HOTEL")) {
-				dyn_set_site(&_ds65, &TileData_class, dyn_get_site(&_ds66, &TileData_class, o, "velocity"), "x", dyn_set_site(&_ds67, &TileData_class, dyn_get_site(&_ds68, &TileData_class, o, "velocity"), "y", any_num(0)));
+				dyn_set_site(&_dx70, &TileData_class, dyn_get_site(&_dx69, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx68, &TileData_class, dyn_get_site(&_dx67, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 180:
-					dyn_set_site(&_ds69, &TileData_class, dyn_get_site(&_ds70, &TileData_class, o, "velocity"), "x", any_num(10));
+					dyn_set_site(&_dx72, &TileData_class, dyn_get_site(&_dx71, &TileData_class, o, "velocity"), "x", any_num(10));
 					break;
 				case 181:
-					dyn_set_site(&_ds71, &TileData_class, dyn_get_site(&_ds72, &TileData_class, o, "velocity"), "y", any_num(10));
+					dyn_set_site(&_dx74, &TileData_class, dyn_get_site(&_dx73, &TileData_class, o, "velocity"), "y", any_num(10));
 					break;
 				case 182:
-					dyn_set_site(&_ds73, &TileData_class, dyn_get_site(&_ds74, &TileData_class, o, "velocity"), "x", any_num((-10)));
+					dyn_set_site(&_dx76, &TileData_class, dyn_get_site(&_dx75, &TileData_class, o, "velocity"), "x", any_num((-10)));
 					break;
 				case 183:
-					dyn_set_site(&_ds75, &TileData_class, dyn_get_site(&_ds76, &TileData_class, o, "velocity"), "y", any_num((-10)));
+					dyn_set_site(&_dx78, &TileData_class, dyn_get_site(&_dx77, &TileData_class, o, "velocity"), "y", any_num((-10)));
 					break;
 					;
 				}
 			} else if (as3_streq(Registry_CURRENT_MAP_NAME, "FOREST")) {
-				dyn_set_site(&_ds77, &TileData_class, dyn_get_site(&_ds78, &TileData_class, o, "velocity"), "x", dyn_set_site(&_ds79, &TileData_class, dyn_get_site(&_ds80, &TileData_class, o, "velocity"), "y", any_num(0)));
+				dyn_set_site(&_dx82, &TileData_class, dyn_get_site(&_dx81, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx80, &TileData_class, dyn_get_site(&_dx79, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 134:
-					dyn_set_site(&_ds81, &TileData_class, dyn_get_site(&_ds82, &TileData_class, o, "velocity"), "x", any_num(10));
+					dyn_set_site(&_dx84, &TileData_class, dyn_get_site(&_dx83, &TileData_class, o, "velocity"), "x", any_num(10));
 					break;
 				case 135:
-					dyn_set_site(&_ds83, &TileData_class, dyn_get_site(&_ds84, &TileData_class, o, "velocity"), "y", any_num(10));
+					dyn_set_site(&_dx86, &TileData_class, dyn_get_site(&_dx85, &TileData_class, o, "velocity"), "y", any_num(10));
 					break;
 				case 136:
-					dyn_set_site(&_ds85, &TileData_class, dyn_get_site(&_ds86, &TileData_class, o, "velocity"), "x", any_num((-10)));
+					dyn_set_site(&_dx88, &TileData_class, dyn_get_site(&_dx87, &TileData_class, o, "velocity"), "x", any_num((-10)));
 					break;
 				case 137:
-					dyn_set_site(&_ds87, &TileData_class, dyn_get_site(&_ds88, &TileData_class, o, "velocity"), "y", any_num((-10)));
+					dyn_set_site(&_dx90, &TileData_class, dyn_get_site(&_dx89, &TileData_class, o, "velocity"), "y", any_num((-10)));
 					break;
 					;
 				}
 			} else if (as3_streq(Registry_CURRENT_MAP_NAME, "FIELDS")) {
-				dyn_set_site(&_ds89, &TileData_class, dyn_get_site(&_ds90, &TileData_class, o, "velocity"), "x", dyn_set_site(&_ds91, &TileData_class, dyn_get_site(&_ds92, &TileData_class, o, "velocity"), "y", any_num(0)));
+				dyn_set_site(&_dx94, &TileData_class, dyn_get_site(&_dx93, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx92, &TileData_class, dyn_get_site(&_dx91, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 270:
-					dyn_set_site(&_ds93, &TileData_class, dyn_get_site(&_ds94, &TileData_class, o, "velocity"), "x", any_num(10));
+					dyn_set_site(&_dx96, &TileData_class, dyn_get_site(&_dx95, &TileData_class, o, "velocity"), "x", any_num(10));
 					break;
 				case 271:
-					dyn_set_site(&_ds95, &TileData_class, dyn_get_site(&_ds96, &TileData_class, o, "velocity"), "y", any_num(10));
+					dyn_set_site(&_dx98, &TileData_class, dyn_get_site(&_dx97, &TileData_class, o, "velocity"), "y", any_num(10));
 					break;
 				case 272:
-					dyn_set_site(&_ds97, &TileData_class, dyn_get_site(&_ds98, &TileData_class, o, "velocity"), "x", any_num((-10)));
+					dyn_set_site(&_dx100, &TileData_class, dyn_get_site(&_dx99, &TileData_class, o, "velocity"), "x", any_num((-10)));
 					break;
 				case 273:
-					dyn_set_site(&_ds99, &TileData_class, dyn_get_site(&_ds100, &TileData_class, o, "velocity"), "y", any_num((-10)));
+					dyn_set_site(&_dx102, &TileData_class, dyn_get_site(&_dx101, &TileData_class, o, "velocity"), "y", any_num((-10)));
 					break;
 					;
 				}
 			} else {
-				dyn_set_site(&_ds101, &TileData_class, dyn_get_site(&_ds102, &TileData_class, o, "velocity"), "x", dyn_set_site(&_ds103, &TileData_class, dyn_get_site(&_ds104, &TileData_class, o, "velocity"), "y", any_num(0)));
+				dyn_set_site(&_dx106, &TileData_class, dyn_get_site(&_dx105, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx104, &TileData_class, dyn_get_site(&_dx103, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 16:
-					dyn_set_site(&_ds105, &TileData_class, dyn_get_site(&_ds106, &TileData_class, o, "velocity"), "y", any_num(0));
-					dyn_set_site(&_ds107, &TileData_class, dyn_get_site(&_ds108, &TileData_class, o, "velocity"), "x", any_num(10));
+					dyn_set_site(&_dx108, &TileData_class, dyn_get_site(&_dx107, &TileData_class, o, "velocity"), "y", any_num(0));
+					dyn_set_site(&_dx110, &TileData_class, dyn_get_site(&_dx109, &TileData_class, o, "velocity"), "x", any_num(10));
 					break;
 				case 17:
-					dyn_set_site(&_ds109, &TileData_class, dyn_get_site(&_ds110, &TileData_class, o, "velocity"), "x", any_num(0));
-					dyn_set_site(&_ds111, &TileData_class, dyn_get_site(&_ds112, &TileData_class, o, "velocity"), "y", any_num(10));
+					dyn_set_site(&_dx112, &TileData_class, dyn_get_site(&_dx111, &TileData_class, o, "velocity"), "x", any_num(0));
+					dyn_set_site(&_dx114, &TileData_class, dyn_get_site(&_dx113, &TileData_class, o, "velocity"), "y", any_num(10));
 					break;
 				case 18:
-					dyn_set_site(&_ds113, &TileData_class, dyn_get_site(&_ds114, &TileData_class, o, "velocity"), "y", any_num(0));
-					dyn_set_site(&_ds115, &TileData_class, dyn_get_site(&_ds116, &TileData_class, o, "velocity"), "x", any_num((-10)));
+					dyn_set_site(&_dx116, &TileData_class, dyn_get_site(&_dx115, &TileData_class, o, "velocity"), "y", any_num(0));
+					dyn_set_site(&_dx118, &TileData_class, dyn_get_site(&_dx117, &TileData_class, o, "velocity"), "x", any_num((-10)));
 					break;
 				case 19:
-					dyn_set_site(&_ds117, &TileData_class, dyn_get_site(&_ds118, &TileData_class, o, "velocity"), "x", any_num(0));
-					dyn_set_site(&_ds119, &TileData_class, dyn_get_site(&_ds120, &TileData_class, o, "velocity"), "y", any_num((-10)));
+					dyn_set_site(&_dx120, &TileData_class, dyn_get_site(&_dx119, &TileData_class, o, "velocity"), "x", any_num(0));
+					dyn_set_site(&_dx122, &TileData_class, dyn_get_site(&_dx121, &TileData_class, o, "velocity"), "y", any_num((-10)));
 					break;
 					;
 				}
 			}
-		} else if (any_eq(dyn_get_site(&_ds121, &TileData_class, o, "cid"), any_num(CLASS_ID_TRADE_NPC))) {
-			if (!(TileData_pt_in_tile(AS3_INT(any_to_num(dyn_get_site(&_ds122, &TileData_class, dyn_get_site(&_ds123, &TileData_class, o, "midpoint"), "x"))), AS3_INT(any_to_num(dyn_get_site(&_ds124, &TileData_class, dyn_get_site(&_ds125, &TileData_class, o, "midpoint"), "y"))), tile))) {
+		} else if (any_eq(dyn_get_site(&_dx123, &TileData_class, o, "cid"), any_num(CLASS_ID_TRADE_NPC))) {
+			if (!(TileData_pt_in_tile(AS3_INT(any_to_num(dyn_get_site(&_dx125, &TileData_class, dyn_get_site(&_dx124, &TileData_class, o, "midpoint"), "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx127, &TileData_class, dyn_get_site(&_dx126, &TileData_class, o, "midpoint"), "y"))), tile))) {
 				return;
 			}
-			dyn_set_site(&_ds126, &TileData_class, o, "ON_CONVEYER", any_bool(true));
+			dyn_set_site(&_dx128, &TileData_class, o, "ON_CONVEYER", any_bool(true));
 		}
 	}
 }
@@ -1382,81 +1452,12 @@ void TileData_thin_right(FlxTile *tile, FlxObject *o)
 /* fine tune hitboxes on these */
 void TileData_hole(FlxTile *tile, Any p)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
-	static As3DynSite _ds58;
-	static As3DynSite _ds59;
-	static As3DynSite _ds60;
-	static As3DynSite _ds61;
-	static As3DynSite _ds62;
-	static As3DynSite _ds63;
-	static As3DynSite _ds64;
-	static As3DynSite _ds65;
-	static As3DynSite _ds66;
-	static As3DynSite _ds67;
-	static As3DynSite _ds68;
-	static As3DynSite _ds69;
 	int32_t off_y = 0;
 	int32_t ty = 0;
 	int32_t off_x = 0;
 	int32_t tx = 0;
 	int32_t t_height = 0;
-	if (!(dyn_bool_site(&_ds1, &TileData_class, p, "has_tile_callbacks"))) {
+	if (!(dyn_bool_site(&_dx129, &TileData_class, p, "has_tile_callbacks"))) {
 		return;
 	}
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, p, any_str("cid")))) {
@@ -1468,52 +1469,52 @@ void TileData_hole(FlxTile *tile, Any p)
 	tx = AS3_INT((((Number)(AS3_INT(as3_mod(AS3_NN(FlxTile *, tile)->mapIndex, 10))) * 16) + off_x));
 	tx += 4;
 	ty += 5;
-	if (any_eq(dyn_get_site(&_ds2, &TileData_class, p, "cid"), any_num(CLASS_ID_PLAYER))) {
+	if (any_eq(dyn_get_site(&_dx130, &TileData_class, p, "cid"), any_num(CLASS_ID_PLAYER))) {
 		tx -= 4;
-		if (any_eq(dyn_get_site(&_ds3, &TileData_class, p, "state"), dyn_get_site(&_ds4, &TileData_class, p, "S_AIR"))) {
+		if (any_eq(dyn_get_site(&_dx131, &TileData_class, p, "state"), dyn_get_site(&_dx132, &TileData_class, p, "S_AIR"))) {
 			return;
 		}
 		t_height = 4;
-		if (any_eq(dyn_get_site(&_ds5, &TileData_class, p, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))) {
+		if (any_eq(dyn_get_site(&_dx133, &TileData_class, p, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))) {
 			t_height = 1;
 		}
-		if (((((any_to_num(dyn_get_site(&_ds6, &TileData_class, p, "y")) < ((int64_t)ty + t_height))) && ((any_to_num(any_add(dyn_get_site(&_ds7, &TileData_class, p, "y"), dyn_get_site(&_ds8, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_ds9, &TileData_class, p, "x")) < ((int64_t)tx + 11)))) && ((any_to_num(any_add(dyn_get_site(&_ds10, &TileData_class, p, "x"), dyn_get_site(&_ds11, &TileData_class, p, "width"))) > ((int64_t)tx + 5)))) {
+		if (((((any_to_num(dyn_get_site(&_dx134, &TileData_class, p, "y")) < ((int64_t)ty + t_height))) && ((any_to_num(any_add(dyn_get_site(&_dx135, &TileData_class, p, "y"), dyn_get_site(&_dx136, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_dx137, &TileData_class, p, "x")) < ((int64_t)tx + 11)))) && ((any_to_num(any_add(dyn_get_site(&_dx138, &TileData_class, p, "x"), dyn_get_site(&_dx139, &TileData_class, p, "width"))) > ((int64_t)tx + 5)))) {
 			/* 6 0 */
-			dyn_set_site(&_ds12, &TileData_class, p, "isFalling", any_bool(true));
-			dyn_set_site(&_ds13, &TileData_class, dyn_get_site(&_ds14, &TileData_class, p, "fall_pt"), "x", any_num(((int64_t)tx + 7)));
-			dyn_set_site(&_ds15, &TileData_class, dyn_get_site(&_ds16, &TileData_class, p, "fall_pt"), "y", any_num(((int64_t)ty - 5)));
+			dyn_set_site(&_dx140, &TileData_class, p, "isFalling", any_bool(true));
+			dyn_set_site(&_dx142, &TileData_class, dyn_get_site(&_dx141, &TileData_class, p, "fall_pt"), "x", any_num(((int64_t)tx + 7)));
+			dyn_set_site(&_dx144, &TileData_class, dyn_get_site(&_dx143, &TileData_class, p, "fall_pt"), "y", any_num(((int64_t)ty - 5)));
 		}
-	} else if (any_eq(dyn_get_site(&_ds17, &TileData_class, p, "cid"), any_num(CLASS_ID_DUST)) && !any_eq(p, dyn_get_site(&_ds18, &TileData_class, dyn_get_site(&_ds19, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "raft"))) {
-		if (((((any_to_num(dyn_get_site(&_ds20, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_ds21, &TileData_class, p, "y"), dyn_get_site(&_ds22, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_ds23, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_ds24, &TileData_class, p, "x"), dyn_get_site(&_ds25, &TileData_class, p, "width"))) > tx))) {
-			if (any_eq(dyn_get_site(&_ds26, &TileData_class, p, "frame"), any_num(0))) {
-				dyn_set_site(&_ds27, &TileData_class, p, "fell_in_hole", any_bool(true));
+	} else if (any_eq(dyn_get_site(&_dx145, &TileData_class, p, "cid"), any_num(CLASS_ID_DUST)) && !any_eq(p, dyn_get_site(&_dx147, &TileData_class, dyn_get_site(&_dx146, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "raft"))) {
+		if (((((any_to_num(dyn_get_site(&_dx148, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_dx149, &TileData_class, p, "y"), dyn_get_site(&_dx150, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_dx151, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_dx152, &TileData_class, p, "x"), dyn_get_site(&_dx153, &TileData_class, p, "width"))) > tx))) {
+			if (any_eq(dyn_get_site(&_dx154, &TileData_class, p, "frame"), any_num(0))) {
+				dyn_set_site(&_dx155, &TileData_class, p, "fell_in_hole", any_bool(true));
 			}
 		}
-	} else if (any_eq(dyn_get_site(&_ds28, &TileData_class, p, "cid"), any_num(CLASS_ID_DASHTRAP))) {
-		if (((((any_to_num(dyn_get_site(&_ds29, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_ds30, &TileData_class, p, "y"), dyn_get_site(&_ds31, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_ds32, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_ds33, &TileData_class, p, "x"), dyn_get_site(&_ds34, &TileData_class, p, "width"))) > tx))) {
-			dyn_set_site(&_ds35, &TileData_class, p, "touching", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
+	} else if (any_eq(dyn_get_site(&_dx156, &TileData_class, p, "cid"), any_num(CLASS_ID_DASHTRAP))) {
+		if (((((any_to_num(dyn_get_site(&_dx157, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_dx158, &TileData_class, p, "y"), dyn_get_site(&_dx159, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_dx160, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_dx161, &TileData_class, p, "x"), dyn_get_site(&_dx162, &TileData_class, p, "width"))) > tx))) {
+			dyn_set_site(&_dx163, &TileData_class, p, "touching", any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))));
 		}
-	} else if (any_eq(dyn_get_site(&_ds36, &TileData_class, p, "cid"), any_num(CLASS_ID_SILVERFISH))) {
-		if (((((any_to_num(dyn_get_site(&_ds37, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_ds38, &TileData_class, p, "y"), dyn_get_site(&_ds39, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_ds40, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_ds41, &TileData_class, p, "x"), dyn_get_site(&_ds42, &TileData_class, p, "width"))) > tx))) {
-			Xml_setAttr(any_to_xml(dyn_get_site(&_ds43, &TileData_class, p, "xml")), "alive", "false");
+	} else if (any_eq(dyn_get_site(&_dx164, &TileData_class, p, "cid"), any_num(CLASS_ID_SILVERFISH))) {
+		if (((((any_to_num(dyn_get_site(&_dx165, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_dx166, &TileData_class, p, "y"), dyn_get_site(&_dx167, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_dx168, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_dx169, &TileData_class, p, "x"), dyn_get_site(&_dx170, &TileData_class, p, "width"))) > tx))) {
+			Xml_setAttr(any_to_xml(dyn_get_site(&_dx171, &TileData_class, p, "xml")), "alive", "false");
 			Registry_GRID_ENEMIES_DEAD++;
-			dyn_set_site(&_ds44, &TileData_class, p, "exists", any_bool(false));
+			dyn_set_site(&_dx172, &TileData_class, p, "exists", any_bool(false));
 		}
-	} else if (any_eq(dyn_get_site(&_ds45, &TileData_class, p, "cid"), any_num(CLASS_ID_PERSON))) {
-		if (((((any_to_num(dyn_get_site(&_ds46, &TileData_class, p, "y")) < ((int64_t)ty + 11))) && ((any_to_num(any_add(dyn_get_site(&_ds47, &TileData_class, p, "y"), dyn_get_site(&_ds48, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_ds49, &TileData_class, p, "x")) < ((int64_t)tx + 8)))) && ((any_to_num(any_add(dyn_get_site(&_ds50, &TileData_class, p, "x"), dyn_get_site(&_ds51, &TileData_class, p, "width"))) > tx))) {
-			Xml_setAttr(any_to_xml(dyn_get_site(&_ds52, &TileData_class, p, "xml")), "alive", "false");
+	} else if (any_eq(dyn_get_site(&_dx173, &TileData_class, p, "cid"), any_num(CLASS_ID_PERSON))) {
+		if (((((any_to_num(dyn_get_site(&_dx174, &TileData_class, p, "y")) < ((int64_t)ty + 11))) && ((any_to_num(any_add(dyn_get_site(&_dx175, &TileData_class, p, "y"), dyn_get_site(&_dx176, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_dx177, &TileData_class, p, "x")) < ((int64_t)tx + 8)))) && ((any_to_num(any_add(dyn_get_site(&_dx178, &TileData_class, p, "x"), dyn_get_site(&_dx179, &TileData_class, p, "width"))) > tx))) {
+			Xml_setAttr(any_to_xml(dyn_get_site(&_dx180, &TileData_class, p, "xml")), "alive", "false");
 			Registry_GRID_ENEMIES_DEAD++;
-			dyn_set_site(&_ds53, &TileData_class, p, "exists", any_bool(false));
+			dyn_set_site(&_dx181, &TileData_class, p, "exists", any_bool(false));
 		}
 	} else {
 		/* probably an enemy, try to make them not walk on the hole */
 		/* FUCK IT THEY DDISAPPEAR */
-		dyn_set_site(&_ds54, &TileData_class, dyn_get_site(&_ds55, &TileData_class, p, "velocity"), "x", any_num((any_to_num(dyn_get_site(&_ds56, &TileData_class, dyn_get_site(&_ds57, &TileData_class, p, "velocity"), "x")) * 0.25)));
-		dyn_set_site(&_ds58, &TileData_class, dyn_get_site(&_ds59, &TileData_class, p, "velocity"), "y", any_num((any_to_num(dyn_get_site(&_ds60, &TileData_class, dyn_get_site(&_ds61, &TileData_class, p, "velocity"), "y")) * 0.25)));
-		if (((((any_to_num(dyn_get_site(&_ds62, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_ds63, &TileData_class, p, "y"), dyn_get_site(&_ds64, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_ds65, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_ds66, &TileData_class, p, "x"), dyn_get_site(&_ds67, &TileData_class, p, "width"))) > tx))) {
-			Xml_setAttr(any_to_xml(dyn_get_site(&_ds68, &TileData_class, p, "xml")), "alive", "false");
+		dyn_set_site(&_dx183, &TileData_class, dyn_get_site(&_dx182, &TileData_class, p, "velocity"), "x", any_num((any_to_num(dyn_get_site(&_dx183, &TileData_class, dyn_get_site(&_dx182, &TileData_class, p, "velocity"), "x")) * 0.25)));
+		dyn_set_site(&_dx185, &TileData_class, dyn_get_site(&_dx184, &TileData_class, p, "velocity"), "y", any_num((any_to_num(dyn_get_site(&_dx185, &TileData_class, dyn_get_site(&_dx184, &TileData_class, p, "velocity"), "y")) * 0.25)));
+		if (((((any_to_num(dyn_get_site(&_dx186, &TileData_class, p, "y")) < ((int64_t)ty + 4))) && ((any_to_num(any_add(dyn_get_site(&_dx187, &TileData_class, p, "y"), dyn_get_site(&_dx188, &TileData_class, p, "height"))) > ty))) && ((any_to_num(dyn_get_site(&_dx189, &TileData_class, p, "x")) < ((int64_t)tx + 6)))) && ((any_to_num(any_add(dyn_get_site(&_dx190, &TileData_class, p, "x"), dyn_get_site(&_dx191, &TileData_class, p, "width"))) > tx))) {
+			Xml_setAttr(any_to_xml(dyn_get_site(&_dx192, &TileData_class, p, "xml")), "alive", "false");
 			Registry_GRID_ENEMIES_DEAD++;
-			dyn_set_site(&_ds69, &TileData_class, p, "exists", any_bool(false));
+			dyn_set_site(&_dx193, &TileData_class, p, "exists", any_bool(false));
 		}
 	}
 }
@@ -1564,10 +1565,6 @@ void TileData_spike(FlxTile *tile, Player *p)
 
 void TileData_ladder(FlxTile *tile, Player *p)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t off_y = 0;
 	int32_t ty = 0;
 	int32_t off_x = 0;
@@ -1582,8 +1579,8 @@ void TileData_ladder(FlxTile *tile, Player *p)
 	off_x = AS3_INT(((Number)Registry_CURRENT_GRID_X * 160));
 	tx = AS3_INT((((Number)(AS3_INT(as3_mod(AS3_NN(FlxTile *, tile)->mapIndex, 10))) * 16) + off_x));
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL")) {
-		ty = AS3_INT((((Number)(AS3_INT(((Number)(AS3_NN(FlxTile *, tile)->mapIndex) / (any_to_num(dyn_get_site(&_ds1, &TileData_class, dyn_get_site(&_ds2, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "map_bg_2"), "widthInTiles")))))) * 16) + 20));
-		tx = AS3_INT(((Number)(AS3_INT(as3_mod(AS3_NN(FlxTile *, tile)->mapIndex, any_to_num(dyn_get_site(&_ds3, &TileData_class, dyn_get_site(&_ds4, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "map_bg_2"), "widthInTiles"))))) * 16));
+		ty = AS3_INT((((Number)(AS3_INT(((Number)(AS3_NN(FlxTile *, tile)->mapIndex) / (any_to_num(dyn_get_site(&_dx195, &TileData_class, dyn_get_site(&_dx194, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "map_bg_2"), "widthInTiles")))))) * 16) + 20));
+		tx = AS3_INT(((Number)(AS3_INT(as3_mod(AS3_NN(FlxTile *, tile)->mapIndex, any_to_num(dyn_get_site(&_dx197, &TileData_class, dyn_get_site(&_dx196, &TileData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "map_bg_2"), "widthInTiles"))))) * 16));
 	}
 	if (((((AS3_NN(Player *, p)->y < ((int64_t)ty + 16))) && (((AS3_NN(Player *, p)->y + AS3_NN(Player *, p)->height) > ty))) && ((AS3_NN(Player *, p)->x < ((int64_t)tx + 16)))) && (((AS3_NN(Player *, p)->x + AS3_NN(Player *, p)->width) > tx))) {
 		/* Deal with jumping onto ladder */

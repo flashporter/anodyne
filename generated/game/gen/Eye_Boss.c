@@ -1,6 +1,19 @@
 /* entity/enemy/hotel/Eye_Boss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+
 const char Eye_Boss_eye_boss_water_sprite[] = "res/sprites/enemies/hotel/eye_boss_water.png";
 const char Eye_Boss_eye_boss_bullet_sprite[] = "res/sprites/enemies/hotel/eye_boss_bullet.png";
 const char Eye_Boss_eye_boss_splash_sprite[] = "res/sprites/enemies/hotel/eye_boss_splash.png";
@@ -256,25 +269,13 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Eye_Boss_update(Eye_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	FlxSprite *b = NULL;
 	uint32_t _i1;
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_ds1, &Eye_Boss_class, self->parent, "state"), dyn_get_site(&_ds2, &Eye_Boss_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx1, &Eye_Boss_class, self->parent, "state"), dyn_get_site(&_dx2, &Eye_Boss_class, self->parent, "S_TRANSITION"))) {
 		return;
 	}
 	if (Eye_Boss_global_state == self->gs_land) {
@@ -295,21 +296,21 @@ void Eye_Boss_update(Eye_Boss *self)
 			AS3_NN(Player *, self->player)->grid_entrance_y = AS3_INT((self->tl->y + 50));
 		}
 		self->did_init = true;
-		dyn_callv_site(&_ds3, &Eye_Boss_class, dyn_get_site(&_ds4, &Eye_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->grp_water_bullets)});
+		dyn_callv_site(&_dx4, &Eye_Boss_class, dyn_get_site(&_dx3, &Eye_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->grp_water_bullets)});
 		for (_l1 = AS3_NN(FlxGroup *, self->grp_water_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			b = ((FlxSprite *)List_getObj(_l1, _i1));
-			dyn_callv_site(&_ds5, &Eye_Boss_class, dyn_get_site(&_ds6, &Eye_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
+			dyn_callv_site(&_dx6, &Eye_Boss_class, dyn_get_site(&_dx5, &Eye_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
 		}
-		dyn_callv_site(&_ds7, &Eye_Boss_class, dyn_get_site(&_ds8, &Eye_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->grp_land_splashes)});
+		dyn_callv_site(&_dx8, &Eye_Boss_class, dyn_get_site(&_dx7, &Eye_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->grp_land_splashes)});
 		for (_l2 = AS3_NN(FlxGroup *, self->grp_land_splashes)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
 			b = ((FlxSprite *)List_getObj(_l2, _i2));
-			dyn_callv_site(&_ds9, &Eye_Boss_class, dyn_get_site(&_ds10, &Eye_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
+			dyn_callv_site(&_dx10, &Eye_Boss_class, dyn_get_site(&_dx9, &Eye_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
 		}
-		dyn_callv_site(&_ds11, &Eye_Boss_class, dyn_get_site(&_ds12, &Eye_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->my_shadow)});
+		dyn_callv_site(&_dx12, &Eye_Boss_class, dyn_get_site(&_dx11, &Eye_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->my_shadow)});
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
 }

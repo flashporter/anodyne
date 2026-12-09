@@ -1,6 +1,11 @@
 /* entity/enemy/etc/Space_Face.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT Space_Face_gvt = {
 	.FlxBasic_destroy = (void *)Space_Face_destroy,
 	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
@@ -82,15 +87,11 @@ void Space_Face_ctor(Space_Face *self, As3List *args)
 
 void Space_Face_update(Space_Face *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if (!self->did_init) {
 		self->did_init = true;
-		dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-		dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+		dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 	}
 	if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_time_cond(any_obj(self), "t_dash", "tm_dash")) {
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self), any_obj(self->player), any_obj(self->velocity), 55);

@@ -1,6 +1,74 @@
 /* helper/EventScripts.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+
 const char EventScripts_small_explosion_sprite[] = "res/sprites/enemies/enemy_explode_2.png";
 static const GameVT EventScripts_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -158,44 +226,31 @@ bool EventScripts_send_property_to(Any o, const char *property, Number target, N
  */
 void EventScripts_drop_small_health(int32_t x, int32_t y, Number chance)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	HealthPickup *hp = NULL;
 	hp = HealthPickup_new(x, y, HealthPickup_HP_1, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), NULL);
 	if (Math_random() > ((1 - chance))) {
 		if (Registry_is_playstate) {
-			dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "otherObjects"), "push", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "otherObjects"), "push", 1, (Any[]){any_obj(hp)});
 			/* So we remove these on screen transition */
-			dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
 			/* So these are immediately drawn */
 		} else {
-			dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "entities"), "push", 1, (Any[]){any_obj(hp)});
-			dyn_callv_site(&_ds7, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "add", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "entities"), "push", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx7, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "add", 1, (Any[]){any_obj(hp)});
 		}
 	}
 }
 
 void EventScripts_drop_big_health(int32_t x, int32_t y, Number chance)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	HealthPickup *hp = NULL;
 	hp = HealthPickup_new(x, y, HealthPickup_HP_3, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), NULL);
 	if (Math_random() > ((1 - chance))) {
 		if (Registry_is_playstate) {
-			dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "otherObjects"), "push", 1, (Any[]){any_obj(hp)});
-			dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "otherObjects"), "push", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx11, NULL, dyn_get_site(&_dx10, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
 		} else {
-			dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "entities"), "push", 1, (Any[]){any_obj(hp)});
+			dyn_callv_site(&_dx13, NULL, dyn_get_site(&_dx12, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "entities"), "push", 1, (Any[]){any_obj(hp)});
 		}
 	}
 }
@@ -208,10 +263,6 @@ void EventScripts_drop_big_health(int32_t x, int32_t y, Number chance)
 /* Sounds are managed in SoundData.as */
 void EventScripts_make_explosion_and_sound(FlxSprite *enemy, int32_t ignore, int32_t this_parameter)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	const char *class_name = NULL;
 	FlxSprite *explosion = NULL;
 	int _s1;
@@ -266,9 +317,9 @@ void EventScripts_make_explosion_and_sound(FlxSprite *enemy, int32_t ignore, int
 		;
 	}
 	if (ignore > 0) {
-		dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(explosion)});
+		dyn_callv_site(&_dx15, NULL, dyn_get_site(&_dx14, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(explosion)});
 	} else {
-		dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(explosion)});
+		dyn_callv_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(explosion)});
 	}
 	FlxSprite_play((FlxSprite *)explosion, "explode", false);
 	/* Play sound */
@@ -276,10 +327,6 @@ void EventScripts_make_explosion_and_sound(FlxSprite *enemy, int32_t ignore, int
 
 void EventScripts_boss_drop_health_up(int32_t x, int32_t y)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	HealthPickup *hp = NULL;
 	const char *_t1;
 	const char *_t2;
@@ -287,8 +334,8 @@ void EventScripts_boss_drop_health_up(int32_t x, int32_t y)
 	As3_traceOn ? as3_trace("Boss dropping health up") : (void)0;
 	hp = HealthPickup_new(x, y, HealthPickup_HP_EXTEND, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), NULL);
 	AS3_STORE_WB(As3Xml *, AS3_NN(HealthPickup *, hp)->xml, (_t1 = as3_num_toString(x, 10), _t2 = as3_num_toString(y, 10), _t3 = as3_num_toString(HealthPickup_HP_EXTEND, 10), EventScripts_fake_xml("HealthPickup", _t1, _t2, _t3, "true", "2", "0")));
-	dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(HealthPickup *, hp)->xml)});
-	dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
+	dyn_callv_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(HealthPickup *, hp)->xml)});
+	dyn_callv_site(&_dx21, NULL, dyn_get_site(&_dx20, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
 }
 
 /**
@@ -325,19 +372,13 @@ As3Xml *EventScripts_fake_xml(const char *name, const char *x, const char *y, co
  */
 void EventScripts_rotate_about_center_of_sprite(FlxSprite *pivot, Any rotatee, Number radius, Number velocity, int32_t off_x, int32_t off_y)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number pivot_x = NAN;
 	Number pivot_y = NAN;
 	pivot_x = (AS3_NN(FlxSprite *, pivot)->x + ((Number)(AS3_NN(FlxSprite *, pivot)->width) / 2));
 	pivot_y = (AS3_NN(FlxSprite *, pivot)->y + ((Number)(AS3_NN(FlxSprite *, pivot)->height) / 2));
-	dyn_set_site(&_ds1, NULL, rotatee, "x", any_num((((cos(any_to_num(dyn_get_site(&_ds2, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_x) + off_x)));
-	dyn_set_site(&_ds3, NULL, rotatee, "y", any_num((((sin(any_to_num(dyn_get_site(&_ds4, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_y) + off_y)));
-	dyn_set_site(&_ds5, NULL, rotatee, "rotate_angle", any_num(as3_mod(any_to_num((any_add(dyn_get_site(&_ds6, NULL, rotatee, "rotate_angle"), any_num(velocity)))), 6.28)));
+	dyn_set_site(&_dx23, NULL, rotatee, "x", any_num((((cos(any_to_num(dyn_get_site(&_dx22, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_x) + off_x)));
+	dyn_set_site(&_dx25, NULL, rotatee, "y", any_num((((sin(any_to_num(dyn_get_site(&_dx24, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_y) + off_y)));
+	dyn_set_site(&_dx27, NULL, rotatee, "rotate_angle", any_num(as3_mod(any_to_num((any_add(dyn_get_site(&_dx26, NULL, rotatee, "rotate_angle"), any_num(velocity)))), 6.28)));
 }
 
 /**
@@ -364,22 +405,16 @@ Number EventScripts_get_angle(Number x1, Number y1_, Number x2, Number y2)
  */
 FlxPoint *EventScripts_scale_vector(Any from, Any to, Any out, Number new_mag)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number dx = NAN;
 	Number dy = NAN;
 	Number mag = NAN;
 	Number scale = NAN;
-	dx = (any_to_num(dyn_get_site(&_ds1, NULL, to, "x")) - any_to_num(dyn_get_site(&_ds2, NULL, from, "x")));
-	dy = (any_to_num(dyn_get_site(&_ds3, NULL, to, "y")) - any_to_num(dyn_get_site(&_ds4, NULL, from, "y")));
+	dx = (any_to_num(dyn_get_site(&_dx28, NULL, to, "x")) - any_to_num(dyn_get_site(&_dx29, NULL, from, "x")));
+	dy = (any_to_num(dyn_get_site(&_dx30, NULL, to, "y")) - any_to_num(dyn_get_site(&_dx31, NULL, from, "y")));
 	mag = Math_sqrt(((dx * dx) + (dy * dy)));
 	scale = ((Number)new_mag / mag);
-	dyn_set_site(&_ds5, NULL, out, "x", any_num((scale * dx)));
-	dyn_set_site(&_ds6, NULL, out, "y", any_num((scale * dy)));
+	dyn_set_site(&_dx32, NULL, out, "x", any_num((scale * dx)));
+	dyn_set_site(&_dx33, NULL, out, "y", any_num((scale * dy)));
 	return ((FlxPoint *)any_to_obj(out));
 	return NULL;
 }
@@ -390,14 +425,10 @@ FlxPoint *EventScripts_scale_vector(Any from, Any to, Any out, Number new_mag)
  */
 Number EventScripts_distance(Any a, Any b)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number dx = NAN;
 	Number dy = NAN;
-	dx = (any_to_num(dyn_get_site(&_ds1, NULL, a, "x")) - any_to_num(dyn_get_site(&_ds2, NULL, b, "x")));
-	dy = (any_to_num(dyn_get_site(&_ds3, NULL, a, "y")) - any_to_num(dyn_get_site(&_ds4, NULL, b, "y")));
+	dx = (any_to_num(dyn_get_site(&_dx34, NULL, a, "x")) - any_to_num(dyn_get_site(&_dx35, NULL, b, "x")));
+	dy = (any_to_num(dyn_get_site(&_dx36, NULL, a, "y")) - any_to_num(dyn_get_site(&_dx37, NULL, b, "y")));
 	return Math_sqrt(((dx * dx) + (dy * dy)));
 	return NAN;
 }
@@ -526,13 +557,12 @@ int32_t EventScripts_bounce_in_box(FlxSprite *o, int32_t x_max, int32_t x_min, i
  */
 uint32_t EventScripts_get_tile_collision_flags(int32_t x, int32_t y, FlxTilemap *map, FlxTilemap *submap)
 {
-	static As3DynSite _ds1;
 	int32_t tile_type = 0;
 	tile_type = (int32_t)(FlxTilemap_getTile((FlxTilemap *)map, AS3_UINT(((Number)x / 16)), AS3_UINT(((Number)(((int64_t)y - Registry_HEADER_HEIGHT)) / 16))));
 	if (any_is_null(List_get(AS3_NN(FlxTilemap *, submap)->_tileObjects, tile_type))) {
 		return FlxObject_NONE;
 	}
-	return AS3_UINT(any_to_num(dyn_get_site(&_ds1, NULL, List_get(AS3_NN(FlxTilemap *, submap)->_tileObjects, tile_type), "allowCollisions")));
+	return AS3_UINT(any_to_num(dyn_get_site(&_dx38, NULL, List_get(AS3_NN(FlxTilemap *, submap)->_tileObjects, tile_type), "allowCollisions")));
 	return 0;
 }
 
@@ -572,73 +602,52 @@ uint32_t EventScripts_get_entity_to_entity_dir(int32_t e1x, int32_t e1y, int32_t
  */
 const char *EventScripts_face_and_play(Any e1, Any e2, const char *prefix)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	int _s1;
 	Any _t2;
-	dyn_set_site(&_ds1, NULL, e1, "facing", any_num(EventScripts_get_entity_to_entity_dir(AS3_INT(any_to_num(dyn_get_site(&_ds2, NULL, e1, "x"))), AS3_INT(any_to_num(dyn_get_site(&_ds3, NULL, e1, "y"))), AS3_INT(any_to_num(dyn_get_site(&_ds4, NULL, e2, "x"))), AS3_INT(any_to_num(dyn_get_site(&_ds5, NULL, e2, "y"))))));
-	_t2 = dyn_get_site(&_ds6, NULL, e1, "facing");
+	dyn_set_site(&_dx43, NULL, e1, "facing", any_num(EventScripts_get_entity_to_entity_dir(AS3_INT(any_to_num(dyn_get_site(&_dx39, NULL, e1, "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx40, NULL, e1, "y"))), AS3_INT(any_to_num(dyn_get_site(&_dx41, NULL, e2, "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx42, NULL, e2, "y"))))));
+	_t2 = dyn_get_site(&_dx44, NULL, e1, "facing");
 	_s1 = any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) ? 0 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) ? 1 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) ? 2 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) ? 3 : -1;
 	switch (_s1) {
 	case 0:
-		dyn_callv_site(&_ds7, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_u"))});
+		dyn_callv_site(&_dx45, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_u"))});
 		break;
 	case 1:
-		dyn_callv_site(&_ds8, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_d"))});
+		dyn_callv_site(&_dx46, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_d"))});
 		break;
 	case 2:
-		dyn_callv_site(&_ds9, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_l"))});
+		dyn_callv_site(&_dx47, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_l"))});
 		break;
 	case 3:
-		dyn_callv_site(&_ds10, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_r"))});
+		dyn_callv_site(&_dx48, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_r"))});
 		break;
 		;
 	}
-	return any_coerce_str(((any_is_null(dyn_get_site(&_ds11, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_ds12, NULL, dyn_get_site(&_ds13, NULL, e1, "_curAnim"), "name")));
+	return any_coerce_str(((any_is_null(dyn_get_site(&_dx51, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_dx50, NULL, dyn_get_site(&_dx49, NULL, e1, "_curAnim"), "name")));
 	return NULL;
 }
 
 const char *EventScripts_play_based_on_facing(Any e1, const char *prefix)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	int _s1;
 	Any _t2;
-	_t2 = dyn_get_site(&_ds1, NULL, e1, "facing");
+	_t2 = dyn_get_site(&_dx52, NULL, e1, "facing");
 	_s1 = any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) ? 0 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) ? 1 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) ? 2 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) ? 3 : -1;
 	switch (_s1) {
 	case 0:
-		dyn_callv_site(&_ds2, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_u"))});
+		dyn_callv_site(&_dx53, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_u"))});
 		break;
 	case 1:
-		dyn_callv_site(&_ds3, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_d"))});
+		dyn_callv_site(&_dx54, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_d"))});
 		break;
 	case 2:
-		dyn_callv_site(&_ds4, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_l"))});
+		dyn_callv_site(&_dx55, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_l"))});
 		break;
 	case 3:
-		dyn_callv_site(&_ds5, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_r"))});
+		dyn_callv_site(&_dx56, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_r"))});
 		break;
 		;
 	}
-	return any_coerce_str(((any_is_null(dyn_get_site(&_ds6, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_ds7, NULL, dyn_get_site(&_ds8, NULL, e1, "_curAnim"), "name")));
+	return any_coerce_str(((any_is_null(dyn_get_site(&_dx59, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_dx58, NULL, dyn_get_site(&_dx57, NULL, e1, "_curAnim"), "name")));
 	return NULL;
 }
 
@@ -650,24 +659,16 @@ const char *EventScripts_play_based_on_facing(Any e1, const char *prefix)
  */
 bool EventScripts_are_facing_opposite(Any e1, Any e2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	if (any_eq(dyn_get_site(&_ds1, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && any_eq(dyn_get_site(&_ds2, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) {
+	if (any_eq(dyn_get_site(&_dx60, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && any_eq(dyn_get_site(&_dx61, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) {
 		return true;
 	}
-	if (any_eq(dyn_get_site(&_ds3, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && any_eq(dyn_get_site(&_ds4, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) {
+	if (any_eq(dyn_get_site(&_dx62, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && any_eq(dyn_get_site(&_dx63, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) {
 		return true;
 	}
-	if (any_eq(dyn_get_site(&_ds5, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) && any_eq(dyn_get_site(&_ds6, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) {
+	if (any_eq(dyn_get_site(&_dx64, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) && any_eq(dyn_get_site(&_dx65, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) {
 		return true;
 	}
-	if (any_eq(dyn_get_site(&_ds7, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) && any_eq(dyn_get_site(&_ds8, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) {
+	if (any_eq(dyn_get_site(&_dx66, NULL, e2, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) && any_eq(dyn_get_site(&_dx67, NULL, e1, "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) {
 		return true;
 	}
 	return false;

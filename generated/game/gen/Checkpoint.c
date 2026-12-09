@@ -1,6 +1,41 @@
 /* entity/gadget/Checkpoint.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+
 const char Checkpoint_checkpoint_sprite[] = "res/sprites/gadgets/checkpoint.png";
 const char Checkpoint_checkpoint_save_box_sprite[] = "res/sprites/inventory/checkpoint_save_box.png";
 static const GameVT Checkpoint_gvt = {
@@ -77,12 +112,6 @@ Checkpoint *Checkpoint_new(Player *_player, Any _parent, As3Xml *_xml)
 
 void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xml)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number _t1;
 	const char *_t2;
 	AS3_STORE_WB(Player *, self->player, _player);
@@ -118,23 +147,14 @@ void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xm
 	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);
 	FlxSprite_play((FlxSprite *)self->save_dialog_selector, "flash", false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scale)->x = (-1);
-	dyn_callv_site(&_ds1, &Checkpoint_class, dyn_get_site(&_ds2, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_bg)});
-	dyn_callv_site(&_ds3, &Checkpoint_class, dyn_get_site(&_ds4, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_text)});
-	dyn_callv_site(&_ds5, &Checkpoint_class, dyn_get_site(&_ds6, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_selector)});
+	dyn_callv_site(&_dx2, &Checkpoint_class, dyn_get_site(&_dx1, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_bg)});
+	dyn_callv_site(&_dx4, &Checkpoint_class, dyn_get_site(&_dx3, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_text)});
+	dyn_callv_site(&_dx6, &Checkpoint_class, dyn_get_site(&_dx5, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_selector)});
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = false));
 }
 
 void Checkpoint_update(Checkpoint *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	int _s1;
 	int32_t _t2;
 	AS3_SELF(self);
@@ -144,7 +164,7 @@ void Checkpoint_update(Checkpoint *self)
 		if (V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL)) {
 			self->player_hasnt_stepped_off = true;
 		}
-		if ((as3_streq(any_to_str(dyn_get_site(&_ds1, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), Registry_CURRENT_MAP_NAME) && any_eq(dyn_get_site(&_ds2, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x"), any_num(self->x))) && any_eq(dyn_get_site(&_ds3, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y"), any_num(self->y))) {
+		if ((as3_streq(any_to_str(dyn_get_site(&_dx7, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), Registry_CURRENT_MAP_NAME) && any_eq(dyn_get_site(&_dx8, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x"), any_num(self->x))) && any_eq(dyn_get_site(&_dx9, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y"), any_num(self->y))) {
 			FlxSprite_play((FlxSprite *)self, "active", false);
 			self->state = self->s_active;
 		} else {
@@ -196,7 +216,7 @@ void Checkpoint_update(Checkpoint *self)
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->button_down));
 			/* If this checkpoint is activated and it is not ou current one, */
 			/* then refill the health of the palyer */
-			if (!(((as3_streq(any_to_str(dyn_get_site(&_ds4, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), Registry_CURRENT_MAP_NAME) && any_eq(dyn_get_site(&_ds5, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x"), any_num(self->x))) && any_eq(dyn_get_site(&_ds6, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y"), any_num(self->y))))) {
+			if (!(((as3_streq(any_to_str(dyn_get_site(&_dx10, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), Registry_CURRENT_MAP_NAME) && any_eq(dyn_get_site(&_dx11, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x"), any_num(self->x))) && any_eq(dyn_get_site(&_dx12, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y"), any_num(self->y))))) {
 				HealthBar_modify_health((HealthBar *)(AS3_NN(Player *, self->player)->health_bar), 20);
 			}
 			Checkpoint_update_global_checkpoint((Checkpoint *)self);
@@ -223,7 +243,7 @@ void Checkpoint_update(Checkpoint *self)
 			if (!(V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL))) {
 				self->state = self->s_inactive;
 				FlxSprite_play((FlxSprite *)self, "inactive", false);
-				if ((as3_streq(any_to_str(dyn_get_site(&_ds7, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), Registry_CURRENT_MAP_NAME) && any_eq(dyn_get_site(&_ds8, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x"), any_num(self->x))) && any_eq(dyn_get_site(&_ds9, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y"), any_num(self->y))) {
+				if ((as3_streq(any_to_str(dyn_get_site(&_dx13, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), Registry_CURRENT_MAP_NAME) && any_eq(dyn_get_site(&_dx14, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x"), any_num(self->x))) && any_eq(dyn_get_site(&_dx15, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y"), any_num(self->y))) {
 					FlxSprite_play((FlxSprite *)self, "active", false);
 				}
 			}
@@ -284,49 +304,31 @@ void Checkpoint_update(Checkpoint *self)
 
 void Checkpoint_update_global_checkpoint(Checkpoint *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
 	if (self->saved_coords) {
 		return;
 	}
 	self->saved_coords = true;
-	dyn_set_site(&_ds1, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area", any_str(Registry_CURRENT_MAP_NAME));
-	dyn_set_site(&_ds2, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x", any_num(self->x));
-	dyn_set_site(&_ds3, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y", any_num(self->y));
-	As3_traceOn ? as3_trace(AS3_CAT("Check point updated: ", " ", any_to_str(dyn_get_site(&_ds4, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), " ", any_to_str(dyn_get_site(&_ds5, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), " ", any_to_str(dyn_get_site(&_ds6, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")))) : (void)0;
+	dyn_set_site(&_dx16, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area", any_str(Registry_CURRENT_MAP_NAME));
+	dyn_set_site(&_dx17, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x", any_num(self->x));
+	dyn_set_site(&_dx18, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y", any_num(self->y));
+	As3_traceOn ? as3_trace(AS3_CAT("Check point updated: ", " ", any_to_str(dyn_get_site(&_dx19, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), " ", any_to_str(dyn_get_site(&_dx20, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), " ", any_to_str(dyn_get_site(&_dx21, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")))) : (void)0;
 }
 
 void Checkpoint_oscillate_autosave(Checkpoint *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	AS3_SELF(self);
 	if (self->autosave_started) {
 		switch (self->autosave_anim_ctr) {
 		case 0:
-			dyn_set_site(&_ds1, &Checkpoint_class, dyn_get_site(&_ds2, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(true));
-			dyn_set_site(&_ds3, &Checkpoint_class, dyn_get_site(&_ds4, &Checkpoint_class, self->parent, "autosave_icon"), "alpha", any_num(1));
+			dyn_set_site(&_dx23, &Checkpoint_class, dyn_get_site(&_dx22, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(true));
+			dyn_set_site(&_dx25, &Checkpoint_class, dyn_get_site(&_dx24, &Checkpoint_class, self->parent, "autosave_icon"), "alpha", any_num(1));
 			self->autosave_anim_ctr++;
 			break;
 		case 1:
-			dyn_set_site(&_ds5, &Checkpoint_class, dyn_get_site(&_ds6, &Checkpoint_class, self->parent, "autosave_icon"), "alpha", any_num((any_to_num(dyn_get_site(&_ds7, &Checkpoint_class, dyn_get_site(&_ds8, &Checkpoint_class, self->parent, "autosave_icon"), "alpha")) - (((Number)FlxG_elapsed / 3)))));
-			if (any_to_num(dyn_get_site(&_ds9, &Checkpoint_class, dyn_get_site(&_ds10, &Checkpoint_class, self->parent, "autosave_icon"), "alpha")) < 0.03) {
-				dyn_set_site(&_ds11, &Checkpoint_class, dyn_get_site(&_ds12, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(false));
+			dyn_set_site(&_dx27, &Checkpoint_class, dyn_get_site(&_dx26, &Checkpoint_class, self->parent, "autosave_icon"), "alpha", any_num((any_to_num(dyn_get_site(&_dx27, &Checkpoint_class, dyn_get_site(&_dx26, &Checkpoint_class, self->parent, "autosave_icon"), "alpha")) - (((Number)FlxG_elapsed / 3)))));
+			if (any_to_num(dyn_get_site(&_dx29, &Checkpoint_class, dyn_get_site(&_dx28, &Checkpoint_class, self->parent, "autosave_icon"), "alpha")) < 0.03) {
+				dyn_set_site(&_dx31, &Checkpoint_class, dyn_get_site(&_dx30, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(false));
 				self->autosave_started = false;
 				self->autosave_anim_ctr = 0;
 			}
@@ -338,15 +340,12 @@ void Checkpoint_oscillate_autosave(Checkpoint *self)
 
 void Checkpoint_destroy(Checkpoint *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 	AS3_STORE_WB(FlxSprite *, self->save_dialog_bg, (AS3_STORE_WB(FlxSprite *, self->save_dialog_selector, NULL)));
 	AS3_STORE_WB(FlxBitmapFont *, self->save_dialog_text, NULL);
-	if (!any_is_null(dyn_get_site(&_ds1, &Checkpoint_class, self->parent, "autosave_icon"))) {
-		dyn_set_site(&_ds2, &Checkpoint_class, dyn_get_site(&_ds3, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(false));
+	if (!any_is_null(dyn_get_site(&_dx32, &Checkpoint_class, self->parent, "autosave_icon"))) {
+		dyn_set_site(&_dx34, &Checkpoint_class, dyn_get_site(&_dx33, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(false));
 	}
 }
 

@@ -1,6 +1,64 @@
 /* entity/gadget/Dust.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+
 const char Dust_DUST_SPRITE[] = "res/sprites/gadgets/dust.png";
 const char Dust_S_DUST_POOF[] = "_up/_up/sfx/dustpoof.mp3";
 FlxSound *Dust_dust_sound;
@@ -116,63 +174,6 @@ int32_t Dust_hit(Dust *self, const char *hitter, uint32_t player_dir)
 
 void Dust_update(Dust *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
 	Propelled *propelled = NULL;
 	FlxGroup *g = NULL;
 	uint32_t _i1;
@@ -211,7 +212,7 @@ void Dust_update(Dust *self)
 			}
 		}
 	}
-	if (!self->on_propelled && (!any_eq(any_obj(self), dyn_get_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, self->parent, "player"), "raft")))) {
+	if (!self->on_propelled && (!any_eq(any_obj(self), dyn_get_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, self->parent, "player"), "raft")))) {
 		if (self->fell_in_hole) {
 			FlxSprite_play((FlxSprite *)self, "poof", false);
 			if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)4) {
@@ -220,28 +221,28 @@ void Dust_update(Dust *self)
 		}
 	}
 	self->on_propelled = false;
-	if (!any_eq(dyn_get_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, self->parent, "player"), "raft"), any_obj(self))) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds5, NULL, self->parent, "curMapBuf"))), any_obj(NULL));
+	if (!any_eq(dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "player"), "raft"), any_obj(self))) {
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, NULL, self->parent, "curMapBuf"))), any_obj(NULL));
 		/* Can set ON_CONVEYER to true. */
 	}
 	/* If dust is on the conveyer and player touches it, then the
 	 * played should ride on top of it */
 	if (self->ON_CONVEYER) {
-		if (((((any_eq(dyn_get_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, self->parent, "player"), "ON_RAFT"), any_bool(false)) && !any_eq(dyn_get_site(&_ds8, NULL, dyn_get_site(&_ds9, NULL, self->parent, "player"), "state"), dyn_get_site(&_ds10, NULL, dyn_get_site(&_ds11, NULL, self->parent, "player"), "S_AIR"))) && (any_to_num(dyn_get_site(&_ds12, NULL, dyn_get_site(&_ds13, NULL, dyn_get_site(&_ds14, NULL, self->parent, "player"), "midpoint"), "x")) < (self->x + self->width))) && (any_to_num(dyn_get_site(&_ds15, NULL, dyn_get_site(&_ds16, NULL, dyn_get_site(&_ds17, NULL, self->parent, "player"), "midpoint"), "x")) > self->x)) && (any_to_num(dyn_get_site(&_ds18, NULL, dyn_get_site(&_ds19, NULL, dyn_get_site(&_ds20, NULL, self->parent, "player"), "midpoint"), "y")) > self->y)) && (any_to_num(dyn_get_site(&_ds21, NULL, dyn_get_site(&_ds22, NULL, dyn_get_site(&_ds23, NULL, self->parent, "player"), "midpoint"), "y")) < (self->y + self->height))) {
-			dyn_set_site(&_ds24, NULL, dyn_get_site(&_ds25, NULL, self->parent, "player"), "ON_RAFT", any_bool(true));
-			dyn_set_site(&_ds26, NULL, dyn_get_site(&_ds27, NULL, self->parent, "player"), "raft", any_obj(self));
-			dyn_callv_site(&_ds28, NULL, dyn_get_site(&_ds29, NULL, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-			dyn_callv_site(&_ds30, NULL, dyn_get_site(&_ds31, NULL, self->parent, "player_group"), "add", 1, (Any[]){any_obj(self)});
-			dyn_callv_site(&_ds32, NULL, dyn_get_site(&_ds33, NULL, self->parent, "player_group"), "move_to_front", 1, (Any[]){any_obj(self)});
+		if (((((any_eq(dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, self->parent, "player"), "ON_RAFT"), any_bool(false)) && !any_eq(dyn_get_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, self->parent, "player"), "state"), dyn_get_site(&_dx11, NULL, dyn_get_site(&_dx10, NULL, self->parent, "player"), "S_AIR"))) && (any_to_num(dyn_get_site(&_dx14, NULL, dyn_get_site(&_dx13, NULL, dyn_get_site(&_dx12, NULL, self->parent, "player"), "midpoint"), "x")) < (self->x + self->width))) && (any_to_num(dyn_get_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, self->parent, "player"), "midpoint"), "x")) > self->x)) && (any_to_num(dyn_get_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, self->parent, "player"), "midpoint"), "y")) > self->y)) && (any_to_num(dyn_get_site(&_dx23, NULL, dyn_get_site(&_dx22, NULL, dyn_get_site(&_dx21, NULL, self->parent, "player"), "midpoint"), "y")) < (self->y + self->height))) {
+			dyn_set_site(&_dx25, NULL, dyn_get_site(&_dx24, NULL, self->parent, "player"), "ON_RAFT", any_bool(true));
+			dyn_set_site(&_dx27, NULL, dyn_get_site(&_dx26, NULL, self->parent, "player"), "raft", any_obj(self));
+			dyn_callv_site(&_dx29, NULL, dyn_get_site(&_dx28, NULL, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+			dyn_callv_site(&_dx31, NULL, dyn_get_site(&_dx30, NULL, self->parent, "player_group"), "add", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx33, NULL, dyn_get_site(&_dx32, NULL, self->parent, "player_group"), "move_to_front", 1, (Any[]){any_obj(self)});
 		}
 	}
 	self->ON_CONVEYER = false;
 	/* Collision with broom */
-	if (((!(dyn_bool_site(&_ds34, NULL, dyn_get_site(&_ds35, NULL, dyn_get_site(&_ds36, NULL, self->parent, "player"), "broom"), "has_dust")) && any_to_bool(dyn_callv_site(&_ds37, NULL, dyn_get_site(&_ds38, NULL, dyn_get_site(&_ds39, NULL, self->parent, "player"), "broom"), "overlaps", 1, (Any[]){any_obj(self)}))) && !(dyn_bool_site(&_ds40, NULL, dyn_get_site(&_ds41, NULL, dyn_get_site(&_ds42, NULL, self->parent, "player"), "broom"), "just_released_dust"))) && (!any_eq(dyn_get_site(&_ds43, NULL, dyn_get_site(&_ds44, NULL, self->parent, "player"), "raft"), any_obj(self)))) {
-		if (dyn_bool_site(&_ds45, NULL, dyn_get_site(&_ds46, NULL, dyn_get_site(&_ds47, NULL, self->parent, "player"), "broom"), "visible")) {
-			Dust_hit((Dust *)self, "broom", AS3_UINT(any_to_num(dyn_get_site(&_ds48, NULL, dyn_get_site(&_ds49, NULL, dyn_get_site(&_ds50, NULL, dyn_get_site(&_ds51, NULL, self->parent, "player"), "broom"), "root"), "facing"))));
-			dyn_set_site(&_ds52, NULL, dyn_get_site(&_ds53, NULL, dyn_get_site(&_ds54, NULL, self->parent, "player"), "broom"), "has_dust", any_bool(true));
-			dyn_set_site(&_ds55, NULL, dyn_get_site(&_ds56, NULL, dyn_get_site(&_ds57, NULL, self->parent, "player"), "broom"), "dust", any_obj(self));
+	if (((!(dyn_bool_site(&_dx36, NULL, dyn_get_site(&_dx35, NULL, dyn_get_site(&_dx34, NULL, self->parent, "player"), "broom"), "has_dust")) && any_to_bool(dyn_callv_site(&_dx39, NULL, dyn_get_site(&_dx38, NULL, dyn_get_site(&_dx37, NULL, self->parent, "player"), "broom"), "overlaps", 1, (Any[]){any_obj(self)}))) && !(dyn_bool_site(&_dx42, NULL, dyn_get_site(&_dx41, NULL, dyn_get_site(&_dx40, NULL, self->parent, "player"), "broom"), "just_released_dust"))) && (!any_eq(dyn_get_site(&_dx44, NULL, dyn_get_site(&_dx43, NULL, self->parent, "player"), "raft"), any_obj(self)))) {
+		if (dyn_bool_site(&_dx47, NULL, dyn_get_site(&_dx46, NULL, dyn_get_site(&_dx45, NULL, self->parent, "player"), "broom"), "visible")) {
+			Dust_hit((Dust *)self, "broom", AS3_UINT(any_to_num(dyn_get_site(&_dx51, NULL, dyn_get_site(&_dx50, NULL, dyn_get_site(&_dx49, NULL, dyn_get_site(&_dx48, NULL, self->parent, "player"), "broom"), "root"), "facing"))));
+			dyn_set_site(&_dx54, NULL, dyn_get_site(&_dx53, NULL, dyn_get_site(&_dx52, NULL, self->parent, "player"), "broom"), "has_dust", any_bool(true));
+			dyn_set_site(&_dx57, NULL, dyn_get_site(&_dx56, NULL, dyn_get_site(&_dx55, NULL, self->parent, "player"), "broom"), "dust", any_obj(self));
 		}
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));

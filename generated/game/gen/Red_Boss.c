@@ -1,6 +1,13 @@
 /* entity/enemy/redcave/Red_Boss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 const char Red_Boss_red_boss_sprite[] = "res/sprites/enemies/red_boss.png";
 const char Red_Boss_red_boss_alternate_sprite[] = "res/sprites/redboss_alternate.png";
 const char Red_Boss_big_wave_sprite[] = "res/sprites/enemies/redcave/red_boss_big_wave.png";
@@ -553,10 +560,6 @@ uint32_t Red_Boss_get_player_proximity_type(Red_Boss *self)
  * */
 void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	FlxSprite *t = NULL;
 	int32_t t_ct = 0;
 	int32_t tw_ct = 0;
@@ -629,8 +632,8 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 			if (tw != NULL) {
 				AS3_NN(FlxSprite *, tw)->exists = true;
 				AS3_NN(FlxSprite *, tw)->visible = true;
-				AS3_NN(FlxSprite *, tw)->x = any_to_num(dyn_get_site(&_ds1, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacles)->members, tw_ct), "x"));
-				AS3_NN(FlxSprite *, tw)->y = ((any_to_num(any_add(dyn_get_site(&_ds2, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacles)->members, tw_ct), "y"), dyn_get_site(&_ds3, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacles)->members, tw_ct), "height"))) - AS3_NN(FlxSprite *, tw)->height) + 3);
+				AS3_NN(FlxSprite *, tw)->x = any_to_num(dyn_get_site(&_dx1, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacles)->members, tw_ct), "x"));
+				AS3_NN(FlxSprite *, tw)->y = ((any_to_num(any_add(dyn_get_site(&_dx2, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacles)->members, tw_ct), "y"), dyn_get_site(&_dx3, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacles)->members, tw_ct), "height"))) - AS3_NN(FlxSprite *, tw)->height) + 3);
 				FlxObject_flicker((FlxObject *)tw, 1);
 			}
 			tw_ct++;
@@ -649,7 +652,7 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 				if (((any_to_num(List_get(self->tentacle_thrust_timers, idx)) < 0) && (AS3_NN(FlxSprite *, t)->framePixels_y_push == AS3_NN(FlxSprite *, t)->height)) && !(AS3_NN(FlxSprite *, t)->alive)) {
 					AS3_NN(FlxSprite *, t)->exists = false;
 					AS3_NN(FlxSprite *, t)->alive = true;
-					dyn_set_site(&_ds4, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx), "visible", any_bool(false));
+					dyn_set_site(&_dx4, &Red_Boss_class, List_get(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx), "visible", any_bool(false));
 				}
 			}
 			List_set(self->tentacle_thrust_timers, idx, any_num((any_to_num(List_get(self->tentacle_thrust_timers, idx)) - FlxG_elapsed)));
@@ -680,8 +683,6 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 
 void Red_Boss_sub_l_splash(Red_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	FlxSprite *b = NULL;
 	FlxSprite *shadow = NULL;
 	int32_t i = 0;
@@ -708,8 +709,8 @@ void Red_Boss_sub_l_splash(Red_Boss *self)
 			shadow = AS3_NN(FlxSprite *, b)->my_shadow;
 			AS3_NN(FlxSprite *, shadow)->visible = true;
 			AS3_NN(FlxSprite *, b)->visible = false;
-			AS3_NN(FlxSprite *, shadow)->x = (AS3_NN(FlxSprite *, b)->x = (((any_to_num(dyn_get_site(&_ds1, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "x")) * 16) + self->pt_rm_tl->x) + 3));
-			AS3_NN(FlxSprite *, shadow)->y = (AS3_NN(FlxSprite *, b)->y = (((any_to_num(dyn_get_site(&_ds2, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "y")) * 16) + self->pt_rm_tl->y) + 4));
+			AS3_NN(FlxSprite *, shadow)->x = (AS3_NN(FlxSprite *, b)->x = (((any_to_num(dyn_get_site(&_dx5, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "x")) * 16) + self->pt_rm_tl->x) + 3));
+			AS3_NN(FlxSprite *, shadow)->y = (AS3_NN(FlxSprite *, b)->y = (((any_to_num(dyn_get_site(&_dx6, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "y")) * 16) + self->pt_rm_tl->y) + 4));
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = 0;
 			_t1 = self->l_splash_timers, _t2 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_set(_t1, _t2, any_num(0));
 		}

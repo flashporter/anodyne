@@ -1,6 +1,17 @@
 /* entity/player/Broom.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+
 const char Broom_Broom_Sprite[] = "res/sprites/inventory/broom.png";
 const char Broom_Knife_Sprite[] = "res/sprites/inventory/knife.png";
 const char Broom_Cell_Sprite[] = "res/sprites/broom_cell.png";
@@ -366,13 +377,11 @@ void Broom_update(Broom *self)
  */
 void Broom_move_upgrades(Broom *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3List *pgm = NULL;
 	int32_t idx = 0;
 	int32_t bidx = 0;
 	AS3_SELF(self);
-	pgm = ((As3List *)any_to_obj(dyn_get_site(&_ds1, &Broom_class, dyn_get_site(&_ds2, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player_group"), "members")));
+	pgm = ((As3List *)any_to_obj(dyn_get_site(&_dx2, &Broom_class, dyn_get_site(&_dx1, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player_group"), "members")));
 	idx = List_indexOf(AS3_NN(As3List *, pgm), any_obj(self->wide_attack_h));
 	List_spliceDrop(AS3_NN(As3List *, pgm), idx, 4, NULL);
 	/* Delete thingy */
@@ -382,14 +391,6 @@ void Broom_move_upgrades(Broom *self)
 
 void Broom_flip_player_broom_draw_order(Broom *self, uint32_t dir)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	As3List *player_group_members = NULL;
 	int32_t player_idx = 0;
 	int32_t broom_idx = 0;
@@ -401,7 +402,7 @@ void Broom_flip_player_broom_draw_order(Broom *self, uint32_t dir)
 	/* foot   <->    player */
 	/* Broom   			foot */
 	self->is_behind_player = !self->is_behind_player;
-	player_group_members = ((As3List *)any_to_obj(dyn_get_site(&_ds1, &Broom_class, dyn_get_site(&_ds2, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player_group"), "members")));
+	player_group_members = ((As3List *)any_to_obj(dyn_get_site(&_dx4, &Broom_class, dyn_get_site(&_dx3, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player_group"), "members")));
 	player_idx = List_indexOf(AS3_NN(As3List *, player_group_members), any_obj(self->root));
 	broom_idx = List_indexOf(AS3_NN(As3List *, player_group_members), any_obj(self));
 	foot_overlay_idx = List_indexOf(AS3_NN(As3List *, player_group_members), any_obj(AS3_NN(Player *, self->root)->foot_overlay));
@@ -420,10 +421,10 @@ void Broom_flip_player_broom_draw_order(Broom *self, uint32_t dir)
 	}
 	/* flip reflections too! */
 	if (AS3_NN(FlxSprite *, AS3_NN(Player *, self->root)->reflection)->exists) {
-		reflect_broom_idx = AS3_INT(any_to_num(dyn_callv_site(&_ds3, &Broom_class, dyn_get_site(&_ds4, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(AS3_NN(Player *, self->root)->reflection_broom)})));
-		reflect_idx = AS3_INT(any_to_num(dyn_callv_site(&_ds5, &Broom_class, dyn_get_site(&_ds6, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(AS3_NN(Player *, self->root)->reflection)})));
-		dyn_index_set_in(&Broom_class, dyn_get_site(&_ds7, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), any_num(reflect_broom_idx), any_obj(AS3_NN(Player *, self->root)->reflection));
-		dyn_index_set_in(&Broom_class, dyn_get_site(&_ds8, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), any_num(reflect_idx), any_obj(AS3_NN(Player *, self->root)->reflection_broom));
+		reflect_broom_idx = AS3_INT(any_to_num(dyn_callv_site(&_dx6, &Broom_class, dyn_get_site(&_dx5, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(AS3_NN(Player *, self->root)->reflection_broom)})));
+		reflect_idx = AS3_INT(any_to_num(dyn_callv_site(&_dx8, &Broom_class, dyn_get_site(&_dx7, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(AS3_NN(Player *, self->root)->reflection)})));
+		dyn_index_set_in(&Broom_class, dyn_get_site(&_dx9, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), any_num(reflect_broom_idx), any_obj(AS3_NN(Player *, self->root)->reflection));
+		dyn_index_set_in(&Broom_class, dyn_get_site(&_dx10, &Broom_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), any_num(reflect_idx), any_obj(AS3_NN(Player *, self->root)->reflection_broom));
 	}
 }
 

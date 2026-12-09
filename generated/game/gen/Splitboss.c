@@ -1,6 +1,15 @@
 /* entity/enemy/apartment/Splitboss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 const char Splitboss_splitboss_sprite[] = "res/sprites/enemies/apartment/splitboss.png";
 const char Splitboss_splitboss_fireball_sprite[] = "res/sprites/enemies/apartment/splitboss_fireball.png";
 static const GameVT Splitboss_gvt = {
@@ -89,8 +98,6 @@ Splitboss *Splitboss_new(As3Xml *_xml, Player *_player, Any _parent)
 
 void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	FlxSprite *DETHBALL = NULL;
 	FlxSprite *copy = NULL;
@@ -172,7 +179,7 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 	}
 	AS3_NN(Player *, self->player)->grid_entrance_x = AS3_INT((self->tl->x + 42));
 	AS3_NN(Player *, self->player)->grid_entrance_y = AS3_INT((self->tl->y + 40));
-	dyn_callv_site(&_ds1, &Splitboss_class, dyn_get_site(&_ds2, &Splitboss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->DETHBALLZ)});
+	dyn_callv_site(&_dx2, &Splitboss_class, dyn_get_site(&_dx1, &Splitboss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->DETHBALLZ)});
 	FlxG_watch(any_obj(self), "state", "state");
 	FlxG_watch(any_obj(self), "phase", "phase");
 	FlxG_watch(any_obj(self), "ctr", "ctr");
@@ -184,10 +191,6 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Splitboss_update(Splitboss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number tm_split = NAN;
 	Number r = NAN;
 	FlxSprite *dethball = NULL;
@@ -198,13 +201,13 @@ void Splitboss_update(Splitboss *self)
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
-		dyn_callv_site(&_ds1, &Splitboss_class, dyn_get_site(&_ds2, &Splitboss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->copies)});
+		dyn_callv_site(&_dx4, &Splitboss_class, dyn_get_site(&_dx3, &Splitboss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->copies)});
 		AS3_STORE_WB(FlxSprite *, self->white_overlay, FlxSprite_new(0, 0, NULL));
 		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->white_overlay)->scrollFactor, FlxPoint_new(0, 0));
 		FlxSprite_makeGraphic((FlxSprite *)self->white_overlay, 160, (uint32_t)(((int64_t)160 + Registry_HEADER_HEIGHT)), 0xffffffffu, false, NULL);
 		FlxSprite_set_alpha(self->white_overlay, 0);
 		AS3_NN(FlxSprite *, self->white_overlay)->x = (AS3_NN(FlxSprite *, self->white_overlay)->y = 0);
-		dyn_callv_site(&_ds3, &Splitboss_class, dyn_get_site(&_ds4, &Splitboss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->white_overlay)});
+		dyn_callv_site(&_dx6, &Splitboss_class, dyn_get_site(&_dx5, &Splitboss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->white_overlay)});
 	}
 	if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL)) {
 		if ((((self->state != self->s_dead) && (self->state != self->s_dying)) && (self->state != self->s_intro)) && !(((self->state == self->s_split) && (self->ctr == 0)))) {
@@ -739,11 +742,9 @@ void Splitboss_do_intro(Splitboss *self)
 
 void Splitboss_destroy(Splitboss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
-	dyn_callv_site(&_ds1, &Splitboss_class, dyn_get_site(&_ds2, &Splitboss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->copies), any_bool(true)});
+	dyn_callv_site(&_dx8, &Splitboss_class, dyn_get_site(&_dx7, &Splitboss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->copies), any_bool(true)});
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

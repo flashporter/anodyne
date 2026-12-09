@@ -1,6 +1,12 @@
 /* entity/gadget/Go_Detector.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 static const GameVT Go_Detector_gvt = {
 	.FlxBasic_destroy = (void *)Go_Detector_destroy,
 	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
@@ -98,9 +104,6 @@ void Go_Detector_ctor(Go_Detector *self, As3List *args)
 
 void Go_Detector_update(Go_Detector *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t r = 0;
 	int32_t g = 0;
 	int32_t b = 0;
@@ -111,8 +114,8 @@ void Go_Detector_update(Go_Detector *self)
 	}
 	if (!self->did_init) {
 		self->did_init = true;
-		AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &Go_Detector_class, self->parent, "curMapBuf"))));
-		dyn_callv_site(&_ds2, &Go_Detector_class, dyn_get_site(&_ds3, &Go_Detector_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->door)});
+		AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Go_Detector_class, self->parent, "curMapBuf"))));
+		dyn_callv_site(&_dx3, &Go_Detector_class, dyn_get_site(&_dx2, &Go_Detector_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->door)});
 		AS3_NN(FlxSprite *, self->door)->x = (self->tl->x + 50);
 		AS3_NN(FlxSprite *, self->door)->y = (self->tl->y + 16);
 	}
@@ -140,11 +143,9 @@ void Go_Detector_update(Go_Detector *self)
 
 void Go_Detector_destroy(Go_Detector *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	AS3_STORE_WB(Point *, self->RED_PT, (AS3_STORE_WB(Point *, self->BLUE_PT, (AS3_STORE_WB(Point *, self->GREEN_PT, (AS3_STORE_WB(Point *, self->YELLOW_PT, NULL)))))));
-	dyn_callv_site(&_ds1, &Go_Detector_class, dyn_get_site(&_ds2, &Go_Detector_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->door), any_bool(true)});
+	dyn_callv_site(&_dx5, &Go_Detector_class, dyn_get_site(&_dx4, &Go_Detector_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->door), any_bool(true)});
 	V_FlxBasic_destroy(self->door);
 	AS3_STORE_WB(FlxSprite *, self->door, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));

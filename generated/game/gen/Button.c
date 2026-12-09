@@ -1,6 +1,18 @@
 /* entity/gadget/Button.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
 const char Button_S_BUTTON[] = "res/sprites/gadgets/buttons.png";
 int32_t Button_TYPE_PERMANENT = 0;
 int32_t Button_TYPE_TEMPORARY = 1;
@@ -99,22 +111,14 @@ void Button_ctor(Button *self, int32_t x, int32_t y, As3Xml *_xml, Any _parent)
 
 void Button_update(Button *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Any o = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	if (V_FlxObject_overlaps(self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Button_class, self->parent, "player"))), false, NULL) && !any_eq(dyn_get_site(&_ds2, &Button_class, dyn_get_site(&_ds3, &Button_class, self->parent, "player"), "state"), dyn_get_site(&_ds4, &Button_class, dyn_get_site(&_ds5, &Button_class, self->parent, "player"), "S_AIR"))) {
-		Button_overlap_callback((Button *)self, dyn_get_site(&_ds6, &Button_class, self->parent, "player"), any_obj(self));
+	if (V_FlxObject_overlaps(self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Button_class, self->parent, "player"))), false, NULL) && !any_eq(dyn_get_site(&_dx3, &Button_class, dyn_get_site(&_dx2, &Button_class, self->parent, "player"), "state"), dyn_get_site(&_dx5, &Button_class, dyn_get_site(&_dx4, &Button_class, self->parent, "player"), "S_AIR"))) {
+		Button_overlap_callback((Button *)self, dyn_get_site(&_dx6, &Button_class, self->parent, "player"), any_obj(self));
 	}
-	for (_l1 = any_values(dyn_get_site(&_ds7, &Button_class, dyn_get_site(&_ds8, &Button_class, self->parent, "sortables"), "members")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = any_values(dyn_get_site(&_dx8, &Button_class, dyn_get_site(&_dx7, &Button_class, self->parent, "sortables"), "members")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		o = List_get(_l1, _i1);
@@ -141,17 +145,14 @@ void Button_update(Button *self)
 
 void Button_overlap_callback(Button *self, Any s, Any x)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	if (as3_is(any_to_inst(s), &FlxGroup_class)) {
-		s = dyn_get_site(&_ds1, &Button_class, s, "draw_root");
+		s = dyn_get_site(&_dx9, &Button_class, s, "draw_root");
 		if (any_is_null(s)) {
 			return;
 		}
 	}
-	if ((dyn_bool_site(&_ds2, &Button_class, s, "exists") && dyn_has_in(AS3_SCOPE_PUBLIC, s, any_str("cid"))) && (List_indexOf(AS3_NN(As3List *, self->overlappable_cids), dyn_get_site(&_ds3, &Button_class, s, "cid")) != (-1))) {
+	if ((dyn_bool_site(&_dx10, &Button_class, s, "exists") && dyn_has_in(AS3_SCOPE_PUBLIC, s, any_str("cid"))) && (List_indexOf(AS3_NN(As3List *, self->overlappable_cids), dyn_get_site(&_dx11, &Button_class, s, "cid")) != (-1))) {
 		self->pressed = true;
 		if (!self->INCREMENTED_REGISTRY) {
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->button_down));

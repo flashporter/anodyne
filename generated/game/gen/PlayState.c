@@ -1,6 +1,31 @@
 /* states/PlayState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+
 const char PlayState_BLANK_BG[] = "res/sprites/decoration/BLANK_BG.png";
 const char PlayState_Header[] = "res/sprites/inventory/header.png";
 const char PlayState_autosave_icon_embed[] = "res/sprites/menu/autosave_icon.png";
@@ -1201,7 +1226,6 @@ void PlayState_clearOthers(PlayState *self)
 
 void PlayState_deleteOtherObjects(PlayState *self)
 {
-	static As3DynSite _ds1;
 	Any o = ANY_UNDEF;
 	AS3_SELF(self);
 	/* trace("Removing ", oldOthers.length, " other objects"); */
@@ -1216,7 +1240,7 @@ void PlayState_deleteOtherObjects(PlayState *self)
 		FlxGroup_remove((FlxGroup *)self->fg_sprites, ((FlxBasic *)any_to_obj(o)), true);
 		FlxGroup_remove((FlxGroup *)self->intra_bg_bg2_sprites, ((FlxBasic *)any_to_obj(o)), true);
 		FlxGroup_remove((FlxGroup *)self->anim_tiles_group, ((FlxBasic *)any_to_obj(o)), true);
-		dyn_callv_site(&_ds1, &PlayState_class, o, "destroy", 0, NULL);
+		dyn_callv_site(&_dx1, &PlayState_class, o, "destroy", 0, NULL);
 	}
 }
 
@@ -1273,8 +1297,6 @@ void PlayState_stateControls(PlayState *self)
 /** Functions associated with PAUSED STATE **/
 void PlayState_statePaused(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	V_FlxBasic_update(self->pause_state);
 	V_FlxBasic_update(Registry_keywatch);
@@ -1284,7 +1306,7 @@ void PlayState_statePaused(PlayState *self)
 		/* pause_state.pop(this); */
 		FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->pause_state, true);
 		if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)))) {
-			dyn_callv_site(&_ds1, &PlayState_class, dyn_get_site(&_ds2, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "set_dialogue_box", 0, NULL);
+			dyn_callv_site(&_dx3, &PlayState_class, dyn_get_site(&_dx2, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "set_dialogue_box", 0, NULL);
 		}
 	}
 }
@@ -1361,20 +1383,6 @@ void PlayState_update_decoration_overlay(PlayState *self)
  */
 void PlayState_ugly_test_mode_functions(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
 	AS3_SELF(self);
 	if (AS3_NN(Keyboard *, FlxG_keys)->D) {
 		if (Input_justPressed((Input *)FlxG_keys, "ONE")) {
@@ -1384,14 +1392,14 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 6));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds1, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("BEDROOM")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds2, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("BEDROOM")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx4, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("BEDROOM")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx5, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("BEDROOM")), "y")));
 		} else if (Input_justPressed((Input *)FlxG_keys, "TWO")) {
 			self->SWITCH_MAPS = true;
 			Registry_NEXT_MAP_NAME = "REDCAVE";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(false));
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds3, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("REDCAVE")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds4, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("REDCAVE")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx6, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("REDCAVE")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx7, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("REDCAVE")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 7));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
@@ -1399,8 +1407,8 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			self->SWITCH_MAPS = true;
 			Registry_NEXT_MAP_NAME = "CROWD";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(false));
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds5, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CROWD")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds6, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CROWD")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx8, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CROWD")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx9, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CROWD")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 7));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
@@ -1409,8 +1417,8 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
 			Registry_NEXT_MAP_NAME = "APARTMENT";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(true));
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds7, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("APARTMENT")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds8, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("APARTMENT")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx10, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("APARTMENT")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx11, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("APARTMENT")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
@@ -1418,8 +1426,8 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			self->SWITCH_MAPS = true;
 			Registry_NEXT_MAP_NAME = "HOTEL";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(true));
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds9, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("HOTEL")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds10, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("HOTEL")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx12, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("HOTEL")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx13, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("HOTEL")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
@@ -1427,8 +1435,8 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			self->SWITCH_MAPS = true;
 			Registry_NEXT_MAP_NAME = "CIRCUS";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(true));
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds11, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CIRCUS")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds12, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CIRCUS")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx14, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CIRCUS")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx15, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CIRCUS")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
@@ -1437,8 +1445,8 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_NEXT_MAP_NAME = "STREET";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BROOM, any_bool(false));
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(false));
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds13, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("STREET")), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds14, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("STREET")), "y")));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx16, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("STREET")), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx17, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("STREET")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
 			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 6));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
@@ -1539,13 +1547,6 @@ void PlayState_stateCutscene(PlayState *self)
 
 void PlayState_state_player_died(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	AS3_SELF(self);
 	V_FlxBasic_update(Registry_keywatch);
 	(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->player), "x", 80, 0.5);
@@ -1605,9 +1606,9 @@ void PlayState_state_player_died(PlayState *self)
 			AS3_STORE_WB(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->GameOver, NULL);
 			AS3_STORE_WB(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->GameOver, FlxSound_new());
 			FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver), SoundData_GameOver_Song, false, 0, 0);
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds1, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds2, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
-			Registry_CURRENT_MAP_NAME = any_coerce_str(dyn_get_site(&_ds3, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx18, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx19, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
+			Registry_CURRENT_MAP_NAME = any_coerce_str(dyn_get_site(&_dx20, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
 			/* When we die we want to make sure the song restarts */
 			PlayState_dont_change_songs = false;
 			Registry_E_OVERRIDE_SAME_MAP_SONG = true;
@@ -1622,8 +1623,8 @@ void PlayState_state_player_died(PlayState *self)
 				AS3_NN(Player *, self->player)->start_in_slump = true;
 				self->in_death_room = true;
 			} else {
-				Registry_NEXT_MAP_NAME = any_coerce_str(dyn_get_site(&_ds4, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
-				As3_traceOn ? as3_trace(AS3_CAT("(death) Loading checkpoint: ", " ", any_to_str(dyn_get_site(&_ds5, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), " ", any_to_str(dyn_get_site(&_ds6, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), " ", any_to_str(dyn_get_site(&_ds7, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")))) : (void)0;
+				Registry_NEXT_MAP_NAME = any_coerce_str(dyn_get_site(&_dx21, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
+				As3_traceOn ? as3_trace(AS3_CAT("(death) Loading checkpoint: ", " ", any_to_str(dyn_get_site(&_dx22, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), " ", any_to_str(dyn_get_site(&_dx23, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), " ", any_to_str(dyn_get_site(&_dx24, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")))) : (void)0;
 			}
 			AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->header)->scrollFactor, self->noScrollPt);
 			self->SWITCH_MAPS = true;
@@ -1884,9 +1885,13 @@ void PlayState_draw(PlayState *self)
 	Any _t21;
 	int32_t _t22;
 	int32_t _t23;
-	int32_t _t24;
-	int32_t _t25;
-	int32_t _t26;
+	Rectangle *_t24;
+	Rectangle *_t25;
+	Point *_t26;
+	Rectangle *_t27;
+	int32_t _t28;
+	int32_t _t29;
+	int32_t _t30;
 	AS3_SELF(self);
 	if (false == self->do_dark_fill) {
 		if (self->redo_darknes) {
@@ -1974,7 +1979,13 @@ void PlayState_draw(PlayState *self)
 	}
 	if (PlayState_GFX_STATIC_ON || PlayState_GFX_STATIC_ALWAYS_ON) {
 		if (!Intra_is_mobile) {
-			V_BitmapFilter_applyTo(self->static_shaderFilter, AS3_NN(FlxCamera *, FlxG_camera)->buffer, AS3_NN(FlxCamera *, FlxG_camera)->buffer, (Rectangle[]){BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer)}, (Point[]){Rectangle_get_topLeft((Rectangle[]){BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer)})});
+			_t24 = as3_alloc(sizeof(Rectangle));
+			*_t24 = BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer);
+			_t25 = as3_alloc(sizeof(Rectangle));
+			*_t25 = BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer);
+			_t26 = as3_alloc(sizeof(Point));
+			*_t26 = Rectangle_get_topLeft(_t25);
+			V_BitmapFilter_applyTo(self->static_shaderFilter, AS3_NN(FlxCamera *, FlxG_camera)->buffer, AS3_NN(FlxCamera *, FlxG_camera)->buffer, _t24, _t26);
 			if (as3_streq(Registry_CURRENT_MAP_NAME, "SUBURB")) {
 				V_FlxBasic_draw(self->before_fg_overlay);
 			}
@@ -2065,11 +2076,13 @@ void PlayState_draw(PlayState *self)
 		}
 		Registry_GFX_WAVE_TABLE_INDEX = 0;
 		Registry_GFX_WAVE_EFFECT_START = as3_mod(((Registry_GFX_WAVE_EFFECT_START + 3)), 180);
-		BitmapData_copyPixels((BitmapData *)(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_BUFFER)), (const BitmapData *)AS3_NN(FlxCamera *, FlxG_camera)->buffer, BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer), Rectangle_get_topLeft((Rectangle[]){BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer)}), false);
+		_t27 = as3_alloc(sizeof(Rectangle));
+		*_t27 = BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer);
+		BitmapData_copyPixels((BitmapData *)(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_BUFFER)), (const BitmapData *)AS3_NN(FlxCamera *, FlxG_camera)->buffer, BitmapData_get_rect(AS3_NN(FlxCamera *, FlxG_camera)->buffer), Rectangle_get_topLeft(_t27), false);
 		BitmapData_lock((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer));
 		for (i = 0; i < 180; i++) {
 			for (j = 0; j < 160; j++) {
-				_t24 = j, _t25 = AS3_INT(Registry_GFX_WAVE_EFFECT_START), BitmapData_setPixel32((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), _t24, _t25, (_t26 = AS3_INT(Math_min(Math_max(any_to_num(any_add(any_num(j), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_WAVE_TABLE)), Registry_GFX_WAVE_TABLE_INDEX))), 0), 159)), BitmapData_getPixel32((BitmapData *)(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_BUFFER)), _t26, AS3_INT(Registry_GFX_WAVE_EFFECT_START))));
+				_t28 = j, _t29 = AS3_INT(Registry_GFX_WAVE_EFFECT_START), BitmapData_setPixel32((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), _t28, _t29, (_t30 = AS3_INT(Math_min(Math_max(any_to_num(any_add(any_num(j), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_WAVE_TABLE)), Registry_GFX_WAVE_TABLE_INDEX))), 0), 159)), BitmapData_getPixel32((BitmapData *)(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_BUFFER)), _t30, AS3_INT(Registry_GFX_WAVE_EFFECT_START))));
 			}
 			Registry_GFX_WAVE_TABLE_ROLLOVER = AS3_INT(as3_mod((((int64_t)Registry_GFX_WAVE_TABLE_ROLLOVER + 1)), 15));
 			if (Registry_GFX_WAVE_TABLE_ROLLOVER == 0) {

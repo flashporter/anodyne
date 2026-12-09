@@ -1,6 +1,25 @@
 /* states/EndingState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+
 const char EndingState_embed_dev_npcs[] = "res/sprites/npcs/easter/dev_npcs.png";
 const char EndingState_embed_go[] = "res/sprites/ending/go.png";
 const char EndingState_embed_screenies[] = "res/sprites/ending/screenies.png";
@@ -172,14 +191,6 @@ void EndingState_create(EndingState *self)
 
 void EndingState_update(EndingState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	int32_t i = 0;
 	AS3_SELF(self);
 	if ((AS3_NN(Keys *, Registry_keywatch)->ACTION_1 && (self->depth < 8)) && (self->ctr < 24)) {
@@ -265,15 +276,15 @@ void EndingState_update(EndingState *self)
 			if (any_is_null(List_get(AS3_NN(FlxGroup *, self->sprites_1)->members, i))) {
 				continue;
 			}
-			dyn_set_site(&_ds1, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_1)->members, i), "x", any_add(dyn_get_site(&_ds2, &EndingState_class, List_get(self->positions_1, i), "x"), any_num(AS3_NN(FlxBitmapFont *, self->text)->x)));
-			dyn_set_site(&_ds3, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_1)->members, i), "y", any_add(dyn_get_site(&_ds4, &EndingState_class, List_get(self->positions_1, i), "y"), any_num(AS3_NN(FlxBitmapFont *, self->text)->y)));
+			dyn_set_site(&_dx2, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_1)->members, i), "x", any_add(dyn_get_site(&_dx1, &EndingState_class, List_get(self->positions_1, i), "x"), any_num(AS3_NN(FlxBitmapFont *, self->text)->x)));
+			dyn_set_site(&_dx4, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_1)->members, i), "y", any_add(dyn_get_site(&_dx3, &EndingState_class, List_get(self->positions_1, i), "y"), any_num(AS3_NN(FlxBitmapFont *, self->text)->y)));
 		}
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->sprites_2)); i++) {
 			if (any_is_null(List_get(AS3_NN(FlxGroup *, self->sprites_2)->members, i))) {
 				continue;
 			}
-			dyn_set_site(&_ds5, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_2)->members, i), "x", any_add(dyn_get_site(&_ds6, &EndingState_class, List_get(self->positions_2, i), "x"), any_num(AS3_NN(FlxBitmapFont *, self->text2)->x)));
-			dyn_set_site(&_ds7, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_2)->members, i), "y", any_add(dyn_get_site(&_ds8, &EndingState_class, List_get(self->positions_2, i), "y"), any_num(AS3_NN(FlxBitmapFont *, self->text2)->y)));
+			dyn_set_site(&_dx6, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_2)->members, i), "x", any_add(dyn_get_site(&_dx5, &EndingState_class, List_get(self->positions_2, i), "x"), any_num(AS3_NN(FlxBitmapFont *, self->text2)->x)));
+			dyn_set_site(&_dx8, &EndingState_class, List_get(AS3_NN(FlxGroup *, self->sprites_2)->members, i), "y", any_add(dyn_get_site(&_dx7, &EndingState_class, List_get(self->positions_2, i), "y"), any_num(AS3_NN(FlxBitmapFont *, self->text2)->y)));
 		}
 	}
 	/* set velocity thingies here etc */
@@ -475,8 +486,6 @@ void EndingState_update(EndingState *self)
 
 void EndingState_make_sprites(EndingState *self, int32_t pg, FlxBitmapFont *_text)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->text == _text) {
 		EndingState_cur_m = AS3_NN(FlxGroup *, self->sprites_1)->members;
@@ -513,7 +522,7 @@ void EndingState_make_sprites(EndingState *self, int32_t pg, FlxBitmapFont *_tex
 		EndingState_mk((EndingState *)self, WallBoss_face_sprite, 64, 32, LIST(any_num(0), any_num(2), any_num(0), any_num(2), any_num(0), any_num(2), any_num(1), any_num(1), any_num(4), any_num(4)), 5, (int32_t)(uint32_t)(((int64_t)(-1) + 48)), 120);
 		EndingState_mk((EndingState *)self, WallBoss_r_hand_sprite, 32, 32, LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 1, 8, 150);
 		EndingState_mk((EndingState *)self, WallBoss_l_hand_sprite, 32, 32, LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 1, 128, 150);
-		dyn_set_site(&_ds1, &EndingState_class, dyn_get_site(&_ds2, &EndingState_class, List_get(EndingState_cur_m, 7), "scale"), "x", any_num((-1)));
+		dyn_set_site(&_dx10, &EndingState_class, dyn_get_site(&_dx9, &EndingState_class, List_get(EndingState_cur_m, 7), "scale"), "x", any_num((-1)));
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 3)) {
 		EndingState_mk((EndingState *)self, Rat_rat_sprite, 16, 16, LIST(any_num(0), any_num(1)), 5, 16, 3);
 		EndingState_mk((EndingState *)self, Gasguy_gas_guy_sprite, 16, 24, LIST(any_num(0), any_num(1)), 4, 122, 20);
@@ -598,22 +607,14 @@ void EndingState_make_sprites(EndingState *self, int32_t pg, FlxBitmapFont *_tex
 /* Set its position relative to its accompanying text to posx,posy. */
 void EndingState_mk(EndingState *self, const void *graphic, int32_t w, int32_t h, As3List *frames, int32_t fr, int32_t posx, int32_t posy)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "loadGraphic", 5, (Any[]){any_classref(graphic), any_bool(true), any_bool(false), any_num(w), any_num(h)});
-	dyn_set_site(&_ds2, &EndingState_class, dyn_get_site(&_ds3, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "scale"), "x", any_num(1));
-	dyn_callv_site(&_ds4, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "addAnimation", 4, (Any[]){any_str(AS3_CAT("anim", as3_num_toString(self->ctr, 10))), any_obj(frames), any_num(fr), any_bool(true)});
-	dyn_callv_site(&_ds5, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "play", 1, (Any[]){any_str(AS3_CAT("anim", as3_num_toString(self->ctr, 10)))});
-	dyn_set_site(&_ds6, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "exists", any_bool(true));
-	dyn_set_site(&_ds7, &EndingState_class, List_get(EndingState_cur_p, EndingState_pos_ctr), "x", any_num(posx));
-	dyn_set_site(&_ds8, &EndingState_class, List_get(EndingState_cur_p, EndingState_pos_ctr), "y", any_num(posy));
+	dyn_callv_site(&_dx11, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "loadGraphic", 5, (Any[]){any_classref(graphic), any_bool(true), any_bool(false), any_num(w), any_num(h)});
+	dyn_set_site(&_dx13, &EndingState_class, dyn_get_site(&_dx12, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "scale"), "x", any_num(1));
+	dyn_callv_site(&_dx14, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "addAnimation", 4, (Any[]){any_str(AS3_CAT("anim", as3_num_toString(self->ctr, 10))), any_obj(frames), any_num(fr), any_bool(true)});
+	dyn_callv_site(&_dx15, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "play", 1, (Any[]){any_str(AS3_CAT("anim", as3_num_toString(self->ctr, 10)))});
+	dyn_set_site(&_dx16, &EndingState_class, List_get(EndingState_cur_m, EndingState_pos_ctr), "exists", any_bool(true));
+	dyn_set_site(&_dx17, &EndingState_class, List_get(EndingState_cur_p, EndingState_pos_ctr), "x", any_num(posx));
+	dyn_set_site(&_dx18, &EndingState_class, List_get(EndingState_cur_p, EndingState_pos_ctr), "y", any_num(posy));
 	EndingState_pos_ctr++;
 }
 

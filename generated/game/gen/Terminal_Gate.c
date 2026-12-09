@@ -1,6 +1,23 @@
 /* entity/interactive/Terminal_Gate.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 static const GameVT Terminal_Gate_gvt = {
 	.FlxBasic_destroy = (void *)Terminal_Gate_destroy,
 	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
@@ -60,14 +77,6 @@ Terminal_Gate *Terminal_Gate_new(As3Xml *_xml, Player *_p, Any _parent, bool is_
 
 void Terminal_Gate_ctor(Terminal_Gate *self, As3Xml *_xml, Player *_p, Any _parent, bool is_cutscene)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Number _t1;
 	AS3_STORE_WB(As3Xml *, self->xml, _xml);
 	AS3_STORE_WB(Player *, self->p, _p);
@@ -92,10 +101,10 @@ void Terminal_Gate_ctor(Terminal_Gate *self, As3Xml *_xml, Player *_p, Any _pare
 	AS3_STORE_WB(FlxSprite *, self->button, FlxSprite_new(self->x, (self->y + Registry_HEADER_HEIGHT), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->button, 16, 16, 0xff000000u, false, NULL);
 	if (!is_cutscene) {
-		dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->button)});
-		dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->gate_bedroom)});
-		dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->gate_redcave)});
-		dyn_callv_site(&_ds7, NULL, dyn_get_site(&_ds8, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->gate_crowd)});
+		dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->button)});
+		dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->gate_bedroom)});
+		dyn_callv_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->gate_redcave)});
+		dyn_callv_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->gate_crowd)});
 	}
 }
 
@@ -107,19 +116,11 @@ void Terminal_Gate_update(Terminal_Gate *self)
 
 void Terminal_Gate_destroy(Terminal_Gate *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_bedroom), any_bool(true)});
-	dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_redcave), any_bool(true)});
-	dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_crowd), any_bool(true)});
-	dyn_callv_site(&_ds7, NULL, dyn_get_site(&_ds8, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->button), any_bool(true)});
+	dyn_callv_site(&_dx10, NULL, dyn_get_site(&_dx9, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_bedroom), any_bool(true)});
+	dyn_callv_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_redcave), any_bool(true)});
+	dyn_callv_site(&_dx14, NULL, dyn_get_site(&_dx13, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_crowd), any_bool(true)});
+	dyn_callv_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->button), any_bool(true)});
 	AS3_STORE_WB(FlxSprite *, self->gate_bedroom, (AS3_STORE_WB(FlxSprite *, self->gate_redcave, (AS3_STORE_WB(FlxSprite *, self->gate_crowd, (AS3_STORE_WB(FlxSprite *, self->button, NULL)))))));
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }

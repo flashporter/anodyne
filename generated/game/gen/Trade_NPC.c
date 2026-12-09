@@ -1,6 +1,70 @@
 /* entity/interactive/npc/Trade_NPC.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+
 const char Trade_NPC_embed_dame_trade_npc[] = "res/sprites/npcs/fields_npcs.png";
 int32_t Trade_NPC_cid;
 int32_t Trade_NPC_T_CAT = 0;
@@ -102,20 +166,6 @@ Trade_NPC *Trade_NPC_new(As3List *args)
 
 void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
 	int32_t i = 0;
 	Dust *dust = NULL;
 	FlxSprite *item = NULL;
@@ -142,7 +192,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			self->width = (self->height = 12);
 			AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
-			dyn_callv_site(&_ds1, &Trade_NPC_class, dyn_get_site(&_ds2, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx2, &Trade_NPC_class, dyn_get_site(&_dx1, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 			self->state = Trade_NPC_s_cat_wait;
 			AS3_STORE_WB_ANY(self->do_update, any_fn(self, (void *)Trade_NPC_u_cat));
 			Trade_NPC_cat_dust_ref = FlxSprite_new(0, 0, NULL);
@@ -150,7 +200,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			V_FlxSprite_addAnimation(Trade_NPC_cat_dust_ref, "poof", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 13, false);
 			V_FlxSprite_addAnimation(Trade_NPC_cat_dust_ref, "unpoof", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 13, false);
 			AS3_NN(FlxSprite *, Trade_NPC_cat_dust_ref)->visible = false;
-			dyn_callv_site(&_ds3, &Trade_NPC_class, dyn_get_site(&_ds4, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(Trade_NPC_cat_dust_ref)});
+			dyn_callv_site(&_dx4, &Trade_NPC_class, dyn_get_site(&_dx3, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(Trade_NPC_cat_dust_ref)});
 			FlxSprite_set_frame(Trade_NPC_cat_dust_ref, AS3_UINT(Dust_EMPTY_FRAME));
 		} else {
 			self->exists = false;
@@ -174,8 +224,8 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			V_FlxSprite_addAnimation(self->other_cat, "walk_l", LIST(any_num(16), any_num(17)), 4, true);
 			FlxSprite_play((FlxSprite *)self->other_cat, "walk_d", false);
 			AS3_NN(FlxSprite *, self->other_cat)->visible = false;
-			dyn_callv_site(&_ds5, &Trade_NPC_class, dyn_get_site(&_ds6, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->monster_box)});
-			dyn_callv_site(&_ds7, &Trade_NPC_class, dyn_get_site(&_ds8, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->other_cat)});
+			dyn_callv_site(&_dx6, &Trade_NPC_class, dyn_get_site(&_dx5, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->monster_box)});
+			dyn_callv_site(&_dx8, &Trade_NPC_class, dyn_get_site(&_dx7, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->other_cat)});
 		}
 		/* already spooked */
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequestspookedmonster))) {
@@ -221,7 +271,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 		} else {
 			self->exists = false;
 		}
-		dyn_callv_site(&_ds9, &Trade_NPC_class, dyn_get_site(&_ds10, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dusts)});
+		dyn_callv_site(&_dx10, &Trade_NPC_class, dyn_get_site(&_dx9, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dusts)});
 		AS3_STORE_WB_ANY(self->do_update, any_fn(self, (void *)Trade_NPC_u_monster_in));
 		break;
 	case 3:
@@ -250,12 +300,12 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			AS3_NN(FlxSprite *, item)->y = (self->y + 32);
 			V_FlxGroup_add(self->items, (FlxBasic *)item);
 		}
-		dyn_callv_site(&_ds11, &Trade_NPC_class, dyn_get_site(&_ds12, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->items)});
+		dyn_callv_site(&_dx12, &Trade_NPC_class, dyn_get_site(&_dx11, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->items)});
 		AS3_STORE_WB(FlxSprite *, self->card, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->card, PauseState_card_sheet_embed, true, false, 24, 24, false);
 		FlxSprite_set_frame(self->card, AS3_UINT(Registry_CARD_GOLDMAN_IDX));
 		AS3_NN(FlxSprite *, self->card)->visible = false;
-		dyn_callv_site(&_ds13, &Trade_NPC_class, dyn_get_site(&_ds14, &Trade_NPC_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->card)});
+		dyn_callv_site(&_dx14, &Trade_NPC_class, dyn_get_site(&_dx13, &Trade_NPC_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->card)});
 		AS3_STORE_WB_ANY(self->do_update, any_fn(self, (void *)Trade_NPC_u_shop));
 		break;
 	case 4:
@@ -276,24 +326,18 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 
 void Trade_NPC_destroy(Trade_NPC *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &Trade_NPC_class, dyn_get_site(&_ds2, &Trade_NPC_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->monster_box), any_bool(true)});
+	dyn_callv_site(&_dx16, &Trade_NPC_class, dyn_get_site(&_dx15, &Trade_NPC_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->monster_box), any_bool(true)});
 	if (self->monster_box != NULL) {
 		V_FlxBasic_destroy(self->monster_box);
 		AS3_STORE_WB(FlxSprite *, self->monster_box, NULL);
 	}
-	dyn_callv_site(&_ds3, &Trade_NPC_class, dyn_get_site(&_ds4, &Trade_NPC_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->other_cat), any_bool(true)});
+	dyn_callv_site(&_dx18, &Trade_NPC_class, dyn_get_site(&_dx17, &Trade_NPC_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->other_cat), any_bool(true)});
 	if (self->other_cat != NULL) {
 		V_FlxBasic_destroy(self->other_cat);
 		AS3_STORE_WB(FlxSprite *, self->other_cat, NULL);
 	}
-	dyn_callv_site(&_ds5, &Trade_NPC_class, dyn_get_site(&_ds6, &Trade_NPC_class, self->parent, "intra_bg_bg2_sprites"), "remove", 2, (Any[]){any_obj(self->dusts), any_bool(true)});
+	dyn_callv_site(&_dx20, &Trade_NPC_class, dyn_get_site(&_dx19, &Trade_NPC_class, self->parent, "intra_bg_bg2_sprites"), "remove", 2, (Any[]){any_obj(self->dusts), any_bool(true)});
 	if (self->dusts != NULL) {
 		V_FlxBasic_destroy(self->dusts);
 		AS3_STORE_WB(FlxGroup *, self->dusts, NULL);
@@ -314,10 +358,9 @@ void Trade_NPC_update(Trade_NPC *self)
 
 void Trade_NPC_preUpdate(Trade_NPC *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (parseInt(Xml_attr(self->xml, "frame")) == Trade_NPC_T_CAT) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Trade_NPC_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx21, &Trade_NPC_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
@@ -337,22 +380,6 @@ void Trade_NPC_u_icky(Trade_NPC *self)
 
 void Trade_NPC_u_cat(Trade_NPC *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
 	int _s1;
 	int32_t _t2;
 	Number _t3;
@@ -384,8 +411,8 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 			}
 			Player_be_idle((Player *)self->player);
 			Trade_NPC_cat_ref = (FlxSprite *)self;
-			dyn_callv_site(&_ds1, &Trade_NPC_class, dyn_get_site(&_ds2, &Trade_NPC_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
-			dyn_callv_site(&_ds3, &Trade_NPC_class, dyn_get_site(&_ds4, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(Trade_NPC_cat_ref)});
+			dyn_callv_site(&_dx23, &Trade_NPC_class, dyn_get_site(&_dx22, &Trade_NPC_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
+			dyn_callv_site(&_dx25, &Trade_NPC_class, dyn_get_site(&_dx24, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(Trade_NPC_cat_ref)});
 		}
 		break;
 	case 1:
@@ -397,7 +424,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 		} else if (self->ctr == 1) {
 			/* When attack over */
 			self->ctr = 2;
-			dyn_set_site(&_ds5, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+			dyn_set_site(&_dx26, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 			(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_miao, DH_scene_miao_init, "", (-1), false);
 			Player_be_idle((Player *)self->player);
 			self->state = Trade_NPC_s_cat_follow;
@@ -406,7 +433,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 	case 2:
 		self->immovable = false;
 		/* jank */
-		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds6, &Trade_NPC_class, self->parent, "curMapBuf"))))) == 250) {
+		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx27, &Trade_NPC_class, self->parent, "curMapBuf"))))) == 250) {
 			self->ON_CONVEYER = true;
 		}
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_point(AS3_NN(Player *, self->player)->midpoint), any_point(self->midpoint))) > 16) {
@@ -447,7 +474,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 				/* Want the timer to be local to this room */
 				self->t_talk += FlxG_elapsed;
 				if (((false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing())) && (self->t_talk > self->tm_talk)) && (((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_miao, "shop")) == (-1))) {
-					dyn_set_site(&_ds7, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+					dyn_set_site(&_dx28, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 					(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_miao, DH_scene_miao_randoms, "", Trade_NPC_cat_idx_shop, false);
 					Player_be_idle((Player *)self->player);
 					(DH_inited ? (void)0 : DH_static_init()), DH_increment_property(DH_name_miao, "shop");
@@ -461,7 +488,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 				}
 				self->t_talk += FlxG_elapsed;
 				if ((self->t_talk > self->tm_talk) && (((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_miao, "mitra")) == (-1))) {
-					dyn_set_site(&_ds8, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+					dyn_set_site(&_dx29, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 					Player_be_idle((Player *)self->player);
 					(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_miao, DH_scene_miao_randoms, "", Trade_NPC_cat_idx_mitra, false);
 					Player_be_idle((Player *)self->player);
@@ -482,7 +509,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 		} else {
 			self->t_talk += FlxG_elapsed;
 			if ((self->t_talk > 70) && (((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false)) {
-				dyn_set_site(&_ds9, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx30, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				self->t_talk = 0;
 				if (any_eq(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequestspookedmonster), any_bool(false))) {
 					Player_be_idle((Player *)self->player);
@@ -494,16 +521,16 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 			}
 		}
 		/* Say something if you leave the map */
-		if ((((((Registry_CURRENT_GRID_Y < 2) || (Registry_CURRENT_GRID_Y > 5)) || (Registry_CURRENT_GRID_X < 3)) || (Registry_CURRENT_GRID_X > 7))) || ((any_eq(dyn_get_site(&_ds10, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "SWITCH_MAPS"), any_bool(true)) && (self->hasnt_left == true)))) {
+		if ((((((Registry_CURRENT_GRID_Y < 2) || (Registry_CURRENT_GRID_Y > 5)) || (Registry_CURRENT_GRID_X < 3)) || (Registry_CURRENT_GRID_X > 7))) || ((any_eq(dyn_get_site(&_dx31, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "SWITCH_MAPS"), any_bool(true)) && (self->hasnt_left == true)))) {
 			/* 3,3  7,5 */
 			self->hasnt_left = false;
 			Player_be_idle((Player *)self->player);
 			self->leavingleaving = true;
 			(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_miao, DH_scene_miao_randoms, "", Trade_NPC_cat_idx_leave_map, false);
 		}
-		if (self->leavingleaving && !any_eq(dyn_get_site(&_ds11, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_ds12, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_TRANSITION"))) {
-			dyn_callv_site(&_ds13, &Trade_NPC_class, dyn_get_site(&_ds14, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
-			dyn_callv_site(&_ds15, &Trade_NPC_class, dyn_get_site(&_ds16, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_dust_ref), any_bool(true)});
+		if (self->leavingleaving && !any_eq(dyn_get_site(&_dx32, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_dx33, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_TRANSITION"))) {
+			dyn_callv_site(&_dx35, &Trade_NPC_class, dyn_get_site(&_dx34, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_ref), any_bool(true)});
+			dyn_callv_site(&_dx37, &Trade_NPC_class, dyn_get_site(&_dx36, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "remove", 2, (Any[]){any_obj(Trade_NPC_cat_dust_ref), any_bool(true)});
 			self->state = Trade_NPC_s_cat_water;
 			Trade_NPC_cat_ref = NULL;
 			Trade_NPC_cat_dust_ref = NULL;
@@ -534,8 +561,6 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 
 void Trade_NPC_u_monster_out(Trade_NPC *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->state == self->s_monst_out_present) {
 		if (self->visible) {
@@ -588,7 +613,7 @@ void Trade_NPC_u_monster_out(Trade_NPC *self)
 		AS3_NN(FlxSprite *, self->monster_box_ar)->y = (AS3_NN(FlxSprite *, self->monster_box)->y + 2);
 		if (self->ctr == 0) {
 			if (((((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) && V_FlxObject_overlaps(self->player, (FlxBasic *)self->monster_box_ar, false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-				dyn_set_site(&_ds1, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx38, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->broom_hit));
 				AS3_NN(Player *, self->player)->actions_disabled = true;
 				Player_be_idle((Player *)self->player);
@@ -616,7 +641,7 @@ void Trade_NPC_u_monster_out(Trade_NPC *self)
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->other_cat)->velocity)->x = 0;
 				if (((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) {
 					self->ctr = 3;
-					dyn_set_site(&_ds2, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+					dyn_set_site(&_dx39, &Trade_NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 					(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_goldman, DH_scene_goldman_etc, "", Trade_NPC_goldman_idx_icky_thx, false);
 					FlxSprite_play((FlxSprite *)self->other_cat, "walk_d", false);
 				}
@@ -721,31 +746,6 @@ void Trade_NPC_u_monster_in(Trade_NPC *self)
 
 void Trade_NPC_u_shop(Trade_NPC *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
 	FlxSprite *item = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -766,7 +766,7 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 	/* } */
 	if (self->shop_card_start) {
 		if (self->shop_ctr == 0) {
-			if (!any_eq(dyn_get_site(&_ds1, &Trade_NPC_class, self->parent, "state"), dyn_get_site(&_ds2, &Trade_NPC_class, self->parent, "S_DIALOGUE"))) {
+			if (!any_eq(dyn_get_site(&_dx40, &Trade_NPC_class, self->parent, "state"), dyn_get_site(&_dx41, &Trade_NPC_class, self->parent, "S_DIALOGUE"))) {
 				AS3_NN(FlxSprite *, self->card)->visible = true;
 				AS3_NN(FlxSprite *, self->card)->x = (AS3_NN(Player *, self->player)->x - 8);
 				AS3_NN(FlxSprite *, self->card)->y = (AS3_NN(Player *, self->player)->y - 8);
@@ -820,22 +820,22 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 		}
 	}
 	if (self->shop_start_anim) {
-		if (!any_eq(dyn_get_site(&_ds3, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame"), any_num(57))) {
-			dyn_set_site(&_ds4, &Trade_NPC_class, dyn_get_site(&_ds5, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "acceleration"), "y", any_num((-10)));
-			if ((any_to_num(dyn_get_site(&_ds6, &Trade_NPC_class, dyn_get_site(&_ds7, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) < (-10)) && (any_to_num(dyn_get_site(&_ds8, &Trade_NPC_class, dyn_get_site(&_ds9, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) > (-15))) {
-				dyn_callv_site(&_ds10, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "flicker", 1, (Any[]){any_num(1)});
+		if (!any_eq(dyn_get_site(&_dx42, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame"), any_num(57))) {
+			dyn_set_site(&_dx44, &Trade_NPC_class, dyn_get_site(&_dx43, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "acceleration"), "y", any_num((-10)));
+			if ((any_to_num(dyn_get_site(&_dx46, &Trade_NPC_class, dyn_get_site(&_dx45, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) < (-10)) && (any_to_num(dyn_get_site(&_dx48, &Trade_NPC_class, dyn_get_site(&_dx47, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) > (-15))) {
+				dyn_callv_site(&_dx49, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "flicker", 1, (Any[]){any_num(1)});
 			}
-			if (any_to_num(dyn_get_site(&_ds11, &Trade_NPC_class, dyn_get_site(&_ds12, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) < (-25)) {
-				if (any_eq(dyn_get_site(&_ds13, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "flickering"), any_bool(false))) {
-					dyn_set_site(&_ds14, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha", any_num(0));
-					dyn_set_site(&_ds15, &Trade_NPC_class, dyn_get_site(&_ds16, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y", dyn_set_site(&_ds17, &Trade_NPC_class, dyn_get_site(&_ds18, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "acceleration"), "y", any_num(0)));
-					dyn_set_site(&_ds19, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "y", dyn_get_site(&_ds20, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 1), "y"));
-					dyn_set_site(&_ds21, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame", any_num(57));
+			if (any_to_num(dyn_get_site(&_dx51, &Trade_NPC_class, dyn_get_site(&_dx50, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) < (-25)) {
+				if (any_eq(dyn_get_site(&_dx52, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "flickering"), any_bool(false))) {
+					dyn_set_site(&_dx53, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha", any_num(0));
+					dyn_set_site(&_dx57, &Trade_NPC_class, dyn_get_site(&_dx56, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y", dyn_set_site(&_dx55, &Trade_NPC_class, dyn_get_site(&_dx54, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "acceleration"), "y", any_num(0)));
+					dyn_set_site(&_dx59, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "y", dyn_get_site(&_dx58, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 1), "y"));
+					dyn_set_site(&_dx60, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame", any_num(57));
 				}
 			}
-		} else if (any_eq(dyn_get_site(&_ds22, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame"), any_num(57))) {
-			dyn_set_site(&_ds23, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha", any_add(dyn_get_site(&_ds24, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha"), any_num(0.01)));
-			if (any_to_num(dyn_get_site(&_ds25, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha")) >= 1) {
+		} else if (any_eq(dyn_get_site(&_dx61, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame"), any_num(57))) {
+			dyn_set_site(&_dx62, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha", any_add(dyn_get_site(&_dx62, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha"), any_num(0.01)));
+			if (any_to_num(dyn_get_site(&_dx63, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha")) >= 1) {
 				self->shop_start_anim = false;
 			}
 		}

@@ -1,6 +1,20 @@
 /* entity/enemy/bedroom/Annoyer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 const char Annoyer_S_ANNOYER_SPRITE[] = "res/sprites/enemies/annoyer.png";
 static const GameVT Annoyer_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -86,8 +100,6 @@ Annoyer *Annoyer_new(int32_t x, int32_t y, As3Xml *_xml, Player *_player, Any _p
 
 void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_player, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	FlxSprite *fireball = NULL;
 	AS3_STORE_WB(Point *, self->swoop_to_point, Point_alloc(0, 0));
@@ -132,18 +144,13 @@ void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_pl
 		}
 		FlxGroup_setAll((FlxGroup *)self->fireballs, "visible", any_bool(false), true);
 		FlxGroup_setAll((FlxGroup *)self->fireballs, "alive", any_bool(false), true);
-		dyn_callv_site(&_ds1, &Annoyer_class, dyn_get_site(&_ds2, &Annoyer_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->fireballs)});
+		dyn_callv_site(&_dx2, &Annoyer_class, dyn_get_site(&_dx1, &Annoyer_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->fireballs)});
 		self->health = 2;
 	}
 }
 
 void Annoyer_update(Annoyer *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	Number dx = NAN;
 	Number dy = NAN;
 	FlxSprite *fireball = NULL;
@@ -213,7 +220,7 @@ void Annoyer_update(Annoyer *self)
 	if (V_FlxObject_overlaps(AS3_NN(Player *, self->target)->broom, (FlxBasic *)self, false, NULL) && AS3_NN(Broom *, AS3_NN(Player *, self->target)->broom)->visible) {
 		Annoyer_hit((Annoyer *)self, "broom", FlxSprite_get_facing((FlxSprite *)AS3_NN(Broom *, AS3_NN(Player *, self->target)->broom)->root));
 	}
-	if (any_eq(dyn_get_site(&_ds1, &Annoyer_class, self->parent, "state"), dyn_get_site(&_ds2, &Annoyer_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx3, &Annoyer_class, self->parent, "state"), dyn_get_site(&_dx4, &Annoyer_class, self->parent, "S_TRANSITION"))) {
 		self->state = self->S_WAIT;
 	}
 	_t5 = self->state;
@@ -268,7 +275,7 @@ void Annoyer_update(Annoyer *self)
 		}
 		break;
 	case 4:
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds3, &Annoyer_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, &Annoyer_class, self->parent, "curMapBuf"))), any_obj(NULL));
 		self->hit_timer -= FlxG_elapsed;
 		if (self->hit_timer < 0) {
 			/* explode */
@@ -295,7 +302,7 @@ void Annoyer_update(Annoyer *self)
 		break;
 		;
 	}
-	if (!any_eq(dyn_get_site(&_ds4, &Annoyer_class, self->parent, "state"), dyn_get_site(&_ds5, &Annoyer_class, self->parent, "S_TRANSITION"))) {
+	if (!any_eq(dyn_get_site(&_dx6, &Annoyer_class, self->parent, "state"), dyn_get_site(&_dx7, &Annoyer_class, self->parent, "S_TRANSITION"))) {
 		if (self->x < ((Number)Registry_CURRENT_GRID_X * 160)) {
 			self->x = ((Number)Registry_CURRENT_GRID_X * 160);
 		}
@@ -318,20 +325,14 @@ void Annoyer_update(Annoyer *self)
  */
 void Annoyer_rotate_about_center_of_sprite(Annoyer *self, FlxSprite *pivot, Any rotatee, Number radius, Number velocity)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number pivot_x = NAN;
 	Number pivot_y = NAN;
 	AS3_SELF(self);
 	pivot_x = (AS3_NN(FlxSprite *, pivot)->x + ((Number)(AS3_NN(FlxSprite *, pivot)->width) / 2));
 	pivot_y = (AS3_NN(FlxSprite *, pivot)->y + ((Number)(AS3_NN(FlxSprite *, pivot)->height) / 2));
-	dyn_set_site(&_ds1, &Annoyer_class, rotatee, "x", any_num((((cos(any_to_num(dyn_get_site(&_ds2, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_x) - 8)));
-	dyn_set_site(&_ds3, &Annoyer_class, rotatee, "y", any_num((((sin(any_to_num(dyn_get_site(&_ds4, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_y) - 5)));
-	dyn_set_site(&_ds5, &Annoyer_class, rotatee, "rotate_angle", any_num(as3_mod(any_to_num((any_add(dyn_get_site(&_ds6, &Annoyer_class, rotatee, "rotate_angle"), any_num(velocity)))), 6.28)));
+	dyn_set_site(&_dx9, &Annoyer_class, rotatee, "x", any_num((((cos(any_to_num(dyn_get_site(&_dx8, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_x) - 8)));
+	dyn_set_site(&_dx11, &Annoyer_class, rotatee, "y", any_num((((sin(any_to_num(dyn_get_site(&_dx10, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_y) - 5)));
+	dyn_set_site(&_dx13, &Annoyer_class, rotatee, "rotate_angle", any_num(as3_mod(any_to_num((any_add(dyn_get_site(&_dx12, &Annoyer_class, rotatee, "rotate_angle"), any_num(velocity)))), 6.28)));
 }
 
 int32_t Annoyer_hit(Annoyer *self, const char *type, uint32_t hit_dir)

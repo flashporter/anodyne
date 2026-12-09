@@ -1,6 +1,12 @@
 /* entity/enemy/circus/Fire_Pillar.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const char Fire_Pillar_fire_pillar_sprite[] = "res/sprites/enemies/circus/fire_pillar.png";
 const char Fire_Pillar_fire_pillar_base_sprite[] = "res/sprites/enemies/circus/fire_pillar_base.png";
 static const GameVT Fire_Pillar_gvt = {
@@ -91,15 +97,6 @@ void Fire_Pillar_ctor(Fire_Pillar *self, As3Xml *_xml, Player *_player, Any _par
 
 void Fire_Pillar_update(Fire_Pillar *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Dust *dust = NULL;
 	Spike_Roller *spike_roller = NULL;
 	Number _t1;
@@ -113,8 +110,8 @@ void Fire_Pillar_update(Fire_Pillar *self)
 		self->height = 23;
 		AS3_NN(FlxSprite *, self->base)->x = (AS3_NN(FlxSprite *, self->hitbox)->x = self->x);
 		AS3_NN(FlxSprite *, self->base)->y = (AS3_NN(FlxSprite *, self->hitbox)->y = (self->y + 16));
-		dyn_callv_site(&_ds1, &Fire_Pillar_class, dyn_get_site(&_ds2, &Fire_Pillar_class, dyn_get_site(&_ds3, &Fire_Pillar_class, self->parent, "bg_sprites"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->base)});
-		_t1 = any_to_num(dyn_get_site(&_ds4, &Fire_Pillar_class, dyn_get_site(&_ds5, &Fire_Pillar_class, self->parent, "bg_sprites"), "length")), dyn_set_site(&_ds6, &Fire_Pillar_class, dyn_get_site(&_ds7, &Fire_Pillar_class, self->parent, "bg_sprites"), "length", any_add(dyn_get_site(&_ds8, &Fire_Pillar_class, dyn_get_site(&_ds9, &Fire_Pillar_class, self->parent, "bg_sprites"), "length"), any_num(1))), _t1;
+		dyn_callv_site(&_dx3, &Fire_Pillar_class, dyn_get_site(&_dx2, &Fire_Pillar_class, dyn_get_site(&_dx1, &Fire_Pillar_class, self->parent, "bg_sprites"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->base)});
+		_t1 = any_to_num(dyn_get_site(&_dx5, &Fire_Pillar_class, dyn_get_site(&_dx4, &Fire_Pillar_class, self->parent, "bg_sprites"), "length")), dyn_set_site(&_dx5, &Fire_Pillar_class, dyn_get_site(&_dx4, &Fire_Pillar_class, self->parent, "bg_sprites"), "length", any_add(dyn_get_site(&_dx5, &Fire_Pillar_class, dyn_get_site(&_dx4, &Fire_Pillar_class, self->parent, "bg_sprites"), "length"), any_num(1))), _t1;
 	}
 	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))

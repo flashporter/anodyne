@@ -1,6 +1,12 @@
 /* states/RoamState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const char RoamState_autosave_icon_embed[] = "res/sprites/menu/autosave_icon.png";
 static const GameVT RoamState_gvt = {
 	.FlxBasic_destroy = (void *)RoamState_destroy,
@@ -379,9 +385,6 @@ void RoamState_state_just_entered_map(RoamState *self)
 
 void RoamState_state_player_died(RoamState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	V_FlxBasic_update(Registry_keywatch);
 	(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->player), "x", 80, 0.5);
@@ -409,9 +412,9 @@ void RoamState_state_player_died(RoamState *self)
 			FlxSound_stop((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver));
 			AS3_STORE_WB(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->GameOver, FlxSound_new());
 			FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver), SoundData_GameOver_Song, false, 0, 0);
-			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds1, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
-			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds2, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
-			Registry_CURRENT_MAP_NAME = any_coerce_str(dyn_get_site(&_ds3, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
+			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx1, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
+			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx2, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
+			Registry_CURRENT_MAP_NAME = any_coerce_str(dyn_get_site(&_dx3, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
 			Registry_CUR_HEALTH = Registry_MAX_HEALTH;
 			HealthBar_modify_health((HealthBar *)(AS3_NN(Player *, self->player)->health_bar), Registry_MAX_HEALTH);
 			(Registry_inited ? (void)0 : Registry_static_init()), Registry_set_is_playstate(Registry_CURRENT_MAP_NAME);
@@ -474,8 +477,6 @@ void RoamState_load_entities(RoamState *self, int32_t gx, int32_t gy, bool load_
 
 void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t gy, bool load_all)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t prev_len = 0;
 	As3Xml *grid = NULL;
 	int32_t i = 0;
@@ -495,8 +496,8 @@ void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t g
 				if ((int64_t)(AS3_NN(As3List *, self->entities)->length) != (int64_t)prev_len) {
 					while ((int64_t)prev_len < (int64_t)(AS3_NN(As3List *, self->entities)->length)) {
 						if (dyn_has_in(AS3_SCOPE_PUBLIC, List_get(self->entities, prev_len), any_str("gx"))) {
-							dyn_set_site(&_ds1, &RoamState_class, List_get(self->entities, prev_len), "gx", any_num(parseInt(Xml_attr(grid, "grid_x"))));
-							dyn_set_site(&_ds2, &RoamState_class, List_get(self->entities, prev_len), "gy", any_num(parseInt(Xml_attr(grid, "grid_y"))));
+							dyn_set_site(&_dx4, &RoamState_class, List_get(self->entities, prev_len), "gx", any_num(parseInt(Xml_attr(grid, "grid_x"))));
+							dyn_set_site(&_dx5, &RoamState_class, List_get(self->entities, prev_len), "gy", any_num(parseInt(Xml_attr(grid, "grid_y"))));
 						}
 						V_FlxGroup_add(self->sortables, ((FlxBasic *)List_getObj(self->entities, prev_len)));
 						prev_len++;

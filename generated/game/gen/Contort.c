@@ -1,6 +1,21 @@
 /* entity/enemy/circus/Contort.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+
 const char Contort_contort_small_sprite[] = "res/sprites/enemies/circus/contort_small.png";
 const char Contort_contort_big_sprite[] = "res/sprites/enemies/circus/contort_big.png";
 static const GameVT Contort_gvt = {
@@ -79,8 +94,6 @@ Contort *Contort_new(As3Xml *_xml, Player *_player, Any _parent)
 
 void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	FlxSprite *ss = NULL;
 	Number _t1;
@@ -128,7 +141,7 @@ void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, ss)->parabola_thing, Parabola_Thing_new(ss, (16 + ((Number)8 * i)), 1.2, "offset", "y"));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, ss)->parabola_thing), "get_big");
 		V_FlxGroup_add(self->small_sprites, (FlxBasic *)ss);
-		dyn_callv_site(&_ds1, &Contort_class, dyn_get_site(&_ds2, &Contort_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, ss)->my_shadow)});
+		dyn_callv_site(&_dx2, &Contort_class, dyn_get_site(&_dx1, &Contort_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, ss)->my_shadow)});
 	}
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		self->exists = false;
@@ -137,11 +150,10 @@ void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Contort_preUpdate(Contort *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->collide_ctr == 3) {
 		self->collide_ctr = 0;
-		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx3, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
 	} else {
 		self->collide_ctr++;
 	}
@@ -150,15 +162,11 @@ void Contort_preUpdate(Contort *self)
 
 void Contort_update(Contort *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
-		if (any_eq(dyn_get_site(&_ds1, &Contort_class, self->parent, "state"), dyn_get_site(&_ds2, &Contort_class, self->parent, "S_NORMAL"))) {
+		if (any_eq(dyn_get_site(&_dx4, &Contort_class, self->parent, "state"), dyn_get_site(&_dx5, &Contort_class, self->parent, "S_NORMAL"))) {
 			self->added_to_parent = true;
-			dyn_callv_site(&_ds3, &Contort_class, dyn_get_site(&_ds4, &Contort_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->small_sprites)});
+			dyn_callv_site(&_dx7, &Contort_class, dyn_get_site(&_dx6, &Contort_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->small_sprites)});
 			AS3_NN(FlxPoint *, self->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
 			AS3_NN(FlxPoint *, self->velocity)->y = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
 		}
@@ -170,11 +178,6 @@ void Contort_update(Contort *self)
 
 void Contort_big_logic(Contort *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	FlxSprite *ss = NULL;
 	int32_t sub_ctr = 0;
 	FlxSprite *_ss = NULL;
@@ -189,7 +192,7 @@ void Contort_big_logic(Contort *self)
 	Number _t7;
 	Number _t8;
 	AS3_SELF(self);
-	if (self->did_normal && any_eq(dyn_get_site(&_ds1, &Contort_class, self->parent, "state"), dyn_get_site(&_ds2, &Contort_class, self->parent, "S_TRANSITION"))) {
+	if (self->did_normal && any_eq(dyn_get_site(&_dx8, &Contort_class, self->parent, "state"), dyn_get_site(&_dx9, &Contort_class, self->parent, "S_TRANSITION"))) {
 		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		FlxGroup_setAll((FlxGroup *)self->small_sprites, "velocity", any_obj(FlxPoint_new(0, 0)), true);
 		/* EventScripts.prevent_leaving_map(parent, this); */
@@ -278,12 +281,12 @@ void Contort_big_logic(Contort *self)
 			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, _ss)->parabola_thing)) != 0) {
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->visible = false;
 			}
-			if (!any_eq(dyn_get_site(&_ds3, &Contort_class, self->parent, "state"), dyn_get_site(&_ds4, &Contort_class, self->parent, "S_TRANSITION"))) {
+			if (!any_eq(dyn_get_site(&_dx10, &Contort_class, self->parent, "state"), dyn_get_site(&_dx11, &Contort_class, self->parent, "S_TRANSITION"))) {
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), _ss);
 			}
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->x = (AS3_NN(FlxSprite *, _ss)->x + 4);
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->y = (AS3_NN(FlxSprite *, _ss)->y + 6);
-			FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds5, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)_ss, any_obj(NULL));
+			FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx12, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)_ss, any_obj(NULL));
 			if (self->t_small_roll > self->tm_small_roll) {
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->y = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
@@ -326,10 +329,8 @@ void Contort_big_logic(Contort *self)
 
 void Contort_destroy(Contort *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &Contort_class, dyn_get_site(&_ds2, &Contort_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->small_sprites), any_bool(true)});
+	dyn_callv_site(&_dx14, &Contort_class, dyn_get_site(&_dx13, &Contort_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->small_sprites), any_bool(true)});
 	AS3_STORE_WB(FlxGroup *, self->small_sprites, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }

@@ -1,6 +1,279 @@
 /* states/PauseState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+static As3DynSite _dx91; /* a dynamic access's site */
+static As3DynSite _dx92; /* a dynamic access's site */
+static As3DynSite _dx93; /* a dynamic access's site */
+static As3DynSite _dx94; /* a dynamic access's site */
+static As3DynSite _dx95; /* a dynamic access's site */
+static As3DynSite _dx96; /* a dynamic access's site */
+static As3DynSite _dx97; /* a dynamic access's site */
+static As3DynSite _dx98; /* a dynamic access's site */
+static As3DynSite _dx99; /* a dynamic access's site */
+static As3DynSite _dx100; /* a dynamic access's site */
+static As3DynSite _dx101; /* a dynamic access's site */
+static As3DynSite _dx102; /* a dynamic access's site */
+static As3DynSite _dx103; /* a dynamic access's site */
+static As3DynSite _dx104; /* a dynamic access's site */
+static As3DynSite _dx105; /* a dynamic access's site */
+static As3DynSite _dx106; /* a dynamic access's site */
+static As3DynSite _dx107; /* a dynamic access's site */
+static As3DynSite _dx108; /* a dynamic access's site */
+static As3DynSite _dx109; /* a dynamic access's site */
+static As3DynSite _dx110; /* a dynamic access's site */
+static As3DynSite _dx111; /* a dynamic access's site */
+static As3DynSite _dx112; /* a dynamic access's site */
+static As3DynSite _dx113; /* a dynamic access's site */
+static As3DynSite _dx114; /* a dynamic access's site */
+static As3DynSite _dx115; /* a dynamic access's site */
+static As3DynSite _dx116; /* a dynamic access's site */
+static As3DynSite _dx117; /* a dynamic access's site */
+static As3DynSite _dx118; /* a dynamic access's site */
+static As3DynSite _dx119; /* a dynamic access's site */
+static As3DynSite _dx120; /* a dynamic access's site */
+static As3DynSite _dx121; /* a dynamic access's site */
+static As3DynSite _dx122; /* a dynamic access's site */
+static As3DynSite _dx123; /* a dynamic access's site */
+static As3DynSite _dx124; /* a dynamic access's site */
+static As3DynSite _dx125; /* a dynamic access's site */
+static As3DynSite _dx126; /* a dynamic access's site */
+static As3DynSite _dx127; /* a dynamic access's site */
+static As3DynSite _dx128; /* a dynamic access's site */
+static As3DynSite _dx129; /* a dynamic access's site */
+static As3DynSite _dx130; /* a dynamic access's site */
+static As3DynSite _dx131; /* a dynamic access's site */
+static As3DynSite _dx132; /* a dynamic access's site */
+static As3DynSite _dx133; /* a dynamic access's site */
+static As3DynSite _dx134; /* a dynamic access's site */
+static As3DynSite _dx135; /* a dynamic access's site */
+static As3DynSite _dx136; /* a dynamic access's site */
+static As3DynSite _dx137; /* a dynamic access's site */
+static As3DynSite _dx138; /* a dynamic access's site */
+static As3DynSite _dx139; /* a dynamic access's site */
+static As3DynSite _dx140; /* a dynamic access's site */
+static As3DynSite _dx141; /* a dynamic access's site */
+static As3DynSite _dx142; /* a dynamic access's site */
+static As3DynSite _dx143; /* a dynamic access's site */
+static As3DynSite _dx144; /* a dynamic access's site */
+static As3DynSite _dx145; /* a dynamic access's site */
+static As3DynSite _dx146; /* a dynamic access's site */
+static As3DynSite _dx147; /* a dynamic access's site */
+static As3DynSite _dx148; /* a dynamic access's site */
+static As3DynSite _dx149; /* a dynamic access's site */
+static As3DynSite _dx150; /* a dynamic access's site */
+static As3DynSite _dx151; /* a dynamic access's site */
+static As3DynSite _dx152; /* a dynamic access's site */
+static As3DynSite _dx153; /* a dynamic access's site */
+static As3DynSite _dx154; /* a dynamic access's site */
+static As3DynSite _dx155; /* a dynamic access's site */
+static As3DynSite _dx156; /* a dynamic access's site */
+static As3DynSite _dx157; /* a dynamic access's site */
+static As3DynSite _dx158; /* a dynamic access's site */
+static As3DynSite _dx159; /* a dynamic access's site */
+static As3DynSite _dx160; /* a dynamic access's site */
+static As3DynSite _dx161; /* a dynamic access's site */
+static As3DynSite _dx162; /* a dynamic access's site */
+static As3DynSite _dx163; /* a dynamic access's site */
+static As3DynSite _dx164; /* a dynamic access's site */
+static As3DynSite _dx165; /* a dynamic access's site */
+static As3DynSite _dx166; /* a dynamic access's site */
+static As3DynSite _dx167; /* a dynamic access's site */
+static As3DynSite _dx168; /* a dynamic access's site */
+static As3DynSite _dx169; /* a dynamic access's site */
+static As3DynSite _dx170; /* a dynamic access's site */
+static As3DynSite _dx171; /* a dynamic access's site */
+static As3DynSite _dx172; /* a dynamic access's site */
+static As3DynSite _dx173; /* a dynamic access's site */
+static As3DynSite _dx174; /* a dynamic access's site */
+static As3DynSite _dx175; /* a dynamic access's site */
+static As3DynSite _dx176; /* a dynamic access's site */
+static As3DynSite _dx177; /* a dynamic access's site */
+static As3DynSite _dx178; /* a dynamic access's site */
+static As3DynSite _dx179; /* a dynamic access's site */
+static As3DynSite _dx180; /* a dynamic access's site */
+static As3DynSite _dx181; /* a dynamic access's site */
+static As3DynSite _dx182; /* a dynamic access's site */
+static As3DynSite _dx183; /* a dynamic access's site */
+static As3DynSite _dx184; /* a dynamic access's site */
+static As3DynSite _dx185; /* a dynamic access's site */
+static As3DynSite _dx186; /* a dynamic access's site */
+static As3DynSite _dx187; /* a dynamic access's site */
+static As3DynSite _dx188; /* a dynamic access's site */
+static As3DynSite _dx189; /* a dynamic access's site */
+static As3DynSite _dx190; /* a dynamic access's site */
+static As3DynSite _dx191; /* a dynamic access's site */
+static As3DynSite _dx192; /* a dynamic access's site */
+static As3DynSite _dx193; /* a dynamic access's site */
+static As3DynSite _dx194; /* a dynamic access's site */
+static As3DynSite _dx195; /* a dynamic access's site */
+static As3DynSite _dx196; /* a dynamic access's site */
+static As3DynSite _dx197; /* a dynamic access's site */
+static As3DynSite _dx198; /* a dynamic access's site */
+static As3DynSite _dx199; /* a dynamic access's site */
+static As3DynSite _dx200; /* a dynamic access's site */
+static As3DynSite _dx201; /* a dynamic access's site */
+static As3DynSite _dx202; /* a dynamic access's site */
+static As3DynSite _dx203; /* a dynamic access's site */
+static As3DynSite _dx204; /* a dynamic access's site */
+static As3DynSite _dx205; /* a dynamic access's site */
+static As3DynSite _dx206; /* a dynamic access's site */
+static As3DynSite _dx207; /* a dynamic access's site */
+static As3DynSite _dx208; /* a dynamic access's site */
+static As3DynSite _dx209; /* a dynamic access's site */
+static As3DynSite _dx210; /* a dynamic access's site */
+static As3DynSite _dx211; /* a dynamic access's site */
+static As3DynSite _dx212; /* a dynamic access's site */
+static As3DynSite _dx213; /* a dynamic access's site */
+static As3DynSite _dx214; /* a dynamic access's site */
+static As3DynSite _dx215; /* a dynamic access's site */
+static As3DynSite _dx216; /* a dynamic access's site */
+static As3DynSite _dx217; /* a dynamic access's site */
+static As3DynSite _dx218; /* a dynamic access's site */
+static As3DynSite _dx219; /* a dynamic access's site */
+static As3DynSite _dx220; /* a dynamic access's site */
+static As3DynSite _dx221; /* a dynamic access's site */
+static As3DynSite _dx222; /* a dynamic access's site */
+static As3DynSite _dx223; /* a dynamic access's site */
+static As3DynSite _dx224; /* a dynamic access's site */
+static As3DynSite _dx225; /* a dynamic access's site */
+static As3DynSite _dx226; /* a dynamic access's site */
+static As3DynSite _dx227; /* a dynamic access's site */
+static As3DynSite _dx228; /* a dynamic access's site */
+static As3DynSite _dx229; /* a dynamic access's site */
+static As3DynSite _dx230; /* a dynamic access's site */
+static As3DynSite _dx231; /* a dynamic access's site */
+static As3DynSite _dx232; /* a dynamic access's site */
+static As3DynSite _dx233; /* a dynamic access's site */
+static As3DynSite _dx234; /* a dynamic access's site */
+static As3DynSite _dx235; /* a dynamic access's site */
+static As3DynSite _dx236; /* a dynamic access's site */
+static As3DynSite _dx237; /* a dynamic access's site */
+static As3DynSite _dx238; /* a dynamic access's site */
+static As3DynSite _dx239; /* a dynamic access's site */
+static As3DynSite _dx240; /* a dynamic access's site */
+static As3DynSite _dx241; /* a dynamic access's site */
+static As3DynSite _dx242; /* a dynamic access's site */
+static As3DynSite _dx243; /* a dynamic access's site */
+static As3DynSite _dx244; /* a dynamic access's site */
+static As3DynSite _dx245; /* a dynamic access's site */
+static As3DynSite _dx246; /* a dynamic access's site */
+static As3DynSite _dx247; /* a dynamic access's site */
+static As3DynSite _dx248; /* a dynamic access's site */
+static As3DynSite _dx249; /* a dynamic access's site */
+static As3DynSite _dx250; /* a dynamic access's site */
+static As3DynSite _dx251; /* a dynamic access's site */
+static As3DynSite _dx252; /* a dynamic access's site */
+static As3DynSite _dx253; /* a dynamic access's site */
+static As3DynSite _dx254; /* a dynamic access's site */
+static As3DynSite _dx255; /* a dynamic access's site */
+static As3DynSite _dx256; /* a dynamic access's site */
+static As3DynSite _dx257; /* a dynamic access's site */
+static As3DynSite _dx258; /* a dynamic access's site */
+static As3DynSite _dx259; /* a dynamic access's site */
+static As3DynSite _dx260; /* a dynamic access's site */
+static As3DynSite _dx261; /* a dynamic access's site */
+static As3DynSite _dx262; /* a dynamic access's site */
+static As3DynSite _dx263; /* a dynamic access's site */
+static As3DynSite _dx264; /* a dynamic access's site */
+static As3DynSite _dx265; /* a dynamic access's site */
+static As3DynSite _dx266; /* a dynamic access's site */
+static As3DynSite _dx267; /* a dynamic access's site */
+static As3DynSite _dx268; /* a dynamic access's site */
+static As3DynSite _dx269; /* a dynamic access's site */
+static As3DynSite _dx270; /* a dynamic access's site */
+static As3DynSite _dx271; /* a dynamic access's site */
+static As3DynSite _dx272; /* a dynamic access's site */
+
 const char PauseState_arrows_sprite[] = "res/sprites/menu/arrows.png";
 const char PauseState_men_sel_act[] = "res/sprites/menu/menu_select_active.png";
 const char PauseState_men_sel_inact[] = "res/sprites/menu/menu_select_inactive.png";
@@ -94,16 +367,13 @@ void PauseState_ctor(PauseState *self)
 
 FlxBasic *PauseState_add(PauseState *self, FlxBasic *Object)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t val = 0;
 	int32_t i = 0;
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))) && !any_is_null(dyn_get_site(&_ds1, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"))) {
-		dyn_callv_site(&_ds2, &PauseState_class, dyn_get_site(&_ds3, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "set_dialogue_box", 0, NULL);
+	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))) && !any_is_null(dyn_get_site(&_dx1, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"))) {
+		dyn_callv_site(&_dx3, &PauseState_class, dyn_get_site(&_dx2, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "set_dialogue_box", 0, NULL);
 	}
 	Registry_nr_growths = 0;
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -184,8 +454,6 @@ void PauseState_destroy(PauseState *self)
 
 void PauseState_create(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	int32_t ij = 0;
 	FlxSprite *selector = NULL;
@@ -297,7 +565,7 @@ void PauseState_create(PauseState *self)
 	AS3_STORE_WB(FlxSprite *, self->jump_shoes, FlxSprite_new(62, 130, Treasure_embed_jump_shoes));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->jump_shoes)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->jump_shoes)->scrollFactor)->y = 0);
 	V_FlxGroup_add(self, (FlxBasic *)self->jump_shoes);
-	AS3_STORE_WB(FlxSprite *, self->equip_icon, FlxSprite_new(any_to_num(any_add(dyn_get_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), any_num(12))), (any_to_num(dyn_get_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1), NULL));
+	AS3_STORE_WB(FlxSprite *, self->equip_icon, FlxSprite_new(any_to_num(any_add(dyn_get_site(&_dx4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), any_num(12))), (any_to_num(dyn_get_site(&_dx5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1), NULL));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->equip_icon)->scrollFactor, self->no_scroll_point);
 	FlxSprite_loadGraphic((FlxSprite *)self->equip_icon, PauseState_equipped_icon, true, false, 7, 9, false);
 	V_FlxGroup_add(self, (FlxBasic *)self->equip_icon);
@@ -365,10 +633,6 @@ void PauseState_create(PauseState *self)
 
 void PauseState_update(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t playtime_dat = 0;
 	int32_t hrs = 0;
 	int32_t mins = 0;
@@ -403,9 +667,9 @@ void PauseState_update(PauseState *self)
 	} else {
 		FlxBitmapFont_set_text(self->playtime_text, AS3_CAT(FlxBitmapFont_get_text(self->playtime_text), "0", as3_num_toString(playtime_dat, 10)));
 	}
-	if (dyn_bool_site(&_ds1, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue")) {
-		dyn_callv_site(&_ds2, &PauseState_class, dyn_get_site(&_ds3, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "push", 1, (Any[]){any_obj(AS3_AS((void *)self, FlxState))});
-		dyn_set_site(&_ds4, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue", any_bool(false));
+	if (dyn_bool_site(&_dx6, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue")) {
+		dyn_callv_site(&_dx8, &PauseState_class, dyn_get_site(&_dx7, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "push", 1, (Any[]){any_obj(AS3_AS((void *)self, FlxState))});
+		dyn_set_site(&_dx9, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "load_dialogue", any_bool(false));
 		self->state = self->s_dialogue;
 		return;
 	} else if (self->state == self->s_dialogue) {
@@ -491,68 +755,6 @@ void PauseState_set_equip_vis(PauseState *self, int32_t idx)
 
 void PauseState_browse_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
-	static As3DynSite _ds58;
-	static As3DynSite _ds59;
-	static As3DynSite _ds60;
-	static As3DynSite _ds61;
-	static As3DynSite _ds62;
 	int32_t fuckme = 0;
 	const char *normal_string = NULL;
 	const char *status_1 = NULL;
@@ -620,7 +822,7 @@ void PauseState_browse_logic(PauseState *self)
 					} else {
 						/* text_1.text = "No map"; */
 						FlxBitmapFont_set_text(self->text_1, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("map", 3)));
-						AS3_NN(FlxBitmapFont *, self->text_1)->x = any_to_num(any_add(any_add(dyn_get_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), dyn_get_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "width")), any_num(4)));
+						AS3_NN(FlxBitmapFont *, self->text_1)->x = any_to_num(any_add(any_add(dyn_get_site(&_dx10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), dyn_get_site(&_dx11, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "width")), any_num(4)));
 						AS3_NN(FlxBitmapFont *, self->text_1)->y = 30;
 						AS3_NN(FlxBitmapFont *, self->text_2)->x = (Number)(((int64_t)60 + 19));
 						AS3_NN(FlxBitmapFont *, self->text_2)->y = 135;
@@ -671,28 +873,28 @@ void PauseState_browse_logic(PauseState *self)
 			PauseState_set_trade_item((PauseState *)self);
 			PauseState_set_key_graphics((PauseState *)self);
 			for (fuckme = 0; fuckme < 4; fuckme++) {
-				dyn_set_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, fuckme), "visible", any_bool(false));
+				dyn_set_site(&_dx12, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, fuckme), "visible", any_bool(false));
 			}
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BROOM))) {
-				dyn_set_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "visible", any_bool(true));
+				dyn_set_site(&_dx13, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "visible", any_bool(true));
 			}
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_LENGTHEN))) {
-				dyn_set_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 1), "visible", any_bool(true));
+				dyn_set_site(&_dx14, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 1), "visible", any_bool(true));
 			}
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_WIDEN))) {
-				dyn_set_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 2), "visible", any_bool(true));
+				dyn_set_site(&_dx15, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 2), "visible", any_bool(true));
 			}
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_TRANSFORMER))) {
-				dyn_set_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 3), "visible", any_bool(true));
+				dyn_set_site(&_dx16, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 3), "visible", any_bool(true));
 			}
 			if (as3_streq(Registry_bound_item_1, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_TRANSFORMER)))) {
-				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 3));
+				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_dx17, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 3));
 			} else if (as3_streq(Registry_bound_effect, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_WIDEN)))) {
-				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 2));
+				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_dx18, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 2));
 			} else if (as3_streq(Registry_bound_effect, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_LENGTHEN)))) {
-				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + 24);
+				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_dx19, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + 24);
 			} else {
-				AS3_NN(FlxSprite *, self->equip_icon)->y = (any_to_num(dyn_get_site(&_ds11, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1);
+				AS3_NN(FlxSprite *, self->equip_icon)->y = (any_to_num(dyn_get_site(&_dx20, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1);
 			}
 			if (!(any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BROOM)))) {
 				AS3_NN(FlxSprite *, self->equip_icon)->visible = false;
@@ -712,7 +914,7 @@ void PauseState_browse_logic(PauseState *self)
 			if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
 				FlxBitmapFont_setText((FlxBitmapFont *)self->text_1, AS3_CAT(normal_string, "\n\n", status_1, "\n\n", status_2, "\n\n", status_3), true, 0, 0, "left", true);
 			}
-			AS3_NN(FlxBitmapFont *, self->text_1)->x = any_to_num(any_add(any_add(dyn_get_site(&_ds12, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), dyn_get_site(&_ds13, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "width")), any_num(4)));
+			AS3_NN(FlxBitmapFont *, self->text_1)->x = any_to_num(any_add(any_add(dyn_get_site(&_dx21, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), dyn_get_site(&_dx22, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "width")), any_num(4)));
 			AS3_NN(FlxBitmapFont *, self->text_1)->y = 30;
 			AS3_NN(FlxBitmapFont *, self->text_2)->visible = (AS3_NN(FlxBitmapFont *, self->text_3)->visible = false);
 			break;
@@ -857,15 +1059,15 @@ void PauseState_browse_logic(PauseState *self)
 				break;
 			}
 			self->state = self->s_map;
-			dyn_set_site(&_ds14, &PauseState_class, dyn_get_site(&_ds15, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
-			dyn_set_site(&_ds16, &PauseState_class, dyn_get_site(&_ds17, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
-			dyn_set_site(&_ds18, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds19, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num(70));
-			dyn_set_site(&_ds20, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(135));
+			dyn_set_site(&_dx24, &PauseState_class, dyn_get_site(&_dx23, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx26, &PauseState_class, dyn_get_site(&_dx25, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx27, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx28, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num(70));
+			dyn_set_site(&_dx29, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(135));
 			if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-				dyn_set_site(&_ds21, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(142));
+				dyn_set_site(&_dx30, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(142));
 			}
-			dyn_callv_site(&_ds22, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx31, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->map_cursor_idx = 1;
 			break;
 		case 1:
@@ -876,59 +1078,59 @@ void PauseState_browse_logic(PauseState *self)
 			} else {
 				self->state = self->s_equip;
 				self->equip_cursor_idx = 0;
-				dyn_set_site(&_ds23, &PauseState_class, dyn_get_site(&_ds24, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
-				dyn_set_site(&_ds25, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-				dyn_set_site(&_ds26, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num(80));
-				dyn_set_site(&_ds27, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(30));
-				dyn_callv_site(&_ds28, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+				dyn_set_site(&_dx33, &PauseState_class, dyn_get_site(&_dx32, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
+				dyn_set_site(&_dx34, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+				dyn_set_site(&_dx35, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num(80));
+				dyn_set_site(&_dx36, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(30));
+				dyn_callv_site(&_dx37, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			}
 			break;
 		case 2:
 			/* selectors.members[1].visible = selectors.members[2].visible = true; */
-			dyn_set_site(&_ds29, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x - 7)));
-			dyn_set_site(&_ds30, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
-			dyn_set_site(&_ds31, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x + AS3_NN(FlxBitmapFont *, self->text_1)->width)));
-			dyn_set_site(&_ds32, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
+			dyn_set_site(&_dx38, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x - 7)));
+			dyn_set_site(&_dx39, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
+			dyn_set_site(&_dx40, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x + AS3_NN(FlxBitmapFont *, self->text_1)->width)));
+			dyn_set_site(&_dx41, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
 			if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-				dyn_set_site(&_ds33, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds34, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(4)));
+				dyn_set_site(&_dx42, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx42, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(4)));
 			}
 			if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-				dyn_set_site(&_ds35, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_add(dyn_get_site(&_ds36, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y"), any_num(4)));
+				dyn_set_site(&_dx43, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_add(dyn_get_site(&_dx43, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y"), any_num(4)));
 			}
-			dyn_callv_site(&_ds37, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
-			dyn_callv_site(&_ds38, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
-			dyn_set_site(&_ds39, &PauseState_class, dyn_get_site(&_ds40, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num((-1)));
-			dyn_set_site(&_ds41, &PauseState_class, dyn_get_site(&_ds42, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
+			dyn_callv_site(&_dx44, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx45, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
+			dyn_set_site(&_dx47, &PauseState_class, dyn_get_site(&_dx46, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num((-1)));
+			dyn_set_site(&_dx49, &PauseState_class, dyn_get_site(&_dx48, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
 			self->cards_cursor_idx = 0;
 			self->state = self->s_cards;
 			PauseState_card_pg_to_cards((PauseState *)self);
 			break;
 		case 3:
 			self->state = self->s_save;
-			dyn_set_site(&_ds43, &PauseState_class, dyn_get_site(&_ds44, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
-			dyn_set_site(&_ds45, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds46, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x - 8)));
-			dyn_set_site(&_ds47, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
-			dyn_callv_site(&_ds48, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_set_site(&_dx51, &PauseState_class, dyn_get_site(&_dx50, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx52, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx53, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x - 8)));
+			dyn_set_site(&_dx54, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
+			dyn_callv_site(&_dx55, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->save_cursor_idx = 0;
 			break;
 		case 4:
-			dyn_set_site(&_ds49, &PauseState_class, dyn_get_site(&_ds50, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
-			dyn_set_site(&_ds51, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds52, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x - 7)));
-			dyn_set_site(&_ds53, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
-			dyn_callv_site(&_ds54, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_set_site(&_dx57, &PauseState_class, dyn_get_site(&_dx56, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx58, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx59, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxBitmapFont *, self->text_1)->x - 7)));
+			dyn_set_site(&_dx60, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_1)->y));
+			dyn_callv_site(&_dx61, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->settings_cursor_idx = 0;
 			self->state = self->s_settings;
 			break;
 		case 5:
 			/* secretsx */
 			self->state = self->s_secretz;
-			dyn_set_site(&_ds55, &PauseState_class, dyn_get_site(&_ds56, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
-			dyn_set_site(&_ds57, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds58, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_ds59, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, 0), "x")) - 7)));
-			dyn_set_site(&_ds60, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds61, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, 0), "y"), any_num(4)));
-			dyn_callv_site(&_ds62, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_set_site(&_dx63, &PauseState_class, dyn_get_site(&_dx62, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx64, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx66, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_dx65, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, 0), "x")) - 7)));
+			dyn_set_site(&_dx68, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx67, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, 0), "y"), any_num(4)));
+			dyn_callv_site(&_dx69, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->secretz_idx = 0;
 			break;
 		case 6:
@@ -942,26 +1144,6 @@ void PauseState_browse_logic(PauseState *self)
 
 void PauseState_map_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
 	AS3_SELF(self);
 	/* Cancel */
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || AS3_NN(Keys *, Registry_keywatch)->JP_LEFT) {
@@ -969,15 +1151,15 @@ void PauseState_map_logic(PauseState *self)
 		if (self->map_ctr == 0) {
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
 			self->state = self->s_browse;
-			dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
-			dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
+			dyn_set_site(&_dx70, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+			dyn_set_site(&_dx71, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
 			AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 			AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
 			self->map_cursor_idx = 1;
 			/* Return to top-level of map submenu */
 		} else if (!(AS3_NN(Keys *, Registry_keywatch)->JP_LEFT)) {
-			dyn_set_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
-			dyn_callv_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_set_site(&_dx72, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
+			dyn_callv_site(&_dx73, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->map_cursor_idx = 1;
 			self->map_ctr = 0;
 		}
@@ -987,11 +1169,11 @@ void PauseState_map_logic(PauseState *self)
 		switch (self->map_ctr) {
 		case 0:
 			/* Go to yes/no context for return to entrance */
-			dyn_set_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(true));
-			dyn_callv_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
-			dyn_callv_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
-			dyn_set_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num(((AS3_NN(FlxBitmapFont *, self->text_3)->x - 6) + 45)));
-			dyn_set_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_3)->y));
+			dyn_set_site(&_dx74, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(true));
+			dyn_callv_site(&_dx75, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx76, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
+			dyn_set_site(&_dx77, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num(((AS3_NN(FlxBitmapFont *, self->text_3)->x - 6) + 45)));
+			dyn_set_site(&_dx78, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(AS3_NN(FlxBitmapFont *, self->text_3)->y));
 			AS3_NN(FlxBitmapFont *, self->text_3)->visible = true;
 			self->map_ctr++;
 			break;
@@ -1004,25 +1186,25 @@ void PauseState_map_logic(PauseState *self)
 					/* If not in a dungeon want 2 warp to nexus */
 					if ((as3_streq(Registry_CURRENT_MAP_NAME, "BLANK") || as3_streq(Registry_CURRENT_MAP_NAME, "DRAWER")) || as3_streq(Registry_CURRENT_MAP_NAME, "NEXUS")) {
 						Registry_NEXT_MAP_NAME = "NEXUS";
-						Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds10, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("NEXUS")), "x")));
-						Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds11, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("NEXUS")), "y")));
+						Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx79, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("NEXUS")), "x")));
+						Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx80, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("NEXUS")), "y")));
 					} else {
 						(NPC_inited ? (void)0 : NPC_static_init()), NPC_load_nexus_data();
 					}
 				} else {
 					Registry_NEXT_MAP_NAME = Registry_CURRENT_MAP_NAME;
-					Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_ds12, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str(Registry_CURRENT_MAP_NAME)), "x")));
-					Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_ds13, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str(Registry_CURRENT_MAP_NAME)), "y")));
+					Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx81, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str(Registry_CURRENT_MAP_NAME)), "x")));
+					Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx82, &PauseState_class, dyn_index_in(&PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str(Registry_CURRENT_MAP_NAME)), "y")));
 				}
 				/* FlxG.switchState(new PlayState); */
 				Registry_BOI = false;
-				dyn_set_site(&_ds14, &PauseState_class, self->parent, "SWITCH_MAPS", any_bool(true));
+				dyn_set_site(&_dx83, &PauseState_class, self->parent, "SWITCH_MAPS", any_bool(true));
 				SoundData_start_song_from_title((SoundData *)Registry_sound_data, Registry_NEXT_MAP_NAME);
 				PauseState_reset_counters((PauseState *)self);
 				self->done = true;
 			} else {
-				dyn_callv_site(&_ds15, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
-				dyn_set_site(&_ds16, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
+				dyn_callv_site(&_dx84, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+				dyn_set_site(&_dx85, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
 				self->map_cursor_idx = 1;
 				self->map_ctr = 0;
 			}
@@ -1034,80 +1216,52 @@ void PauseState_map_logic(PauseState *self)
 	if (self->map_ctr == 1) {
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->map_cursor_idx < 1)) {
 			self->map_cursor_idx++;
-			dyn_set_site(&_ds17, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_add(dyn_get_site(&_ds18, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x"), any_num(47)));
+			dyn_set_site(&_dx86, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_add(dyn_get_site(&_dx86, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x"), any_num(47)));
 		} else if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && (self->map_cursor_idx > 0)) {
 			self->map_cursor_idx--;
-			dyn_set_site(&_ds19, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((any_to_num(dyn_get_site(&_ds20, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x")) - 47)));
+			dyn_set_site(&_dx87, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((any_to_num(dyn_get_site(&_dx87, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x")) - 47)));
 		}
 	}
 }
 
 void PauseState_equip_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
 	AS3_SELF(self);
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || ((AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && (self->equip_cursor_idx <= 10)))) {
 		SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
 		self->state = self->s_browse;
-		dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+		dyn_set_site(&_dx88, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
 		AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 		AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_DOWN) {
 		if (self->equip_cursor_idx < 3) {
 			self->equip_cursor_idx++;
-			dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(24)));
+			dyn_set_site(&_dx89, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx89, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(24)));
 		} else if (self->equip_cursor_idx == 3) {
 			self->equip_cursor_idx = 10;
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP))) {
-				dyn_set_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->jump_shoes)->y));
-				dyn_set_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->jump_shoes)->x - 3)));
+				dyn_set_site(&_dx90, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->jump_shoes)->y));
+				dyn_set_site(&_dx91, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->jump_shoes)->x - 3)));
 			} else if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BIKE_SHOES)) || any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BOX))) {
-				dyn_set_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->trade_item)->y));
-				dyn_set_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->trade_item)->x - 3)));
+				dyn_set_site(&_dx92, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->trade_item)->y));
+				dyn_set_site(&_dx93, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->trade_item)->x - 3)));
 				self->equip_cursor_idx = 11;
 			} else {
-				dyn_set_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", dyn_get_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, 0), "y"));
-				dyn_set_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_ds11, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, 0), "x")) - 3)));
+				dyn_set_site(&_dx95, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", dyn_get_site(&_dx94, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, 0), "y"));
+				dyn_set_site(&_dx97, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_dx96, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, 0), "x")) - 3)));
 				self->equip_cursor_idx = 12;
 			}
 		}
 	} else if (AS3_NN(Keys *, Registry_keywatch)->JP_UP) {
 		if (self->equip_cursor_idx > 0) {
 			if (self->equip_cursor_idx >= 10) {
-				dyn_set_site(&_ds12, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(102));
-				dyn_set_site(&_ds13, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num(80));
+				dyn_set_site(&_dx98, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(102));
+				dyn_set_site(&_dx99, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num(80));
 				self->equip_cursor_idx = 3;
 			} else {
 				self->equip_cursor_idx--;
-				dyn_set_site(&_ds14, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds15, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 24)));
+				dyn_set_site(&_dx100, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx100, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 24)));
 			}
 		}
 	}
@@ -1145,14 +1299,14 @@ void PauseState_equip_logic(PauseState *self)
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT || AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT) {
 		if (self->equip_cursor_idx == 10) {
-			dyn_set_site(&_ds16, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->jump_shoes)->y));
-			dyn_set_site(&_ds17, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->jump_shoes)->x - 3)));
+			dyn_set_site(&_dx101, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->jump_shoes)->y));
+			dyn_set_site(&_dx102, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->jump_shoes)->x - 3)));
 		} else if (self->equip_cursor_idx == 11) {
-			dyn_set_site(&_ds18, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->trade_item)->y));
-			dyn_set_site(&_ds19, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->trade_item)->x - 3)));
+			dyn_set_site(&_dx103, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->trade_item)->y));
+			dyn_set_site(&_dx104, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->trade_item)->x - 3)));
 		} else if (self->equip_cursor_idx > 11) {
-			dyn_set_site(&_ds20, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", dyn_get_site(&_ds21, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, (int32_t)(uint32_t)(((int64_t)self->equip_cursor_idx - 12))), "y"));
-			dyn_set_site(&_ds22, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_ds23, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, (int32_t)(uint32_t)(((int64_t)self->equip_cursor_idx - 12))), "x")) - 3)));
+			dyn_set_site(&_dx106, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", dyn_get_site(&_dx105, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, (int32_t)(uint32_t)(((int64_t)self->equip_cursor_idx - 12))), "y"));
+			dyn_set_site(&_dx108, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_dx107, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, (int32_t)(uint32_t)(((int64_t)self->equip_cursor_idx - 12))), "x")) - 3)));
 		}
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
@@ -1160,7 +1314,7 @@ void PauseState_equip_logic(PauseState *self)
 		case 0:
 			Registry_bound_item_1 = any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_BROOM));
 			PauseState_set_passive_effect((PauseState *)self, Registry_IDX_BROOM);
-			AS3_NN(FlxSprite *, self->equip_icon)->y = (any_to_num(dyn_get_site(&_ds24, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1);
+			AS3_NN(FlxSprite *, self->equip_icon)->y = (any_to_num(dyn_get_site(&_dx109, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1);
 			break;
 		case 1:
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_LENGTHEN))) {
@@ -1168,7 +1322,7 @@ void PauseState_equip_logic(PauseState *self)
 				if (!as3_streq(Registry_bound_effect, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_LENGTHEN)))) {
 					PauseState_set_passive_effect((PauseState *)self, Registry_IDX_LENGTHEN);
 				}
-				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_ds25, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + 24);
+				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_dx110, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + 24);
 			}
 			break;
 		case 2:
@@ -1177,7 +1331,7 @@ void PauseState_equip_logic(PauseState *self)
 				if (!as3_streq(Registry_bound_effect, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_WIDEN)))) {
 					PauseState_set_passive_effect((PauseState *)self, Registry_IDX_WIDEN);
 				}
-				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_ds26, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 2));
+				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_dx111, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 2));
 			}
 			break;
 		case 3:
@@ -1185,7 +1339,7 @@ void PauseState_equip_logic(PauseState *self)
 				Registry_bound_item_1 = any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_TRANSFORMER));
 				PauseState_set_passive_effect((PauseState *)self, Registry_IDX_BROOM);
 				/* Remove the passive effect */
-				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_ds27, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 3));
+				AS3_NN(FlxSprite *, self->equip_icon)->y = ((any_to_num(dyn_get_site(&_dx112, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1) + ((Number)24 * 3));
 			}
 			break;
 		case 10:
@@ -1229,7 +1383,7 @@ void PauseState_equip_logic(PauseState *self)
 			}
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
 			self->state = self->s_browse;
-			dyn_set_site(&_ds28, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+			dyn_set_site(&_dx113, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
 			self->current_substate_visible = false;
 			AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 			AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
@@ -1240,68 +1394,46 @@ void PauseState_equip_logic(PauseState *self)
 
 void PauseState_cards_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
 	int32_t idx = 0;
 	AS3_SELF(self);
 	/* Exit card select, or exit card submenu */
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || (((AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && (self->cur_cards_pg == 0)) && ((as3_mod(self->cards_cursor_idx, 3) == 0))))) {
 		SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
 		self->state = self->s_browse;
-		dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false));
-		dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", dyn_set_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false)));
+		dyn_set_site(&_dx114, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false));
+		dyn_set_site(&_dx116, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", dyn_set_site(&_dx115, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false)));
 		AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 		AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
 		/* cur_cards_pg = 0; */
 		/* cards_cursor_idx = 0; */
 	}
 	/* Move about card select, or move between pages */
-	if (dyn_bool_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible")) {
+	if (dyn_bool_site(&_dx117, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible")) {
 		/* if card select */
 		if (((as3_mod(self->cards_cursor_idx, 12)) > 2) && AS3_NN(Keys *, Registry_keywatch)->JP_UP) {
 			self->cards_cursor_idx -= 3;
-			dyn_set_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num((any_to_num(dyn_get_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y")) - 29)));
+			dyn_set_site(&_dx118, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num((any_to_num(dyn_get_site(&_dx118, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y")) - 29)));
 		} else if (((as3_mod(self->cards_cursor_idx, 12)) < 9) && AS3_NN(Keys *, Registry_keywatch)->JP_DOWN) {
 			self->cards_cursor_idx += 3;
-			dyn_set_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_add(dyn_get_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y"), any_num(29)));
+			dyn_set_site(&_dx119, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_add(dyn_get_site(&_dx119, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y"), any_num(29)));
 		} else if (AS3_NN(Keys *, Registry_keywatch)->JP_DOWN) {
-			dyn_set_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false));
-			dyn_set_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds11, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(true));
-			dyn_callv_site(&_ds12, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
-			dyn_callv_site(&_ds13, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
+			dyn_set_site(&_dx120, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false));
+			dyn_set_site(&_dx121, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx122, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(true));
+			dyn_callv_site(&_dx123, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx124, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
 		}
 		if (((as3_mod(self->cards_cursor_idx, 3)) < 2) && AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT) {
 			self->cards_cursor_idx++;
-			dyn_set_site(&_ds14, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_add(dyn_get_site(&_ds15, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x"), any_num(30)));
+			dyn_set_site(&_dx125, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_add(dyn_get_site(&_dx125, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x"), any_num(30)));
 		} else if (((as3_mod(self->cards_cursor_idx, 3)) > 0) && AS3_NN(Keys *, Registry_keywatch)->JP_LEFT) {
 			self->cards_cursor_idx--;
-			dyn_set_site(&_ds16, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_ds17, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - 30)));
+			dyn_set_site(&_dx126, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_dx126, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - 30)));
 		} else if (((as3_mod(self->cards_cursor_idx, 3)) == 0) && AS3_NN(Keys *, Registry_keywatch)->JP_LEFT) {
 			if (self->cur_cards_pg > 0) {
 				self->cur_cards_pg--;
 				self->cards_cursor_idx += 2;
-				dyn_set_site(&_ds18, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_add(dyn_get_site(&_ds19, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x"), any_num(60)));
+				dyn_set_site(&_dx127, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_add(dyn_get_site(&_dx127, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x"), any_num(60)));
 				PauseState_set_card_images((PauseState *)self);
 				if (self->cur_cards_pg == 1) {
 					FlxBitmapFont_set_text(self->text_1, "2/4");
@@ -1315,7 +1447,7 @@ void PauseState_cards_logic(PauseState *self)
 			if (self->cur_cards_pg < 3) {
 				self->cur_cards_pg++;
 				self->cards_cursor_idx -= 2;
-				dyn_set_site(&_ds20, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_ds21, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - 60)));
+				dyn_set_site(&_dx128, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_dx128, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - 60)));
 				PauseState_set_card_images((PauseState *)self);
 				if (self->cur_cards_pg == 1) {
 					FlxBitmapFont_set_text(self->text_1, "2/4");
@@ -1356,7 +1488,7 @@ void PauseState_cards_logic(PauseState *self)
 	}
 	/* Go to card select or do something with a single card */
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-		if (dyn_bool_site(&_ds22, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible")) {
+		if (dyn_bool_site(&_dx129, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible")) {
 			idx = AS3_INT((self->cards_cursor_idx + ((Number)self->cur_cards_pg * 12)));
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), idx))) {
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_card, DH_scene_card_one, DH_area_etc, idx, false);
@@ -1371,15 +1503,6 @@ void PauseState_cards_logic(PauseState *self)
 
 void PauseState_save_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	int32_t spacin = 0;
 	const char *_t1;
 	const char *_t2;
@@ -1389,7 +1512,7 @@ void PauseState_save_logic(PauseState *self)
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2) {
 		SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
 		self->state = self->s_browse;
-		dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+		dyn_set_site(&_dx130, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
 		AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 		AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
 	}
@@ -1404,18 +1527,18 @@ void PauseState_save_logic(PauseState *self)
 			}
 			self->save_cursor_idx++;
 			if (self->save_cursor_idx == 2) {
-				dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(((Number)spacin * 2))));
+				dyn_set_site(&_dx131, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx131, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(((Number)spacin * 2))));
 			} else {
-				dyn_set_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(spacin)));
+				dyn_set_site(&_dx132, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx132, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(spacin)));
 			}
 		}
 	} else if (AS3_NN(Keys *, Registry_keywatch)->JP_UP) {
 		if (self->save_cursor_idx > 0) {
 			self->save_cursor_idx--;
 			if (self->save_cursor_idx == 1) {
-				dyn_set_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - ((Number)spacin * 2))));
+				dyn_set_site(&_dx133, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx133, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - ((Number)spacin * 2))));
 			} else {
-				dyn_set_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - spacin)));
+				dyn_set_site(&_dx134, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx134, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - spacin)));
 			}
 		}
 	}
@@ -1474,113 +1597,16 @@ void PauseState_save_logic(PauseState *self)
 
 void PauseState_settings_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
-	static As3DynSite _ds58;
-	static As3DynSite _ds59;
-	static As3DynSite _ds60;
-	static As3DynSite _ds61;
-	static As3DynSite _ds62;
-	static As3DynSite _ds63;
-	static As3DynSite _ds64;
-	static As3DynSite _ds65;
-	static As3DynSite _ds66;
-	static As3DynSite _ds67;
-	static As3DynSite _ds68;
-	static As3DynSite _ds69;
-	static As3DynSite _ds70;
-	static As3DynSite _ds71;
-	static As3DynSite _ds72;
-	static As3DynSite _ds73;
-	static As3DynSite _ds74;
-	static As3DynSite _ds75;
-	static As3DynSite _ds76;
-	static As3DynSite _ds77;
-	static As3DynSite _ds78;
-	static As3DynSite _ds79;
-	static As3DynSite _ds80;
-	static As3DynSite _ds81;
-	static As3DynSite _ds82;
-	static As3DynSite _ds83;
-	static As3DynSite _ds84;
-	static As3DynSite _ds85;
-	static As3DynSite _ds86;
-	static As3DynSite _ds87;
-	static As3DynSite _ds88;
-	static As3DynSite _ds89;
-	static As3DynSite _ds90;
-	static As3DynSite _ds91;
-	static As3DynSite _ds92;
-	static As3DynSite _ds93;
-	static As3DynSite _ds94;
-	static As3DynSite _ds95;
-	static As3DynSite _ds96;
-	static As3DynSite _ds97;
 	Intra *intra_ref = NULL;
 	Number ratio = NAN;
 	const char *_t1;
 	const char *_t2;
 	AS3_SELF(self);
 	if (self->ctr_settings == 0) {
-		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || ((AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && !(dyn_bool_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible"))))) {
+		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || ((AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && !(dyn_bool_site(&_dx135, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible"))))) {
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
 			self->state = self->s_browse;
-			dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+			dyn_set_site(&_dx136, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
 			AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 			AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
 		}
@@ -1588,13 +1614,13 @@ void PauseState_settings_logic(PauseState *self)
 			if (self->settings_cursor_idx < 6) {
 				self->settings_cursor_idx++;
 				if (self->settings_cursor_idx == 2) {
-					dyn_set_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(24)));
+					dyn_set_site(&_dx137, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx137, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(24)));
 				} else if (self->settings_cursor_idx == 3) {
-					dyn_set_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(32)));
+					dyn_set_site(&_dx138, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx138, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(32)));
 				} else if (self->settings_cursor_idx == 4) {
-					dyn_set_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(16)));
+					dyn_set_site(&_dx139, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx139, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(16)));
 					if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-						dyn_set_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(8)));
+						dyn_set_site(&_dx140, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx140, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(8)));
 					}
 					/* if (Intra.is_ios) { */
 					/* settings_cursor_idx = 3; */
@@ -1603,37 +1629,37 @@ void PauseState_settings_logic(PauseState *self)
 					/* selectors.members[1].y += 48; */
 					/* } */
 				} else if (self->settings_cursor_idx == 5) {
-					dyn_set_site(&_ds11, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds12, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(16)));
+					dyn_set_site(&_dx141, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx141, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(16)));
 				} else if (self->settings_cursor_idx == 6) {
 					if (Intra_is_mobile) {
 						self->settings_cursor_idx--;
 					} else {
-						dyn_set_site(&_ds13, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds14, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(8)));
+						dyn_set_site(&_dx142, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx142, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(8)));
 					}
 				} else if (self->settings_cursor_idx == 7) {
 					self->settings_cursor_idx = 6;
 				} else {
-					dyn_set_site(&_ds15, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds16, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(16)));
+					dyn_set_site(&_dx143, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx143, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(16)));
 				}
 			}
 		} else if (AS3_NN(Keys *, Registry_keywatch)->JP_UP) {
 			if (self->settings_cursor_idx > 0) {
 				self->settings_cursor_idx--;
 				if (self->settings_cursor_idx == 1) {
-					dyn_set_site(&_ds17, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds18, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 24)));
+					dyn_set_site(&_dx144, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx144, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 24)));
 				} else if (self->settings_cursor_idx == 2) {
-					dyn_set_site(&_ds19, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds20, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 32)));
+					dyn_set_site(&_dx145, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx145, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 32)));
 				} else if (self->settings_cursor_idx == 3) {
-					dyn_set_site(&_ds21, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds22, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 16)));
+					dyn_set_site(&_dx146, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx146, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 16)));
 					if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-						dyn_set_site(&_ds23, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds24, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 8)));
+						dyn_set_site(&_dx147, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx147, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 8)));
 					}
 				} else if (self->settings_cursor_idx == 4) {
-					dyn_set_site(&_ds25, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds26, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 16)));
+					dyn_set_site(&_dx148, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx148, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 16)));
 				} else if (self->settings_cursor_idx == 5) {
-					dyn_set_site(&_ds27, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds28, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 8)));
+					dyn_set_site(&_dx149, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx149, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 8)));
 				} else {
-					dyn_set_site(&_ds29, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds30, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 16)));
+					dyn_set_site(&_dx150, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx150, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 16)));
 				}
 			}
 		}
@@ -1648,7 +1674,7 @@ void PauseState_settings_logic(PauseState *self)
 					/* CONFIGURE UI */
 					self->ctr_settings = 1;
 					AS3_NN(FlxSprite *, self->volume_bar)->visible = false;
-					dyn_set_site(&_ds31, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+					dyn_set_site(&_dx151, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
 					AS3_NN(FlxSprite *, self->volume_bar_bg)->visible = false;
 					AS3_NN(FlxSprite *, self->volume_bar_overlay)->visible = false;
 					/* text_1.text = "Drag the\nbuttons\nuntil you're\nsatisfied.\n\nThen, tap\nthe menu\nto continue.\n\n"; */
@@ -1659,15 +1685,15 @@ void PauseState_settings_logic(PauseState *self)
 			} else if (self->settings_cursor_idx == 1) {
 				/* goto volume */
 				self->ctr_settings = 2;
-				dyn_callv_site(&_ds32, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
-				dyn_callv_site(&_ds33, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
-				dyn_callv_site(&_ds34, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
-				dyn_set_site(&_ds35, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_ds36, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true)));
-				dyn_set_site(&_ds37, &PauseState_class, dyn_get_site(&_ds38, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num((-1)));
-				dyn_set_site(&_ds39, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", dyn_get_site(&_ds40, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"));
-				dyn_set_site(&_ds41, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(58));
-				dyn_set_site(&_ds42, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(138));
-				dyn_set_site(&_ds43, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num(58));
+				dyn_callv_site(&_dx152, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
+				dyn_callv_site(&_dx153, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
+				dyn_callv_site(&_dx154, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
+				dyn_set_site(&_dx156, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_dx155, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true)));
+				dyn_set_site(&_dx158, &PauseState_class, dyn_get_site(&_dx157, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num((-1)));
+				dyn_set_site(&_dx160, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", dyn_get_site(&_dx159, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"));
+				dyn_set_site(&_dx161, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(58));
+				dyn_set_site(&_dx162, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(138));
+				dyn_set_site(&_dx163, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num(58));
 			} else if (self->settings_cursor_idx == 2) {
 				Registry_autosave_on = !Registry_autosave_on;
 				PauseState_set_settings_text((PauseState *)self, true, "");
@@ -1698,16 +1724,16 @@ void PauseState_settings_logic(PauseState *self)
 					PauseState_set_settings_text((PauseState *)self, false, "");
 				} else {
 					self->ctr_settings = 3;
-					dyn_callv_site(&_ds44, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
-					dyn_callv_site(&_ds45, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
-					dyn_callv_site(&_ds46, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
-					dyn_set_site(&_ds47, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
-					dyn_set_site(&_ds48, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_ds49, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true)));
-					dyn_set_site(&_ds50, &PauseState_class, dyn_get_site(&_ds51, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num((-1)));
-					dyn_set_site(&_ds52, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_add(dyn_get_site(&_ds53, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"), any_num(58)));
-					dyn_set_site(&_ds54, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(120));
-					dyn_set_site(&_ds55, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(147));
-					dyn_set_site(&_ds56, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num(120));
+					dyn_callv_site(&_dx164, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
+					dyn_callv_site(&_dx165, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
+					dyn_callv_site(&_dx166, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
+					dyn_set_site(&_dx167, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+					dyn_set_site(&_dx169, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_dx168, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true)));
+					dyn_set_site(&_dx171, &PauseState_class, dyn_get_site(&_dx170, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num((-1)));
+					dyn_set_site(&_dx173, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_add(dyn_get_site(&_dx172, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"), any_num(58)));
+					dyn_set_site(&_dx174, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(120));
+					dyn_set_site(&_dx175, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(147));
+					dyn_set_site(&_dx176, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num(120));
 				}
 			} else if (self->settings_cursor_idx == 5) {
 				/* window size config */
@@ -1722,23 +1748,23 @@ void PauseState_settings_logic(PauseState *self)
 				/* } */
 				self->ctr_settings = 24;
 				AS3_STORE_WB(const char *, self->entered_lang, DH_language_type);
-				dyn_callv_site(&_ds57, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
-				dyn_callv_site(&_ds58, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
-				dyn_callv_site(&_ds59, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
-				dyn_set_site(&_ds60, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
-				dyn_set_site(&_ds61, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_ds62, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true)));
-				dyn_set_site(&_ds63, &PauseState_class, dyn_get_site(&_ds64, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num((-1)));
-				dyn_set_site(&_ds65, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_add(dyn_get_site(&_ds66, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"), any_num(61)));
-				dyn_set_site(&_ds67, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(136));
-				dyn_set_site(&_ds68, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(153));
-				dyn_set_site(&_ds69, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num(136));
+				dyn_callv_site(&_dx177, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
+				dyn_callv_site(&_dx178, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
+				dyn_callv_site(&_dx179, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
+				dyn_set_site(&_dx180, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+				dyn_set_site(&_dx182, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_dx181, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true)));
+				dyn_set_site(&_dx184, &PauseState_class, dyn_get_site(&_dx183, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num((-1)));
+				dyn_set_site(&_dx186, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_add(dyn_get_site(&_dx185, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"), any_num(61)));
+				dyn_set_site(&_dx187, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "y", any_num(136));
+				dyn_set_site(&_dx188, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(153));
+				dyn_set_site(&_dx189, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_num(136));
 				if (as3_streq(DH_LANG_ja, DH_language_type) || as3_streq(DH_language_type, DH_LANG_ko)) {
-					dyn_set_site(&_ds70, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((any_to_num(dyn_get_site(&_ds71, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x")) - ((Number)8 * 4))));
-					dyn_set_site(&_ds72, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_ds73, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - ((Number)8 * 4))));
+					dyn_set_site(&_dx190, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((any_to_num(dyn_get_site(&_dx190, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x")) - ((Number)8 * 4))));
+					dyn_set_site(&_dx191, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_dx191, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - ((Number)8 * 4))));
 				}
 				if (as3_streq(DH_LANG_pt, DH_language_type) || as3_streq(DH_language_type, DH_LANG_es)) {
-					dyn_set_site(&_ds74, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((any_to_num(dyn_get_site(&_ds75, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x")) - ((Number)8 * 2))));
-					dyn_set_site(&_ds76, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_ds77, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - ((Number)8 * 2))));
+					dyn_set_site(&_dx192, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x", any_num((any_to_num(dyn_get_site(&_dx192, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "x")) - ((Number)8 * 2))));
+					dyn_set_site(&_dx193, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num((any_to_num(dyn_get_site(&_dx193, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x")) - ((Number)8 * 2))));
 				}
 			} else if (self->settings_cursor_idx == 6) {
 				if (Intra_is_air && !Intra_is_mobile) {
@@ -1752,7 +1778,7 @@ void PauseState_settings_logic(PauseState *self)
 						}
 						V_FlxGroup_add(self, (FlxBasic *)Registry_joy_grp);
 						self->ctr_settings = 5;
-					} else if (((Intra_IS_MAC && !any_is_null(Main_mac_joy_manager)) && (any_to_num(dyn_callv_site(&_ds78, &PauseState_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) > 0)) && !any_is_null(dyn_index_in(&PauseState_class, dyn_get_site(&_ds79, &PauseState_class, Main_mac_joy_manager, "joysticks"), any_num(0)))) {
+					} else if (((Intra_IS_MAC && !any_is_null(Main_mac_joy_manager)) && (any_to_num(dyn_callv_site(&_dx194, &PauseState_class, Main_mac_joy_manager, "numberOfJoysticks", 0, NULL)) > 0)) && !any_is_null(dyn_index_in(&PauseState_class, dyn_get_site(&_dx195, &PauseState_class, Main_mac_joy_manager, "joysticks"), any_num(0)))) {
 						As3_traceOn ? as3_trace("JOYPAD DETECTED!") : (void)0;
 						Keys_has_joypad = true;
 						(Keys_inited ? (void)0 : Keys_static_init()), Keys_init_joypad();
@@ -1784,7 +1810,7 @@ void PauseState_settings_logic(PauseState *self)
 				self->ctr_settings = 0;
 				PauseState_set_settings_text((PauseState *)self, false, "");
 				AS3_NN(FlxSprite *, self->volume_bar)->visible = true;
-				dyn_set_site(&_ds80, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+				dyn_set_site(&_dx196, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
 				AS3_NN(FlxSprite *, self->volume_bar_bg)->visible = true;
 				AS3_NN(FlxSprite *, self->volume_bar_overlay)->visible = true;
 			}
@@ -1799,10 +1825,10 @@ void PauseState_settings_logic(PauseState *self)
 	} else if (self->ctr_settings == 2) {
 		/* volume */
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2) {
-			dyn_callv_site(&_ds81, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx197, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->ctr_settings = 0;
-			dyn_set_site(&_ds82, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_ds83, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false)));
-			dyn_set_site(&_ds84, &PauseState_class, dyn_get_site(&_ds85, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx199, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_dx198, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false)));
+			dyn_set_site(&_dx201, &PauseState_class, dyn_get_site(&_dx200, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
 		}
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT) {
 			(FlxG_get_volume() > 0) ? (FlxG_set_volume((FlxG_get_volume() - 0.1)), any_num((FlxG_get_volume() - 0.1))) : any_num(1);
@@ -1815,11 +1841,11 @@ void PauseState_settings_logic(PauseState *self)
 	} else if (self->ctr_settings == 3) {
 		/* Integer scaling */
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2) {
-			dyn_callv_site(&_ds86, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx202, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->ctr_settings = 0;
-			dyn_set_site(&_ds87, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds88, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_ds89, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false)));
-			dyn_set_site(&_ds90, &PauseState_class, dyn_get_site(&_ds91, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx203, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx205, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_dx204, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false)));
+			dyn_set_site(&_dx207, &PauseState_class, dyn_get_site(&_dx206, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
 		}
 		_t1 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("config", 16)), " ", as3_num_toString(Intra_scale_factor, 10), "x"), FlxBitmapFont_setText((FlxBitmapFont *)self->text_3, _t1, true, 0, 0, "left", true);
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT) {
@@ -1876,11 +1902,11 @@ void PauseState_settings_logic(PauseState *self)
 			}
 			AS3_NN(FlxBitmapFont *, self->text_1)->x = 68;
 			AS3_NN(FlxBitmapFont *, self->text_1)->y = 30;
-			dyn_callv_site(&_ds92, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
+			dyn_callv_site(&_dx208, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("enabled")});
 			self->ctr_settings = 0;
-			dyn_set_site(&_ds93, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
-			dyn_set_site(&_ds94, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_ds95, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false)));
-			dyn_set_site(&_ds96, &PauseState_class, dyn_get_site(&_ds97, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
+			dyn_set_site(&_dx209, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(true));
+			dyn_set_site(&_dx211, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", dyn_set_site(&_dx210, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(false)));
+			dyn_set_site(&_dx213, &PauseState_class, dyn_get_site(&_dx212, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "scale"), "x", any_num(1));
 		}
 		/* [en,ja,ko,es,pt-br,it,zhs] */
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT) {
@@ -1923,13 +1949,6 @@ void PauseState_settings_logic(PauseState *self)
 
 void PauseState_cheatz_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	int32_t ij = 0;
 	Player *p = NULL;
 	int _s1;
@@ -1964,7 +1983,7 @@ void PauseState_cheatz_logic(PauseState *self)
 		switch (_s1) {
 		case 0:
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->get_key));
-			dyn_callv_site(&_ds1, &PauseState_class, dyn_get_site(&_ds2, &PauseState_class, dyn_get_site(&_ds3, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "health_bar"), "modify_health", 1, (Any[]){any_num(20)});
+			dyn_callv_site(&_dx216, &PauseState_class, dyn_get_site(&_dx215, &PauseState_class, dyn_get_site(&_dx214, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "health_bar"), "modify_health", 1, (Any[]){any_num(20)});
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(true));
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BROOM, any_bool(true));
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_TRANSFORMER, any_bool(true));
@@ -1986,14 +2005,14 @@ void PauseState_cheatz_logic(PauseState *self)
 			FlxG_scramble_cache();
 			break;
 		case 2:
-			p = ((Player *)any_to_obj(dyn_get_site(&_ds4, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player")));
+			p = ((Player *)any_to_obj(dyn_get_site(&_dx217, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player")));
 			FlxSprite_loadGraphic((FlxSprite *)p, Player_Cell_Player_Sprite, true, false, 16, 16, false);
 			break;
 		case 3:
 			Registry_FUCK_IT_MODE_ON = !Registry_FUCK_IT_MODE_ON;
 			break;
 		case 4:
-			dyn_callv_site(&_ds5, &PauseState_class, dyn_get_site(&_ds6, &PauseState_class, dyn_get_site(&_ds7, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "health_bar"), "modify_health", 1, (Any[]){any_num((-2))});
+			dyn_callv_site(&_dx220, &PauseState_class, dyn_get_site(&_dx219, &PauseState_class, dyn_get_site(&_dx218, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "health_bar"), "modify_health", 1, (Any[]){any_num((-2))});
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->sb_hurt));
 			break;
 			;
@@ -2004,16 +2023,6 @@ void PauseState_cheatz_logic(PauseState *self)
 
 void PauseState_secretz_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	int32_t ij = 0;
 	AS3_SELF(self);
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2) {
@@ -2022,24 +2031,24 @@ void PauseState_secretz_logic(PauseState *self)
 		self->secretz_idx = 0;
 		AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 		AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
-		dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+		dyn_set_site(&_dx221, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && ((as3_mod(self->secretz_idx, 4)) < 3)) {
-		dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_add(dyn_get_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"), any_num(24)));
+		dyn_set_site(&_dx222, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_add(dyn_get_site(&_dx222, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x"), any_num(24)));
 		self->secretz_idx++;
 	} else if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && ((as3_mod(self->secretz_idx, 4)) > 0)) {
-		dyn_set_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x")) - 24)));
+		dyn_set_site(&_dx223, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_dx223, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x")) - 24)));
 		self->secretz_idx--;
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_DOWN && (AS3_INT(((Number)self->secretz_idx / 4)) < 3)) {
-		dyn_set_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(20)));
+		dyn_set_site(&_dx224, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_add(dyn_get_site(&_dx224, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y"), any_num(20)));
 		self->secretz_idx += 4;
 	} else if (AS3_NN(Keys *, Registry_keywatch)->JP_UP && (AS3_INT(((Number)self->secretz_idx / 4)) > 0)) {
-		dyn_set_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 20)));
+		dyn_set_site(&_dx225, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num((any_to_num(dyn_get_site(&_dx225, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y")) - 20)));
 		self->secretz_idx -= 4;
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-		if ((((int64_t)(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->trophies)->members)->length) - 1) >= self->secretz_idx) && dyn_bool_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, self->secretz_idx), "visible")) {
+		if ((((int64_t)(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->trophies)->members)->length) - 1) >= self->secretz_idx) && dyn_bool_site(&_dx226, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, self->secretz_idx), "visible")) {
 			AS3_STORE_WB(As3List *, self->secretz_wordz, List_new());
 			for (ij = 0; ij < 13; ij++) {
 				List_push(AS3_NN(As3List *, self->secretz_wordz), any_str(((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", ij))));
@@ -2051,16 +2060,6 @@ void PauseState_secretz_logic(PauseState *self)
 
 void PauseState_set_passive_effect(PauseState *self, int32_t selector_index)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	Any p = ANY_UNDEF;
 	AS3_SELF(self);
 	p = self->parent;
@@ -2069,40 +2068,38 @@ void PauseState_set_passive_effect(PauseState *self, int32_t selector_index)
 		if (as3_streq(Registry_bound_effect, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_WIDEN)))) {
 			Registry_bound_effect = "none";
 			/* de-equip the effect */
-			dyn_set_site(&_ds1, &PauseState_class, dyn_get_site(&_ds2, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_ATK_DELAY));
+			dyn_set_site(&_dx228, &PauseState_class, dyn_get_site(&_dx227, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_ATK_DELAY));
 		} else {
 			Registry_bound_effect = any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_WIDEN));
-			dyn_set_site(&_ds3, &PauseState_class, dyn_get_site(&_ds4, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_WATK_DELAY));
+			dyn_set_site(&_dx230, &PauseState_class, dyn_get_site(&_dx229, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_WATK_DELAY));
 		}
 	} else if (selector_index == Registry_IDX_LENGTHEN) {
 		/* bound_effect ripples over to the state of the broom */
 		if (as3_streq(Registry_bound_effect, any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_LENGTHEN)))) {
 			Registry_bound_effect = "none";
 			/* de-equip the effect */
-			dyn_set_site(&_ds5, &PauseState_class, dyn_get_site(&_ds6, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_ATK_DELAY));
+			dyn_set_site(&_dx232, &PauseState_class, dyn_get_site(&_dx231, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_ATK_DELAY));
 		} else {
 			Registry_bound_effect = any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_item_names)), Registry_IDX_LENGTHEN));
-			dyn_set_site(&_ds7, &PauseState_class, dyn_get_site(&_ds8, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_LATK_DELAY));
+			dyn_set_site(&_dx234, &PauseState_class, dyn_get_site(&_dx233, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_LATK_DELAY));
 		}
 	} else if (selector_index == Registry_IDX_BROOM) {
 		Registry_bound_effect = "none";
 		/* de-equip the effect */
-		dyn_set_site(&_ds9, &PauseState_class, dyn_get_site(&_ds10, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_ATK_DELAY));
+		dyn_set_site(&_dx236, &PauseState_class, dyn_get_site(&_dx235, &PauseState_class, p, "player"), "action_latency_max", any_num(Player_ATK_DELAY));
 	}
 }
 
 void PauseState_set_card_images(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t card_page_idx = 0;
 	AS3_SELF(self);
 	for (card_page_idx = 0; card_page_idx < 12; card_page_idx++) {
 		if (any_eq(any_num(1), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), AS3_INT((card_page_idx + ((Number)self->cur_cards_pg * 12)))))) {
 			As3_traceOn ? as3_trace(as3_num_str((card_page_idx + ((Number)self->cur_cards_pg * 12)))) : (void)0;
-			dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, card_page_idx), "frame", any_num((card_page_idx + ((Number)self->cur_cards_pg * 12))));
+			dyn_set_site(&_dx237, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, card_page_idx), "frame", any_num((card_page_idx + ((Number)self->cur_cards_pg * 12))));
 		} else {
-			dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, card_page_idx), "frame", any_num(49));
+			dyn_set_site(&_dx238, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, card_page_idx), "frame", any_num(49));
 		}
 	}
 }
@@ -2145,15 +2142,13 @@ void PauseState_set_key_graphics(PauseState *self)
 
 void PauseState_check_for_exit_with(PauseState *self, bool condition)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (condition) {
 		if (self->exit_latency < 0) {
 			self->done = true;
 			self->exit_latency = 0.5;
 			self->current_substate_visible = false;
-			dyn_set_site(&_ds1, &PauseState_class, dyn_get_site(&_ds2, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "no_jump_ticks", any_num(7));
+			dyn_set_site(&_dx240, &PauseState_class, dyn_get_site(&_dx239, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "no_jump_ticks", any_num(7));
 			PauseState_reset_counters((PauseState *)self);
 			AS3_NN(FlxSprite *, self->menu_select_active)->visible = true;
 			AS3_NN(FlxSprite *, self->menu_select_inactive)->visible = false;
@@ -2178,20 +2173,12 @@ void PauseState_reset_counters(PauseState *self)
 
 void PauseState_dialogue_logic(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &PauseState_class, dyn_get_site(&_ds2, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "update", 0, NULL);
+	dyn_callv_site(&_dx242, &PauseState_class, dyn_get_site(&_dx241, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "update", 0, NULL);
 	if (self->t_d > self->tm_d) {
-		if (dyn_bool_site(&_ds3, &PauseState_class, dyn_get_site(&_ds4, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "is_finished") && ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1))) {
+		if (dyn_bool_site(&_dx244, &PauseState_class, dyn_get_site(&_dx243, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "is_finished") && ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 || AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1))) {
 			self->t_d = 0;
-			dyn_callv_site(&_ds5, &PauseState_class, dyn_get_site(&_ds6, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "reset", 0, NULL);
+			dyn_callv_site(&_dx246, &PauseState_class, dyn_get_site(&_dx245, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "reset", 0, NULL);
 			if (self->equip_cursor_idx >= 10) {
 				self->state = self->s_equip;
 			} else if (self->base_index == 5) {
@@ -2200,7 +2187,7 @@ void PauseState_dialogue_logic(PauseState *self)
 				self->state = self->s_cards;
 				/* mayneed to change later */
 			}
-			dyn_callv_site(&_ds7, &PauseState_class, dyn_get_site(&_ds8, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "pop", 1, (Any[]){any_obj(AS3_AS((void *)self, FlxState))});
+			dyn_callv_site(&_dx248, &PauseState_class, dyn_get_site(&_dx247, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "pop", 1, (Any[]){any_obj(AS3_AS((void *)self, FlxState))});
 			(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
 		}
 	} else {
@@ -2360,87 +2347,73 @@ void PauseState_set_trade_item(PauseState *self)
 
 void PauseState_set_trophy_vis(PauseState *self, FlxGroup *_trophies, int32_t idx)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
 	AS3_SELF(self);
-	dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(false));
+	dyn_set_site(&_dx249, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(false));
 	/* _trophies.members[idx].visible = true; */
 	switch (idx) {
 	case 0:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_POO))) {
-			dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx250, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 1:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_SPAM))) {
-			dyn_set_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx251, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 2:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_MISSINGNO))) {
-			dyn_set_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx252, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 3:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_AUS_HEART))) {
-			dyn_set_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx253, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 4:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_ELECTRIC))) {
-			dyn_set_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx254, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 5:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_KITTY))) {
-			dyn_set_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx255, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 6:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_MELOS))) {
-			dyn_set_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx256, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 7:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_MARINA))) {
-			dyn_set_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx257, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 8:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BLACK))) {
-			dyn_set_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx258, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 9:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_RED))) {
-			dyn_set_site(&_ds11, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx259, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 10:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_GREEN))) {
-			dyn_set_site(&_ds12, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx260, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 11:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BLUE))) {
-			dyn_set_site(&_ds13, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx261, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 	case 12:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_WHITE))) {
-			dyn_set_site(&_ds14, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
+			dyn_set_site(&_dx262, &PauseState_class, List_get(AS3_NN(FlxGroup *, _trophies)->members, idx), "visible", any_bool(true));
 		}
 		break;
 		;
@@ -2456,25 +2429,15 @@ bool PauseState_is_crowd_minidungeon(PauseState *self)
 
 void PauseState_card_pg_to_cards(PauseState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	AS3_SELF(self);
-	dyn_set_site(&_ds1, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true));
-	dyn_set_site(&_ds2, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
-	dyn_set_site(&_ds3, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
-	dyn_callv_site(&_ds4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
-	dyn_callv_site(&_ds5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("disabled")});
-	dyn_callv_site(&_ds6, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
-	dyn_set_site(&_ds7, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(((any_to_num(dyn_get_site(&_ds8, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, 0), "x")) - 10) + (((as3_mod(self->cards_cursor_idx, 3)) * 30)))));
-	dyn_set_site(&_ds9, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_add(any_add(dyn_get_site(&_ds10, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, 0), "y"), any_num(10)), any_num((((Number)(AS3_INT(((Number)self->cards_cursor_idx / 3))) * 29)))));
+	dyn_set_site(&_dx263, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "visible", any_bool(true));
+	dyn_set_site(&_dx264, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "visible", any_bool(false));
+	dyn_set_site(&_dx265, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "visible", any_bool(false));
+	dyn_callv_site(&_dx266, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
+	dyn_callv_site(&_dx267, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("disabled")});
+	dyn_callv_site(&_dx268, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
+	dyn_set_site(&_dx270, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "x", any_num(((any_to_num(dyn_get_site(&_dx269, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, 0), "x")) - 10) + (((as3_mod(self->cards_cursor_idx, 3)) * 30)))));
+	dyn_set_site(&_dx272, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "y", any_add(any_add(dyn_get_site(&_dx271, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, 0), "y"), any_num(10)), any_num((((Number)(AS3_INT(((Number)self->cards_cursor_idx / 3))) * 29)))));
 }
 
 /* do this eventually */

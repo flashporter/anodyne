@@ -1,6 +1,10 @@
 /* org/flixel/plugin/photonstorm/FlxWeapon.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 int32_t FlxWeapon_BULLET_UP = (-90);
 int32_t FlxWeapon_BULLET_DOWN = 90;
 int32_t FlxWeapon_BULLET_LEFT = 180;
@@ -162,9 +166,6 @@ void FlxWeapon_makeAnimatedBullet(FlxWeapon *self, uint32_t quantity, const void
  */
 bool FlxWeapon_runFire(FlxWeapon *self, uint32_t method, int32_t x, int32_t y, FlxSprite *target, int32_t angle)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t launchX = 0;
 	int32_t launchY = 0;
 	AS3_SELF(self);
@@ -176,7 +177,7 @@ bool FlxWeapon_runFire(FlxWeapon *self, uint32_t method, int32_t x, int32_t y, F
 		return false;
 	}
 	if (as3_is(any_to_inst(self->onPreFireCallback), &As3Closure_class)) {
-		dyn_callv_site(&_ds1, &FlxWeapon_class, self->onPreFireCallback, "apply", 0, NULL);
+		dyn_callv_site(&_dx1, &FlxWeapon_class, self->onPreFireCallback, "apply", 0, NULL);
 	}
 	if (self->onPreFireSound != NULL) {
 		FlxSound_play((FlxSound *)self->onPreFireSound);
@@ -210,10 +211,10 @@ bool FlxWeapon_runFire(FlxWeapon *self, uint32_t method, int32_t x, int32_t y, F
 	} else if (method == FlxWeapon_FIRE_FROM_ANGLE) {
 		Bullet_fireFromAngle((Bullet *)self->currentBullet, launchX, launchY, angle, (int32_t)(self->bulletSpeed));
 	} else if (method == FlxWeapon_FIRE_FROM_PARENT_ANGLE) {
-		Bullet_fireFromAngle((Bullet *)self->currentBullet, launchX, launchY, AS3_INT(any_to_num(dyn_get_site(&_ds2, &FlxWeapon_class, self->parent, "angle"))), (int32_t)(self->bulletSpeed));
+		Bullet_fireFromAngle((Bullet *)self->currentBullet, launchX, launchY, AS3_INT(any_to_num(dyn_get_site(&_dx2, &FlxWeapon_class, self->parent, "angle"))), (int32_t)(self->bulletSpeed));
 	}
 	if (as3_is(any_to_inst(self->onPostFireCallback), &As3Closure_class)) {
-		dyn_callv_site(&_ds3, &FlxWeapon_class, self->onPostFireCallback, "apply", 0, NULL);
+		dyn_callv_site(&_dx3, &FlxWeapon_class, self->onPostFireCallback, "apply", 0, NULL);
 	}
 	if (self->onPostFireSound != NULL) {
 		FlxSound_play((FlxSound *)self->onPostFireSound);

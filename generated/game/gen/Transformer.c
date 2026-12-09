@@ -1,6 +1,15 @@
 /* entity/player/Transformer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 const char Transformer_embed_selector[] = "res/sprites/inventory/selector.png";
 static const GameVT Transformer_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -95,7 +104,6 @@ void Transformer_ctor(Transformer *self, Player *_p, Any _parent)
 
 void Transformer_update(Transformer *self)
 {
-	static As3DynSite _ds1;
 	int32_t hh = 0;
 	int _s1;
 	int32_t _t2;
@@ -110,7 +118,7 @@ void Transformer_update(Transformer *self)
 		self->did_init = true;
 	}
 	/* hack */
-	AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &Transformer_class, self->parent, "curMapBuf"))));
+	AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Transformer_class, self->parent, "curMapBuf"))));
 	self->g_off->x = ((Number)Registry_CURRENT_GRID_X * 160);
 	self->g_off->y = (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT);
 	_t2 = self->state;
@@ -164,12 +172,6 @@ void Transformer_update(Transformer *self)
 /* called by player */
 void Transformer_use_item(Transformer *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int32_t i = 0;
 	int32_t _x = 0;
 	int32_t _y = 0;
@@ -202,9 +204,9 @@ void Transformer_use_item(Transformer *self)
 		/* Otherwise, only activate swap in certain rooms. */
 	} else {
 		for (i = 0; i < 4; i++) {
-			if ((as3_streq(Registry_CURRENT_MAP_NAME, any_to_str(List_get(self->okay_places, i))) && any_eq(any_num(Registry_CURRENT_GRID_X), dyn_get_site(&_ds1, &Transformer_class, List_get(self->okay_rooms, i), "x"))) && any_eq(any_num(Registry_CURRENT_GRID_Y), dyn_get_site(&_ds2, &Transformer_class, List_get(self->okay_rooms, i), "y"))) {
+			if ((as3_streq(Registry_CURRENT_MAP_NAME, any_to_str(List_get(self->okay_places, i))) && any_eq(any_num(Registry_CURRENT_GRID_X), dyn_get_site(&_dx2, &Transformer_class, List_get(self->okay_rooms, i), "x"))) && any_eq(any_num(Registry_CURRENT_GRID_Y), dyn_get_site(&_dx3, &Transformer_class, List_get(self->okay_rooms, i), "y"))) {
 				if (as3_streq(Registry_CURRENT_MAP_NAME, "GO")) {
-					if (any_eq(dyn_get_site(&_ds3, &Transformer_class, dyn_get_site(&_ds4, &Transformer_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && (any_to_num(dyn_get_site(&_ds5, &Transformer_class, dyn_get_site(&_ds6, &Transformer_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "y")) < ((((Number)Registry_CURRENT_GRID_Y * 160) + 20) + 32))) {
+					if (any_eq(dyn_get_site(&_dx5, &Transformer_class, dyn_get_site(&_dx4, &Transformer_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "facing"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) && (any_to_num(dyn_get_site(&_dx7, &Transformer_class, dyn_get_site(&_dx6, &Transformer_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "y")) < ((((Number)Registry_CURRENT_GRID_Y * 160) + 20) + 32))) {
 						self->dontfuckgindoanything = true;
 						break;
 					}
@@ -274,7 +276,6 @@ void Transformer_use_item(Transformer *self)
  */
 void Transformer_reset_next(Transformer *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->state = self->s_idle;
 	AS3_NN(FlxSprite *, self->selected)->visible = (AS3_NN(FlxSprite *, self->selector)->visible = false);
@@ -286,7 +287,7 @@ void Transformer_reset_next(Transformer *self)
 		self->g_off->x = 0;
 		self->g_off->y = Registry_HEADER_HEIGHT;
 	}
-	AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &Transformer_class, self->parent, "curMapBuf"))));
+	AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx8, &Transformer_class, self->parent, "curMapBuf"))));
 }
 
 bool Transformer_inited;

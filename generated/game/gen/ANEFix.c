@@ -1,6 +1,9 @@
 /* helper/ANEFix.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 typedef struct ANEFix_fixANE_env ANEFix_fixANE_env;
 struct ANEFix_fixANE_env {
 	void *up;
@@ -57,8 +60,6 @@ void ANEFix_ctor(ANEFix *self)
  **/
 bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool volatile is_steam)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	File *volatile ext_dir = NULL;
 	File *volatile ane_dir = NULL;
 	FileStream *volatile ext_stream = NULL;
@@ -143,7 +144,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 		if (_t5 != NULL && as3_streq(Xml_attr(_t5, "name"), "MacOS-x86"))
 			List_push(_t6, any_obj(_t5));
 	}
-	framework = any_coerce_str(dyn_callv_site(&_ds1, &ANEFix_class, any_obj(XmlList_child(XmlList_child(_t6, "applicationDeployment"), "nativeLibrary")), "text", 0, NULL));
+	framework = any_coerce_str(dyn_callv_site(&_dx1, &ANEFix_class, any_obj(XmlList_child(XmlList_child(_t6, "applicationDeployment"), "nativeLibrary")), "text", 0, NULL));
 	if (!(as3_str_truthy(framework))) {
 		if (!any_is_null(_env->onExit)) {
 			As3_traceOn ? as3_trace("Nope! 80") : (void)0;
@@ -161,7 +162,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 	_env->fileToFix = (int32_t)(AS3_NN(As3List *, symlink)->length);
 	_env->fileFixed = 0;
 	_env->fileFailed = 0;
-	dyn_callv_site(&_ds2, &ANEFix_class, any_obj(symlink), "every", 1, (Any[]){any_fn4(_env, (void *)ANEFix_fn4, ANEFix_fn4_thunk, 3)});
+	dyn_callv_site(&_dx2, &ANEFix_class, any_obj(symlink), "every", 1, (Any[]){any_fn4(_env, (void *)ANEFix_fn4, ANEFix_fn4_thunk, 3)});
 	if (_env->fileFixed == 3) {
 		if (!any_is_null(_env->onExit)) {
 			any_callv(_env->onExit, 2, (Any[]){any_str(_env->extensionID), any_bool(true)});

@@ -1,6 +1,9 @@
 /* states/DialogueState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char DialogueState_menu_dialogue_box[] = "res/sprites/menu/dialogue_box.png";
 const char DialogueState_real_menu_dialogue_Box[] = "res/sprites/menu/menudialogue_box.png";
 const char DialogueState_menu_dialogue_blinky_box[] = "res/sprites/menu/dialogue_blinky_box.png";
@@ -114,10 +117,8 @@ void DialogueState_draw(DialogueState *self)
 
 void DialogueState_set_dialogue_box(DialogueState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))) && any_eq(dyn_get_site(&_ds1, &DialogueState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_ds2, &DialogueState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_PAUSED"))) {
+	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))) && any_eq(dyn_get_site(&_dx1, &DialogueState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_dx2, &DialogueState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_PAUSED"))) {
 		V_FlxSprite_set_color((FlxSprite *)self->dialogue, AS3_UINT(0xFFFFFF));
 		V_FlxSprite_set_color((FlxSprite *)self->dialogue_shadow, AS3_UINT(0x000000));
 		FlxSprite_loadGraphic((FlxSprite *)self->dialogue_box, DialogueState_real_menu_dialogue_Box, false, false, 156, 44, false);

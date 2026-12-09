@@ -1,6 +1,13 @@
 /* helper/Joypad_Config_Group.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 As3List *Joypad_Config_Group_REAL_JOYBINDS;
 
 static const GameVT Joypad_Config_Group_gvt = {
@@ -96,26 +103,20 @@ bool Joypad_Config_Group_no_dups(Joypad_Config_Group *self, int32_t input_id, in
 
 void Joypad_Config_Group_update(Joypad_Config_Group *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int32_t a = 0;
 	int32_t j = 0;
 	int32_t next_id = 0;
 	int32_t _t1;
 	AS3_SELF(self);
 	/* Force an exit out of the config if we d/c while configing */
-	if ((Keys_has_joypad == false) || ((Intra_IS_MAC && any_is_null(dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_ds1, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(0)))))) {
+	if ((Keys_has_joypad == false) || ((Intra_IS_MAC && any_is_null(dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_dx1, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(0)))))) {
 		self->state = self->S_DONE;
 		return;
 	}
 	if (!any_is_null(Main_mac_joy_manager)) {
-		for (a = 1; a < any_to_num(dyn_get_site(&_ds2, &Joypad_Config_Group_class, dyn_get_site(&_ds3, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), "length")); a++) {
-			if (!any_is_null(dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_ds4, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(a)))) {
-				dyn_index_set_in(&Joypad_Config_Group_class, dyn_get_site(&_ds5, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(0), dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_ds6, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(a)));
+		for (a = 1; a < any_to_num(dyn_get_site(&_dx3, &Joypad_Config_Group_class, dyn_get_site(&_dx2, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), "length")); a++) {
+			if (!any_is_null(dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_dx4, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(a)))) {
+				dyn_index_set_in(&Joypad_Config_Group_class, dyn_get_site(&_dx6, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(0), dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_dx5, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(a)));
 				break;
 			}
 		}

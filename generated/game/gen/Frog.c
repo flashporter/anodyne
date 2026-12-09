@@ -1,6 +1,13 @@
 /* entity/enemy/crowd/Frog.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 const char Frog_frog_sprite[] = "res/sprites/enemies/crowd/frog.png";
 const char Frog_frog_bullet_sprite[] = "res/sprites/enemies/crowd/frog_bullet.png";
 static const GameVT Frog_gvt = {
@@ -157,10 +164,6 @@ void Frog_on_anim_change(Frog *self, const char *name, int32_t frame, int32_t in
 
 void Frog_update(Frog *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	FlxSprite *b = NULL;
 	int32_t dx = 0;
 	int32_t dy = 0;
@@ -198,8 +201,8 @@ void Frog_update(Frog *self)
 			if (b == NULL) {
 				continue;
 			}
-			dyn_callv_site(&_ds1, &Frog_class, dyn_get_site(&_ds2, &Frog_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
-			dyn_callv_site(&_ds3, &Frog_class, dyn_get_site(&_ds4, &Frog_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(b)});
+			dyn_callv_site(&_dx2, &Frog_class, dyn_get_site(&_dx1, &Frog_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
+			dyn_callv_site(&_dx4, &Frog_class, dyn_get_site(&_dx3, &Frog_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(b)});
 		}
 	}
 	self->hit_timer -= FlxG_elapsed;
@@ -353,8 +356,6 @@ void Frog_update(Frog *self)
 
 void Frog_destroy(Frog *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	FlxSprite *b = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -363,7 +364,7 @@ void Frog_destroy(Frog *self)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		b = ((FlxSprite *)List_getObj(_l1, _i1));
-		dyn_callv_site(&_ds1, &Frog_class, dyn_get_site(&_ds2, &Frog_class, self->parent, "fg_sprites"), "remove", 2, (Any[]){any_obj(b), any_bool(true)});
+		dyn_callv_site(&_dx6, &Frog_class, dyn_get_site(&_dx5, &Frog_class, self->parent, "fg_sprites"), "remove", 2, (Any[]){any_obj(b), any_bool(true)});
 	}
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }

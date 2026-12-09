@@ -1,6 +1,71 @@
 /* entity/player/Player.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+
 const char Player_Player_Sprite[] = "res/sprites/young_player.png";
 const char Player_Cell_Player_Sprite[] = "res/sprites/young_player_cell.png";
 const char Player_Player_Mobile_Indicator_Sprite[] = "res/sprites/player_mobile_indicator.png";
@@ -328,11 +393,6 @@ void Player_postUpdate(Player *self)
 
 void Player_update(Player *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	int32_t tile_type = 0;
 	Any t = ANY_UNDEF;
 	Number _t1;
@@ -388,7 +448,7 @@ void Player_update(Player *self)
 	/* has a certain tile type, then the reflection (drawn between BG and BG2) */
 	/* should appear and mirror the player's animations */
 	if (AS3_NN(FlxSprite *, self->reflection)->exists) {
-		tile_type = AS3_INT(any_to_num(dyn_callv_site(&_ds1, &Player_class, dyn_get_site(&_ds2, &Player_class, self->parent, "map"), "getTile", 2, (Any[]){any_num(((Number)self->midpoint->x / 16)), any_num(((Number)((self->midpoint->y - Registry_HEADER_HEIGHT)) / 16))})));
+		tile_type = AS3_INT(any_to_num(dyn_callv_site(&_dx2, &Player_class, dyn_get_site(&_dx1, &Player_class, self->parent, "map"), "getTile", 2, (Any[]){any_num(((Number)self->midpoint->x / 16)), any_num(((Number)((self->midpoint->y - Registry_HEADER_HEIGHT)) / 16))})));
 		AS3_NN(FlxSprite *, self->reflection)->visible = false;
 		AS3_NN(FlxSprite *, self->reflection_broom)->visible = false;
 		_t4 = Registry_CURRENT_MAP_NAME;
@@ -444,7 +504,7 @@ void Player_update(Player *self)
 				continue;
 			t = List_get(_l7, _i7);
 			if (!any_is_null(t)) {
-				if (!any_is_null(dyn_get_site(&_ds3, &Player_class, t, "active_region")) && any_to_bool(dyn_callv_site(&_ds4, &Player_class, dyn_get_site(&_ds5, &Player_class, t, "active_region"), "overlaps", 1, (Any[]){any_obj(self)}))) {
+				if (!any_is_null(dyn_get_site(&_dx3, &Player_class, t, "active_region")) && any_to_bool(dyn_callv_site(&_dx5, &Player_class, dyn_get_site(&_dx4, &Player_class, t, "active_region"), "overlaps", 1, (Any[]){any_obj(self)}))) {
 					self->actions_disabled = true;
 					break;
 					/* As soon as this is true we can stop checking */
@@ -596,39 +656,6 @@ void Player_update_sentinels(Player *self)
 
 void Player_ground_movement(Player *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
 	FlxGroup *g = NULL;
 	Dust *_raft = NULL;
 	int32_t tidx = 0;
@@ -667,10 +694,10 @@ void Player_ground_movement(Player *self)
 		if ((self->conveyer_fudge_factor == 1) && (self->raft == NULL)) {
 			_raft = Dust_new(AS3_INT(self->x), AS3_INT(self->y), NULL, self->parent);
 			AS3_NN(Dust *, _raft)->ON_CONVEYER = true;
-			dyn_callv_site(&_ds1, &Player_class, dyn_get_site(&_ds2, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
+			dyn_callv_site(&_dx7, &Player_class, dyn_get_site(&_dx6, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
 			AS3_STORE_WB(Dust *, self->raft, _raft);
-			dyn_callv_site(&_ds3, &Player_class, dyn_get_site(&_ds4, &Player_class, dyn_get_site(&_ds5, &Player_class, self->parent, "player_group"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->raft)});
-			_t1 = any_to_num(dyn_get_site(&_ds6, &Player_class, dyn_get_site(&_ds7, &Player_class, self->parent, "player_group"), "length")), dyn_set_site(&_ds8, &Player_class, dyn_get_site(&_ds9, &Player_class, self->parent, "player_group"), "length", any_add(dyn_get_site(&_ds10, &Player_class, dyn_get_site(&_ds11, &Player_class, self->parent, "player_group"), "length"), any_num(1))), _t1;
+			dyn_callv_site(&_dx10, &Player_class, dyn_get_site(&_dx9, &Player_class, dyn_get_site(&_dx8, &Player_class, self->parent, "player_group"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->raft)});
+			_t1 = any_to_num(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length")), dyn_set_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length", any_add(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length"), any_num(1))), _t1;
 		} else if (self->conveyer_fudge_factor == 1) {
 		}
 		self->ON_RAFT = true;
@@ -703,33 +730,33 @@ void Player_ground_movement(Player *self)
 			;
 		}
 		if (self->framePixels_y_push > 0) {
-			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT((self->midpoint->x + 2)), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds12, &Player_class, self->parent, "curMapBuf")))));
-			tile = ((FlxTile *)any_to_obj(dyn_index_in(&Player_class, dyn_get_site(&_ds13, &Player_class, dyn_get_site(&_ds14, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx))));
+			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT((self->midpoint->x + 2)), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx13, &Player_class, self->parent, "curMapBuf")))));
+			tile = ((FlxTile *)any_to_obj(dyn_index_in(&Player_class, dyn_get_site(&_dx15, &Player_class, dyn_get_site(&_dx14, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx))));
 			if ((AS3_NN(FlxTile *, tile)->allowCollisions == FlxObject_NONE) && any_is_null(AS3_NN(FlxTile *, tile)->callback)) {
 				self->framePixels_y_push = 0;
 				self->ON_CONVEYER = FlxObject_NONE;
 			}
-			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT((self->midpoint->x - 2)), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds15, &Player_class, self->parent, "curMapBuf")))));
-			tile = ((FlxTile *)any_to_obj(dyn_index_in(&Player_class, dyn_get_site(&_ds16, &Player_class, dyn_get_site(&_ds17, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx))));
+			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT((self->midpoint->x - 2)), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx16, &Player_class, self->parent, "curMapBuf")))));
+			tile = ((FlxTile *)any_to_obj(dyn_index_in(&Player_class, dyn_get_site(&_dx18, &Player_class, dyn_get_site(&_dx17, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx))));
 			if ((AS3_NN(FlxTile *, tile)->allowCollisions == FlxObject_NONE) && any_is_null(AS3_NN(FlxTile *, tile)->callback)) {
 				self->framePixels_y_push = 0;
 				self->ON_CONVEYER = FlxObject_NONE;
 			}
-			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT((self->midpoint->y + 5)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds18, &Player_class, self->parent, "curMapBuf")))));
-			tile = ((FlxTile *)any_to_obj(dyn_index_in(&Player_class, dyn_get_site(&_ds19, &Player_class, dyn_get_site(&_ds20, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx))));
+			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT((self->midpoint->y + 5)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx19, &Player_class, self->parent, "curMapBuf")))));
+			tile = ((FlxTile *)any_to_obj(dyn_index_in(&Player_class, dyn_get_site(&_dx21, &Player_class, dyn_get_site(&_dx20, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx))));
 			if ((AS3_NN(FlxTile *, tile)->allowCollisions == FlxObject_NONE) && any_is_null(AS3_NN(FlxTile *, tile)->callback)) {
 				self->framePixels_y_push = 0;
 				self->ON_CONVEYER = FlxObject_NONE;
 			}
 		}
-	} else if (!any_eq(dyn_get_site(&_ds21, &Player_class, self->parent, "state"), dyn_get_site(&_ds22, &Player_class, self->parent, "S_TRANSITION"))) {
+	} else if (!any_eq(dyn_get_site(&_dx22, &Player_class, self->parent, "state"), dyn_get_site(&_dx23, &Player_class, self->parent, "S_TRANSITION"))) {
 		/* only reset the raft if we didn't fall off while on it */
 		if ((((((AS3_NN(FlxPoint *, self->velocity)->x != 0) || (AS3_NN(FlxPoint *, self->velocity)->y != 0))) && (self->raft != NULL)) && !self->isFalling) && !self->hasFallen) {
-			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds23, &Player_class, self->parent, "curMapBuf")))));
-			if (tidx > any_to_num(dyn_get_site(&_ds24, &Player_class, dyn_get_site(&_ds25, &Player_class, dyn_get_site(&_ds26, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), "length"))) {
+			tidx = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx24, &Player_class, self->parent, "curMapBuf")))));
+			if (tidx > any_to_num(dyn_get_site(&_dx27, &Player_class, dyn_get_site(&_dx26, &Player_class, dyn_get_site(&_dx25, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), "length"))) {
 				tidx = 3;
 			}
-			if (any_eq(dyn_get_site(&_ds27, &Player_class, dyn_index_in(&Player_class, dyn_get_site(&_ds28, &Player_class, dyn_get_site(&_ds29, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx)), "callback"), any_fn(NULL, (void *)TileData_conveyer))) {
+			if (any_eq(dyn_get_site(&_dx30, &Player_class, dyn_index_in(&Player_class, dyn_get_site(&_dx29, &Player_class, dyn_get_site(&_dx28, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tidx)), "callback"), any_fn(NULL, (void *)TileData_conveyer))) {
 			} else {
 				self->ON_RAFT = false;
 				if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
@@ -745,9 +772,9 @@ void Player_ground_movement(Player *self)
 					AS3_NN(Dust *, self->raft)->y += 3;
 				}
 				/* Move the raft to the playstate's ownership */
-				dyn_callv_site(&_ds30, &Player_class, dyn_get_site(&_ds31, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
+				dyn_callv_site(&_dx32, &Player_class, dyn_get_site(&_dx31, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
 				List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), any_obj(self->raft));
-				dyn_callv_site(&_ds32, &Player_class, dyn_get_site(&_ds33, &Player_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->raft)});
+				dyn_callv_site(&_dx34, &Player_class, dyn_get_site(&_dx33, &Player_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->raft)});
 				AS3_STORE_WB(Dust *, self->raft, NULL);
 			}
 		}
@@ -776,10 +803,8 @@ void Player_ground_movement(Player *self)
 /* from being added to the game and blowing shit up */
 void Player_unraftify_safely(Player *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &Player_class, dyn_get_site(&_ds2, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
+	dyn_callv_site(&_dx36, &Player_class, dyn_get_site(&_dx35, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
 	AS3_STORE_WB(Dust *, self->raft, NULL);
 }
 
@@ -1233,11 +1258,6 @@ void Player_ground_animation(Player *self)
 
 void Player_update_actions(Player *self, bool action_is_down, bool just_pressed_action, const char *bound_item)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	int32_t dust_x = 0;
 	int32_t dust_y = 0;
 	int32_t tile_type = 0;
@@ -1290,7 +1310,7 @@ void Player_update_actions(Player *self, bool action_is_down, bool just_pressed_
 						AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->y += ((16 - as3_mod(dust_y, 16)));
 					}
 					/* Look into the (unmodified) tilemap to get the tile's number this dust is being dropped on */
-					tile_type = AS3_INT(any_to_num(dyn_callv_site(&_ds1, &Player_class, dyn_get_site(&_ds2, &Player_class, self->parent, "map"), "getTile", 2, (Any[]){any_num(((Number)(AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->x) / 16)), any_num(((Number)((AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->y - 20)) / 16))})));
+					tile_type = AS3_INT(any_to_num(dyn_callv_site(&_dx38, &Player_class, dyn_get_site(&_dx37, &Player_class, self->parent, "map"), "getTile", 2, (Any[]){any_num(((Number)(AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->x) / 16)), any_num(((Number)((AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->y - 20)) / 16))})));
 					/* And then actually look up that tile's properties in the current map buffer to figure out
 					 * whether we can drop the dust. This is stupid but it works so who cares */
 					skip_if_dust_overlaps = false;
@@ -1304,7 +1324,7 @@ void Player_update_actions(Player *self, bool action_is_down, bool just_pressed_
 							}
 						}
 					}
-					if (!skip_if_dust_overlaps && !any_eq(dyn_get_site(&_ds3, &Player_class, dyn_index_in(&Player_class, dyn_get_site(&_ds4, &Player_class, dyn_get_site(&_ds5, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tile_type)), "allowCollisions"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) {
+					if (!skip_if_dust_overlaps && !any_eq(dyn_get_site(&_dx41, &Player_class, dyn_index_in(&Player_class, dyn_get_site(&_dx40, &Player_class, dyn_get_site(&_dx39, &Player_class, self->parent, "curMapBuf"), "_tileObjects"), any_num(tile_type)), "allowCollisions"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) {
 						AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->visible = true;
 						AS3_NN(Broom *, self->broom)->has_dust = false;
 						if (AS3_NN(Dust *, AS3_NN(Broom *, self->broom)->dust)->_animations != NULL) {
@@ -1370,10 +1390,8 @@ void Player_update_actions(Player *self, bool action_is_down, bool just_pressed_
 
 void Player_touchDamage(Player *self, int32_t damage, const char *type)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_ds1, &Player_class, self->parent, "state"), dyn_get_site(&_ds2, &Player_class, self->parent, "S_DIALOGUE"))) {
+	if (any_eq(dyn_get_site(&_dx42, &Player_class, self->parent, "state"), dyn_get_site(&_dx43, &Player_class, self->parent, "S_DIALOGUE"))) {
 		/* aint no damge in dialogue */
 		return;
 	}
@@ -1423,8 +1441,6 @@ bool Player_touches(Player *self, FlxSprite *o)
 /* Update the inventory blah blah */
 void Player_update_player_inventory(Player *self, Treasure *treasure)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int _s1;
 	Number _t2;
 	AS3_SELF(self);
@@ -1438,7 +1454,7 @@ void Player_update_player_inventory(Player *self, Treasure *treasure)
 		break;
 	case 1:
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_change_nr_keys(1);
-		dyn_callv_site(&_ds1, &Player_class, dyn_get_site(&_ds2, &Player_class, self->parent, "number_of_keys_text"), "setText", 6, (Any[]){any_str(AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))), any_bool(true), any_num(0), any_num(0), any_str("left"), any_bool(true)});
+		dyn_callv_site(&_dx45, &Player_class, dyn_get_site(&_dx44, &Player_class, self->parent, "number_of_keys_text"), "setText", 6, (Any[]){any_str(AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))), any_bool(true), any_num(0), any_num(0), any_str("left"), any_bool(true)});
 		break;
 	case 2:
 		As3_traceOn ? as3_trace(AS3_CAT("Growths", " ", as3_num_str(Registry_nr_growths))) : (void)0;
@@ -1525,12 +1541,9 @@ void Player_init_player_group(Player *self, FlxGroup *player_group, Player *play
  */
 int32_t Player_common_conditions(Player *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	Registry_CUR_HEALTH = AS3_NN(HealthBar *, self->health_bar)->cur_health;
-	if (any_eq(dyn_get_site(&_ds1, &Player_class, self->parent, "state"), dyn_get_site(&_ds2, &Player_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx46, &Player_class, self->parent, "state"), dyn_get_site(&_dx47, &Player_class, self->parent, "S_TRANSITION"))) {
 		self->dontMove = true;
 		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		if (self->ON_RAFT) {
@@ -1545,7 +1558,7 @@ int32_t Player_common_conditions(Player *self)
 		}
 		return 0;
 	}
-	if (dyn_bool_site(&_ds3, &Player_class, self->parent, "SWITCH_MAPS")) {
+	if (dyn_bool_site(&_dx48, &Player_class, self->parent, "SWITCH_MAPS")) {
 		SUPER(FlxBasic_update((FlxBasic *)self));
 		return 0;
 	}
@@ -1588,22 +1601,6 @@ void Player_reverse_controls(Player *self)
 
 void Player_set_init_vel(Player *self, Number mul)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
 	uint32_t col_tl = 0;
 	uint32_t col_tr = 0;
 	uint32_t col_bl = 0;
@@ -1624,8 +1621,8 @@ void Player_set_init_vel(Player *self, Number mul)
 		/* Looks up tile collision flags and uses those, as well as the */
 		/* hitbox's corner points to determine whether pushing is needed. */
 		if (self->touching == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) {
-			col_tl = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(self->x), AS3_INT((self->y - 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds2, &Player_class, self->parent, "curMapBuf")))));
-			col_tr = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x + self->width)), AS3_INT((self->y - 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds3, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds4, &Player_class, self->parent, "curMapBuf")))));
+			col_tl = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(self->x), AS3_INT((self->y - 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx49, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx50, &Player_class, self->parent, "curMapBuf")))));
+			col_tr = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x + self->width)), AS3_INT((self->y - 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx51, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx52, &Player_class, self->parent, "curMapBuf")))));
 			if (((as3_mod(((self->x + self->width)), 16) < 6) && ((col_tl != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_tl != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) {
 				self->additional_x_vel = (-30);
 			} else if ((((as3_mod(self->x, 16)) > 9) && ((col_tr != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_tr != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) {
@@ -1635,8 +1632,8 @@ void Player_set_init_vel(Player *self, Number mul)
 	} else if (AS3_NN(Keys *, self->keyWatch)->DOWN && !(AS3_NN(Keys *, self->keyWatch)->UP)) {
 		AS3_NN(FlxPoint *, self->velocity)->y = ((mul * self->walkSpeed) * self->c_vel);
 		if (self->touching == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) {
-			col_bl = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(self->x), AS3_INT(((self->y + self->height) + 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds5, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds6, &Player_class, self->parent, "curMapBuf")))));
-			col_br = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x + self->width)), AS3_INT(((self->y + self->height) + 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds7, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds8, &Player_class, self->parent, "curMapBuf")))));
+			col_bl = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(self->x), AS3_INT(((self->y + self->height) + 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx53, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx54, &Player_class, self->parent, "curMapBuf")))));
+			col_br = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x + self->width)), AS3_INT(((self->y + self->height) + 1)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx55, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx56, &Player_class, self->parent, "curMapBuf")))));
 			if (((as3_mod(((self->x + self->width)), 16) < 6) && ((col_bl != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_bl != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))) {
 				self->additional_x_vel = (-30);
 			} else if (((as3_mod(self->x, 16) > 9) && ((col_br != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_br != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))) {
@@ -1649,8 +1646,8 @@ void Player_set_init_vel(Player *self, Number mul)
 	if (AS3_NN(Keys *, self->keyWatch)->LEFT && !(AS3_NN(Keys *, self->keyWatch)->RIGHT)) {
 		AS3_NN(FlxPoint *, self->velocity)->x = (((-mul) * self->walkSpeed) * self->c_vel);
 		if (self->touching == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) {
-			col_tl2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x - 1)), AS3_INT(self->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds9, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds10, &Player_class, self->parent, "curMapBuf")))));
-			col_bl2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x - 1)), AS3_INT((self->y + self->height)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds11, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds12, &Player_class, self->parent, "curMapBuf")))));
+			col_tl2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x - 1)), AS3_INT(self->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx57, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx58, &Player_class, self->parent, "curMapBuf")))));
+			col_bl2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT((self->x - 1)), AS3_INT((self->y + self->height)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx59, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx60, &Player_class, self->parent, "curMapBuf")))));
 			if (((as3_mod((((self->y - Registry_HEADER_HEIGHT) + self->height)), 16) < 6) && ((col_tl2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_tl2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) {
 				self->additional_y_vel = (-30);
 			} else if (((as3_mod(((self->y - Registry_HEADER_HEIGHT)), 16) > 9) && ((col_bl2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_bl2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) {
@@ -1660,8 +1657,8 @@ void Player_set_init_vel(Player *self, Number mul)
 	} else if (AS3_NN(Keys *, self->keyWatch)->RIGHT && !(AS3_NN(Keys *, self->keyWatch)->LEFT)) {
 		AS3_NN(FlxPoint *, self->velocity)->x = ((mul * self->walkSpeed) * self->c_vel);
 		if (self->touching == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) {
-			col_tr2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(((self->x + self->width) + 1)), AS3_INT(self->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds13, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds14, &Player_class, self->parent, "curMapBuf")))));
-			col_br2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(((self->x + self->width) + 1)), AS3_INT((self->y + self->height)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds15, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds16, &Player_class, self->parent, "curMapBuf")))));
+			col_tr2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(((self->x + self->width) + 1)), AS3_INT(self->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx61, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx62, &Player_class, self->parent, "curMapBuf")))));
+			col_br2 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_collision_flags(AS3_INT(((self->x + self->width) + 1)), AS3_INT((self->y + self->height)), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx63, &Player_class, self->parent, "map"))), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx64, &Player_class, self->parent, "curMapBuf")))));
 			if (((as3_mod((((self->y - Registry_HEADER_HEIGHT) + self->height)), 16) < 6) && ((col_tr2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_tr2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))) {
 				self->additional_y_vel = (-30);
 			} else if (((as3_mod(((self->y - Registry_HEADER_HEIGHT)), 16) > 9) && ((col_br2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) && ((col_br2 != (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))) {

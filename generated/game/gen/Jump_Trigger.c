@@ -1,6 +1,11 @@
 /* entity/gadget/Jump_Trigger.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char Jump_Trigger_spring_pad_sprite[] = "res/sprites/gadgets/spring_pad.png";
 static const GameVT Jump_Trigger_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -113,15 +118,11 @@ void Jump_Trigger_ctor(Jump_Trigger *self, As3Xml *_xml, Player *_player, Any _p
 
 void Jump_Trigger_update(Jump_Trigger *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if (!self->did_init) {
 		self->did_init = true;
-		dyn_callv_site(&_ds1, &Jump_Trigger_class, dyn_get_site(&_ds2, &Jump_Trigger_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-		dyn_callv_site(&_ds3, &Jump_Trigger_class, dyn_get_site(&_ds4, &Jump_Trigger_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx2, &Jump_Trigger_class, dyn_get_site(&_dx1, &Jump_Trigger_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+		dyn_callv_site(&_dx4, &Jump_Trigger_class, dyn_get_site(&_dx3, &Jump_Trigger_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 	}
 	if (self->dame_type == self->T_NORMAL) {
 		AS3_NN(FlxSprite *, self->active_region)->x = (self->x + 5);

@@ -1,6 +1,8 @@
 /* entity/enemy/bedroom/Shieldy.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Shieldy_SPRITE_SHIELDY[] = "res/sprites/enemies/shieldy.png";
 int32_t Shieldy_FLOATING_VELOCITY = 30;
 int32_t Shieldy_T_LEFT = 4;
@@ -231,7 +233,6 @@ bool Shieldy_touches_something(Shieldy *self)
 
 int32_t Shieldy_hit(Shieldy *self, const char *hitter, uint32_t dir_player_facing)
 {
-	static As3DynSite _ds1;
 	int32_t old_x = 0;
 	int32_t old_y = 0;
 	int32_t tile_type = 0;
@@ -275,7 +276,7 @@ int32_t Shieldy_hit(Shieldy *self, const char *hitter, uint32_t dir_player_facin
 		}
 		self->just_hit = true;
 		tile_type = (int32_t)((_t3 = AS3_UINT(AS3_INT(((Number)(AS3_INT(self->x)) / 16))), FlxTilemap_getTile((FlxTilemap *)(AS3_NN(PlayState *, self->parent)->map), _t3, AS3_UINT(AS3_INT(((Number)(((int64_t)(AS3_INT(self->y)) - 20)) / 16))))));
-		if (any_eq(dyn_get_site(&_ds1, &Shieldy_class, List_get(AS3_NN(FlxTilemap *, AS3_NN(PlayState *, self->parent)->curMapBuf)->_tileObjects, tile_type), "allowCollisions"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) {
+		if (any_eq(dyn_get_site(&_dx1, &Shieldy_class, List_get(AS3_NN(FlxTilemap *, AS3_NN(PlayState *, self->parent)->curMapBuf)->_tileObjects, tile_type), "allowCollisions"), any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_ANY))))) {
 			self->x = old_x;
 			self->y = old_y;
 		}

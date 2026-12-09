@@ -1,6 +1,10 @@
 /* entity/enemy/etc/Sadbro.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 const char Sadbro_sadman_sprite[] = "res/sprites/npcs/sadman.png";
 static const GameVT Sadbro_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -75,17 +79,14 @@ void Sadbro_ctor(Sadbro *self, As3Xml *_xml, Player *player)
 
 void Sadbro_update(Sadbro *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self->p, (FlxBasic *)self, any_obj(NULL));
 	AS3_NN(FlxObject *, self->active_region)->x = (self->x - 2);
 	AS3_NN(FlxObject *, self->active_region)->y = (self->y - 2);
 	if (V_FlxObject_overlaps(self->p, (FlxBasic *)self->active_region, false, NULL) && (AS3_NN(Player *, self->p)->state == AS3_NN(Player *, self->p)->S_GROUND)) {
 		/* Don't let player attack/jump */
-		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && any_eq(dyn_get_site(&_ds1, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_ds2, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_NORMAL"))) {
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(dyn_get_site(&_ds3, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), any_obj(self), "idle");
+		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && any_eq(dyn_get_site(&_dx1, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "state"), dyn_get_site(&_dx2, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "S_NORMAL"))) {
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(dyn_get_site(&_dx3, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), any_obj(self), "idle");
 			/* don't let player logic register an attack if player updated after */
 			AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 = false;
 			/* Make sure first things is said */

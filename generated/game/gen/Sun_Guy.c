@@ -1,6 +1,14 @@
 /* entity/enemy/bedroom/Sun_Guy.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+
 const char Sun_Guy_C_SUN_GUY[] = "res/sprites/enemies/sun_guy.png";
 const char Sun_Guy_C_LIGHT_ORB[] = "res/sprites/enemies/light_orb.png";
 const char Sun_Guy_C_SUN_GUY_WAVE[] = "res/sprites/enemies/sun_guy_wave.png";
@@ -412,7 +420,6 @@ void Sun_Guy_dying_state(Sun_Guy *self)
 /* Change the XML, global state, so forth...cleanup etc */
 void Sun_Guy_dead_state(Sun_Guy *self)
 {
-	static As3DynSite _ds1;
 	int32_t i = 0;
 	AS3_SELF(self);
 	/* One-off */
@@ -424,7 +431,7 @@ void Sun_Guy_dead_state(Sun_Guy *self)
 		FlxSprite_set_alpha(self->darkness, 0.5);
 		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Bedroom_Boss_Dead_Idx, any_bool(true));
 		for (i = 0; i < 3; i++) {
-			dyn_set_site(&_ds1, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "x", any_num((-5000)));
+			dyn_set_site(&_dx1, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "x", any_num((-5000)));
 			/* HEHHEH */
 		}
 		Xml_setAttr(self->xml, "alive", "false");
@@ -472,12 +479,6 @@ void Sun_Guy_vertifloat_state(Sun_Guy *self)
 
 void Sun_Guy_charge_state(Sun_Guy *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	bool res = false;
 	int32_t i = 0;
 	AS3_SELF(self);
@@ -523,7 +524,7 @@ void Sun_Guy_charge_state(Sun_Guy *self)
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sun_guy_wave)->velocity)->y = 30;
 		if (!self->sun_wave_evaporating) {
 			for (i = 0; i < AS3_NN(FlxGroup *, self->dusts)->length; i++) {
-				if (V_FlxObject_overlaps(self->sun_guy_wave, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->dusts)->members, i)), false, NULL) && dyn_bool_site(&_ds1, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "exists")) {
+				if (V_FlxObject_overlaps(self->sun_guy_wave, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->dusts)->members, i)), false, NULL) && dyn_bool_site(&_dx2, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "exists")) {
 					FlxSprite_play((FlxSprite *)self->sun_guy_wave, "evaporate", false);
 					self->sun_wave_evaporating = true;
 					/* sun_guy_wave.visible = false; */
@@ -553,11 +554,11 @@ void Sun_Guy_charge_state(Sun_Guy *self)
 	case 3:
 		if (!self->dusts_poofed) {
 			for (i = 0; i < AS3_NN(FlxGroup *, self->dusts)->length; i++) {
-				dyn_callv_site(&_ds2, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "play", 1, (Any[]){any_str("poof")});
+				dyn_callv_site(&_dx3, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "play", 1, (Any[]){any_str("poof")});
 			}
 			self->dusts_poofed = true;
 		} else {
-			if (any_eq(dyn_get_site(&_ds3, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, 0), "_curFrame"), any_num((any_to_num(dyn_get_site(&_ds4, &Sun_Guy_class, dyn_get_site(&_ds5, &Sun_Guy_class, dyn_get_site(&_ds6, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, 0), "_curAnim"), "frames"), "length")) - 1)))) {
+			if (any_eq(dyn_get_site(&_dx4, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, 0), "_curFrame"), any_num((any_to_num(dyn_get_site(&_dx7, &Sun_Guy_class, dyn_get_site(&_dx6, &Sun_Guy_class, dyn_get_site(&_dx5, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, 0), "_curAnim"), "frames"), "length")) - 1)))) {
 				self->STATE = self->S_VERTIFLOAT;
 				self->S_CHARGE_CTR = 0;
 				self->dusts_poofed = false;

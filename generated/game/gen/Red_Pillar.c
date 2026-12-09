@@ -1,6 +1,11 @@
 /* entity/interactive/Red_Pillar.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char Red_Pillar_red_pillar_sprite[] = "res/sprites/enemies/redcave/red_pillar.png";
 const char Red_Pillar_red_pillar_ripple_sprite[] = "res/sprites/enemies/redcave/red_pillar_ripple.png";
 static const GameVT Red_Pillar_gvt = {
@@ -69,8 +74,6 @@ Red_Pillar *Red_Pillar_new(As3Xml *_xml, Player *_p, Any _parent)
 
 void Red_Pillar_ctor(Red_Pillar *self, As3Xml *_xml, Player *_p, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Number _t1;
 	self->cid = CLASS_ID_RED_PILLAR;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
@@ -97,7 +100,7 @@ void Red_Pillar_ctor(Red_Pillar *self, As3Xml *_xml, Player *_p, Any _parent)
 	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(self->x, ((self->y + Registry_HEADER_HEIGHT) + 16), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 16, AS3_UINT(0x000000), false, NULL);
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, _parent, "sortables"), "add", 1, (Any[]){any_obj(self->ripple)});
+	dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, _parent, "sortables"), "add", 1, (Any[]){any_obj(self->ripple)});
 }
 
 void Red_Pillar_update(Red_Pillar *self)
@@ -169,10 +172,8 @@ void Red_Pillar_hit(Red_Pillar *self)
 
 void Red_Pillar_destroy(Red_Pillar *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->ripple), any_bool(true)});
+	dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->ripple), any_bool(true)});
 	AS3_STORE_WB(FlxSprite *, self->active_region, (AS3_STORE_WB(FlxSprite *, self->ripple, NULL)));
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }

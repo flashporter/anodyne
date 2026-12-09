@@ -1,6 +1,47 @@
 /* entity/enemy/bedroom/Pew_Laser.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+
 const char Pew_Laser_PEW_LASER[] = "res/sprites/enemies/pew_laser.png";
 const char Pew_Laser_PEW_LASER_BULLET[] = "res/sprites/enemies/pew_laser_bullet.png";
 Number Pew_Laser_BULLET_VELOCITY = 40;
@@ -150,46 +191,6 @@ void Pew_Laser_bullet_on_map(Pew_Laser *self, FlxSprite *b, FlxTilemap *m)
 
 void Pew_Laser_update(Pew_Laser *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
 	int32_t j = 0;
 	FlxSprite *b1 = NULL;
 	int32_t i = 0;
@@ -220,25 +221,25 @@ void Pew_Laser_update(Pew_Laser *self)
 	}
 	for (i = 0; i < AS3_NN(FlxGroup *, self->bullets)->length; i++) {
 		/* Set exists to false at end of anim */
-		if (!(dyn_bool_site(&_ds1, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists"))) {
+		if (!(dyn_bool_site(&_dx1, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists"))) {
 			continue;
 		}
-		if (any_eq(dyn_get_site(&_ds2, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "frame"), any_num(7))) {
-			dyn_set_site(&_ds3, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists", any_bool(false));
+		if (any_eq(dyn_get_site(&_dx2, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "frame"), any_num(7))) {
+			dyn_set_site(&_dx3, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists", any_bool(false));
 		}
-		if ((as3_mod(self->dir_type, 2) == 0) && any_eq(dyn_get_site(&_ds4, &Pew_Laser_class, dyn_get_site(&_ds5, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y"), any_num(0))) {
-			dyn_callv_site(&_ds6, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-			dyn_set_site(&_ds7, &Pew_Laser_class, dyn_get_site(&_ds8, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_ds9, &Pew_Laser_class, dyn_get_site(&_ds10, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
-			dyn_set_site(&_ds11, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
+		if ((as3_mod(self->dir_type, 2) == 0) && any_eq(dyn_get_site(&_dx5, &Pew_Laser_class, dyn_get_site(&_dx4, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y"), any_num(0))) {
+			dyn_callv_site(&_dx6, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
+			dyn_set_site(&_dx10, &Pew_Laser_class, dyn_get_site(&_dx9, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx8, &Pew_Laser_class, dyn_get_site(&_dx7, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+			dyn_set_site(&_dx11, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 			continue;
 		}
 		/* LOL FUCK IT EVERYTHING BECOMES GLOBAL */
 		for (k = 0; (int64_t)k < (int64_t)(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)))->length); k++) {
-			if (any_eq(dyn_get_site(&_ds12, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "cid"), any_num(CLASS_ID_DUST))) {
-				if ((dyn_bool_site(&_ds13, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "visible") && !any_eq(dyn_get_site(&_ds14, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "frame"), any_num(Dust_EMPTY_FRAME))) && any_to_bool(dyn_callv_site(&_ds15, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "overlaps", 1, (Any[]){List_get(AS3_NN(FlxGroup *, self->bullets)->members, i)}))) {
-					dyn_callv_site(&_ds16, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-					dyn_set_site(&_ds17, &Pew_Laser_class, dyn_get_site(&_ds18, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_ds19, &Pew_Laser_class, dyn_get_site(&_ds20, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
-					dyn_set_site(&_ds21, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
+			if (any_eq(dyn_get_site(&_dx12, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "cid"), any_num(CLASS_ID_DUST))) {
+				if ((dyn_bool_site(&_dx13, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "visible") && !any_eq(dyn_get_site(&_dx14, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "frame"), any_num(Dust_EMPTY_FRAME))) && any_to_bool(dyn_callv_site(&_dx15, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "overlaps", 1, (Any[]){List_get(AS3_NN(FlxGroup *, self->bullets)->members, i)}))) {
+					dyn_callv_site(&_dx16, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
+					dyn_set_site(&_dx20, &Pew_Laser_class, dyn_get_site(&_dx19, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx18, &Pew_Laser_class, dyn_get_site(&_dx17, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+					dyn_set_site(&_dx21, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 					break;
 				}
 			}
@@ -247,20 +248,20 @@ void Pew_Laser_update(Pew_Laser *self)
 			if (any_is_null(List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka))) {
 				continue;
 			}
-			if ((any_eq(dyn_get_site(&_ds22, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "cid"), any_num(CLASS_ID_SHIELDY)) && ((any_to_num(dyn_get_site(&_ds23, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "health")) > 0))) && as3_streq(any_to_str(dyn_get_site(&_ds24, &Pew_Laser_class, dyn_get_site(&_ds25, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "_curAnim"), "name")), "a")) {
-				if (any_to_bool(dyn_callv_site(&_ds26, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "overlaps", 1, (Any[]){List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka)}))) {
-					dyn_callv_site(&_ds27, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "hit", 2, (Any[]){any_str("Pew_Laser"), any_num(0)});
-					dyn_set_site(&_ds28, &Pew_Laser_class, dyn_get_site(&_ds29, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_ds30, &Pew_Laser_class, dyn_get_site(&_ds31, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
-					dyn_callv_site(&_ds32, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-					dyn_set_site(&_ds33, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
+			if ((any_eq(dyn_get_site(&_dx22, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "cid"), any_num(CLASS_ID_SHIELDY)) && ((any_to_num(dyn_get_site(&_dx23, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "health")) > 0))) && as3_streq(any_to_str(dyn_get_site(&_dx25, &Pew_Laser_class, dyn_get_site(&_dx24, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "_curAnim"), "name")), "a")) {
+				if (any_to_bool(dyn_callv_site(&_dx26, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "overlaps", 1, (Any[]){List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka)}))) {
+					dyn_callv_site(&_dx27, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "hit", 2, (Any[]){any_str("Pew_Laser"), any_num(0)});
+					dyn_set_site(&_dx31, &Pew_Laser_class, dyn_get_site(&_dx30, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx29, &Pew_Laser_class, dyn_get_site(&_dx28, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+					dyn_callv_site(&_dx32, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
+					dyn_set_site(&_dx33, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 				}
 			}
 		}
-		if (V_FlxObject_overlaps(AS3_NN(PlayState *, self->parent)->player, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, i)), false, NULL) && dyn_bool_site(&_ds34, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists")) {
+		if (V_FlxObject_overlaps(AS3_NN(PlayState *, self->parent)->player, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, i)), false, NULL) && dyn_bool_site(&_dx34, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists")) {
 			Player_touchDamage((Player *)(AS3_NN(PlayState *, self->parent)->player), 1, "zap");
-			dyn_callv_site(&_ds35, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-			dyn_set_site(&_ds36, &Pew_Laser_class, dyn_get_site(&_ds37, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_ds38, &Pew_Laser_class, dyn_get_site(&_ds39, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
-			dyn_set_site(&_ds40, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
+			dyn_callv_site(&_dx35, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
+			dyn_set_site(&_dx39, &Pew_Laser_class, dyn_get_site(&_dx38, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx37, &Pew_Laser_class, dyn_get_site(&_dx36, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+			dyn_set_site(&_dx40, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 		}
 	}
 	if (self->bullet_timer < 0) {

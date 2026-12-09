@@ -1,6 +1,10 @@
 /* helper/Cutscene.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 int32_t Cutscene_Red_Cave_Left = 0;
 int32_t Cutscene_Red_Cave_Right = 1;
 int32_t Cutscene_Red_Cave_North = 2;
@@ -113,15 +117,13 @@ void Cutscene_create(Cutscene *self)
 
 void Cutscene_update(Cutscene *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->state == self->s_transition_in) {
-		dyn_callv_site(&_ds1, &Cutscene_class, self->transition_in, "apply", 2, (Any[]){any_obj(NULL), any_obj(self->tran_in_args)});
+		dyn_callv_site(&_dx1, &Cutscene_class, self->transition_in, "apply", 2, (Any[]){any_obj(NULL), any_obj(self->tran_in_args)});
 	} else if (self->state == self->s_in_progress) {
 		any_callv(self->step_cutscene, 0, NULL);
 	} else if (self->state == self->s_transition_out) {
-		dyn_callv_site(&_ds2, &Cutscene_class, self->transition_out, "apply", 2, (Any[]){any_obj(NULL), any_obj(self->tran_out_args)});
+		dyn_callv_site(&_dx2, &Cutscene_class, self->transition_out, "apply", 2, (Any[]){any_obj(NULL), any_obj(self->tran_out_args)});
 	} else if (self->state == self->s_done) {
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));
@@ -459,13 +461,12 @@ void Cutscene_inst_red_cave_north(Cutscene *self)
 
 void Cutscene_inst_terminal_gate(Cutscene *self)
 {
-	static As3DynSite _ds1;
 	Terminal_Gate *tg = NULL;
 	FlxGroup *grp = NULL;
 	As3Xml *_t1;
 	AS3_SELF(self);
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "WINDMILL", TileData_Terminal_Tiles, 0, 2, 10, 10, 0, 0));
-	tg = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Terminal_Gate", "30", "50", "n", "true", "0", "0")), Terminal_Gate_new(_t1, ((Player *)any_to_obj(dyn_get_site(&_ds1, &Cutscene_class, self->_parent, "player"))), self->_parent, true));
+	tg = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Terminal_Gate", "30", "50", "n", "true", "0", "0")), Terminal_Gate_new(_t1, ((Player *)any_to_obj(dyn_get_site(&_dx3, &Cutscene_class, self->_parent, "player"))), self->_parent, true));
 	grp = FlxGroup_new(0);
 	V_FlxGroup_add(grp, (FlxBasic *)AS3_NN(Terminal_Gate *, tg)->button);
 	V_FlxGroup_add(grp, (FlxBasic *)AS3_NN(Terminal_Gate *, tg)->gate_bedroom);

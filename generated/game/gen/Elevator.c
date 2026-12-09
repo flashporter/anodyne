@@ -1,6 +1,20 @@
 /* entity/interactive/Elevator.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 const char Elevator_Elevator_Sprite[] = "res/sprites/gadgets/elevator.png";
 static const GameVT Elevator_gvt = {
 	.FlxBasic_destroy = (void *)Elevator_destroy,
@@ -94,19 +108,6 @@ void Elevator_ctor(Elevator *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Elevator_update(Elevator *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	Point *point = NULL;
 	const char *_t1;
 	uint32_t _i2;
@@ -159,11 +160,11 @@ void Elevator_update(Elevator *self)
 		V_FlxSprite_addAnimation(self->selector, "a", LIST(any_num(2), any_num(3)), 6, true);
 		FlxSprite_play((FlxSprite *)self->selector, "a", false);
 		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->text)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->selector)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->menu)->scrollFactor, FlxPoint_new(0, 0))))));
-		dyn_callv_site(&_ds1, &Elevator_class, dyn_get_site(&_ds2, &Elevator_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->open_sensor)});
-		dyn_callv_site(&_ds3, &Elevator_class, dyn_get_site(&_ds4, &Elevator_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->menu_sensor)});
-		dyn_callv_site(&_ds5, &Elevator_class, dyn_get_site(&_ds6, &Elevator_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->menu)});
-		dyn_callv_site(&_ds7, &Elevator_class, dyn_get_site(&_ds8, &Elevator_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->text)});
-		dyn_callv_site(&_ds9, &Elevator_class, dyn_get_site(&_ds10, &Elevator_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->selector)});
+		dyn_callv_site(&_dx2, &Elevator_class, dyn_get_site(&_dx1, &Elevator_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->open_sensor)});
+		dyn_callv_site(&_dx4, &Elevator_class, dyn_get_site(&_dx3, &Elevator_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->menu_sensor)});
+		dyn_callv_site(&_dx6, &Elevator_class, dyn_get_site(&_dx5, &Elevator_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->menu)});
+		dyn_callv_site(&_dx8, &Elevator_class, dyn_get_site(&_dx7, &Elevator_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->text)});
+		dyn_callv_site(&_dx10, &Elevator_class, dyn_get_site(&_dx9, &Elevator_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->selector)});
 		AS3_NN(FlxSprite *, self->menu)->visible = (AS3_NN(FlxBitmapFont *, self->text)->visible = (AS3_NN(FlxSprite *, self->selector)->visible = false));
 	}
 	if (self->state == self->s_closed) {
@@ -220,9 +221,9 @@ void Elevator_update(Elevator *self)
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->elevator_open));
 			} else {
 				/* move */
-				Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(any_add(dyn_get_site(&_ds11, &Elevator_class, List_get(self->locations, AS3_INT((any_to_num(List_get(self->choices, (int32_t)(uint32_t)(((int64_t)self->selector_idx - 1)))) - 1))), "x"), any_num(8))));
-				Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(any_add(any_add(dyn_get_site(&_ds12, &Elevator_class, List_get(self->locations, AS3_INT((any_to_num(List_get(self->choices, (int32_t)(uint32_t)(((int64_t)self->selector_idx - 1)))) - 1))), "y"), any_num(Registry_HEADER_HEIGHT)), any_num(30))));
-				dyn_set_site(&_ds13, &Elevator_class, self->parent, "SWITCH_MAPS", any_bool(true));
+				Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx11, &Elevator_class, List_get(self->locations, AS3_INT((any_to_num(List_get(self->choices, (int32_t)(uint32_t)(((int64_t)self->selector_idx - 1)))) - 1))), "x"), any_num(8))));
+				Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(any_add(any_add(dyn_get_site(&_dx12, &Elevator_class, List_get(self->locations, AS3_INT((any_to_num(List_get(self->choices, (int32_t)(uint32_t)(((int64_t)self->selector_idx - 1)))) - 1))), "y"), any_num(Registry_HEADER_HEIGHT)), any_num(30))));
+				dyn_set_site(&_dx13, &Elevator_class, self->parent, "SWITCH_MAPS", any_bool(true));
 				Registry_NEXT_MAP_NAME = "HOTEL";
 				AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_GROUND;
 			}

@@ -1,6 +1,11 @@
 /* entity/enemy/apartment/Gasguy.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char Gasguy_gas_guy_sprite[] = "res/sprites/enemies/apartment/gas_guy.png";
 const char Gasguy_gas_guy_cloud_sprite[] = "res/sprites/enemies/apartment/gas_guy_cloud.png";
 static const GameVT Gasguy_gvt = {
@@ -76,8 +81,6 @@ Gasguy *Gasguy_new(As3Xml *_x, Player *_p, Any _pa)
 
 void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	FlxSprite *gas = NULL;
 	Number _t1;
@@ -109,7 +112,7 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 		AS3_NN(FlxSprite *, gas)->y = self->y;
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas))), any_obj(gas));
 	}
-	dyn_callv_site(&_ds1, &Gasguy_class, dyn_get_site(&_ds2, &Gasguy_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->gas_group)});
+	dyn_callv_site(&_dx2, &Gasguy_class, dyn_get_site(&_dx1, &Gasguy_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->gas_group)});
 	AS3_NN(FlxPoint *, self->drag)->x = (AS3_NN(FlxPoint *, self->drag)->y = 30);
 	self->has_tile_callbacks = false;
 	self->health = 3;
@@ -121,8 +124,6 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 
 void Gasguy_update(Gasguy *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	FlxSprite *gas = NULL;
 	Point *p = NULL;
 	Point *_p = NULL;
@@ -145,7 +146,7 @@ void Gasguy_update(Gasguy *self)
 		return;
 	}
 	if (Registry_is_playstate) {
-		if (!any_eq(dyn_get_site(&_ds1, &Gasguy_class, self->parent, "state"), dyn_get_site(&_ds2, &Gasguy_class, self->parent, "S_TRANSITION"))) {
+		if (!any_eq(dyn_get_site(&_dx3, &Gasguy_class, self->parent, "state"), dyn_get_site(&_dx4, &Gasguy_class, self->parent, "S_TRANSITION"))) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
 		}
 	}

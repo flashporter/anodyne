@@ -1,6 +1,8 @@
 /* entity/decoration/Map_Preview.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT Map_Preview_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
 	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
@@ -78,9 +80,8 @@ void Map_Preview_ctor(Map_Preview *self)
 
 void Map_Preview_draw(Map_Preview *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, NULL, any_obj(FlxSprite_get_pixels((FlxSprite *)self)), "copyChannel", 5, (Any[]){any_obj(AS3_NN(FlxSprite *, self->erase_mask)->framePixels), any_rect(as3_copy((Rectangle[]){BitmapData_get_rect(AS3_NN(FlxSprite *, self->erase_mask)->framePixels)}, sizeof(Rectangle))), any_point(Point_alloc(0, 0)), any_num(BitmapDataChannel_ALPHA), any_num(BitmapDataChannel_ALPHA)});
+	dyn_callv_site(&_dx1, NULL, any_obj(FlxSprite_get_pixels((FlxSprite *)self)), "copyChannel", 5, (Any[]){any_obj(AS3_NN(FlxSprite *, self->erase_mask)->framePixels), any_rect(as3_copy((Rectangle[]){BitmapData_get_rect(AS3_NN(FlxSprite *, self->erase_mask)->framePixels)}, sizeof(Rectangle))), any_point(Point_alloc(0, 0)), any_num(BitmapDataChannel_ALPHA), any_num(BitmapDataChannel_ALPHA)});
 	self->dirty = true;
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 }

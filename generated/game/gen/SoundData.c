@@ -1,6 +1,11 @@
 /* data/SoundData.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char SoundData_Title_Song[] = "_up/_up/mp3/title.mp3";
 const char SoundData_GameOver_Song[] = "_up/_up/mp3/gameover.mp3";
 const char SoundData_Blank_Song[] = "_up/_up/mp3/blank.mp3";
@@ -483,8 +488,6 @@ void SoundData_init_multi_sound_group(SoundData *self, FlxGroup *g, As3List *sou
  */
 void SoundData_start_song_from_title(SoundData *self, const char *title)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int _s1;
 	const char *_t2;
 	SoundData *_t3;
@@ -503,7 +506,7 @@ void SoundData_start_song_from_title(SoundData *self, const char *title)
 			/* <_< */
 		} else if (as3_streq(title, "DRAWER")) {
 			/* No music in post-death area */
-			if (any_eq(any_bool(true), dyn_get_site(&_ds1, &SoundData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "in_death_room"))) {
+			if (any_eq(any_bool(true), dyn_get_site(&_dx1, &SoundData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "in_death_room"))) {
 				return;
 			}
 			title = "SUBURB";
@@ -652,7 +655,7 @@ void SoundData_start_song_from_title(SoundData *self, const char *title)
 	AS3_STORE_WB(FlxSound *, self->current_song, ((FlxSound *)any_to_obj(dyn_index_in(&SoundData_class, any_obj(Registry_sound_data), any_str(title)))));
 	AS3_STORE_WB(const char *, self->current_song_name, title);
 	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)))) {
-		dyn_set_site(&_ds2, &SoundData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "last_song_time", any_num(0));
+		dyn_set_site(&_dx2, &SoundData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "last_song_time", any_num(0));
 		/* avoid issues with changing song midmap */
 	}
 	/* current_song.volume = FlxG.volume; */
@@ -689,8 +692,6 @@ int32_t SoundData_play_sound_group(SoundData *self, FlxGroup *g, Number vol)
 
 int32_t SoundData_play_sound_group_randomly(SoundData *self, FlxGroup *g)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3List *a = NULL;
 	int32_t i = 0;
 	int32_t r = 0;
@@ -708,8 +709,8 @@ int32_t SoundData_play_sound_group_randomly(SoundData *self, FlxGroup *g)
 		/* Store the sound group index to check */
 		List_spliceDrop(AS3_NN(As3List *, a), r, 1, NULL);
 		/* Remove the sound group index so we dont check again */
-		if (!(dyn_bool_site(&_ds1, &SoundData_class, List_get(AS3_NN(FlxGroup *, g)->members, v), "playing"))) {
-			dyn_callv_site(&_ds2, &SoundData_class, List_get(AS3_NN(FlxGroup *, g)->members, v), "play", 0, NULL);
+		if (!(dyn_bool_site(&_dx3, &SoundData_class, List_get(AS3_NN(FlxGroup *, g)->members, v), "playing"))) {
+			dyn_callv_site(&_dx4, &SoundData_class, List_get(AS3_NN(FlxGroup *, g)->members, v), "play", 0, NULL);
 			return 1;
 			break;
 		}

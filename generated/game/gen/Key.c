@@ -1,6 +1,9 @@
 /* entity/gadget/Key.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char Key_C_KEY_SPRITE[] = "res/sprites/gadgets/key.png";
 static const GameVT Key_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -86,15 +89,13 @@ void Key_ctor(Key *self, int32_t _x, int32_t _y, Player *_player, Any _parent, A
 
 void Key_update(Key *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL) && self->visible) {
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_change_nr_keys(1);
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->get_key));
 		Xml_setAttr(self->xml, "alive", "false");
 		self->visible = false;
-		dyn_callv_site(&_ds1, &Key_class, dyn_get_site(&_ds2, &Key_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+		dyn_callv_site(&_dx2, &Key_class, dyn_get_site(&_dx1, &Key_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
 }

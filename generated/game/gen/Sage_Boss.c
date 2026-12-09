@@ -1,6 +1,15 @@
 /* entity/enemy/etc/Sage_Boss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 const char Sage_Boss_embed_long_dust[] = "res/sprites/enemies/etc/sage_fight_long_dust.png";
 const char Sage_Boss_embed_sage_attacks[] = "res/sprites/enemies/etc/sage_attacks.png";
 const char Sage_Boss_embed_sage_long_attacks[] = "res/sprites/enemies/etc/sage_fight_long_dust.png";
@@ -95,10 +104,6 @@ Sage_Boss *Sage_Boss_new(As3List *args)
 
 void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t i = 0;
 	FlxSprite *b = NULL;
 	Dust *d = NULL;
@@ -138,7 +143,7 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 		V_FlxGroup_add(self->s_bullets, (FlxBasic *)b);
 	}
 	FlxGroup_setAll((FlxGroup *)self->s_bullets, "exists", any_bool(false), true);
-	dyn_callv_site(&_ds1, &Sage_Boss_class, dyn_get_site(&_ds2, &Sage_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->s_bullets)});
+	dyn_callv_site(&_dx2, &Sage_Boss_class, dyn_get_site(&_dx1, &Sage_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->s_bullets)});
 	/* 64x16 dust razors */
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->l_bullets)); i++) {
 		b = FlxSprite_new(0, 0, NULL);
@@ -153,7 +158,7 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 		V_FlxGroup_add(self->l_bullets, (FlxBasic *)b);
 	}
 	FlxGroup_setAll((FlxGroup *)self->l_bullets, "exists", any_bool(false), true);
-	dyn_callv_site(&_ds3, &Sage_Boss_class, dyn_get_site(&_ds4, &Sage_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->l_bullets)});
+	dyn_callv_site(&_dx4, &Sage_Boss_class, dyn_get_site(&_dx3, &Sage_Boss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->l_bullets)});
 	/* Dusts */
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->dusts)); i++) {
 		d = Dust_new(0, 0, NULL, self->parent);
@@ -206,17 +211,13 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 
 void Sage_Boss_destroy(Sage_Boss *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &Sage_Boss_class, dyn_get_site(&_ds2, &Sage_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->s_bullets), any_bool(true)});
+	dyn_callv_site(&_dx6, &Sage_Boss_class, dyn_get_site(&_dx5, &Sage_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->s_bullets), any_bool(true)});
 	if (self->s_bullets != NULL) {
 		V_FlxBasic_destroy(self->s_bullets);
 	}
 	AS3_STORE_WB(FlxGroup *, self->s_bullets, NULL);
-	dyn_callv_site(&_ds3, &Sage_Boss_class, dyn_get_site(&_ds4, &Sage_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->l_bullets), any_bool(true)});
+	dyn_callv_site(&_dx8, &Sage_Boss_class, dyn_get_site(&_dx7, &Sage_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->l_bullets), any_bool(true)});
 	if (self->l_bullets != NULL) {
 		V_FlxBasic_destroy(self->l_bullets);
 	}

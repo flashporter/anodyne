@@ -1,6 +1,34 @@
 /* global/Keys.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+
 bool Keys_FORCE_ACTION_1 = false;
 bool Keys_FORCE_ACTION_2 = false;
 bool Keys_FORCE_RIGHT = false;
@@ -113,19 +141,13 @@ void Keys_ctor(Keys *self)
 
 void Keys_init_joypad(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	if (Intra_IS_WINDOWS) {
 		Keys_nr_axes = AS3_INT(Joystick_getTotalAxes((Joystick *)Main_joy, 0));
 		Keys_nr_btns = AS3_INT(Joystick_getTotalButtons((Joystick *)Main_joy, 0));
 		As3_traceOn ? as3_trace(AS3_CAT("Joypad 0 has ", " ", as3_num_str(Keys_nr_axes), " ", " axes ", " ", as3_num_str(Keys_nr_btns), " ", " buttons")) : (void)0;
 	} else if (Intra_IS_MAC) {
-		Keys_nr_axes = AS3_INT(any_to_num(dyn_get_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, dyn_index_in(NULL, dyn_get_site(&_ds3, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "axes"), "length")));
-		Keys_nr_btns = AS3_INT(any_to_num(dyn_get_site(&_ds4, NULL, dyn_get_site(&_ds5, NULL, dyn_index_in(NULL, dyn_get_site(&_ds6, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "buttons"), "length")));
+		Keys_nr_axes = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, dyn_get_site(&_dx2, NULL, dyn_index_in(NULL, dyn_get_site(&_dx1, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "axes"), "length")));
+		Keys_nr_btns = AS3_INT(any_to_num(dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, dyn_index_in(NULL, dyn_get_site(&_dx4, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "buttons"), "length")));
 		As3_traceOn ? as3_trace(AS3_CAT("Joypad 0 has ", " ", as3_num_str(Keys_nr_axes), " ", " axes ", " ", as3_num_str(Keys_nr_btns), " ", " buttons")) : (void)0;
 	}
 	if (Keys_nr_axes > 4) {
@@ -136,10 +158,6 @@ void Keys_init_joypad(void)
 /* Give the state of a certain control binding, based on an index into the joybinds array */
 bool Keys_get_joy_state(int32_t idx)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t id = 0;
 	Number axis_state = NAN;
 	int32_t new_id = 0;
@@ -157,7 +175,7 @@ bool Keys_get_joy_state(int32_t idx)
 			if (Intra_IS_WINDOWS) {
 				axis_state = Joystick_getAxis((Joystick *)Main_joy, 0, AS3_INT(((Number)new_id / 2)));
 			} else if (Intra_IS_MAC) {
-				axis_state = any_to_num(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(AS3_INT(((Number)new_id / 2)))}));
+				axis_state = any_to_num(dyn_callv_site(&_dx8, NULL, dyn_index_in(NULL, dyn_get_site(&_dx7, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(AS3_INT(((Number)new_id / 2)))}));
 			}
 			if (id < 0) {
 				/* Threshold is negative */
@@ -174,7 +192,7 @@ bool Keys_get_joy_state(int32_t idx)
 			if (Intra_IS_WINDOWS) {
 				return Joystick_buttonIsDown((Joystick *)Main_joy, 0, id);
 			} else if (Intra_IS_MAC) {
-				return any_to_bool(dyn_callv_site(&_ds3, NULL, dyn_index_in(NULL, dyn_get_site(&_ds4, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(id)}));
+				return any_to_bool(dyn_callv_site(&_dx10, NULL, dyn_index_in(NULL, dyn_get_site(&_dx9, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(id)}));
 			}
 		}
 	} else if (Intra_is_ouya) {
@@ -213,8 +231,6 @@ bool Keys_get_joy_state(int32_t idx)
 
 bool Keys_joy_any_button(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	if (Intra_IS_WINDOWS) {
 		for (i = 0; i < Keys_nr_btns; i++) {
@@ -224,7 +240,7 @@ bool Keys_joy_any_button(void)
 		}
 	} else if (Intra_IS_MAC) {
 		for (i = 0; i < Keys_nr_btns; i++) {
-			if (any_to_bool(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(i)}))) {
+			if (any_to_bool(dyn_callv_site(&_dx12, NULL, dyn_index_in(NULL, dyn_get_site(&_dx11, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(i)}))) {
 				return true;
 			}
 		}
@@ -235,10 +251,6 @@ bool Keys_joy_any_button(void)
 
 int32_t Keys_joy_any_axis(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t i = 0;
 	if (Intra_IS_WINDOWS) {
 		for (i = 0; i < Keys_nr_axes; i++) {
@@ -252,8 +264,8 @@ int32_t Keys_joy_any_axis(void)
 		}
 	} else if (Intra_IS_MAC) {
 		for (i = 0; i < Keys_nr_axes; i++) {
-			if (Math_abs(any_to_num(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)}))) > 0.25) {
-				if (any_to_num(dyn_callv_site(&_ds3, NULL, dyn_index_in(NULL, dyn_get_site(&_ds4, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)})) < 0) {
+			if (Math_abs(any_to_num(dyn_callv_site(&_dx14, NULL, dyn_index_in(NULL, dyn_get_site(&_dx13, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)}))) > 0.25) {
+				if (any_to_num(dyn_callv_site(&_dx16, NULL, dyn_index_in(NULL, dyn_get_site(&_dx15, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)})) < 0) {
 					return (-1);
 				} else {
 					return 1;
@@ -268,8 +280,6 @@ int32_t Keys_joy_any_axis(void)
 /* Returns the button ID as ready for serialization (offset by 1, shifted over for being a button) */
 int32_t Keys_joy_get_first_active_button_id(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t i = 0;
 	i = 0;
 	if (Intra_IS_WINDOWS) {
@@ -280,7 +290,7 @@ int32_t Keys_joy_get_first_active_button_id(void)
 		}
 	} else if (Intra_IS_MAC) {
 		for (i = 0; i < Keys_nr_btns; i++) {
-			if (any_to_bool(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(i)}))) {
+			if (any_to_bool(dyn_callv_site(&_dx18, NULL, dyn_index_in(NULL, dyn_get_site(&_dx17, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(i)}))) {
 				return AS3_INT((((int64_t)i + 1) + ((Number)2 * Keys_nr_axes)));
 			}
 		}
@@ -291,10 +301,6 @@ int32_t Keys_joy_get_first_active_button_id(void)
 
 int32_t Keys_joy_get_first_active_axis_id(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t i = 0;
 	i = 0;
 	if (Intra_IS_WINDOWS) {
@@ -311,8 +317,8 @@ int32_t Keys_joy_get_first_active_axis_id(void)
 		}
 	} else if (Intra_IS_MAC) {
 		for (i = 0; i < Keys_nr_axes; i++) {
-			if (Math_abs(any_to_num(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)}))) > 0.7) {
-				if (any_to_num(dyn_callv_site(&_ds3, NULL, dyn_index_in(NULL, dyn_get_site(&_ds4, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)})) < 0) {
+			if (Math_abs(any_to_num(dyn_callv_site(&_dx20, NULL, dyn_index_in(NULL, dyn_get_site(&_dx19, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)}))) > 0.7) {
+				if (any_to_num(dyn_callv_site(&_dx22, NULL, dyn_index_in(NULL, dyn_get_site(&_dx21, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)})) < 0) {
 					return AS3_INT((-((1 + ((Number)i * 2)))));
 				} else {
 					return AS3_INT((2 + ((Number)i * 2)));
@@ -326,8 +332,6 @@ int32_t Keys_joy_get_first_active_axis_id(void)
 
 const char *Keys_get_axis_stats(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *s = NULL;
 	Number axis_state = NAN;
 	int32_t i = 0;
@@ -338,7 +342,7 @@ const char *Keys_get_axis_stats(void)
 		if (Intra_IS_WINDOWS) {
 			axis_state = Joystick_getAxis((Joystick *)Main_joy, 0, i);
 		} else if (Intra_IS_MAC) {
-			axis_state = any_to_num(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)}));
+			axis_state = any_to_num(dyn_callv_site(&_dx24, NULL, dyn_index_in(NULL, dyn_get_site(&_dx23, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getAxis", 1, (Any[]){any_num(i)}));
 		}
 		if (axis_state < (-0.7)) {
 			s = AS3_CAT_OWN(&s_own, s, "-");
@@ -354,8 +358,6 @@ const char *Keys_get_axis_stats(void)
 
 const char *Keys_get_btn_stats(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *s = NULL;
 	bool bs = false;
 	int32_t i = 0;
@@ -366,7 +368,7 @@ const char *Keys_get_btn_stats(void)
 		if (Intra_IS_WINDOWS) {
 			bs = Joystick_buttonIsDown((Joystick *)Main_joy, 0, i);
 		} else if (Intra_IS_MAC) {
-			bs = any_to_bool(dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, dyn_get_site(&_ds2, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(i)}));
+			bs = any_to_bool(dyn_callv_site(&_dx26, NULL, dyn_index_in(NULL, dyn_get_site(&_dx25, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)), "getButton", 1, (Any[]){any_num(i)}));
 		}
 		if (bs) {
 			s = AS3_CAT_OWN(&s_own, s, "1");
@@ -383,7 +385,6 @@ const char *Keys_get_btn_stats(void)
 
 void Keys_update(Keys *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	/* if (!Intra.is_ouya) { */
 	self->UP = Input_pressed((Input *)FlxG_keys, any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_UP)));
@@ -412,7 +413,7 @@ void Keys_update(Keys *self)
 	self->ACTION_1 = Input_pressed((Input *)FlxG_keys, any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)));
 	self->ACTION_2 = Input_pressed((Input *)FlxG_keys, any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_2)));
 	/* } */
-	if (((((Intra_IS_WINDOWS && (Main_joy != NULL)) && Keys_has_joypad)) || (((Intra_IS_MAC && Keys_has_joypad) && !any_is_null(dyn_index_in(NULL, dyn_get_site(&_ds1, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)))))) || (((0 != 0) && Intra_is_ouya))) {
+	if (((((Intra_IS_WINDOWS && (Main_joy != NULL)) && Keys_has_joypad)) || (((Intra_IS_MAC && Keys_has_joypad) && !any_is_null(dyn_index_in(NULL, dyn_get_site(&_dx27, NULL, Main_mac_joy_manager, "joysticks"), any_num(0)))))) || (((0 != 0) && Intra_is_ouya))) {
 		if (Keys_get_joy_state(Keys_IDX_LEFT)) {
 			if (!self->LEFT && self->ALLOW_JP_LEFT) {
 				self->JP_LEFT = true;

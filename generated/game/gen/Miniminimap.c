@@ -1,6 +1,9 @@
 /* entity/player/Miniminimap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char Miniminimap_embed_miniminimap_tiles[] = "res/tilemaps/mini_minimap_tiles.png";
 static const GameVT Miniminimap_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -167,13 +170,11 @@ void Miniminimap_update_graphics_routine(Miniminimap *self, int32_t _x, int32_t 
  */
 void Miniminimap_switch_map(Miniminimap *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	MinimapState *mms = NULL;
 	FlxTilemap *_minimap = NULL;
 	const char *s = NULL;
 	AS3_SELF(self);
-	mms = ((MinimapState *)any_to_obj(dyn_get_site(&_ds1, &Miniminimap_class, dyn_get_site(&_ds2, &Miniminimap_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "pause_state"), "minimap")));
+	mms = ((MinimapState *)any_to_obj(dyn_get_site(&_dx2, &Miniminimap_class, dyn_get_site(&_dx1, &Miniminimap_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "pause_state"), "minimap")));
 	_minimap = MinimapState_get_minimap((MinimapState *)mms);
 	if (_minimap == NULL) {
 		self->visible = false;

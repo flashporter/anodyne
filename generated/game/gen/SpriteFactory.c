@@ -1,6 +1,53 @@
 /* helper/SpriteFactory.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+
 const char SpriteFactory_SPRITE_ENEMY_EXPLODE_2[] = "res/sprites/enemies/enemy_explode_2.png";
 int32_t SpriteFactory_P_GRID_LOCAL = 0;
 int32_t SpriteFactory_P_MAP_LOCAL = 1;
@@ -39,45 +86,6 @@ void SpriteFactory_ctor(SpriteFactory *self)
  */
 int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObjects, As3List *otherObjects, Player *player, Any parent_state, FlxSprite *darkness)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
 	FlxSprite *newSprite = NULL;
 	int32_t x = 0;
 	int32_t y = 0;
@@ -199,7 +207,7 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		return 0;
 	} else if (as3_streq(name, "Door")) {
 		newSprite = (FlxSprite *)Door_new(x, y, sprite, parent_state);
-		dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(newSprite)});
+		dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(newSprite)});
 		if (parseInt(Xml_attr(sprite, "type")) == Door_NEXUS_PAD) {
 			As3_traceOn ? as3_trace("Faking nexus pad") : (void)0;
 			_npc = (_t3 = (_t1 = as3_num_toString(x, 10), _t2 = as3_num_toString(y, 10), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("NPC", _t1, _t2, "generic", "true", "0", "2"))), NPC_new(_t3, parent_state, player));
@@ -234,7 +242,7 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		List_push(AS3_NN(As3List *, gridObjects), any_obj(key));
 	} else if (as3_streq(name, "Hole")) {
 		hole = Hole_new(x, y, sprite, player, 0);
-		dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(hole)});
+		dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(hole)});
 		return (-1);
 	} else if (as3_streq(name, "Gate")) {
 		Xml_setAttr(sprite, "p", "2");
@@ -244,18 +252,18 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 	} else if (as3_streq(name, "Treasure")) {
 		treasure = Treasure_new(x, y, sprite, any_obj(AS3_AS(any_to_inst(parent_state), FlxState)));
 		Xml_setAttr(sprite, "p", "2");
-		dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Treasure *, treasure)->item)});
+		dyn_callv_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Treasure *, treasure)->item)});
 		List_push(AS3_NN(As3List *, gridObjects), any_obj(treasure));
 		return 0;
 	} else if (as3_streq(name, "CrackedTile")) {
 		cracked_tile = CrackedTile_new(x, y, sprite, player);
-		dyn_callv_site(&_ds7, NULL, dyn_get_site(&_ds8, NULL, parent_state, "anim_tiles_group"), "add", 1, (Any[]){any_obj(AS3_NN(CrackedTile *, cracked_tile)->hole)});
-		dyn_callv_site(&_ds9, NULL, dyn_get_site(&_ds10, NULL, parent_state, "anim_tiles_group"), "add", 1, (Any[]){any_obj(cracked_tile)});
+		dyn_callv_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, parent_state, "anim_tiles_group"), "add", 1, (Any[]){any_obj(AS3_NN(CrackedTile *, cracked_tile)->hole)});
+		dyn_callv_site(&_dx10, NULL, dyn_get_site(&_dx9, NULL, parent_state, "anim_tiles_group"), "add", 1, (Any[]){any_obj(cracked_tile)});
 		/* will get drawn because anim tiles added later */
 		return (-1);
 	} else if (as3_streq(name, "Button")) {
 		button = Button_new(x, y, sprite, parent_state);
-		dyn_callv_site(&_ds11, NULL, dyn_get_site(&_ds12, NULL, parent_state, "anim_tiles_group"), "add", 1, (Any[]){any_obj(button)});
+		dyn_callv_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, parent_state, "anim_tiles_group"), "add", 1, (Any[]){any_obj(button)});
 		return (-1);
 	} else if (as3_streq(name, "Sun_Guy")) {
 		if (as3_streq(Xml_attr(sprite, "alive"), "false")) {
@@ -267,7 +275,7 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		return 0;
 	} else if (as3_streq(name, "Dust")) {
 		dust = Dust_new(x, y, sprite, parent_state);
-		dyn_callv_site(&_ds13, NULL, dyn_get_site(&_ds14, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(dust)});
+		dyn_callv_site(&_dx14, NULL, dyn_get_site(&_dx13, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(dust)});
 		return (-1);
 	} else if (as3_streq(name, "Event")) {
 		/* var event_script:EventScripts = new EventScripts(); */
@@ -342,10 +350,10 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		AS3_NN(Big_Door *, bigdoor)->y += Registry_HEADER_HEIGHT;
 		List_push(AS3_NN(As3List *, otherObjects), any_obj(AS3_NN(Big_Door *, bigdoor)->active_region));
 		List_push(AS3_NN(As3List *, gridObjects), any_obj(bigdoor));
-		dyn_callv_site(&_ds15, NULL, dyn_get_site(&_ds16, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->locked_squares)});
-		dyn_callv_site(&_ds17, NULL, dyn_get_site(&_ds18, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->white_flash)});
-		dyn_callv_site(&_ds19, NULL, dyn_get_site(&_ds20, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->score_text_1)});
-		dyn_callv_site(&_ds21, NULL, dyn_get_site(&_ds22, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->score_text_2)});
+		dyn_callv_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->locked_squares)});
+		dyn_callv_site(&_dx18, NULL, dyn_get_site(&_dx17, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->white_flash)});
+		dyn_callv_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->score_text_1)});
+		dyn_callv_site(&_dx22, NULL, dyn_get_site(&_dx21, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(Big_Door *, bigdoor)->score_text_2)});
 		return 0;
 	} else if (as3_streq(name, "Fisherman")) {
 		fisherman = Fisherman_new(sprite, player);
@@ -371,7 +379,7 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 	} else if (as3_streq(name, "Propelled")) {
 		propelled = Propelled_new(sprite, player, parent_state);
 		AS3_NN(Propelled *, propelled)->y += Registry_HEADER_HEIGHT;
-		dyn_callv_site(&_ds23, NULL, dyn_get_site(&_ds24, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(propelled)});
+		dyn_callv_site(&_dx24, NULL, dyn_get_site(&_dx23, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(propelled)});
 		return (-1);
 	} else if (as3_streq(name, "Stop_Marker")) {
 		stopmarker = Stop_Marker_new(sprite, parent_state);
@@ -417,7 +425,7 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 	} else if (as3_streq(name, "Switch_Pillar")) {
 		ssss = Switch_Pillar_new(sprite, player, parent_state);
 		AS3_NN(Switch_Pillar *, ssss)->y += 20;
-		dyn_callv_site(&_ds25, NULL, dyn_get_site(&_ds26, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(ssss)});
+		dyn_callv_site(&_dx26, NULL, dyn_get_site(&_dx25, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(ssss)});
 		return (-1);
 	} else if (as3_streq(name, "Silverfish")) {
 		silverfish = Silverfish_new(sprite, player, parent_state);
@@ -477,12 +485,12 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 	} else if (as3_streq(name, "Dash_Pad")) {
 		dashpad = Dash_Pad_new(sprite, player, parent_state);
 		AS3_NN(Dash_Pad *, dashpad)->y += Registry_HEADER_HEIGHT;
-		dyn_callv_site(&_ds27, NULL, dyn_get_site(&_ds28, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(dashpad)});
+		dyn_callv_site(&_dx28, NULL, dyn_get_site(&_dx27, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(dashpad)});
 		return (-1);
 	} else if (as3_streq(name, "Elevator")) {
 		elevator = Elevator_new(sprite, player, parent_state);
 		AS3_NN(Elevator *, elevator)->y += Registry_HEADER_HEIGHT;
-		dyn_callv_site(&_ds29, NULL, dyn_get_site(&_ds30, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(elevator)});
+		dyn_callv_site(&_dx30, NULL, dyn_get_site(&_dx29, NULL, parent_state, "fg_sprites"), "add", 1, (Any[]){any_obj(elevator)});
 		return (-1);
 	} else if (as3_streq(name, "Eye_Boss")) {
 		eyeboss = Eye_Boss_new(sprite, player, parent_state);
@@ -490,7 +498,7 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		if (Eye_Boss_global_state != AS3_NN(Eye_Boss *, eyeboss)->gs_water) {
 			List_push(AS3_NN(As3List *, gridObjects), any_obj(eyeboss));
 		} else {
-			dyn_callv_site(&_ds31, NULL, dyn_get_site(&_ds32, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(eyeboss)});
+			dyn_callv_site(&_dx32, NULL, dyn_get_site(&_dx31, NULL, parent_state, "bg_sprites"), "add", 1, (Any[]){any_obj(eyeboss)});
 		}
 		return (-1);
 	} else if (as3_streq(name, "HealthPickup")) {
@@ -519,16 +527,16 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		List_push(AS3_NN(As3List *, gridObjects), any_obj(fire_pillar));
 		return 0;
 	} else if (as3_streq(name, "solid_tile")) {
-		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds33, NULL, parent_state, "curMapBuf")));
+		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx33, NULL, parent_state, "curMapBuf")));
 		tx = AS3_INT(((Number)(as3_mod(x, 160)) / 16));
 		ty = AS3_INT(((Number)(as3_mod((((int64_t)y - 20)), 160)) / 16));
 		FlxTilemap_setTileByIndex((FlxTilemap *)g, AS3_UINT((((Number)10 * ty) + tx)), 1, false);
 		/* Now set the BG2 and FG2 layers since they don't load dynamically. */
 		tx = AS3_INT(((Number)x / 16));
 		ty = AS3_INT(((Number)(((int64_t)y - 20)) / 16));
-		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds34, NULL, parent_state, "map_bg_2")));
+		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx34, NULL, parent_state, "map_bg_2")));
 		FlxTilemap_setTileByIndex((FlxTilemap *)g, AS3_UINT((((Number)(AS3_NN(FlxTilemap *, g)->widthInTiles) * ty) + tx)), 1, false);
-		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds35, NULL, parent_state, "map_fg")));
+		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx35, NULL, parent_state, "map_fg")));
 		FlxTilemap_setTileByIndex((FlxTilemap *)g, AS3_UINT((((Number)(AS3_NN(FlxTilemap *, g)->widthInTiles) * ty) + tx)), 1, false);
 	} else if (as3_streq(name, "Sage")) {
 		sage = Sage_new(player, parent_state, sprite);
@@ -543,8 +551,8 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 	} else if (as3_streq(name, "Health_Cicada")) {
 		hc = Health_Cicada_new(player, parent_state, sprite);
 		AS3_NN(Health_Cicada *, hc)->y += Registry_HEADER_HEIGHT;
-		dyn_callv_site(&_ds36, NULL, dyn_get_site(&_ds37, NULL, parent_state, "header_group"), "add", 1, (Any[]){any_obj(AS3_NN(Health_Cicada *, hc)->boxes)});
-		dyn_callv_site(&_ds38, NULL, dyn_get_site(&_ds39, NULL, parent_state, "header_group"), "add", 1, (Any[]){any_obj(hc)});
+		dyn_callv_site(&_dx37, NULL, dyn_get_site(&_dx36, NULL, parent_state, "header_group"), "add", 1, (Any[]){any_obj(AS3_NN(Health_Cicada *, hc)->boxes)});
+		dyn_callv_site(&_dx39, NULL, dyn_get_site(&_dx38, NULL, parent_state, "header_group"), "add", 1, (Any[]){any_obj(hc)});
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_destroyems))), any_obj(hc));
 		return (-1);
 	} else if (as3_streq(name, "Dungeon_Statue")) {
@@ -631,13 +639,6 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 
 int32_t SpriteFactory_deal_with_event(As3Xml *e, Any parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	int32_t event_type = 0;
 	Checkpoint *checkpoint = NULL;
 	FlxBitmapFont *font = NULL;
@@ -659,9 +660,9 @@ int32_t SpriteFactory_deal_with_event(As3Xml *e, Any parent)
 		Registry_EVENT_CHANGE_VOLUME_SCALE_TARGET = as3_str_num(Xml_attr(e, "type"));
 		break;
 	case 2:
-		checkpoint = Checkpoint_new(((Player *)any_to_obj(dyn_get_site(&_ds1, NULL, parent, "player"))), parent, e);
+		checkpoint = Checkpoint_new(((Player *)any_to_obj(dyn_get_site(&_dx40, NULL, parent, "player"))), parent, e);
 		AS3_NN(Checkpoint *, checkpoint)->y += Registry_HEADER_HEIGHT;
-		dyn_callv_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, parent, "bg_sprites"), "add", 1, (Any[]){any_obj(checkpoint)});
+		dyn_callv_site(&_dx42, NULL, dyn_get_site(&_dx41, NULL, parent, "bg_sprites"), "add", 1, (Any[]){any_obj(checkpoint)});
 		break;
 	case 3:
 		if (as3_streq(as3_str_toString(AS3_NN(const char *, Xml_attr(e, "type"))), "street1")) {
@@ -672,14 +673,14 @@ int32_t SpriteFactory_deal_with_event(As3Xml *e, Any parent)
 		_t5 = SpriteFactory_set_text_event(as3_str_toString(AS3_NN(const char *, Xml_attr(e, "type")))), FlxBitmapFont_setText((FlxBitmapFont *)font, _t5, true, 0, 0, "center", true);
 		AS3_NN(FlxBitmapFont *, font)->x = parseInt(Xml_attr(e, "x"));
 		AS3_NN(FlxBitmapFont *, font)->y = parseInt(Xml_attr(e, "y"));
-		dyn_callv_site(&_ds4, NULL, dyn_get_site(&_ds5, NULL, parent, "bg_sprites"), "add", 1, (Any[]){any_obj(font)});
+		dyn_callv_site(&_dx44, NULL, dyn_get_site(&_dx43, NULL, parent, "bg_sprites"), "add", 1, (Any[]){any_obj(font)});
 		/* parent.sortables.add(font); */
 		AS3_NN(FlxBitmapFont *, font)->y += Registry_HEADER_HEIGHT;
 		return 1;
 		break;
 	case 4:
 		PlayState_GFX_STATIC_ALWAYS_ON = false;
-		dyn_set_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, parent, "dec_over"), "exists", any_bool(false));
+		dyn_set_site(&_dx46, NULL, dyn_get_site(&_dx45, NULL, parent, "dec_over"), "exists", any_bool(false));
 		break;
 		;
 	}

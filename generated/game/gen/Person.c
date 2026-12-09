@@ -1,6 +1,10 @@
 /* entity/enemy/crowd/Person.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 const char Person_person_sprite[] = "res/sprites/enemies/crowd/person.png";
 static const GameVT Person_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -132,14 +136,13 @@ void Person_ctor(Person *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Person_preUpdate(Person *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	/* urdln */
 	/* which dir of travel it blocks */
 	/* allow pushing if touching to olong */
 	if (self->collide_timeout > 1) {
 		self->collide_timeout = 0;
-		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Person_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Person_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
 	} else {
 		self->collide_timeout++;
 	}
@@ -159,8 +162,6 @@ void Person_preUpdate(Person *self)
 
 void Person_update(Person *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->talk_timer < 0) {
 		self->talk_timer = (0.5 + Math_random());
@@ -169,7 +170,7 @@ void Person_update(Person *self)
 		self->talk_timer -= FlxG_elapsed;
 	}
 	if (Registry_is_playstate) {
-		if (!any_eq(dyn_get_site(&_ds1, &Person_class, self->parent, "state"), dyn_get_site(&_ds2, &Person_class, self->parent, "S_TRANSITION"))) {
+		if (!any_eq(dyn_get_site(&_dx2, &Person_class, self->parent, "state"), dyn_get_site(&_dx3, &Person_class, self->parent, "S_TRANSITION"))) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
 		} else {
 			return;

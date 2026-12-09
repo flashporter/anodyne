@@ -1,6 +1,11 @@
 /* entity/enemy/hotel/Steam_Pipe.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char Steam_Pipe_steam_pipe_sprite[] = "res/sprites/enemies/hotel/steam_pipe.png";
 const char Steam_Pipe_steam_sprite[] = "res/sprites/enemies/hotel/steam.png";
 static const GameVT Steam_Pipe_gvt = {
@@ -142,10 +147,6 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 
 void Steam_Pipe_update(Steam_Pipe *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Dust *dust = NULL;
 	FlxSprite *gas = NULL;
 	FlxSprite *steam_cloud = NULL;
@@ -169,8 +170,8 @@ void Steam_Pipe_update(Steam_Pipe *self)
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
-		dyn_callv_site(&_ds1, &Steam_Pipe_class, dyn_get_site(&_ds2, &Steam_Pipe_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->active_region)});
-		dyn_callv_site(&_ds3, &Steam_Pipe_class, dyn_get_site(&_ds4, &Steam_Pipe_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->steam_clouds)});
+		dyn_callv_site(&_dx2, &Steam_Pipe_class, dyn_get_site(&_dx1, &Steam_Pipe_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->active_region)});
+		dyn_callv_site(&_dx4, &Steam_Pipe_class, dyn_get_site(&_dx3, &Steam_Pipe_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->steam_clouds)});
 	}
 	/* dust on the active region disables the pushing effect */
 	self->disabled = false;

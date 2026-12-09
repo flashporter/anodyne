@@ -1,6 +1,36 @@
 /* entity/enemy/circus/Circus_Folks.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+
 const char Circus_Folks_shockwave_sprite[] = "res/sprites/enemies/circus/shockwave.png";
 const char Circus_Folks_javiera_sprite[] = "res/sprites/enemies/circus/javiera.png";
 const char Circus_Folks_javiera_juggle_sprite[] = "res/sprites/enemies/circus/javiera_juggle.png";
@@ -95,7 +125,6 @@ Circus_Folks *Circus_Folks_new(As3Xml *_xml, Player *_player, Any _parent)
 
 void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _parent)
 {
-	static As3DynSite _ds1;
 	int32_t i = 0;
 	FlxSprite *shockwave = NULL;
 	Number _t1;
@@ -132,7 +161,7 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 				self->y += 32;
 				AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
 				FlxSprite_set_frame((FlxSprite *)self, 18);
-				AS3_STORE_WB(Light *, self->light, Light_new(AS3_INT((self->x - 10)), AS3_INT((self->y - 10)), ((FlxSprite *)any_to_obj(dyn_get_site(&_ds1, &Circus_Folks_class, self->parent, "darkness"))), Light_T_GLOW_LIGHT, false, NULL, 0, 0));
+				AS3_STORE_WB(Light *, self->light, Light_new(AS3_INT((self->x - 10)), AS3_INT((self->y - 10)), ((FlxSprite *)any_to_obj(dyn_get_site(&_dx1, &Circus_Folks_class, self->parent, "darkness"))), Light_T_GLOW_LIGHT, false, NULL, 0, 0));
 			}
 		} else if (self->TYPE == self->T_JAVIERA) {
 			/* load j anims */
@@ -223,14 +252,6 @@ void Circus_Folks_update(Circus_Folks *self)
 
 void Circus_Folks_arthur_logic(Circus_Folks *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	int32_t sub_ctr = 0;
 	int32_t _t1;
 	AS3_SELF(self);
@@ -240,17 +261,17 @@ void Circus_Folks_arthur_logic(Circus_Folks *self)
 		FlxSprite_set_frame(self->my_shadow, 0);
 		AS3_STORE_WB(Dust *, self->dust_pillow, Dust_new(AS3_INT((self->tl->x + 30)), AS3_INT(self->tl->y), NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))));
 		if (self->state != self->s_really_dead) {
-			dyn_callv_site(&_ds1, &Circus_Folks_class, dyn_get_site(&_ds2, &Circus_Folks_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dust_pillow)});
+			dyn_callv_site(&_dx3, &Circus_Folks_class, dyn_get_site(&_dx2, &Circus_Folks_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dust_pillow)});
 		} else {
-			dyn_callv_site(&_ds3, &Circus_Folks_class, dyn_get_site(&_ds4, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->light)});
+			dyn_callv_site(&_dx5, &Circus_Folks_class, dyn_get_site(&_dx4, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->light)});
 		}
-		dyn_callv_site(&_ds5, &Circus_Folks_class, dyn_get_site(&_ds6, &Circus_Folks_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->my_shadow)});
+		dyn_callv_site(&_dx7, &Circus_Folks_class, dyn_get_site(&_dx6, &Circus_Folks_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->my_shadow)});
 	}
 	if (self->state == self->s_really_dead) {
 		SUPER(FlxBasic_update((FlxBasic *)self));
 		return;
 	}
-	if (any_eq(dyn_get_site(&_ds7, &Circus_Folks_class, self->parent, "state"), dyn_get_site(&_ds8, &Circus_Folks_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx8, &Circus_Folks_class, self->parent, "state"), dyn_get_site(&_dx9, &Circus_Folks_class, self->parent, "S_TRANSITION"))) {
 		return;
 	}
 	if (self->ctr == 0) {
@@ -328,11 +349,9 @@ void Circus_Folks_arthur_logic(Circus_Folks *self)
 
 void Circus_Folks_javiera_logic(Circus_Folks *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t sub_ctr = 0;
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_ds1, &Circus_Folks_class, self->parent, "state"), dyn_get_site(&_ds2, &Circus_Folks_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx10, &Circus_Folks_class, self->parent, "state"), dyn_get_site(&_dx11, &Circus_Folks_class, self->parent, "S_TRANSITION"))) {
 		return;
 	}
 	if (self->state == self->s_really_dead) {
@@ -379,25 +398,17 @@ void Circus_Folks_javiera_logic(Circus_Folks *self)
 
 void Circus_Folks_both_logic(Circus_Folks *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
 		if (self->javiera != NULL) {
-			dyn_callv_site(&_ds1, &Circus_Folks_class, dyn_get_site(&_ds2, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->javiera)});
+			dyn_callv_site(&_dx13, &Circus_Folks_class, dyn_get_site(&_dx12, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->javiera)});
 		}
 		if (self->arthur != NULL) {
-			dyn_callv_site(&_ds3, &Circus_Folks_class, dyn_get_site(&_ds4, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->arthur)});
+			dyn_callv_site(&_dx15, &Circus_Folks_class, dyn_get_site(&_dx14, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->arthur)});
 		}
-		dyn_callv_site(&_ds5, &Circus_Folks_class, dyn_get_site(&_ds6, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->shockwaves)});
-		dyn_callv_site(&_ds7, &Circus_Folks_class, dyn_get_site(&_ds8, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->my_shadow)});
+		dyn_callv_site(&_dx17, &Circus_Folks_class, dyn_get_site(&_dx16, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->shockwaves)});
+		dyn_callv_site(&_dx19, &Circus_Folks_class, dyn_get_site(&_dx18, &Circus_Folks_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->my_shadow)});
 	}
 	if (self->state == self->s_walk) {
 		Circus_Folks_walk_state((Circus_Folks *)self);
@@ -1054,27 +1065,17 @@ void Circus_Folks_walk_about_perimeter(Circus_Folks *self, FlxSprite *s, int32_t
 
 void Circus_Folks_destroy(Circus_Folks *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	AS3_SELF(self);
 	AS3_STORE_WB(Point *, self->ARTHUR_INIT_PT, (AS3_STORE_WB(Point *, self->JAVIERA_INIT_PT, NULL)));
 	AS3_STORE_WB(Point *, self->tl, NULL);
 	if (self->light != NULL) {
-		dyn_callv_site(&_ds1, &Circus_Folks_class, dyn_get_site(&_ds2, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->light), any_bool(true)});
+		dyn_callv_site(&_dx21, &Circus_Folks_class, dyn_get_site(&_dx20, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->light), any_bool(true)});
 	}
 	if (self->TYPE == self->T_BOTH) {
-		dyn_callv_site(&_ds3, &Circus_Folks_class, dyn_get_site(&_ds4, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->arthur), any_bool(true)});
-		dyn_callv_site(&_ds5, &Circus_Folks_class, dyn_get_site(&_ds6, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->javiera), any_bool(true)});
-		dyn_callv_site(&_ds7, &Circus_Folks_class, dyn_get_site(&_ds8, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->shockwaves), any_bool(true)});
-		dyn_callv_site(&_ds9, &Circus_Folks_class, dyn_get_site(&_ds10, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->my_shadow), any_bool(true)});
+		dyn_callv_site(&_dx23, &Circus_Folks_class, dyn_get_site(&_dx22, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->arthur), any_bool(true)});
+		dyn_callv_site(&_dx25, &Circus_Folks_class, dyn_get_site(&_dx24, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->javiera), any_bool(true)});
+		dyn_callv_site(&_dx27, &Circus_Folks_class, dyn_get_site(&_dx26, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->shockwaves), any_bool(true)});
+		dyn_callv_site(&_dx29, &Circus_Folks_class, dyn_get_site(&_dx28, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->my_shadow), any_bool(true)});
 		V_FlxBasic_destroy(self->arthur);
 		V_FlxBasic_destroy(self->javiera);
 		V_FlxBasic_destroy(self->shockwaves);

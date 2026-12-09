@@ -1,6 +1,8 @@
 /* entity/interactive/npc/Happy_NPC.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Happy_NPC_embed_happy_npcs[] = "res/sprites/npcs/happy_npcs.png";
 int32_t Happy_NPC_T_HOT = 0;
 int32_t Happy_NPC_T_DUMP = 1;
@@ -116,7 +118,6 @@ void Happy_NPC_ctor(Happy_NPC *self, As3List *a)
 
 void Happy_NPC_update(Happy_NPC *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->type == 18) {
 		if (self->alive == false) {
@@ -145,7 +146,7 @@ void Happy_NPC_update(Happy_NPC *self)
 	AS3_NN(FlxObject *, self->active_region)->y = (self->y - 2);
 	self->immovable = true;
 	FlxObject_set_solid((FlxObject *)self->player, true);
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Happy_NPC_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Happy_NPC_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, self->active_region)) {
 		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);

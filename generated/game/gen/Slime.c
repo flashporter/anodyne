@@ -1,6 +1,23 @@
 /* entity/enemy/bedroom/Slime.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 const char Slime_Slime_Sprite[] = "res/sprites/enemies/slime.png";
 const char Slime_Slime_Goo_Sprite[] = "res/sprites/enemies/bedroom/slime_goo.png";
 const char Slime_embed_slime_bullet[] = "res/sprites/enemies/slime_bullet.png";
@@ -87,12 +104,6 @@ Slime *Slime_new(int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As
 
 void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As3Xml *_xml, Player *_p, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int32_t i = 0;
 	FlxSprite *goo = NULL;
 	As3List *_t1;
@@ -151,7 +162,7 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow, FlxSprite_new(0, 0, NULL));
 		FlxSprite_makeGraphic((FlxSprite *)(AS3_NN(FlxSprite *, goo)->my_shadow), 3, 3, 0xff010101u, false, NULL);
 		V_FlxGroup_add(self->goo_group, (FlxBasic *)goo);
-		dyn_callv_site(&_ds1, &Slime_class, dyn_get_site(&_ds2, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, goo)->my_shadow)});
+		dyn_callv_site(&_dx2, &Slime_class, dyn_get_site(&_dx1, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, goo)->my_shadow)});
 		AS3_NN(FlxSprite *, goo)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = ((Math_random() > 0.5) ? (_t3 = (-10), (_t3 - (5 * Math_random()))) : (10 + (5 * Math_random())));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = ((Math_random() > 0.5) ? (_t4 = (-10), (_t4 - (5 * Math_random()))) : (10 + (5 * Math_random())));
@@ -170,8 +181,8 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 		AS3_NN(FlxSprite *, goo)->exists = false;
 		V_FlxGroup_add(self->goo_bullets, (FlxBasic *)goo);
 	}
-	dyn_callv_site(&_ds3, &Slime_class, dyn_get_site(&_ds4, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->goo_group)});
-	dyn_callv_site(&_ds5, &Slime_class, dyn_get_site(&_ds6, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->goo_bullets)});
+	dyn_callv_site(&_dx4, &Slime_class, dyn_get_site(&_dx3, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->goo_group)});
+	dyn_callv_site(&_dx6, &Slime_class, dyn_get_site(&_dx5, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->goo_bullets)});
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		Registry_GRID_ENEMIES_DEAD++;
 		self->exists = false;
@@ -183,24 +194,14 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 
 void Slime_preUpdate(Slime *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Slime_class, self->parent, "map_bg_2"))), any_obj(NULL));
-	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds2, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx7, &Slime_class, self->parent, "map_bg_2"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx8, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 
 void Slime_update(Slime *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	int32_t res = 0;
 	Key *key = NULL;
 	FlxSprite *goo = NULL;
@@ -214,7 +215,7 @@ void Slime_update(Slime *self)
 	As3List *_l6;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
-		if (!any_eq(dyn_get_site(&_ds1, &Slime_class, self->parent, "state"), dyn_get_site(&_ds2, &Slime_class, self->parent, "S_TRANSITION"))) {
+		if (!any_eq(dyn_get_site(&_dx9, &Slime_class, self->parent, "state"), dyn_get_site(&_dx10, &Slime_class, self->parent, "S_TRANSITION"))) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
 		}
 	}
@@ -238,10 +239,10 @@ void Slime_update(Slime *self)
 			res = Slime_hit((Slime *)self, "broom", (int32_t)(FlxSprite_get_facing((FlxSprite *)AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->root)));
 			if (res == Registry_HIT_KEY) {
 				key = Key_new(AS3_INT(self->x), AS3_INT(self->y), self->player, self->parent, NULL);
-				dyn_callv_site(&_ds3, &Slime_class, dyn_get_site(&_ds4, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(key)});
+				dyn_callv_site(&_dx12, &Slime_class, dyn_get_site(&_dx11, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(key)});
 				if (Registry_is_playstate) {
 					/* bug with roamstate as is */
-					dyn_callv_site(&_ds5, &Slime_class, dyn_get_site(&_ds6, &Slime_class, self->parent, "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(Key *, key)->xml)});
+					dyn_callv_site(&_dx14, &Slime_class, dyn_get_site(&_dx13, &Slime_class, self->parent, "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(Key *, key)->xml)});
 				}
 			}
 		}
@@ -313,7 +314,7 @@ void Slime_update(Slime *self)
 			} else {
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->x = AS3_NN(FlxSprite *, goo)->x;
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->y = AS3_NN(FlxSprite *, goo)->y;
-				FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds7, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
+				FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx15, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
 			}
 		}
 	}
@@ -342,7 +343,7 @@ void Slime_update(Slime *self)
 				continue;
 			}
 			if (self->goo_collide_ticks == 0) {
-				if (FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds8, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL))) {
+				if (FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx16, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL))) {
 					AS3_NN(FlxSprite *, goo)->exists = false;
 				}
 			}

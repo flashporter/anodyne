@@ -1,6 +1,32 @@
 /* entity/interactive/npc/Sage.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+
 typedef struct Sage_go_logic_env Sage_go_logic_env;
 struct Sage_go_logic_env {
 	void *up;
@@ -77,12 +103,6 @@ Sage *Sage_new(Player *_player, Any _parent, As3Xml *_xml)
 
 void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Number _t1;
 	int _s2;
 	const char *_t3;
@@ -187,12 +207,12 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 		FlxSprite_makeGraphic((FlxSprite *)self->whitelayer, 160, 160, 0xffffffffu, false, NULL);
 		FlxSprite_set_alpha(self->whitelayer, 0);
 		AS3_NN(FlxSprite *, self->whitelayer)->height = 2;
-		dyn_callv_site(&_ds1, &Sage_class, dyn_get_site(&_ds2, &Sage_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->whitelayer)});
-		dyn_callv_site(&_ds3, &Sage_class, dyn_get_site(&_ds4, &Sage_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->briar_ref)});
+		dyn_callv_site(&_dx2, &Sage_class, dyn_get_site(&_dx1, &Sage_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->whitelayer)});
+		dyn_callv_site(&_dx4, &Sage_class, dyn_get_site(&_dx3, &Sage_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->briar_ref)});
 		self->visible = false;
 		self->exists = true;
 		AS3_STORE_WB_ANY(self->logic, any_fn(self, (void *)Sage_gof_logic));
-		dyn_callv_site(&_ds5, &Sage_class, dyn_get_site(&_ds6, &Sage_class, self->parent, "darkness"), "loadGraphic", 5, (Any[]){any_classref(Common_Sprites_ending_blend), any_bool(true), any_bool(false), any_num(160), any_num(160)});
+		dyn_callv_site(&_dx6, &Sage_class, dyn_get_site(&_dx5, &Sage_class, self->parent, "darkness"), "loadGraphic", 5, (Any[]){any_classref(Common_Sprites_ending_blend), any_bool(true), any_bool(false), any_num(160), any_num(160)});
 		Registry_EVENT_CHANGE_DARKNESS_ALPHA_TARGET = 1;
 		Registry_EVENT_CHANGE_DARKNESS_ALPHA = true;
 		break;
@@ -205,12 +225,10 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 
 void Sage_update(Sage *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	AS3_NN(FlxObject *, self->active_region)->x = (self->x - 2);
 	AS3_NN(FlxObject *, self->active_region)->y = (self->y - 2);
-	if (any_eq(dyn_get_site(&_ds1, &Sage_class, self->parent, "state"), dyn_get_site(&_ds2, &Sage_class, self->parent, "S_NORMAL"))) {
+	if (any_eq(dyn_get_site(&_dx7, &Sage_class, self->parent, "state"), dyn_get_site(&_dx8, &Sage_class, self->parent, "S_NORMAL"))) {
 		any_callv(self->logic, 0, NULL);
 		SUPER(FlxBasic_update((FlxBasic *)self));
 	}
@@ -223,12 +241,6 @@ void Sage_update(Sage *self)
 /* Kick your feet.  Move your arms.  Jeez, you wouldn’t last a minute without me! */
 void Sage_gof_logic(Sage *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	PlayState *p = NULL;
 	AS3_SELF(self);
 	if (AS3_NN(Player *, self->player)->y > (self->tl->y + 144)) {
@@ -405,8 +417,8 @@ void Sage_gof_logic(Sage *self)
 		if (FlxSprite_get_alpha(self->whitelayer) >= 1) {
 			FlxSprite_play((FlxSprite *)self, "walk_r", false);
 			AS3_NN(FlxPoint *, self->velocity)->x = 10;
-			dyn_set_site(&_ds1, &Sage_class, dyn_get_site(&_ds2, &Sage_class, self->parent, "black_overlay"), "alpha", any_add(dyn_get_site(&_ds3, &Sage_class, dyn_get_site(&_ds4, &Sage_class, self->parent, "black_overlay"), "alpha"), any_num(0.005)));
-			if (any_to_num(dyn_get_site(&_ds5, &Sage_class, dyn_get_site(&_ds6, &Sage_class, self->parent, "black_overlay"), "alpha")) >= 1) {
+			dyn_set_site(&_dx10, &Sage_class, dyn_get_site(&_dx9, &Sage_class, self->parent, "black_overlay"), "alpha", any_add(dyn_get_site(&_dx10, &Sage_class, dyn_get_site(&_dx9, &Sage_class, self->parent, "black_overlay"), "alpha"), any_num(0.005)));
+			if (any_to_num(dyn_get_site(&_dx12, &Sage_class, dyn_get_site(&_dx11, &Sage_class, self->parent, "black_overlay"), "alpha")) >= 1) {
 				self->t_pushdown += FlxG_elapsed;
 				Registry_volume_scale -= 0.0015;
 				if ((self->t_pushdown > 3) && (Registry_volume_scale < 0.002)) {
@@ -430,9 +442,6 @@ void Sage_gof_logic(Sage *self)
 
 void Sage_go_logic(Sage *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	Sage_go_logic_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
@@ -454,7 +463,7 @@ void Sage_go_logic(Sage *self)
 		self->y = (self->tl->y + 160);
 		self->visible = true;
 		FlxSprite_play((FlxSprite *)self, "walk_u", false);
-		dyn_set_site(&_ds1, &Sage_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+		dyn_set_site(&_dx13, &Sage_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 		(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup("sag: heeeey dun forget me, lolz!");
 		AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;
 		self->state_counter += 1;
@@ -513,7 +522,7 @@ void Sage_go_logic(Sage *self)
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->big_door_locked));
 		FlxG_flash(0xffffffffu, 3, any_fn4(_env, (void *)Sage_fn1, Sage_fn1_thunk, 0), false);
 		/* Load some image of the area. */
-		dyn_callv_site(&_ds2, &Sage_class, dyn_get_site(&_ds3, &Sage_class, self->parent, "header_group"), "setAll", 2, (Any[]){any_str("exists"), any_bool(false)});
+		dyn_callv_site(&_dx15, &Sage_class, dyn_get_site(&_dx14, &Sage_class, self->parent, "header_group"), "setAll", 2, (Any[]){any_str("exists"), any_bool(false)});
 		self->state_counter += 1;
 		break;
 	case 5:
@@ -524,11 +533,9 @@ void Sage_go_logic(Sage *self)
 
 void Sage_blank_logic(Sage *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	if (!(dyn_bool_site(&_ds1, &Sage_class, self->blank, "played"))) {
-		dyn_set_site(&_ds2, &Sage_class, self->blank, "played", any_bool(true));
+	if (!(dyn_bool_site(&_dx16, &Sage_class, self->blank, "played"))) {
+		dyn_set_site(&_dx17, &Sage_class, self->blank, "played", any_bool(true));
 		if ((self->dame_frame == 0) && (((DH_inited ? (void)0 : DH_static_init()), DH_get_scene_position(DH_name_sage, DH_scene_sage_blank_intro, "")) == 1)) {
 			Player_be_idle((Player *)self->player);
 			(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup(AS3_CAT(as3_str_add_any(((DH_inited ? (void)0 : DH_static_init()), DH_lookup_string("sage", "BLANK", "intro", 1)), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), ((DH_inited ? (void)0 : DH_static_init()), DH_lookup_string("sage", "BLANK", "intro", 2))));
@@ -676,8 +683,6 @@ void Sage_overworld_logic(Sage *self)
 
 void Sage_terminal_logic(Sage *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	AS3_NN(FlxObject *, self->active_region)->x = (self->x - 2);
 	AS3_NN(FlxObject *, self->active_region)->y = (self->y - 2);
@@ -688,7 +693,7 @@ void Sage_terminal_logic(Sage *self)
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), any_obj(self))) < 46) {
 			/* play intro text at least once */
 			if (((DH_inited ? (void)0 : DH_static_init()), DH_scene_is_dirty(DH_name_sage, DH_scene_sage_terminal_entrance, "")) == false) {
-				dyn_set_site(&_ds1, &Sage_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx18, &Sage_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				Player_be_idle((Player *)self->player);
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, DH_scene_sage_terminal_entrance, "", (-1), false);
 			}
@@ -703,7 +708,7 @@ void Sage_terminal_logic(Sage *self)
 			} else if (Registry_nr_growths < 36) {
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, DH_scene_sage_terminal_entrance, "", 2, false);
 			} else {
-				dyn_set_site(&_ds2, &Sage_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+				dyn_set_site(&_dx19, &Sage_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, DH_scene_sage_terminal_etc, "", 0, false);
 				self->ctr++;
 			}
@@ -768,17 +773,15 @@ void Sage_play_chunk_then_proceed(Sage *self, const char *scene)
  */
 void Sage_wait_then_approach_player(Sage *self, int32_t init_distance, int32_t stop_distance, const char *init_anim, const char *final_anim, const char *init_player_anim, int32_t speed, int32_t skip_to, const char *scene, const char *npc_name, Any npc_ref)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if ((AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR) && (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), npc_ref)) < init_distance)) {
 		AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;
 		/* Freeze the player. */
-		dyn_callv_site(&_ds1, &Sage_class, npc_ref, "play", 1, (Any[]){any_str(init_anim)});
+		dyn_callv_site(&_dx20, &Sage_class, npc_ref, "play", 1, (Any[]){any_str(init_anim)});
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(npc_ref, any_obj(self->player), any_obj(self->velocity), speed);
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), npc_ref)) < stop_distance) {
 			(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
-			dyn_callv_site(&_ds2, &Sage_class, npc_ref, "play", 1, (Any[]){any_str(final_anim)});
+			dyn_callv_site(&_dx21, &Sage_class, npc_ref, "play", 1, (Any[]){any_str(final_anim)});
 			AS3_NN(FlxPoint *, self->velocity)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
 			self->state_counter++;
 		}
@@ -805,18 +808,14 @@ void Sage_on_anim_change(Sage *self, const char *name, int32_t frame, int32_t in
 
 void Sage_destroy(Sage *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if (self->briar_ref != NULL) {
-		dyn_callv_site(&_ds1, &Sage_class, dyn_get_site(&_ds2, &Sage_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->briar_ref), any_bool(true)});
+		dyn_callv_site(&_dx23, &Sage_class, dyn_get_site(&_dx22, &Sage_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->briar_ref), any_bool(true)});
 		V_FlxBasic_destroy(self->briar_ref);
 		AS3_STORE_WB(FlxSprite *, self->briar_ref, NULL);
 	}
 	if (self->whitelayer != NULL) {
-		dyn_callv_site(&_ds3, &Sage_class, dyn_get_site(&_ds4, &Sage_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->whitelayer), any_bool(true)});
+		dyn_callv_site(&_dx25, &Sage_class, dyn_get_site(&_dx24, &Sage_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->whitelayer), any_bool(true)});
 		V_FlxBasic_destroy(self->whitelayer);
 		AS3_STORE_WB(FlxSprite *, self->whitelayer, NULL);
 	}

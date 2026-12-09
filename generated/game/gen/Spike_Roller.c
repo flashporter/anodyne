@@ -1,6 +1,26 @@
 /* entity/enemy/crowd/Spike_Roller.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+
 const char Spike_Roller_Spike_Roller_Sprite[] = "res/sprites/enemies/crowd/spike_roller.png";
 const char Spike_Roller_Spike_Roller_Sprite_H[] = "res/sprites/enemies/crowd/spike_roller_horizontal.png";
 const char Spike_Roller_vert_shadow_sprite[] = "res/sprites/enemies/crowd/spike_roller_shadow.png";
@@ -166,12 +186,11 @@ void Spike_Roller_ctor(Spike_Roller *self, As3Xml *_xml, Player *_player, Any _p
 
 void Spike_Roller_preUpdate(Spike_Roller *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->ctr++;
 	if (self->is_bounce && (self->ctr == 4)) {
 		self->ctr = 0;
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Spike_Roller_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Spike_Roller_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
@@ -204,24 +223,6 @@ void Spike_Roller_bounce_logic(Spike_Roller *self)
 
 void Spike_Roller_update(Spike_Roller *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
 	int _s1;
 	int32_t _t2;
 	AS3_SELF(self);
@@ -232,14 +233,14 @@ void Spike_Roller_update(Spike_Roller *self)
 		if (self->is_bounce) {
 			AS3_NN(FlxPoint *, self->velocity)->x = ((Number)self->vel_x * 2);
 			AS3_NN(FlxPoint *, self->velocity)->y = ((Number)self->vel_y * 2);
-			dyn_callv_site(&_ds1, &Spike_Roller_class, dyn_get_site(&_ds2, &Spike_Roller_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-			dyn_callv_site(&_ds3, &Spike_Roller_class, dyn_get_site(&_ds4, &Spike_Roller_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx3, &Spike_Roller_class, dyn_get_site(&_dx2, &Spike_Roller_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+			dyn_callv_site(&_dx5, &Spike_Roller_class, dyn_get_site(&_dx4, &Spike_Roller_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 		} else {
 			AS3_NN(FlxSprite *, self->my_shadow)->x = self->x;
 			AS3_NN(FlxSprite *, self->my_shadow)->y = self->y;
-			dyn_callv_site(&_ds5, &Spike_Roller_class, dyn_get_site(&_ds6, &Spike_Roller_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->my_shadow)});
-			dyn_callv_site(&_ds7, &Spike_Roller_class, dyn_get_site(&_ds8, &Spike_Roller_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-			dyn_callv_site(&_ds9, &Spike_Roller_class, dyn_get_site(&_ds10, &Spike_Roller_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx7, &Spike_Roller_class, dyn_get_site(&_dx6, &Spike_Roller_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->my_shadow)});
+			dyn_callv_site(&_dx9, &Spike_Roller_class, dyn_get_site(&_dx8, &Spike_Roller_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+			dyn_callv_site(&_dx11, &Spike_Roller_class, dyn_get_site(&_dx10, &Spike_Roller_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self)});
 		}
 	}
 	if (self->move_that_shit_to_front_ticks > 0) {
@@ -247,10 +248,10 @@ void Spike_Roller_update(Spike_Roller *self)
 	} else {
 		if (((!as3_streq(Registry_CURRENT_MAP_NAME, "BLUE") && !as3_streq(Registry_CURRENT_MAP_NAME, "CIRCUS")) && (self->moveeeeeeeeeeeed == false)) && self->is_bounce) {
 			self->moveeeeeeeeeeeed = true;
-			dyn_callv_site(&_ds11, &Spike_Roller_class, dyn_get_site(&_ds12, &Spike_Roller_class, self->parent, "bg_sprites"), "move_to_front", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx13, &Spike_Roller_class, dyn_get_site(&_dx12, &Spike_Roller_class, self->parent, "bg_sprites"), "move_to_front", 1, (Any[]){any_obj(self)});
 		}
 	}
-	if (any_eq(dyn_get_site(&_ds13, &Spike_Roller_class, self->parent, "state"), dyn_get_site(&_ds14, &Spike_Roller_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx14, &Spike_Roller_class, self->parent, "state"), dyn_get_site(&_dx15, &Spike_Roller_class, self->parent, "S_TRANSITION"))) {
 		if (!self->transitioned_in) {
 			self->x = self->init_pt->x;
 			self->y = self->init_pt->y;
@@ -291,8 +292,8 @@ void Spike_Roller_update(Spike_Roller *self)
 			self->state = self->s_roll;
 			AS3_NN(FlxPoint *, self->velocity)->x = self->vel_x;
 			AS3_NN(FlxPoint *, self->velocity)->y = self->vel_y;
-			dyn_callv_site(&_ds15, &Spike_Roller_class, dyn_get_site(&_ds16, &Spike_Roller_class, self->parent, "fg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
-			dyn_callv_site(&_ds17, &Spike_Roller_class, dyn_get_site(&_ds18, &Spike_Roller_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx17, &Spike_Roller_class, dyn_get_site(&_dx16, &Spike_Roller_class, self->parent, "fg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
+			dyn_callv_site(&_dx19, &Spike_Roller_class, dyn_get_site(&_dx18, &Spike_Roller_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 			AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
 			if (self->vel_x > 0) {
 				FlxSprite_play((FlxSprite *)self, "roll_r", false);

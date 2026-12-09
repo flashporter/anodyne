@@ -1,6 +1,18 @@
 /* entity/enemy/apartment/Dash_Trap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
 const char Dash_Trap_dash_trap_sprite[] = "res/sprites/enemies/apartment/dash_trap.png";
 static const GameVT Dash_Trap_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -73,10 +85,6 @@ Dash_Trap *Dash_Trap_new(As3Xml *_x, Player *_p, Any _pa)
 
 void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number _t1;
 	AS3_STORE_WB(Point *, self->idle_pt, Point_alloc(0, 0));
 	AS3_STORE_WB(FlxSprite *, self->h_sight, FlxSprite_new(0, 0, NULL));
@@ -117,8 +125,8 @@ void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 	FlxSprite_centerOffsets((FlxSprite *)self, true);
 	self->idle_pt->x = self->x;
 	self->idle_pt->y = (self->y + Registry_HEADER_HEIGHT);
-	dyn_callv_site(&_ds1, &Dash_Trap_class, dyn_get_site(&_ds2, &Dash_Trap_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_sight)});
-	dyn_callv_site(&_ds3, &Dash_Trap_class, dyn_get_site(&_ds4, &Dash_Trap_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->v_sight)});
+	dyn_callv_site(&_dx2, &Dash_Trap_class, dyn_get_site(&_dx1, &Dash_Trap_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_sight)});
+	dyn_callv_site(&_dx4, &Dash_Trap_class, dyn_get_site(&_dx3, &Dash_Trap_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->v_sight)});
 	AS3_NN(FlxSprite *, self->h_sight)->visible = (AS3_NN(FlxSprite *, self->v_sight)->visible = false);
 	FlxSprite_add_sfx((FlxSprite *)self, "dash", any_obj(AS3_NN(SoundData *, Registry_sound_data)->slasher_atk));
 	FlxSprite_add_sfx((FlxSprite *)self, "hit", any_obj(AS3_NN(SoundData *, Registry_sound_data)->shieldy_ineffective));
@@ -126,11 +134,10 @@ void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 
 void Dash_Trap_preUpdate(Dash_Trap *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->ticker += 1;
 	if (self->ticker == 3) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Dash_Trap_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, &Dash_Trap_class, self->parent, "curMapBuf"))), any_obj(NULL));
 		self->ticker = 0;
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
@@ -138,8 +145,6 @@ void Dash_Trap_preUpdate(Dash_Trap *self)
 
 void Dash_Trap_update(Dash_Trap *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Dash_Trap *dashtrap = NULL;
 	Dust *dust = NULL;
 	Switch_Pillar *sp = NULL;
@@ -153,7 +158,7 @@ void Dash_Trap_update(Dash_Trap *self)
 	As3List *_l5;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
-		if (!any_eq(dyn_get_site(&_ds1, &Dash_Trap_class, self->parent, "state"), dyn_get_site(&_ds2, &Dash_Trap_class, self->parent, "S_TRANSITION"))) {
+		if (!any_eq(dyn_get_site(&_dx6, &Dash_Trap_class, self->parent, "state"), dyn_get_site(&_dx7, &Dash_Trap_class, self->parent, "S_TRANSITION"))) {
 			if (!self->did_init) {
 				self->did_init = true;
 				if (parseInt(Xml_attr(self->xml, "frame")) > 0) {
@@ -288,23 +293,19 @@ void Dash_Trap_update(Dash_Trap *self)
  * */
 bool Dash_Trap_maybe_bounce(Dash_Trap *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if (self->frame_type > 0) {
 		if ((!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL)) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) {
 			Player_touchDamage((Player *)self->player, 1, " ");
 		}
 		if (Registry_is_playstate) {
-			if ((self->x + self->width) > any_to_num(dyn_get_site(&_ds1, &Dash_Trap_class, self->parent, "rightBorder"))) {
+			if ((self->x + self->width) > any_to_num(dyn_get_site(&_dx8, &Dash_Trap_class, self->parent, "rightBorder"))) {
 				self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT));
-			} else if (self->x < any_to_num(dyn_get_site(&_ds2, &Dash_Trap_class, self->parent, "leftBorder"))) {
+			} else if (self->x < any_to_num(dyn_get_site(&_dx9, &Dash_Trap_class, self->parent, "leftBorder"))) {
 				self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT));
-			} else if (self->y < any_to_num(dyn_get_site(&_ds3, &Dash_Trap_class, self->parent, "upperBorder"))) {
+			} else if (self->y < any_to_num(dyn_get_site(&_dx10, &Dash_Trap_class, self->parent, "upperBorder"))) {
 				self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP));
-			} else if ((self->y + self->height) > any_to_num(dyn_get_site(&_ds4, &Dash_Trap_class, self->parent, "lowerBorder"))) {
+			} else if ((self->y + self->height) > any_to_num(dyn_get_site(&_dx11, &Dash_Trap_class, self->parent, "lowerBorder"))) {
 				self->touching = (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN));
 			}
 		}

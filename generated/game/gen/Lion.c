@@ -1,6 +1,21 @@
 /* entity/enemy/circus/Lion.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+
 const char Lion_lion_sprite[] = "res/sprites/enemies/circus/lion.png";
 const char Lion_lion_fireball_sprite[] = "res/sprites/enemies/circus/lion_fireballs.png";
 static const GameVT Lion_gvt = {
@@ -157,32 +172,19 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Lion_update(Lion *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_ds1, &Lion_class, self->parent, "state"), dyn_get_site(&_ds2, &Lion_class, self->parent, "S_TRANSITION"))) {
+	if (any_eq(dyn_get_site(&_dx1, &Lion_class, self->parent, "state"), dyn_get_site(&_dx2, &Lion_class, self->parent, "S_TRANSITION"))) {
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 		return;
 	}
 	if (!self->did_init) {
 		self->did_init = true;
 		Lion_center_hitboxes((Lion *)self);
-		dyn_callv_site(&_ds3, &Lion_class, dyn_get_site(&_ds4, &Lion_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->vert_hitbox)});
-		dyn_callv_site(&_ds5, &Lion_class, dyn_get_site(&_ds6, &Lion_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->hori_hitbox)});
-		dyn_callv_site(&_ds7, &Lion_class, dyn_get_site(&_ds8, &Lion_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->fireballs)});
-		dyn_callv_site(&_ds9, &Lion_class, dyn_get_site(&_ds10, &Lion_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->v_shadow)});
-		dyn_callv_site(&_ds11, &Lion_class, dyn_get_site(&_ds12, &Lion_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_shadow)});
+		dyn_callv_site(&_dx4, &Lion_class, dyn_get_site(&_dx3, &Lion_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->vert_hitbox)});
+		dyn_callv_site(&_dx6, &Lion_class, dyn_get_site(&_dx5, &Lion_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->hori_hitbox)});
+		dyn_callv_site(&_dx8, &Lion_class, dyn_get_site(&_dx7, &Lion_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->fireballs)});
+		dyn_callv_site(&_dx10, &Lion_class, dyn_get_site(&_dx9, &Lion_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->v_shadow)});
+		dyn_callv_site(&_dx12, &Lion_class, dyn_get_site(&_dx11, &Lion_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_shadow)});
 	}
 	/* Graphic pinned to hitbox (hitbox moves) */
 	if (self->hitbox == self->vert_hitbox) {
@@ -193,7 +195,7 @@ void Lion_update(Lion *self)
 		self->y = (AS3_NN(FlxSprite *, self->hitbox)->y - self->H_OFF_Y);
 	}
 	/* Stop moving if touchign solid tile */
-	FlxG_collide((FlxBasic *)self->hitbox, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds13, &Lion_class, self->parent, "curMapBuf"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self->hitbox, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx13, &Lion_class, self->parent, "curMapBuf"))), any_obj(NULL));
 	if (AS3_NN(FlxSprite *, self->hitbox)->touching != FlxObject_NONE) {
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 	}
@@ -450,7 +452,6 @@ void Lion_shoot_state(Lion *self)
 
 void Lion_charge_state(Lion *self)
 {
-	static As3DynSite _ds1;
 	Any _t1;
 	Any _t2;
 	int _s3;
@@ -534,7 +535,7 @@ void Lion_charge_state(Lion *self)
 			AS3_NN(FlxSprite *, self->h_shadow)->x = self->x;
 			AS3_NN(FlxSprite *, self->h_shadow)->y = self->y;
 		}
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Lion_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx14, &Lion_class, self->parent, "curMapBuf"))), any_obj(NULL));
 		if ((Parabola_Thing_tick((Parabola_Thing *)self->parabola_thing) != 0) || (((self->touching != FlxObject_NONE) && (AS3_NN(FlxPoint *, self->offset)->y > 4)))) {
 			AS3_NN(FlxPoint *, self->offset)->y = 0;
 			Parabola_Thing_reset_time((Parabola_Thing *)self->parabola_thing);

@@ -1,6 +1,12 @@
 /* entity/enemy/suburb/Suburb_Walker.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const char Suburb_Walker_embed_suburb_walker[] = "res/sprites/enemies/suburb/suburb_walker.png";
 const char Suburb_Walker_embed_suburb_folk[] = "res/sprites/npcs/suburb_walkers.png";
 const char Suburb_Walker_embed_suburb_killer[] = "res/sprites/npcs/suburb_killers.png";
@@ -72,10 +78,6 @@ Suburb_Walker *Suburb_Walker_new(As3List *args)
 
 void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t off = 0;
 	int32_t w = 0;
 	const char *first_anim = NULL;
@@ -110,7 +112,7 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 		FlxSprite_play((FlxSprite *)self->blood, "a", false);
 		AS3_NN(FlxSprite *, self->blood)->visible = true;
 	}
-	dyn_callv_site(&_ds1, &Suburb_Walker_class, dyn_get_site(&_ds2, &Suburb_Walker_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->blood)});
+	dyn_callv_site(&_dx2, &Suburb_Walker_class, dyn_get_site(&_dx1, &Suburb_Walker_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->blood)});
 	self->gx = Registry_CURRENT_GRID_X;
 	self->gy = Registry_CURRENT_GRID_Y;
 	if (parseInt(Xml_attr(self->xml, "frame")) == 12) {
@@ -145,7 +147,7 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 				FlxSprite_set_frame(rope, 55);
 				V_FlxGroup_add(self->ropes, (FlxBasic *)rope);
 			}
-			dyn_callv_site(&_ds3, &Suburb_Walker_class, dyn_get_site(&_ds4, &Suburb_Walker_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->ropes)});
+			dyn_callv_site(&_dx4, &Suburb_Walker_class, dyn_get_site(&_dx3, &Suburb_Walker_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->ropes)});
 			V_FlxSprite_addAnimation(self, "hang", LIST(any_num(54)), 2, true);
 			off = 0;
 			first_anim = "hang";
@@ -186,12 +188,11 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 
 void Suburb_Walker_preUpdate(Suburb_Walker *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->state != self->s_dead) {
 		FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
 		self->immovable = false;
-		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds1, &Suburb_Walker_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, &Suburb_Walker_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
 		self->immovable = true;
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));

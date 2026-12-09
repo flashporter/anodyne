@@ -1,6 +1,12 @@
 /* entity/interactive/npc/Shadow_Briar.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const char Shadow_Briar_embed_shadow_briar[] = "res/sprites/npcs/shadow_briar.png";
 const char Shadow_Briar_embed_briar[] = "res/sprites/npcs/briar.png";
 const char Shadow_Briar_embed_wheel[] = "res/sprites/npcs/hamster_wheel.png";
@@ -75,8 +81,6 @@ Shadow_Briar *Shadow_Briar_new(As3List *args)
 
 void Shadow_Briar_ctor(Shadow_Briar *self, As3List *args)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	/* MARINA_ANIMS */
 	FlxSprite_loadGraphic((FlxSprite *)self, Shadow_Briar_embed_briar, true, false, 16, 16, false);
@@ -105,7 +109,7 @@ void Shadow_Briar_ctor(Shadow_Briar *self, As3List *args)
 			FlxSprite_play((FlxSprite *)self->mitra, "bike_l", false);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->mitra)->scale)->x = (-1);
 			AS3_NN(FlxSprite *, self->mitra)->visible = false;
-			dyn_callv_site(&_ds1, &Shadow_Briar_class, dyn_get_site(&_ds2, &Shadow_Briar_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->mitra)});
+			dyn_callv_site(&_dx2, &Shadow_Briar_class, dyn_get_site(&_dx1, &Shadow_Briar_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->mitra)});
 		}
 		/* MARINA_ANIMS_HAMSTER_WHEEL */
 		/* wheel = new FlxSprite(tl.x + 48, tl.y + 4 * 16); */
@@ -127,10 +131,8 @@ void Shadow_Briar_ctor(Shadow_Briar *self, As3List *args)
 
 void Shadow_Briar_destroy(Shadow_Briar *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &Shadow_Briar_class, dyn_get_site(&_ds2, &Shadow_Briar_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->mitra), any_bool(true)});
+	dyn_callv_site(&_dx4, &Shadow_Briar_class, dyn_get_site(&_dx3, &Shadow_Briar_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->mitra), any_bool(true)});
 	AS3_STORE_WB(FlxSprite *, self->mitra, NULL);
 	(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
 	AS3_STORE_WB(FlxSprite *, self->wheel, NULL);
@@ -175,7 +177,6 @@ void Shadow_Briar_update_go(Shadow_Briar *self)
 /* private var tm_wheel_snd:Number = 0.2; */
 void Shadow_Briar_update_blue(Shadow_Briar *self)
 {
-	static As3DynSite _ds1;
 	int _s1;
 	int32_t _t2;
 	AS3_SELF(self);
@@ -318,7 +319,7 @@ void Shadow_Briar_update_blue(Shadow_Briar *self)
 		/* 8. Gate opens. */
 		/* 9. Mitra says BYE! */
 		self->ctr++;
-		dyn_set_site(&_ds1, &Shadow_Briar_class, self->parent, "dialogue_latency", any_num((-1)));
+		dyn_set_site(&_dx5, &Shadow_Briar_class, self->parent, "dialogue_latency", any_num((-1)));
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_mitra, DH_scene_mitra_blue_one, "", (-1), false);
 		break;
 	case 7:

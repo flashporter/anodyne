@@ -1,6 +1,8 @@
 /* states/MinimapState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 Any MinimapState_visited = {.tag = ANY_T_NULL};
 As3List *MinimapState_minimap_strings;
 As3List *MinimapState_minimap_areas;
@@ -128,7 +130,6 @@ FlxTilemap *MinimapState_get_minimap(MinimapState *self)
 
 void MinimapState_reset_minimap(MinimapState *self)
 {
-	static As3DynSite _ds1;
 	int32_t idx = 0;
 	FlxTilemap *tmap = NULL;
 	int32_t i = 0;
@@ -161,7 +162,7 @@ void MinimapState_reset_minimap(MinimapState *self)
 	/* minimap state, then mark all rooms as not visited */
 	if (as3_streq(any_to_str(List_get(MinimapState_minimap_strings, idx)), "") || any_is_null(List_get(MinimapState_minimap_strings, idx))) {
 		for (i = 0; (int64_t)i < (int64_t)(AS3_NN(FlxTilemap *, self->minimap)->totalTiles); i++) {
-			dyn_callv_site(&_ds1, &MinimapState_class, dyn_index_in(&MinimapState_class, MinimapState_visited, any_str(Registry_CURRENT_MAP_NAME)), "push", 1, (Any[]){any_num(0)});
+			dyn_callv_site(&_dx1, &MinimapState_class, dyn_index_in(&MinimapState_class, MinimapState_visited, any_str(Registry_CURRENT_MAP_NAME)), "push", 1, (Any[]){any_num(0)});
 		}
 		/* Otherwise use a dirty hack to get the visited data */
 	} else {

@@ -1,6 +1,12 @@
 /* org/flixel/plugin/photonstorm/FlxBitmapFont.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const char *FlxBitmapFont_ALIGN_LEFT = "left";
 const char *FlxBitmapFont_ALIGN_RIGHT = "right";
 const char *FlxBitmapFont_ALIGN_CENTER = "center";
@@ -95,7 +101,6 @@ FlxBitmapFont *FlxBitmapFont_new(const void *font, uint32_t characterWidth, uint
  */
 void FlxBitmapFont_ctor(FlxBitmapFont *self, const void *font, uint32_t characterWidth, uint32_t characterHeight, const char *chars, uint32_t charsPerRow, uint32_t xSpacing, uint32_t ySpacing, uint32_t xOffset, uint32_t yOffset)
 {
-	static As3DynSite _ds1;
 	uint32_t currentX = 0;
 	uint32_t currentY = 0;
 	uint32_t r = 0;
@@ -110,7 +115,7 @@ void FlxBitmapFont_ctor(FlxBitmapFont *self, const void *font, uint32_t characte
 	Number _t8;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	/* Take a copy of the font for internal use */
-	AS3_STORE_WB(BitmapData *, self->fontSet, ((BitmapData *)any_to_obj(dyn_get_site(&_ds1, &FlxBitmapFont_class, (as3_newv(font, 0, NULL)), "bitmapData"))));
+	AS3_STORE_WB(BitmapData *, self->fontSet, ((BitmapData *)any_to_obj(dyn_get_site(&_dx1, &FlxBitmapFont_class, (as3_newv(font, 0, NULL)), "bitmapData"))));
 	self->characterWidth = characterWidth;
 	self->characterHeight = characterHeight;
 	self->characterSpacingX = xSpacing;
@@ -229,8 +234,6 @@ void FlxBitmapFont_setText(FlxBitmapFont *self, const char *content, bool multiL
  */
 void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	BitmapData *temp = NULL;
 	int32_t cx = 0;
 	int32_t cy = 0;
@@ -264,10 +267,10 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 				cx = 0;
 				break;
 			case 1:
-				cx = AS3_INT((temp->width - ((any_to_num(dyn_get_site(&_ds1, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX))))));
+				cx = AS3_INT((temp->width - ((any_to_num(dyn_get_site(&_dx2, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX))))));
 				break;
 			case 2:
-				cx = AS3_INT(((((Number)temp->width / 2)) - (((Number)((any_to_num(dyn_get_site(&_ds2, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX)))) / 2))));
+				cx = AS3_INT(((((Number)temp->width / 2)) - (((Number)((any_to_num(dyn_get_site(&_dx3, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX)))) / 2))));
 				_t4 = (cx + ((Number)self->customSpacingX / 2)), cx = AS3_INT(_t4), _t4;
 				break;
 				;
@@ -405,8 +408,6 @@ void FlxBitmapFont_pasteLine(FlxBitmapFont *self, BitmapData *output, const char
  */
 uint32_t FlxBitmapFont_getLongestLine(FlxBitmapFont *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t longestLine = 0;
 	As3List *lines = NULL;
 	uint32_t i = 0;
@@ -415,8 +416,8 @@ uint32_t FlxBitmapFont_getLongestLine(FlxBitmapFont *self)
 	if (as3_strlen(AS3_NN(const char *, self->_text)) > 0) {
 		lines = as3_str_split(AS3_NN(const char *, self->_text), "\n", 0x7fffffff);
 		for (i = 0; i < AS3_NN(As3List *, lines)->length; i++) {
-			if (any_to_num(dyn_get_site(&_ds1, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) > longestLine) {
-				longestLine = AS3_UINT(any_to_num(dyn_get_site(&_ds2, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")));
+			if (any_to_num(dyn_get_site(&_dx4, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) > longestLine) {
+				longestLine = AS3_UINT(any_to_num(dyn_get_site(&_dx5, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")));
 			}
 		}
 	}

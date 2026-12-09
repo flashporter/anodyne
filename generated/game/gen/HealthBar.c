@@ -1,6 +1,13 @@
 /* entity/player/HealthBar.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 const char HealthBar_health_piece_sprite[] = "res/sprites/inventory/health_piece.png";
 static const GameVT HealthBar_gvt = {
 	.FlxBasic_destroy = (void *)FlxGroup_destroy,
@@ -80,12 +87,6 @@ void HealthBar_make_box(HealthBar *self, int32_t i)
  */
 int32_t HealthBar_modify_health(HealthBar *self, int32_t change_amount)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int32_t nrChanges = 0;
 	FlxSprite *health_box = NULL;
 	int32_t i = 0;
@@ -110,12 +111,12 @@ int32_t HealthBar_modify_health(HealthBar *self, int32_t change_amount)
 		while (nrChanges < change_amount) {
 			/* Iterate backwards to find the most recent emptied health box, then make it visible */
 			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
-				if (!any_is_null(List_get(self->members, i)) && any_eq(dyn_get_site(&_ds1, NULL, List_get(self->members, i), "alive"), any_bool(false))) {
-					dyn_set_site(&_ds2, NULL, List_get(self->members, i), "alive", any_bool(true));
-					dyn_set_site(&_ds3, NULL, List_get(self->members, i), "frame", any_num(self->FULL_FRAME));
+				if (!any_is_null(List_get(self->members, i)) && any_eq(dyn_get_site(&_dx1, NULL, List_get(self->members, i), "alive"), any_bool(false))) {
+					dyn_set_site(&_dx2, NULL, List_get(self->members, i), "alive", any_bool(true));
+					dyn_set_site(&_dx3, NULL, List_get(self->members, i), "frame", any_num(self->FULL_FRAME));
 					break;
 				} else if (i == ((int64_t)self->max_health - 1)) {
-					dyn_callv_site(&_ds4, NULL, List_get(self->members, 0), "play", 1, (Any[]){any_str("full")});
+					dyn_callv_site(&_dx4, NULL, List_get(self->members, 0), "play", 1, (Any[]){any_str("full")});
 					return 1;
 				}
 			}
@@ -123,9 +124,9 @@ int32_t HealthBar_modify_health(HealthBar *self, int32_t change_amount)
 		}
 	}
 	if (self->cur_health == 1) {
-		dyn_callv_site(&_ds5, NULL, List_get(self->members, 0), "play", 1, (Any[]){any_str("flash")});
+		dyn_callv_site(&_dx5, NULL, List_get(self->members, 0), "play", 1, (Any[]){any_str("flash")});
 	} else if (self->cur_health > 1) {
-		dyn_callv_site(&_ds6, NULL, List_get(self->members, 0), "play", 1, (Any[]){any_str("full")});
+		dyn_callv_site(&_dx6, NULL, List_get(self->members, 0), "play", 1, (Any[]){any_str("full")});
 	}
 	return 0;
 	return 0;

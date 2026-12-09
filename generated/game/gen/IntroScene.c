@@ -1,6 +1,8 @@
 /* states/IntroScene.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT IntroScene_gvt = {
 	.FlxBasic_destroy = (void *)IntroScene_destroy,
 	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
@@ -61,7 +63,6 @@ void IntroScene_create(IntroScene *self)
 
 void IntroScene_update(IntroScene *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->light_timer -= FlxG_elapsed;
 	if (!self->started_dialogue && (self->light_timer < 1)) {
@@ -69,7 +70,7 @@ void IntroScene_update(IntroScene *self)
 		/* handle edge case when we restart a new game */
 		/* and the gamestate object isn'tnull */
 		if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)))) {
-			dyn_set_site(&_ds1, &IntroScene_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
+			dyn_set_site(&_dx1, &IntroScene_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_latency", any_num((-1)));
 		}
 		(DH_inited ? (void)0 : DH_static_init()), DH_set_scene_to_pos(DH_name_sage, DH_scene_sage_blank_intro, 0);
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_sage, DH_scene_sage_blank_intro, "BLANK", (-1), false);

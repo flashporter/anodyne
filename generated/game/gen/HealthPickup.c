@@ -1,6 +1,16 @@
 /* entity/player/HealthPickup.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+
 const char HealthPickup_S_SMALL_HEALTH[] = "res/sprites/inventory/small_health_pickup.png";
 const char HealthPickup_embed_Big_health[] = "res/sprites/inventory/big_health_pickup.png";
 int32_t HealthPickup_HP_1 = 1;
@@ -106,21 +116,12 @@ void HealthPickup_ctor(HealthPickup *self, int32_t x, int32_t y, int32_t _pickup
 
 void HealthPickup_update(HealthPickup *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	AS3_SELF(self);
 	if (self->LATENCY > 0) {
 		self->LATENCY -= FlxG_elapsed;
 	} else {
-		if (any_to_bool(dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, self->parent, "player"), "overlaps", 1, (Any[]){any_obj(self)})) || ((dyn_bool_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, dyn_get_site(&_ds5, NULL, self->parent, "player"), "broom"), "visible") && any_to_bool(dyn_callv_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, dyn_get_site(&_ds8, NULL, self->parent, "player"), "broom"), "overlaps", 1, (Any[]){any_obj(self)}))))) {
-			HealthPickup_picked_up((HealthPickup *)self, ((Player *)any_to_obj(dyn_get_site(&_ds9, NULL, self->parent, "player"))));
+		if (any_to_bool(dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, self->parent, "player"), "overlaps", 1, (Any[]){any_obj(self)})) || ((dyn_bool_site(&_dx5, NULL, dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "player"), "broom"), "visible") && any_to_bool(dyn_callv_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, self->parent, "player"), "broom"), "overlaps", 1, (Any[]){any_obj(self)}))))) {
+			HealthPickup_picked_up((HealthPickup *)self, ((Player *)any_to_obj(dyn_get_site(&_dx9, NULL, self->parent, "player"))));
 		}
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));

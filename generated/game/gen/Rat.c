@@ -1,6 +1,12 @@
 /* entity/enemy/apartment/Rat.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const char Rat_rat_sprite[] = "res/sprites/enemies/apartment/rat.png";
 static const GameVT Rat_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
@@ -67,8 +73,6 @@ Rat *Rat_new(As3Xml *_xml, Player *_player, Any _parent)
 
 void Rat_ctor(Rat *self, As3Xml *_xml, Player *_player, Any _parent)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t o = 0;
 	Number _t1;
 	AS3_STORE_WB(FlxSprite *, self->lookahead, FlxSprite_new(0, 0, NULL));
@@ -107,7 +111,7 @@ void Rat_ctor(Rat *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxSprite_makeGraphic((FlxSprite *)self->lookahead, 1, 1, AS3_UINT(0x00000000), false, NULL);
 	AS3_NN(FlxSprite *, self->lookahead)->x = (self->x + self->pp_off->x);
 	AS3_NN(FlxSprite *, self->lookahead)->y = ((self->y + Registry_HEADER_HEIGHT) + self->pp_off->y);
-	dyn_callv_site(&_ds1, &Rat_class, dyn_get_site(&_ds2, &Rat_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->lookahead)});
+	dyn_callv_site(&_dx2, &Rat_class, dyn_get_site(&_dx1, &Rat_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->lookahead)});
 	FlxSprite_makeGraphic((FlxSprite *)self->hurt_box, 8, 8, AS3_UINT(0xff00000), false, NULL);
 	FlxSprite_add_sfx((FlxSprite *)self, "move", any_obj(AS3_NN(SoundData *, Registry_sound_data)->rat_move));
 }
@@ -165,7 +169,6 @@ void Rat_switch_dir(Rat *self, FlxTile *a, Any b)
 
 void Rat_preUpdate(Rat *self)
 {
-	static As3DynSite _ds1;
 	Switch_Pillar *sp = NULL;
 	Dust *dust = NULL;
 	Dash_Trap *dash_trap = NULL;
@@ -220,7 +223,7 @@ void Rat_preUpdate(Rat *self)
 			}
 		}
 		/* Check for touching a solid tile to turn right */
-		t = ((FlxTilemap *)any_to_obj(dyn_get_site(&_ds1, &Rat_class, self->parent, "curMapBuf")));
+		t = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx3, &Rat_class, self->parent, "curMapBuf")));
 		_x = AS3_INT(((Number)(as3_mod(AS3_NN(FlxSprite *, self->lookahead)->x, 160)) / 16));
 		/* FCK IT */
 		_y = AS3_INT(((Number)(as3_mod(((AS3_NN(FlxSprite *, self->lookahead)->y - 20)), 160)) / 16));
@@ -235,8 +238,6 @@ void Rat_preUpdate(Rat *self)
 
 void Rat_update(Rat *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->lookahead)->x = (self->x + self->pp_off->x);
 	AS3_NN(FlxSprite *, self->lookahead)->y = (self->y + self->pp_off->y);
@@ -250,7 +251,7 @@ void Rat_update(Rat *self)
 		FlxSprite_set_alpha((FlxSprite *)self, 0);
 		if (FlxSprite_get_alpha((FlxSprite *)self) == 0) {
 			self->state = self->s_dead;
-			if (!any_eq(dyn_get_site(&_ds1, &Rat_class, self->parent, "state"), dyn_get_site(&_ds2, &Rat_class, self->parent, "S_TRANSITION"))) {
+			if (!any_eq(dyn_get_site(&_dx4, &Rat_class, self->parent, "state"), dyn_get_site(&_dx5, &Rat_class, self->parent, "S_TRANSITION"))) {
 				Registry_GRID_ENEMIES_DEAD++;
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_drop_small_health(AS3_INT(self->x), AS3_INT(self->y), 0.5);

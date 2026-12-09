@@ -1,6 +1,28 @@
 /* entity/gadget/Treasure.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+
 const char Treasure_S_TREASURE_SPRITE[] = "res/sprites/gadgets/treasureboxes.png";
 const char Treasure_embed_jump_shoes[] = "res/sprites/inventory/item_jump_shoes.png";
 const char Treasure_embed_long_attack[] = "res/sprites/inventory/item_long_attack.png";
@@ -222,9 +244,6 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 
 int32_t Treasure_get_card_frame(Treasure *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _x = 0;
 	int32_t _y = 0;
 	As3List *a = NULL;
@@ -244,8 +263,8 @@ int32_t Treasure_get_card_frame(Treasure *self)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		o = List_get(_l1, _i1);
-		if (any_eq(any_num(_x), dyn_get_site(&_ds1, &Treasure_class, o, "x")) && any_eq(any_num(_y), dyn_get_site(&_ds2, &Treasure_class, o, "y"))) {
-			return AS3_INT(any_to_num(dyn_get_site(&_ds3, &Treasure_class, o, "id")));
+		if (any_eq(any_num(_x), dyn_get_site(&_dx1, &Treasure_class, o, "x")) && any_eq(any_num(_y), dyn_get_site(&_dx2, &Treasure_class, o, "y"))) {
+			return AS3_INT(any_to_num(dyn_get_site(&_dx3, &Treasure_class, o, "id")));
 		}
 	}
 	return (-1);
@@ -254,24 +273,6 @@ int32_t Treasure_get_card_frame(Treasure *self)
 
 void Treasure_update(Treasure *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
 	Number _t1;
 	AS3_SELF(self);
 	if (AS3_NN(FlxSprite *, self->item)->visible) {
@@ -283,18 +284,18 @@ void Treasure_update(Treasure *self)
 				} else {
 					List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (int32_t)(FlxSprite_get_frame(self->item)), any_num(1));
 				}
-				dyn_set_site(&_ds1, &Treasure_class, dyn_get_site(&_ds2, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_ds3, &Treasure_class, dyn_get_site(&_ds4, &Treasure_class, self->parent, "player"), "S_GROUND"));
+				dyn_set_site(&_dx7, &Treasure_class, dyn_get_site(&_dx6, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_dx5, &Treasure_class, dyn_get_site(&_dx4, &Treasure_class, self->parent, "player"), "S_GROUND"));
 			}
 			self->start_growth_anim = true;
 		} else if (self->CONTENT == Treasure_IDX_NOTHING) {
 			AS3_NN(FlxSprite *, self->item)->visible = false;
-			dyn_callv_site(&_ds5, &Treasure_class, dyn_get_site(&_ds6, &Treasure_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "be_idle", 0, NULL);
+			dyn_callv_site(&_dx9, &Treasure_class, dyn_get_site(&_dx8, &Treasure_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "be_idle", 0, NULL);
 			/* DH.dialogue_popup("Goldman: What? It's not there? That shopkeeper must have stolen it!"); */
 			(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup_misc_any("treasure", 10);
 		} else if (self->CONTENT != Treasure_IDX_GROWTH) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->item), "y", (self->y - 16), 0.5);
 			if (!self->item_flickered) {
-				dyn_set_site(&_ds7, &Treasure_class, dyn_get_site(&_ds8, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_ds9, &Treasure_class, dyn_get_site(&_ds10, &Treasure_class, self->parent, "player"), "S_GROUND"));
+				dyn_set_site(&_dx13, &Treasure_class, dyn_get_site(&_dx12, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_dx11, &Treasure_class, dyn_get_site(&_dx10, &Treasure_class, self->parent, "player"), "S_GROUND"));
 				self->item_flickered = true;
 				FlxObject_flicker((FlxObject *)self->item, self->item_flicker_timer);
 			}
@@ -303,8 +304,8 @@ void Treasure_update(Treasure *self)
 			}
 		}
 	}
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_ds11, &Treasure_class, self->parent, "player"))), (FlxBasic *)self, any_obj(NULL));
-	if ((Treasure_frontTouches((Treasure *)self, ((FlxSprite *)any_to_obj(dyn_get_site(&_ds12, &Treasure_class, self->parent, "player")))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) && as3_streq(Xml_attr(self->xml, "alive"), "true")) {
+	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx14, &Treasure_class, self->parent, "player"))), (FlxBasic *)self, any_obj(NULL));
+	if ((Treasure_frontTouches((Treasure *)self, ((FlxSprite *)any_to_obj(dyn_get_site(&_dx15, &Treasure_class, self->parent, "player")))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) && as3_streq(Xml_attr(self->xml, "alive"), "true")) {
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL") && any_eq(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), Cutscene_Windmill_Opening), any_num(0))) {
 			self->dont_do_shit = true;
 			/* DH.dialogue_popup("Some strange force stops this treasure box from being opened."); */
@@ -313,9 +314,9 @@ void Treasure_update(Treasure *self)
 		if (self->dont_do_shit) {
 			return;
 		}
-		dyn_callv_site(&_ds13, &Treasure_class, dyn_get_site(&_ds14, &Treasure_class, self->parent, "player"), "update_player_inventory", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx17, &Treasure_class, dyn_get_site(&_dx16, &Treasure_class, self->parent, "player"), "update_player_inventory", 1, (Any[]){any_obj(self)});
 		AS3_NN(FlxSprite *, self->item)->visible = true;
-		dyn_set_site(&_ds15, &Treasure_class, dyn_get_site(&_ds16, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_ds17, &Treasure_class, dyn_get_site(&_ds18, &Treasure_class, self->parent, "player"), "S_INTERACT"));
+		dyn_set_site(&_dx21, &Treasure_class, dyn_get_site(&_dx20, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_dx19, &Treasure_class, dyn_get_site(&_dx18, &Treasure_class, self->parent, "player"), "S_INTERACT"));
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->get_treasure));
 		(Achievements_inited ? (void)0 : Achievements_static_init()), Achievements_is_200_percent();
 		if (self->CONTENT == Treasure_IDX_BROOM) {
