@@ -49,10 +49,10 @@ TitleState *TitleState_new(void)
 	TitleState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &TitleState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
-	AS3_STORE_WB(const char *, self->filler, "        \n");
+	AS3_STORE_FIELD(const char *, self, self->filler, "        \n");
 	self->state = 7;
 	self->loaded = false;
 	self->S_NEW = 0;
@@ -82,15 +82,15 @@ TitleState *TitleState_new(void)
 
 void TitleState_ctor(TitleState *self)
 {
-	AS3_STORE_WB(FlxSprite *, self->bg, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(Keys *, self->keywatch, Keys_new());
-	AS3_STORE_WB(FlxSprite *, self->other_fade, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->name_fade, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3List *, self->name_array, List_new());
-	AS3_STORE_WB(As3List *, self->name_array_nrs, List_new());
-	AS3_STORE_WB(As3List *, self->name_array_visibilities, List_new());
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Keys *, self, self->keywatch, Keys_new());
+	AS3_STORE_FIELD(FlxSprite *, self, self->other_fade, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->name_fade, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3List *, self, self->name_array, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->name_array_nrs, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->name_array_visibilities, List_new());
 	self->name_timer = self->name_timer_max;
-	AS3_STORE_WB(ControlsState *, self->controls_state, ControlsState_new());
+	AS3_STORE_FIELD(ControlsState *, self, self->controls_state, ControlsState_new());
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -112,14 +112,14 @@ void TitleState_create(TitleState *self)
 	Number _t9;
 	const char *_t10;
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->name, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 3)));
-	AS3_STORE_WB(const char *, self->name, "Melos Han-Tani\nMarina Kittaka");
+	AS3_STORE_FIELD(const char *, self, self->name, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 3)));
+	AS3_STORE_FIELD(const char *, self, self->name, "Melos Han-Tani\nMarina Kittaka");
 	if (Intra_is_release) {
-		AS3_STORE_WB(const char *, self->version, "Demo");
+		AS3_STORE_FIELD(const char *, self, self->version, "Demo");
 	}
 	/* BACK_TEXT_MOBILE = EventScripts.init_bitmap_font("Press BACK again\nto exit.\nUnsaved progress\nwill be lost.", "center", 21, 16, null,"apple_white"); */
-	AS3_STORE_WB(FlxBitmapFont *, self->BACK_TEXT_MOBILE, (_t1 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 17)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "center", 21, 16, NULL, "apple_white"))));
-	AS3_STORE_WB(FlxSprite *, self->rect_fade, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->BACK_TEXT_MOBILE, (_t1 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 17)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "center", 21, 16, NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->rect_fade, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rect_fade)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rect_fade)->scrollFactor)->y = 0);
 	FlxSprite_makeGraphic((FlxSprite *)self->rect_fade, 160, 180, 0xff000000u, false, NULL);
 	FlxSprite_loadGraphic((FlxSprite *)self->bg, TitleState_S_TITLE_PICTURE, false, false, 160, 180, false);
@@ -129,23 +129,23 @@ void TitleState_create(TitleState *self)
 	if (Intra_is_mobile) {
 		FlxSound_set_volume(AS3_NN(SoundData *, Registry_sound_data)->current_song, 0);
 		/* mobile_message = EventScripts.init_bitmap_font("NOTE\n\nIf you have input\nlag during gameplay,\nreturn to your\nhome screen and\nre-enter Anodyne.\n\nPRESS C TO CONTINUE", "center", 9, 20, null, "apple_white"); */
-		AS3_STORE_WB(FlxBitmapFont *, self->mobile_message, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 16)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "center", 9, 20, NULL, "apple_white"))));
+		AS3_STORE_FIELD(FlxBitmapFont *, self, self->mobile_message, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 16)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "center", 9, 20, NULL, "apple_white"))));
 	}
-	AS3_STORE_WB(FlxSprite *, self->btn, FlxSprite_new((Number)(((int64_t)FlxG_width - 80)), (Number)(((int64_t)FlxG_height - 40)), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn, FlxSprite_new((Number)(((int64_t)FlxG_width - 80)), (Number)(((int64_t)FlxG_height - 40)), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->btn, Button_S_BUTTON, true, false, 16, 16, false);
 	FlxSprite_set_frame(self->btn, 2);
-	AS3_STORE_WB(FlxSprite *, self->selector, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 	V_FlxSprite_addAnimation(self->selector, "enabled", LIST(any_num(2), any_num(3)), 6, true);
 	FlxSprite_play((FlxSprite *)self->selector, "enabled", false);
 	/* ad_text = EventScripts.init_bitmap_font("Press 'G' to vote for\nAnodyne on\n Steam Greenlight.\nPress 'B' to purchase\n the full version!", "left", 2, 106, null, "apple_white"); */
-	AS3_STORE_WB(FlxBitmapFont *, self->ad_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Yeah no", "left", 2, 106, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->ad_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Yeah no", "left", 2, 106, NULL, "apple_white")));
 	/* mac_text = EventScripts.init_bitmap_font("Anodyne supports\nmost controllers.\n\nWill you use one?\n\nYes   No\n\nIf so, connect it now.\n\nMove with arrow keys\n\nSelect with\nC, SPACE, or ENTER\n\nDefaulting to yes in\n", "left", 8, 8, null,"apple_white"); */
-	AS3_STORE_WB(FlxBitmapFont *, self->mac_text, (_t3 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 15)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t3, "left", 8, 8, NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->mac_text, (_t3 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 15)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t3, "left", 8, 8, NULL, "apple_white"))));
 	AS3_NN(FlxBitmapFont *, self->mac_text)->visible = false;
 	FlxSprite_makeGraphic((FlxSprite *)self->name_fade, 160, 180, 0xff000000u, false, NULL);
 	V_FlxGroup_add(self, (FlxBasic *)self->name_fade);
-	AS3_STORE_WB(FlxBitmapFont *, self->name_buffer, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 38, 88, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->name_buffer, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 38, 88, NULL, "apple_white")));
 	FlxBitmapFont_setText((FlxBitmapFont *)self->name_buffer, self->name, true, 0, 0, "center", true);
 	V_FlxSprite_set_color((FlxSprite *)self->name_buffer, AS3_UINT(0x758d91));
 	AS3_NN(FlxBitmapFont *, self->name_buffer)->customSpacingY = 2;
@@ -165,9 +165,9 @@ void TitleState_create(TitleState *self)
 	FlxSprite_makeGraphic((FlxSprite *)self->other_fade, 160, 180, 0xff000000u, false, NULL);
 	if (Save_load(false)) {
 		/* text.setText(filler + "Continue\nNew Game", true, 0, 0, "left", true); */
-		AS3_STORE_WB(FlxBitmapFont *, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 41, 41, NULL, "apple_white")));
+		AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 41, 41, NULL, "apple_white")));
 		if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-			AS3_STORE_WB(FlxBitmapFont *, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 41, 28, NULL, "apple_white")));
+			AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 41, 28, NULL, "apple_white")));
 		}
 		_t4 = AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 8)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 9)), "\nBuy Anodyne 2"), FlxBitmapFont_setText((FlxBitmapFont *)self->text, _t4, true, 0, 0, "left", true);
 		if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
@@ -184,7 +184,7 @@ void TitleState_create(TitleState *self)
 	} else {
 		AS3_NN(FlxSprite *, self->selector)->visible = false;
 		/* text.setText(filler + "Press C\n"+"to start", true, 0, 0, "left", true); */
-		AS3_STORE_WB(FlxBitmapFont *, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 42, 41, NULL, "apple_white")));
+		AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 42, 41, NULL, "apple_white")));
 		_t6 = AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 5)), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 6)), "\nPress X to\nbuy Anodyne 2 "), FlxBitmapFont_setText((FlxBitmapFont *)self->text, _t6, true, 0, 0, "left", true);
 		if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
 			_t7 = AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 5)), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 6)), "\nX = Buy\nAnodyne 2"), FlxBitmapFont_setText((FlxBitmapFont *)self->text, _t7, true, 0, 0, "left", true);
@@ -193,8 +193,8 @@ void TitleState_create(TitleState *self)
 		(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)) = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_default_controls));
 	}
 	V_FlxSprite_set_color((FlxSprite *)self->text, AS3_UINT(0x758d91));
-	AS3_STORE_WB(const char *, self->version, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 7)), " 1.55S"));
-	AS3_STORE_WB(FlxBitmapFont *, self->version_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(self->version, "left", 2, 156, NULL, "apple_white")));
+	AS3_STORE_FIELD(const char *, self, self->version, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 7)), " 1.55S"));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->version_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(self->version, "left", 2, 156, NULL, "apple_white")));
 	AS3_NN(FlxBitmapFont *, self->version_text)->visible = false;
 	if (Intra_is_ouya) {
 		(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)) = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("ENTER"), any_str("T"), any_str("Z"), any_str("Y"));
@@ -204,28 +204,28 @@ void TitleState_create(TitleState *self)
 	AS3_NN(FlxSprite *, self->rect_fade)->y = (-180);
 	V_FlxGroup_add(self, (FlxBasic *)self->rect_fade);
 	Registry_keywatch = self->keywatch;
-	AS3_STORE_WB(FlxSprite *, self->black_overlay, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->black_overlay, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->black_overlay, 160, 180, 0xff000000u, false, NULL);
-	AS3_STORE_WB(FlxSprite *, self->scrolly_background, FlxSprite_new(0, 0, TitleState_embed_title_bg));
-	AS3_STORE_WB(FlxSprite *, self->scrolly_background2, FlxSprite_new(0, (-320), TitleState_embed_title_bg));
-	AS3_STORE_WB(FlxSprite *, self->dark_blend, FlxSprite_new(0, 0, TitleState_embed_overlay_dark));
+	AS3_STORE_FIELD(FlxSprite *, self, self->scrolly_background, FlxSprite_new(0, 0, TitleState_embed_title_bg));
+	AS3_STORE_FIELD(FlxSprite *, self, self->scrolly_background2, FlxSprite_new(0, (-320), TitleState_embed_title_bg));
+	AS3_STORE_FIELD(FlxSprite *, self, self->dark_blend, FlxSprite_new(0, 0, TitleState_embed_overlay_dark));
 	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, self->dark_blend)->blend, "overlay");
-	AS3_STORE_WB(FlxSprite *, self->glow_blend, FlxSprite_new(0, 0, TitleState_embed_overlay_glow));
+	AS3_STORE_FIELD(FlxSprite *, self, self->glow_blend, FlxSprite_new(0, 0, TitleState_embed_overlay_glow));
 	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, self->glow_blend)->blend, "overlay");
 	AS3_NN(FlxSprite *, self->glow_blend)->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->door_glow, FlxSprite_new(0, 0, TitleState_embed_door_glow));
+	AS3_STORE_FIELD(FlxSprite *, self, self->door_glow, FlxSprite_new(0, 0, TitleState_embed_door_glow));
 	AS3_NN(FlxSprite *, self->door_glow)->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->door_spin_1, FlxSprite_new(0, 0, TitleState_embed_spin_glow1));
-	AS3_STORE_WB(FlxSprite *, self->door_spin_2, FlxSprite_new(0, 0, TitleState_embed_spin_glow2));
+	AS3_STORE_FIELD(FlxSprite *, self, self->door_spin_1, FlxSprite_new(0, 0, TitleState_embed_spin_glow1));
+	AS3_STORE_FIELD(FlxSprite *, self, self->door_spin_2, FlxSprite_new(0, 0, TitleState_embed_spin_glow2));
 	AS3_NN(FlxSprite *, self->door_spin_1)->visible = (AS3_NN(FlxSprite *, self->door_spin_2)->visible = false);
-	AS3_STORE_WB(FlxSprite *, self->press_enter_sprite, FlxSprite_new(0, 0, TitleState_embed_press_enter));
+	AS3_STORE_FIELD(FlxSprite *, self, self->press_enter_sprite, FlxSprite_new(0, 0, TitleState_embed_press_enter));
 	AS3_NN(FlxSprite *, self->press_enter_sprite)->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->wordmark, FlxSprite_new(16, 16, TitleState_embed_wordmark));
+	AS3_STORE_FIELD(FlxSprite *, self, self->wordmark, FlxSprite_new(16, 16, TitleState_embed_wordmark));
 	AS3_NN(FlxSprite *, self->wordmark)->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->wordmark_white, FlxSprite_new(16, 16, TitleState_embed_wordmark_white));
+	AS3_STORE_FIELD(FlxSprite *, self, self->wordmark_white, FlxSprite_new(16, 16, TitleState_embed_wordmark_white));
 	AS3_NN(FlxSprite *, self->wordmark_white)->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->nexus_image, FlxSprite_new(0, 180, TitleState_embed_nexus_image));
-	AS3_STORE_WB(ScreenFade *, self->downsample_fade, ScreenFade_new(160, 180, (FlxState *)self, ScreenFade_T_DS));
+	AS3_STORE_FIELD(FlxSprite *, self, self->nexus_image, FlxSprite_new(0, 180, TitleState_embed_nexus_image));
+	AS3_STORE_FIELD(ScreenFade *, self, self->downsample_fade, ScreenFade_new(160, 180, (FlxState *)self, ScreenFade_T_DS));
 	V_FlxGroup_add(self, (FlxBasic *)self->scrolly_background);
 	V_FlxGroup_add(self, (FlxBasic *)self->scrolly_background2);
 	V_FlxGroup_add(self, (FlxBasic *)self->nexus_image);
@@ -250,7 +250,7 @@ void TitleState_create(TitleState *self)
 		V_FlxGroup_add(self, (FlxBasic *)self->mobile_message);
 		V_FlxGroup_add(self, (FlxBasic *)self->btn);
 	}
-	AS3_STORE_WB(FlxBitmapFont *, self->status_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 4, 76, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->status_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 4, 76, NULL, "apple_white")));
 	if (self->loaded) {
 		playtime_dat = 0;
 		playtime_dat = Registry_playtime;
@@ -285,14 +285,14 @@ void TitleState_create(TitleState *self)
 		hby = 92;
 	}
 	if (self->loaded) {
-		AS3_STORE_WB(HealthBar *, self->health_bar, HealthBar_new(150, hby, Registry_MAX_HEALTH));
+		AS3_STORE_FIELD(HealthBar *, self, self->health_bar, HealthBar_new(150, hby, Registry_MAX_HEALTH));
 	} else {
-		AS3_STORE_WB(HealthBar *, self->health_bar, HealthBar_new(150, hby, 6));
+		AS3_STORE_FIELD(HealthBar *, self, self->health_bar, HealthBar_new(150, hby, 6));
 		AS3_NN(HealthBar *, self->health_bar)->exists = false;
 	}
-	AS3_STORE_WB(FlxSprite *, self->t_briar, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->t_briar, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->t_briar)->exists = false;
-	AS3_STORE_WB(FlxSprite *, self->t_young, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->t_young, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->t_young)->exists = false;
 	if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_BRIAR_BOSS_DEAD))) {
 		AS3_NN(FlxSprite *, self->t_briar)->x = 2;
@@ -318,8 +318,8 @@ void TitleState_create(TitleState *self)
 	/* Only bother with this when not on the computer */
 	if (!Intra_did_window_config && !Intra_is_mobile) {
 		/* window_words = EventScripts.init_bitmap_font("Please use the\narrow keys to resize\nthe window until\nyou cannot see\nany black around\n the borders.\n\nPress "+Registry.controls[Keys.IDX_ACTION_1]+"\nwhen done.", "center", 10, 10, null, "apple_white"); */
-		AS3_STORE_WB(FlxBitmapFont *, self->window_words, (_t10 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 0)), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), " ", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 1))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t10, "center", 10, 10, NULL, "apple_white"))));
-		AS3_STORE_WB(FlxSprite *, self->window_config, FlxSprite_new((-3), (-3), NULL));
+		AS3_STORE_FIELD(FlxBitmapFont *, self, self->window_words, (_t10 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 0)), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), " ", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 1))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t10, "center", 10, 10, NULL, "apple_white"))));
+		AS3_STORE_FIELD(FlxSprite *, self, self->window_config, FlxSprite_new((-3), (-3), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->window_config, TitleState_embed_screen_config, false, false, 166, 186, false);
 		V_FlxGroup_add(self, (FlxBasic *)self->window_config);
 		V_FlxGroup_add(self, (FlxBasic *)self->window_words);
@@ -328,7 +328,7 @@ void TitleState_create(TitleState *self)
 		/* Otherwise do a Left or Right hand config */
 	} else if (Intra_is_mobile) {
 	}
-	AS3_STORE_WB(FlxBitmapFont *, self->DEBUGTEXT, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(Achievements_DEBUG_TEXT, "left", 0, 0, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->DEBUGTEXT, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(Achievements_DEBUG_TEXT, "left", 0, 0, NULL, "apple_white")));
 	AS3_NN(FlxBitmapFont *, self->DEBUGTEXT)->visible = true;
 	/* add(DEBUGTEXT); */
 	FlxBitmapFont_set_text(self->DEBUGTEXT, AS3_CAT(FlxBitmapFont_get_text(self->DEBUGTEXT), Main_debugstring));
@@ -876,32 +876,32 @@ void TitleState_destroy(TitleState *self)
 {
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->keywatch, true);
-	AS3_STORE_WB(FlxSprite *, self->bg, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, NULL);
 	V_FlxBasic_destroy(self->controls_state);
-	AS3_STORE_WB(ControlsState *, self->controls_state, NULL);
-	AS3_STORE_WB(Keys *, self->keywatch, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->name_buffer, NULL);
-	AS3_STORE_WB(FlxSprite *, self->name_fade, NULL);
-	AS3_STORE_WB(FlxSprite *, self->other_fade, NULL);
-	AS3_STORE_WB(FlxSprite *, self->rect_fade, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->version_text, NULL);
-	AS3_STORE_WB(FlxSprite *, self->selector, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text, NULL);
-	AS3_STORE_WB(FlxSprite *, self->black_overlay, NULL);
-	AS3_STORE_WB(ScreenFade *, self->downsample_fade, NULL);
-	AS3_STORE_WB(FlxSprite *, self->scrolly_background, NULL);
-	AS3_STORE_WB(FlxSprite *, self->nexus_image, NULL);
-	AS3_STORE_WB(FlxSprite *, self->door_glow, NULL);
-	AS3_STORE_WB(FlxSprite *, self->door_spin_1, NULL);
-	AS3_STORE_WB(FlxSprite *, self->door_spin_2, NULL);
-	AS3_STORE_WB(FlxSprite *, self->press_enter_sprite, NULL);
-	AS3_STORE_WB(FlxSprite *, self->wordmark, NULL);
-	AS3_STORE_WB(FlxSprite *, self->wordmark_white, NULL);
-	AS3_STORE_WB(HealthBar *, self->health_bar, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->mac_text, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->status_text, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->DEBUGTEXT, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->BACK_TEXT_MOBILE, NULL);
+	AS3_STORE_FIELD(ControlsState *, self, self->controls_state, NULL);
+	AS3_STORE_FIELD(Keys *, self, self->keywatch, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->name_buffer, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->name_fade, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->other_fade, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->rect_fade, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->version_text, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->selector, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->black_overlay, NULL);
+	AS3_STORE_FIELD(ScreenFade *, self, self->downsample_fade, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->scrolly_background, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->nexus_image, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->door_glow, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->door_spin_1, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->door_spin_2, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->press_enter_sprite, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->wordmark, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->wordmark_white, NULL);
+	AS3_STORE_FIELD(HealthBar *, self, self->health_bar, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->mac_text, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->status_text, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->DEBUGTEXT, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->BACK_TEXT_MOBILE, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

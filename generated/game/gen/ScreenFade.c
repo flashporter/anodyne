@@ -30,9 +30,9 @@ void ScreenFade_ctor(ScreenFade *self, int32_t width, int32_t height, FlxState *
 {
 	int _s1;
 	int32_t _t2;
-	AS3_STORE_WB(BitmapData *, self->base, BitmapData_new(width, height, true, AS3_UINT(0x00000000)));
-	AS3_STORE_WB(BitmapData *, self->old, BitmapData_new(width, height, true, AS3_UINT(0x00000000)));
-	AS3_STORE_WB(Bitmap *, self->thing_to_draw, Bitmap_new(self->base, "auto", false));
+	AS3_STORE_FIELD(BitmapData *, self, self->base, BitmapData_new(width, height, true, AS3_UINT(0x00000000)));
+	AS3_STORE_FIELD(BitmapData *, self, self->old, BitmapData_new(width, height, true, AS3_UINT(0x00000000)));
+	AS3_STORE_FIELD(Bitmap *, self, self->thing_to_draw, Bitmap_new(self->base, "auto", false));
 	self->type = _type;
 	_t2 = self->type;
 	_s1 = (_t2 == ScreenFade_T_RECT) ? 0 : (_t2 == ScreenFade_T_DS) ? 1 : (_t2 == ScreenFade_T_US) ? 2 : -1;
@@ -45,7 +45,7 @@ void ScreenFade_ctor(ScreenFade *self, int32_t width, int32_t height, FlxState *
 	case 1:
 		self->rate = 10;
 		self->cur = 1;
-		AS3_STORE_WB(Bitmap *, self->thing_to_draw, Bitmap_new(AS3_NN(FlxCamera *, FlxG_camera)->buffer, "auto", false));
+		AS3_STORE_FIELD(Bitmap *, self, self->thing_to_draw, Bitmap_new(AS3_NN(FlxCamera *, FlxG_camera)->buffer, "auto", false));
 		self->timer = (self->timer_max = 0.01);
 		break;
 	case 2:
@@ -53,12 +53,12 @@ void ScreenFade_ctor(ScreenFade *self, int32_t width, int32_t height, FlxState *
 		/* min */
 		self->cur = 10;
 		/* start */
-		AS3_STORE_WB(Bitmap *, self->thing_to_draw, Bitmap_new(AS3_NN(FlxCamera *, FlxG_camera)->buffer, "auto", false));
+		AS3_STORE_FIELD(Bitmap *, self, self->thing_to_draw, Bitmap_new(AS3_NN(FlxCamera *, FlxG_camera)->buffer, "auto", false));
 		self->timer = (self->timer_max = 0.01);
 		break;
 		;
 	}
-	AS3_STORE_WB(FlxState *, self->parent, _parent);
+	AS3_STORE_FIELD(FlxState *, self, self->parent, _parent);
 }
 
 void ScreenFade_reset(ScreenFade *self)
@@ -208,9 +208,9 @@ void ScreenFade_destroy(ScreenFade *self)
 	if (self->type == ScreenFade_T_RECT) {
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)(FlxG_get_stage()), (DisplayObject *)self->thing_to_draw);
 	}
-	AS3_STORE_WB(BitmapData *, self->base, (AS3_STORE_WB(BitmapData *, self->old, NULL)));
-	AS3_STORE_WB(Bitmap *, self->thing_to_draw, NULL);
-	AS3_STORE_WB(FlxState *, self->parent, NULL);
+	AS3_STORE_FIELD(BitmapData *, self, self->base, (AS3_STORE_FIELD(BitmapData *, self, self->old, NULL)));
+	AS3_STORE_FIELD(Bitmap *, self, self->thing_to_draw, NULL);
+	AS3_STORE_FIELD(FlxState *, self, self->parent, NULL);
 }
 
 void ScreenFade_static_init(void)

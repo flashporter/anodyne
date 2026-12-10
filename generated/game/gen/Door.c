@@ -218,7 +218,7 @@ Door *Door_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->nexus_jump_exit_d = 0;
 	self->is_entered_door = false;
 	self->XVAL = 0;
@@ -238,13 +238,13 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
 	As3List *doorPair = NULL;
 	const char *check_name = NULL;
-	AS3_STORE_WB(FlxSprite *, self->preview, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->preview_fade, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxObject *, self->undim_region, FlxObject_new(0, 0, 0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->preview, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->preview_fade, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxObject *, self, self->undim_region, FlxObject_new(0, 0, 0, 0));
 	self->cid = CLASS_ID_DOOR;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(const char *, self->mapName, Registry_CURRENT_MAP_NAME);
+	AS3_STORE_FIELD(const char *, self, self->mapName, Registry_CURRENT_MAP_NAME);
 	FlxSprite_loadGraphic((FlxSprite *)self, Door_Door_Sprites, false, false, 16, 16, false);
 	self->immovable = true;
 	self->type = AS3_INT(parseInt(Xml_attr(_xml, "type")));
@@ -260,7 +260,7 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 			self->exists = false;
 		}
 	}
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_makeGraphic((FlxSprite *)self, 16, 16, AS3_UINT(0x00ffffff), false, NULL);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "NEXUS") && (List_indexOf(AS3_NN(As3List *, Door_Nexus_Door_Keys), any_num(self->index_)) != (-1))) {
 		doorPair = ((As3List *)List_getObj((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_));
@@ -294,13 +294,13 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 			check_name = any_coerce_str((as3_streq(any_to_str(dyn_index_in(&Door_class, dyn_index_in(&Door_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_), any_num(0)), any_num(self->MAPVAL))), "NEXUS") ? dyn_index_in(&Door_class, dyn_index_in(&Door_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_), any_num(1)), any_num(self->MAPVAL)) : dyn_index_in(&Door_class, dyn_index_in(&Door_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_), any_num(0)), any_num(self->MAPVAL))));
 		}
 		if (true == Door_have_all_cards((Door *)self, check_name)) {
-			AS3_STORE_WB(FlxSprite *, self->nexus_gem, FlxSprite_new(self->x, (self->y + 2), Door_embed_nexus_cardgem));
+			AS3_STORE_FIELD(FlxSprite *, self, self->nexus_gem, FlxSprite_new(self->x, (self->y + 2), Door_embed_nexus_cardgem));
 			dyn_callv_site(&_dx6, &Door_class, dyn_get_site(&_dx5, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->nexus_gem)});
 			/* trace(check_name, " has all cards."); */
 		} else {
 			/* trace(check_name, " not has all."); */
 		}
-		AS3_STORE_WB(FlxObject *, self->undim_region, FlxObject_new(self->x, (self->y + 32), 32, 25));
+		AS3_STORE_FIELD(FlxObject *, self, self->undim_region, FlxObject_new(self->x, (self->y + 32), 32, 25));
 	} else {
 		if (!(Door_is_active((Door *)self, self->index_))) {
 			As3_traceOn ? as3_trace(AS3_CAT("Door ", " ", as3_num_str(self->index_), " ", " inactive")) : (void)0;
@@ -457,7 +457,7 @@ void Door_nexus_outro(Door *self)
 	case 0:
 		p = ((Player *)any_to_obj(dyn_get_site(&_dx42, &Door_class, self->parent, "player")));
 		FlxObject_set_solid((FlxObject *)p, false);
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(((FlxSprite *)any_to_obj(dyn_get_site(&_dx43, &Door_class, self->parent, "player"))), 16, 0.5, "offset", "y"));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(Player *, p), AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(((FlxSprite *)any_to_obj(dyn_get_site(&_dx43, &Door_class, self->parent, "player"))), 16, 0.5, "offset", "y"));
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->visible = true;
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->x = (AS3_NN(Player *, p)->x + 2);
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->y = (AS3_NN(Player *, p)->y + 7);
@@ -518,11 +518,11 @@ void Door_warp(Door *self, const char *a, const char *mid, const char *b, int32_
 	AS3_SELF(self);
 	if (as3_streq(self->mapName, a) && (self->index_ == a_id)) {
 		self->index_ = b_id;
-		Registry_CURRENT_MAP_NAME = (AS3_STORE_WB(const char *, self->mapName, mid));
+		Registry_CURRENT_MAP_NAME = (AS3_STORE_FIELD(const char *, self, self->mapName, mid));
 		self->yeah_no = true;
 	} else if (as3_streq(self->mapName, b) && (self->index_ == b_id)) {
 		self->index_ = a_id;
-		Registry_CURRENT_MAP_NAME = (AS3_STORE_WB(const char *, self->mapName, mid));
+		Registry_CURRENT_MAP_NAME = (AS3_STORE_FIELD(const char *, self, self->mapName, mid));
 		self->yeah_no = true;
 	}
 }
@@ -842,12 +842,12 @@ void Door_destroy(Door *self)
 	if (self->preview != NULL) {
 		V_FlxBasic_destroy(self->preview);
 	}
-	AS3_STORE_WB(FlxSprite *, self->preview, NULL);
-	AS3_STORE_WB(FlxSprite *, self->nexus_gem, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->preview, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->nexus_gem, NULL);
 	if (self->preview_fade != NULL) {
 		V_FlxBasic_destroy(self->preview_fade);
 	}
-	AS3_STORE_WB(FlxSprite *, self->preview_fade, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->preview_fade, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

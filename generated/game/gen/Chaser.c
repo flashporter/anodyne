@@ -56,7 +56,7 @@ Chaser *Chaser_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->s_idle = 0;
 	self->s_moving = 1;
 	self->dt_hori = 0;
@@ -69,14 +69,14 @@ Chaser *Chaser_new(As3Xml *_xml, Player *_player, Any _parent)
 void Chaser_ctor(Chaser *self, As3Xml *_xml, Player *_player, Any _parent)
 {
 	Number _t1;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	self->dame_type = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	self->state = self->s_idle;
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
-	AS3_STORE_WB(Point *, self->lookahead, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
+	AS3_STORE_FIELD(Point *, self, self->lookahead, Point_alloc(0, 0));
 	FlxSprite_loadGraphic((FlxSprite *)self, Chaser_embed_chaser_sprite, true, false, 16, 32, false);
 	self->width = (self->height = 8);
 	AS3_NN(FlxPoint *, self->offset)->y = 20;
@@ -233,7 +233,7 @@ void Chaser_on_anim_change(Chaser *self, const char *name, int32_t frame, int32_
 void Chaser_destroy(Chaser *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Point *, self->tl, NULL);
+	AS3_STORE_FIELD(Point *, self, self->tl, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

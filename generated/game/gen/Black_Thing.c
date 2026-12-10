@@ -53,7 +53,7 @@ Black_Thing *Black_Thing_new(As3List *a)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->is_green = false;
 	self->dumct = 0;
@@ -74,9 +74,9 @@ Black_Thing *Black_Thing_new(As3List *a)
 
 void Black_Thing_ctor(Black_Thing *self, As3List *a)
 {
-	AS3_STORE_WB(Point *, self->mm1, Point_alloc(0.5, 2));
-	AS3_STORE_WB(Point *, self->mm2, Point_alloc(0.5, 2));
-	AS3_STORE_WB(Point *, self->mm3, Point_alloc(0.75, 3));
+	AS3_STORE_FIELD(Point *, self, self->mm1, Point_alloc(0.5, 2));
+	AS3_STORE_FIELD(Point *, self, self->mm2, Point_alloc(0.5, 2));
+	AS3_STORE_FIELD(Point *, self, self->mm3, Point_alloc(0.75, 3));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, a));
 	Black_Thing_make_sin_table_180((Black_Thing *)self);
 	FlxSprite_makeGraphic((FlxSprite *)self, 32, 32, 0xff000000u, false, NULL);
@@ -142,7 +142,7 @@ void Black_Thing_make_sin_table_180(Black_Thing *self)
 {
 	int32_t i = 0;
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->sin_table_180, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->sin_table_180, List_new());
 	for (i = 0; i < 180; i++) {
 		List_push(AS3_NN(As3List *, self->sin_table_180), any_num(((Number)((1 + sin(((((Number)i / 180.0)) * 6.28)))) / 2)));
 	}

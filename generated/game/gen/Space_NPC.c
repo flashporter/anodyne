@@ -54,7 +54,7 @@ Space_NPC *Space_NPC_new(As3List *a)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->T_COLOR_DEAD = 0;
 	self->T_GREY_DEAD = 1;
@@ -73,7 +73,7 @@ void Space_NPC_ctor(Space_NPC *self, As3List *a)
 {
 	int32_t f = 0;
 	SUPER(AnoSprite_ctor((AnoSprite *)self, a));
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(0, 0, 20, 20));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(0, 0, 20, 20));
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 	FlxSprite_loadGraphic((FlxSprite *)self, Space_NPC_embed_space_npc, true, false, 16, 16, false);
 	f = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));

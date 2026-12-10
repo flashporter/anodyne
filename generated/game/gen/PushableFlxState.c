@@ -23,7 +23,7 @@ PushableFlxState *PushableFlxState_new(void)
 	PushableFlxState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &PushableFlxState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	PushableFlxState_ctor(self);

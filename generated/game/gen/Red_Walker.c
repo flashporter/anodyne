@@ -54,7 +54,7 @@ Red_Walker *Red_Walker_new(As3Xml *_xml, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Red_Walker_ctor(self, _xml, _player);
 	return self;
 }
@@ -64,13 +64,13 @@ void Red_Walker_ctor(Red_Walker *self, As3Xml *_xml, Player *_player)
 	Number _t1;
 	self->cid = CLASS_ID_RED_WALKER;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Red_Walker_sprite_redwalker, true, false, 32, 48, false);
 	V_FlxSprite_addAnimation(self, "walk", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 5, true);
 	FlxSprite_play((FlxSprite *)self, "walk", false);
 	AS3_NN(FlxPoint *, self->velocity)->x = (5 + (15 * Math_random()));
 	self->_curFrame = AS3_UINT(AS3_INT((5 * Math_random())));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	self->immovable = true;
 	self->width = 20;
 	self->height = 8;
@@ -78,7 +78,7 @@ void Red_Walker_ctor(Red_Walker *self, As3Xml *_xml, Player *_player)
 	self->x += 4;
 	AS3_NN(FlxPoint *, self->offset)->y = 40;
 	self->y += 40;
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
 }
 
 void Red_Walker_update(Red_Walker *self)

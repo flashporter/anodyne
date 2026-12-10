@@ -68,7 +68,7 @@ Elevator *Elevator_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_closed = 0;
 	self->s_player_leaving = 1;
@@ -92,10 +92,10 @@ void Elevator_ctor(Elevator *self, As3Xml *_xml, Player *_player, Any _parent)
 	Any _t2;
 	Any _t3;
 	Number _t4;
-	AS3_STORE_WB(As3List *, self->locations, (_t1 = any_point(Point_alloc(1344, 1360)), _t2 = any_point(Point_alloc(1344, 560)), _t3 = any_point(Point_alloc(384, 1840)), LIST(_t1, _t2, _t3, any_point(Point_alloc(384, 880)))));
-	AS3_STORE_WB(As3List *, self->choices, List_new());
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3List *, self, self->locations, (_t1 = any_point(Point_alloc(1344, 1360)), _t2 = any_point(Point_alloc(1344, 560)), _t3 = any_point(Point_alloc(384, 1840)), LIST(_t1, _t2, _t3, any_point(Point_alloc(384, 880)))));
+	AS3_STORE_FIELD(As3List *, self, self->choices, List_new());
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t4 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t4, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Elevator anims */
@@ -116,15 +116,15 @@ void Elevator_update(Elevator *self)
 	if (!self->did_init) {
 		/* o god */
 		self->did_init = true;
-		AS3_STORE_WB(FlxSprite *, self->open_sensor, FlxSprite_new(self->x, (self->y + 32), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->open_sensor, FlxSprite_new(self->x, (self->y + 32), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->open_sensor, 32, 32, 0xff992912u, false, NULL);
-		AS3_STORE_WB(FlxSprite *, self->menu_sensor, FlxSprite_new(self->x, self->y, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->menu_sensor, FlxSprite_new(self->x, self->y, NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->menu_sensor, 32, 20, 0xff991144u, false, NULL);
 		AS3_NN(FlxSprite *, self->menu_sensor)->visible = (AS3_NN(FlxSprite *, self->open_sensor)->visible = false);
-		AS3_STORE_WB(FlxSprite *, self->menu, FlxSprite_new(15, (Number)(((int64_t)Registry_HEADER_HEIGHT + 20)), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->menu, FlxSprite_new(15, (Number)(((int64_t)Registry_HEADER_HEIGHT + 20)), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->menu, ControlsState_S_CONTROLS, false, false, 135, 125, false);
 		/* text = EventScripts.init_bitmap_font("Floor?\n", "center", menu.x + 12, menu.y + 4, null, "apple_white"); */
-		AS3_STORE_WB(FlxBitmapFont *, self->text, (_t1 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("elevator", 0)), "\n"), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "center", AS3_INT((AS3_NN(FlxSprite *, self->menu)->x + 12)), AS3_INT((AS3_NN(FlxSprite *, self->menu)->y + 4)), NULL, "apple_white"))));
+		AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, (_t1 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("elevator", 0)), "\n"), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "center", AS3_INT((AS3_NN(FlxSprite *, self->menu)->x + 12)), AS3_INT((AS3_NN(FlxSprite *, self->menu)->y + 4)), NULL, "apple_white"))));
 		AS3_NN(FlxBitmapFont *, self->text)->drop_shadow = true;
 		AS3_NN(FlxBitmapFont *, self->text)->x = (AS3_NN(FlxSprite *, self->menu)->x + 46);
 		AS3_NN(FlxBitmapFont *, self->text)->y = (AS3_NN(FlxSprite *, self->menu)->y + 34);
@@ -155,7 +155,7 @@ void Elevator_update(Elevator *self)
 			List_push(AS3_NN(As3List *, self->choices), any_num(4));
 		}
 		FlxBitmapFont_set_text(self->text, AS3_CAT(FlxBitmapFont_get_text(self->text), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("elevator", 5))));
-		AS3_STORE_WB(FlxSprite *, self->selector, FlxSprite_new(AS3_NN(FlxSprite *, self->menu)->x, AS3_NN(FlxSprite *, self->menu)->y, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->selector, FlxSprite_new(AS3_NN(FlxSprite *, self->menu)->x, AS3_NN(FlxSprite *, self->menu)->y, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 		V_FlxSprite_addAnimation(self->selector, "a", LIST(any_num(2), any_num(3)), 6, true);
 		FlxSprite_play((FlxSprite *)self->selector, "a", false);
@@ -263,8 +263,8 @@ void Elevator_destroy(Elevator *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
-	AS3_STORE_WB(FlxBitmapFont *, self->text, NULL);
-	AS3_STORE_WB(FlxSprite *, self->menu, (AS3_STORE_WB(FlxSprite *, self->menu_sensor, (AS3_STORE_WB(FlxSprite *, self->selector, (AS3_STORE_WB(FlxSprite *, self->open_sensor, NULL)))))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->menu, (AS3_STORE_FIELD(FlxSprite *, self, self->menu_sensor, (AS3_STORE_FIELD(FlxSprite *, self, self->selector, (AS3_STORE_FIELD(FlxSprite *, self, self->open_sensor, NULL)))))));
 }
 
 bool Elevator_inited;

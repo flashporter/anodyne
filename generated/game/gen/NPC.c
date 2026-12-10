@@ -166,7 +166,7 @@ NPC *NPC_new(As3Xml *_xml, Any _parent, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	AS3_STORE_WB_ANY(self->get_dialogue, ANY_NULL);
 	self->t = 0;
 	self->tm = 0;
@@ -224,12 +224,12 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 	int _s10;
 	const char *_t11;
 	self->cid = CLASS_ID_NPC_;
-	AS3_STORE_WB(FlxGroup *, self->sparkles, FlxGroup_new(3));
+	AS3_STORE_FIELD(FlxGroup *, self, self->sparkles, FlxGroup_new(3));
 	self->happy_tlx = AS3_INT((((Number)Registry_CURRENT_GRID_X * 160) + 80));
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(Player *, self->player, _player);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->immovable = true;
 	_t3 = as3_str_toString(AS3_NN(const char *, Xml_attr(self->xml, "type")));
 	_s2 = as3_streq(_t3, "Cell_Body") ? 0 : as3_streq(_t3, "generic") ? 1 : as3_streq(_t3, "npc_test") ? 2 : as3_streq(_t3, "statue") ? 3 : as3_streq(_t3, "rock") ? 4 : as3_streq(_t3, "big_key") ? 5 : as3_streq(_t3, "biofilm") ? 6 : -1;
@@ -300,7 +300,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx5, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_windmill));
-			AS3_STORE_WB(As3List *, self->windmill_blades, List_new());
+			AS3_STORE_FIELD(As3List *, self, self->windmill_blades, List_new());
 			for (i = 0; i < 3; i++) {
 				blade = FlxSprite_new(0, 0, NULL);
 				FlxSprite_loadGraphic((FlxSprite *)blade, NPC_embed_windmill_blade, true, false, 192, 192, false);
@@ -331,7 +331,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 				/* Removed automagically. */
 				List_push(AS3_NN(As3List *, self->windmill_blades), any_obj(blade));
 			}
-			AS3_STORE_WB(FlxSprite *, self->windmill_shell, FlxSprite_new(0, 0, NULL));
+			AS3_STORE_FIELD(FlxSprite *, self, self->windmill_shell, FlxSprite_new(0, 0, NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->windmill_shell, NPC_embed_windmill_shell, false, false, 48, 48, false);
 			AS3_NN(FlxSprite *, self->windmill_shell)->x = (((Number)Registry_CURRENT_GRID_X * 160) + 32);
 			AS3_NN(FlxSprite *, self->windmill_shell)->y = ((((Number)Registry_CURRENT_GRID_Y * 160) + 20) + 48);
@@ -428,7 +428,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			case 3:
 				FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 32, 32, false);
 				V_FlxSprite_addAnimation(self, "a", LIST(any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(16), any_num(17), any_num(17), any_num(18), any_num(18)), 18, true);
-				AS3_STORE_WB(FlxSprite *, self->lonk_bush, FlxSprite_new((self->x + 16), (self->y + 32), NULL));
+				AS3_STORE_FIELD(FlxSprite *, self, self->lonk_bush, FlxSprite_new((self->x + 16), (self->y + 32), NULL));
 				FlxSprite_loadGraphic((FlxSprite *)self->lonk_bush, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 				FlxSprite_set_frame(self->lonk_bush, 30);
 				self->width = (self->height = 16);
@@ -540,7 +540,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			break;
 		case 13:
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_fields_easter));
-			AS3_STORE_WB(const char *, self->fields_easter_scene, "hamster");
+			AS3_STORE_FIELD(const char *, self, self->fields_easter_scene, "hamster");
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx29, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -549,7 +549,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			break;
 		case 14:
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_fields_easter));
-			AS3_STORE_WB(const char *, self->fields_easter_scene, "chikapu");
+			AS3_STORE_FIELD(const char *, self, self->fields_easter_scene, "chikapu");
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx30, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -558,7 +558,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			break;
 		case 15:
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_fields_easter));
-			AS3_STORE_WB(const char *, self->fields_easter_scene, "electric");
+			AS3_STORE_FIELD(const char *, self, self->fields_easter_scene, "electric");
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx31, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -567,7 +567,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			break;
 		case 16:
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_fields_easter));
-			AS3_STORE_WB(const char *, self->fields_easter_scene, "marvin");
+			AS3_STORE_FIELD(const char *, self, self->fields_easter_scene, "marvin");
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx32, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -576,7 +576,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			break;
 		case 17:
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_easter));
-			AS3_STORE_WB(const char *, self->fields_easter_scene, "melos");
+			AS3_STORE_FIELD(const char *, self, self->fields_easter_scene, "melos");
 			FlxSprite_loadGraphic((FlxSprite *)self, EndingState_embed_dev_npcs, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx33, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -585,7 +585,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			break;
 		case 18:
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_easter));
-			AS3_STORE_WB(const char *, self->fields_easter_scene, "marina");
+			AS3_STORE_FIELD(const char *, self, self->fields_easter_scene, "marina");
 			FlxSprite_loadGraphic((FlxSprite *)self, EndingState_embed_dev_npcs, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx34, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -664,7 +664,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_NN(FlxSprite *, s)->visible = false;
 			V_FlxGroup_add(self->sparkles, (FlxBasic *)s);
 		}
-		AS3_STORE_WB(FlxSprite *, self->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
 		FlxSprite_set_frame(self->my_shadow, 1);
 		Xml_setAttr(self->xml, "p", "2");
 		dyn_callv_site(&_dx37, &NPC_class, dyn_get_site(&_dx36, &NPC_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->sparkles)});
@@ -1606,10 +1606,10 @@ void NPC_destroy(NPC *self)
 {
 	AS3_SELF(self);
 	(DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_just_finished();
-	AS3_STORE_WB(FlxGroup *, self->sparkles, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->sparkles, NULL);
 	AS3_STORE_WB_ANY(self->active_region, any_obj(NULL));
-	AS3_STORE_WB(As3List *, self->windmill_blades, NULL);
-	AS3_STORE_WB(FlxSprite *, self->windmill_shell, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->windmill_blades, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->windmill_shell, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

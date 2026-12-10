@@ -248,11 +248,11 @@ void Intra_ctor(Intra *self)
 	As3List *_t1;
 	int32_t _t2;
 	As3List *_t3;
-	AS3_STORE_WB(Point *, self->full_scale_offset, Point_alloc(0, 0));
-	AS3_STORE_WB(Rectangle *, self->no_zone, Rectangle_alloc(1, 1, 1, 1));
-	AS3_STORE_WB(As3List *, self->move_ids, List_new());
-	AS3_STORE_WB(As3List *, self->game_move_ids, List_new());
-	AS3_STORE_WB(As3List *, self->actually_moved_ids, List_new());
+	AS3_STORE_FIELD(Point *, self, self->full_scale_offset, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Rectangle *, self, self->no_zone, Rectangle_alloc(1, 1, 1, 1));
+	AS3_STORE_FIELD(As3List *, self, self->move_ids, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->game_move_ids, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->actually_moved_ids, List_new());
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)))->length); i++) {
 		_t1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), _t2 = i, _t3 = List_new(), List_set(_t1, _t2, any_obj(_t3));
 	}
@@ -422,7 +422,7 @@ void Intra_update(Intra *self)
 			}
 			AS3_STORE_WB(const char *, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->systemIdleMode, SystemIdleMode_KEEP_AWAKE);
 			long_length = ((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth > AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight) ? AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth : AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight);
-			AS3_STORE_WB(Bitmap *, self->mobile_bg, Bitmap_new(BitmapData_new((int32_t)(uint32_t)(((int64_t)long_length + 100)), (int32_t)(uint32_t)(((int64_t)long_length + 100)), true, 0xff06101bu), "auto", false));
+			AS3_STORE_FIELD(Bitmap *, self, self->mobile_bg, Bitmap_new(BitmapData_new((int32_t)(uint32_t)(((int64_t)long_length + 100)), (int32_t)(uint32_t)(((int64_t)long_length + 100)), true, 0xff06101bu), "auto", false));
 			AS3_NN(Bitmap *, self->mobile_bg)->x = (AS3_NN(Bitmap *, self->mobile_bg)->y = 0);
 			DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)self->mobile_bg, 0);
 			Intra_position_ui((Intra *)self);
@@ -1566,7 +1566,7 @@ void Intra_config_on_touch_up(Intra *self, int32_t x, int32_t y)
 			(AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_pause)->y = AS3_NN(Bitmap *, self->mc_moving_thing)->y;
 		}
 	}
-	AS3_STORE_WB(Bitmap *, self->mc_moving_thing, NULL);
+	AS3_STORE_FIELD(Bitmap *, self, self->mc_moving_thing, NULL);
 }
 
 void Intra_config_on_touch_move(Intra *self, int32_t x, int32_t y)
@@ -1605,13 +1605,13 @@ void Intra_config_on_touch_down(Intra *self, int32_t x, int32_t y)
 {
 	AS3_SELF(self);
 	if (Intra_inside((Intra *)self, x, y, any_obj(Intra_icon_c))) {
-		AS3_STORE_WB(Bitmap *, self->mc_moving_thing, Intra_icon_c);
+		AS3_STORE_FIELD(Bitmap *, self, self->mc_moving_thing, Intra_icon_c);
 	} else if (Intra_inside((Intra *)self, x, y, any_obj(Intra_icon_dpad))) {
-		AS3_STORE_WB(Bitmap *, self->mc_moving_thing, Intra_icon_dpad);
+		AS3_STORE_FIELD(Bitmap *, self, self->mc_moving_thing, Intra_icon_dpad);
 	} else if (Intra_inside((Intra *)self, x, y, any_obj(Intra_icon_pause))) {
-		AS3_STORE_WB(Bitmap *, self->mc_moving_thing, Intra_icon_pause);
+		AS3_STORE_FIELD(Bitmap *, self, self->mc_moving_thing, Intra_icon_pause);
 	} else if (Intra_inside((Intra *)self, x, y, any_obj(Intra_icon_x))) {
-		AS3_STORE_WB(Bitmap *, self->mc_moving_thing, Intra_icon_x);
+		AS3_STORE_FIELD(Bitmap *, self, self->mc_moving_thing, Intra_icon_x);
 	} else if (Rectangle_contains((Rectangle *)self->no_zone, x, y)) {
 		if (((Rectangle_intersects((Rectangle *)self->no_zone, (const Rectangle *)DisplayObject_getRect((DisplayObject *)Intra_icon_x, (DisplayObject *)DisplayObject_get_stage((DisplayObject *)self))) || Rectangle_intersects((Rectangle *)self->no_zone, (const Rectangle *)DisplayObject_getRect((DisplayObject *)Intra_icon_c, (DisplayObject *)DisplayObject_get_stage((DisplayObject *)self)))) || Rectangle_intersects((Rectangle *)self->no_zone, (const Rectangle *)DisplayObject_getRect((DisplayObject *)Intra_icon_pause, (DisplayObject *)DisplayObject_get_stage((DisplayObject *)self)))) || Rectangle_intersects((Rectangle *)self->no_zone, (const Rectangle *)DisplayObject_getRect((DisplayObject *)Intra_icon_dpad, (DisplayObject *)DisplayObject_get_stage((DisplayObject *)self)))) {
 			/* Registry.sound_data.player_hit_1.play(); */
@@ -1634,13 +1634,13 @@ void Intra_set_hit_zones(Intra *self)
 	w_dpad_deadzone = AS3_INT((8 * (((Number)w / 144.0))));
 	/* extra move scale */
 	ems = 2;
-	AS3_STORE_WB(Bitmap *, self->up_sprite, Bitmap_new(BitmapData_new(w, AS3_INT(((Number)((ems * 0.8) * (((int64_t)h - w_dpad_deadzone))) / 2)), true, 0xaa990000u), "auto", false));
-	AS3_STORE_WB(Bitmap *, self->down_sprite, Bitmap_new(BitmapData_new(w, AS3_INT(((Number)((ems * 0.8) * (((int64_t)h - w_dpad_deadzone))) / 2)), true, 0xaa990000u), "auto", false));
-	AS3_STORE_WB(Bitmap *, self->left_sprite, Bitmap_new(BitmapData_new(AS3_INT(((Number)(((ems * 0.8) * 0.67) * (((int64_t)w - w_dpad_deadzone))) / 2)), h, true, AS3_UINT(0x66009900)), "auto", false));
-	AS3_STORE_WB(Bitmap *, self->right_sprite, Bitmap_new(BitmapData_new(AS3_INT(((Number)(((ems * 0.8) * 0.67) * (((int64_t)w - w_dpad_deadzone))) / 2)), h, true, AS3_UINT(0x66009900)), "auto", false));
-	AS3_STORE_WB(Bitmap *, self->a2_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_x)), AS3_INT(V_DisplayObject_get_height(Intra_icon_x)), true, 0xaaff0000u), "auto", false));
-	AS3_STORE_WB(Bitmap *, self->a1_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_c)), AS3_INT(V_DisplayObject_get_height(Intra_icon_c)), true, 0xaa00ff00u), "auto", false));
-	AS3_STORE_WB(Bitmap *, self->pause_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_pause)), AS3_INT(V_DisplayObject_get_height(Intra_icon_pause)), true, 0xaa00ff00u), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->up_sprite, Bitmap_new(BitmapData_new(w, AS3_INT(((Number)((ems * 0.8) * (((int64_t)h - w_dpad_deadzone))) / 2)), true, 0xaa990000u), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->down_sprite, Bitmap_new(BitmapData_new(w, AS3_INT(((Number)((ems * 0.8) * (((int64_t)h - w_dpad_deadzone))) / 2)), true, 0xaa990000u), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->left_sprite, Bitmap_new(BitmapData_new(AS3_INT(((Number)(((ems * 0.8) * 0.67) * (((int64_t)w - w_dpad_deadzone))) / 2)), h, true, AS3_UINT(0x66009900)), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->right_sprite, Bitmap_new(BitmapData_new(AS3_INT(((Number)(((ems * 0.8) * 0.67) * (((int64_t)w - w_dpad_deadzone))) / 2)), h, true, AS3_UINT(0x66009900)), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->a2_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_x)), AS3_INT(V_DisplayObject_get_height(Intra_icon_x)), true, 0xaaff0000u), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->a1_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_c)), AS3_INT(V_DisplayObject_get_height(Intra_icon_c)), true, 0xaa00ff00u), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->pause_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_pause)), AS3_INT(V_DisplayObject_get_height(Intra_icon_pause)), true, 0xaa00ff00u), "auto", false));
 	AS3_NN(Bitmap *, self->a2_sprite)->x = AS3_NN(Bitmap *, Intra_icon_x)->x;
 	AS3_NN(Bitmap *, self->a2_sprite)->y = AS3_NN(Bitmap *, Intra_icon_x)->y;
 	AS3_NN(Bitmap *, self->a1_sprite)->x = AS3_NN(Bitmap *, Intra_icon_c)->x;
@@ -1696,9 +1696,9 @@ void Intra_set_no_zone(Intra *self)
 {
 	AS3_SELF(self);
 	if (self->oriented_landscape) {
-		AS3_STORE_WB(Rectangle *, self->no_zone, Rectangle_alloc(((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), ((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->y * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), (480 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), (540 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game)));
+		AS3_STORE_FIELD(Rectangle *, self, self->no_zone, Rectangle_alloc(((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), ((AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->y * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), (480 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game), (540 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game)));
 	} else {
-		AS3_STORE_WB(Rectangle *, self->no_zone, Rectangle_alloc(((AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game), ((AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->y * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game), (480 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game), (540 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game)));
+		AS3_STORE_FIELD(Rectangle *, self, self->no_zone, Rectangle_alloc(((AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game), ((AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->y * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game), (480 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game), (540 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game)));
 	}
 }
 

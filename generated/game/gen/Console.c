@@ -80,7 +80,7 @@ Console *Console_new(int32_t x, int32_t y, As3Xml *_xml, Player *_p)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->is_active = true;
 	self->INCREMENTED_REGISTRY = false;
 	self->did_init = false;
@@ -89,7 +89,7 @@ Console *Console_new(int32_t x, int32_t y, As3Xml *_xml, Player *_p)
 	self->S_SOUND = 1;
 	self->soundtest_init = false;
 	self->snd_ctr = 0;
-	AS3_STORE_WB(const char *, self->snd_text, "Jukebox!\nMuzak\nSFX");
+	AS3_STORE_FIELD(const char *, self, self->snd_text, "Jukebox!\nMuzak\nSFX");
 	self->snd_idx = 0;
 	self->music_idx = 0;
 	Console_ctor(self, x, y, _xml, _p);
@@ -100,37 +100,37 @@ void Console_ctor(Console *self, int32_t x, int32_t y, As3Xml *_xml, Player *_p)
 {
 	self->cid = CLASS_ID_CONSOLE;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, x, y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_embed_windmill_inside, true, false, 48, 48, false);
 		V_FlxSprite_addAnimation(self, "active", LIST(any_num(0), any_num(1)), 5, true);
 		V_FlxSprite_addAnimation(self, "green", LIST(any_num(1)), 3, true);
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new((Number)(((int64_t)x + 16)), (Number)(((int64_t)y + 16)), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((Number)(((int64_t)x + 16)), (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 24, 20, AS3_UINT(0x00ffffff), false, NULL);
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "BLANK") && (Registry_CURRENT_GRID_Y >= 7)) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_sprite_console, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self, "spaz", LIST(any_num(0), any_num(1), any_num(2)), 20, true);
 		FlxSprite_play((FlxSprite *)self, "spaz", false);
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 4, AS3_UINT(0x00ffffff), false, NULL);
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "DEBUG") && (Registry_CURRENT_GRID_Y < 3)) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_sprite_console, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self, "spaz", LIST(any_num(0), any_num(1), any_num(2)), 20, true);
 		FlxSprite_play((FlxSprite *)self, "spaz", false);
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, AS3_UINT(x), (uint32_t)(((int64_t)y + 16)), 0xffffffffu, false, NULL);
 		self->do_sound_test = true;
 	} else {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_sprite_console, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self, "active", LIST(any_num(0), any_num(1)), 5, true);
 		V_FlxSprite_addAnimation(self, "green", LIST(any_num(2)), 3, true);
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 4, AS3_UINT(0x00ffffff), false, NULL);
 	}
 	FlxSprite_play((FlxSprite *)self, "active", false);
 	self->immovable = true;
 	FlxObject_set_solid((FlxObject *)self->active_region, false);
-	AS3_STORE_WB(Player *, self->p, _p);
+	AS3_STORE_FIELD(Player *, self, self->p, _p);
 	Xml_setAttr(self->xml, "p", "2");
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		FlxSprite_play((FlxSprite *)self, "green", false);
@@ -187,13 +187,13 @@ void Console_sound_test(Console *self)
 	PlayState *p = NULL;
 	AS3_SELF(self);
 	if (self->soundtest_init == false) {
-		AS3_STORE_WB(FlxSprite *, self->sound_bg, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->sound_bg, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sound_bg, Checkpoint_checkpoint_save_box_sprite, true, false, 80, 29, false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_bg)->scrollFactor)->y = 0);
 		AS3_NN(FlxSprite *, self->sound_bg)->x = ((Number)((160 - AS3_NN(FlxSprite *, self->sound_bg)->width)) / 2);
 		AS3_NN(FlxSprite *, self->sound_bg)->y = (20 + ((Number)((160 - AS3_NN(FlxSprite *, self->sound_bg)->height)) / 2));
-		AS3_STORE_WB(FlxBitmapFont *, self->sound_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(self->snd_text, "center", AS3_INT((AS3_NN(FlxSprite *, self->sound_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->sound_bg)->y + 3)), NULL, "apple_black")));
-		AS3_STORE_WB(FlxSprite *, self->sound_select_1, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxBitmapFont *, self, self->sound_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(self->snd_text, "center", AS3_INT((AS3_NN(FlxSprite *, self->sound_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->sound_bg)->y + 3)), NULL, "apple_black")));
+		AS3_STORE_FIELD(FlxSprite *, self, self->sound_select_1, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sound_select_1, PauseState_arrows_sprite, true, false, 7, 7, false);
 		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->sound_select_1)->scrollFactor, FlxPoint_new(0, 0));
 		V_FlxSprite_addAnimation(self->sound_select_1, "flash", LIST(any_num(0), any_num(1)), 12, true);

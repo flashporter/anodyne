@@ -62,7 +62,7 @@ Frog *Frog_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_face_player = 0;
 	self->s_shoot = 1;
@@ -89,9 +89,9 @@ void Frog_ctor(Frog *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxSprite *_t2;
 	Number _t3;
 	self->cid = CLASS_ID_FROG;
-	AS3_STORE_WB(FlxGroup *, self->y_bullets, FlxGroup_new(0));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxGroup *, self, self->y_bullets, FlxGroup_new(0));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Frog animations */
@@ -124,7 +124,7 @@ void Frog_ctor(Frog *self, As3Xml *_xml, Player *_player, Any _parent)
 		FlxSprite_loadGraphic((FlxSprite *)b, Frog_frog_bullet_sprite, true, false, 8, 8, false);
 		AS3_NN(FlxSprite *, b)->exists = false;
 		/* Add bullet shadow anims, of which there are none */
-		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_big", false);
 		/* Add bullet animations */
 		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
@@ -143,7 +143,7 @@ void Frog_ctor(Frog *self, As3Xml *_xml, Player *_player, Any _parent)
 		} else {
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = ((Number)(-15) * (((int64_t)i + 1)));
 		}
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, b)->parabola_thing, p);
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->parabola_thing, p);
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 	}
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
@@ -259,7 +259,7 @@ void Frog_update(Frog *self)
 				FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_small", false);
 				Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 				Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
-				AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity, AS3_AS((void *)(_t4 = any_obj(self), _t5 = any_obj(self->player), _t6 = any_obj(AS3_NN(FlxSprite *, b)->velocity), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t4, _t5, _t6, ((Number)15 * (((int64_t)(List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->y_bullets)->members), any_obj(b))) + 1)))))), FlxPoint));
+				AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->velocity, AS3_AS((void *)(_t4 = any_obj(self), _t5 = any_obj(self->player), _t6 = any_obj(AS3_NN(FlxSprite *, b)->velocity), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t4, _t5, _t6, ((Number)15 * (((int64_t)(List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->y_bullets)->members), any_obj(b))) + 1)))))), FlxPoint));
 				AS3_NN(FlxSprite *, b)->exists = (AS3_NN(FlxSprite *, b)->visible = true);
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = true;
 				AS3_NN(FlxSprite *, b)->x = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->x = self->x);

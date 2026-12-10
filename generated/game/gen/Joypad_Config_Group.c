@@ -30,7 +30,7 @@ Joypad_Config_Group *Joypad_Config_Group_new(void)
 	Joypad_Config_Group *self = as3_alloc_obj(sizeof *self);
 	self->klass = &Joypad_Config_Group_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->state = 0;
@@ -49,14 +49,14 @@ Joypad_Config_Group *Joypad_Config_Group_new(void)
 
 void Joypad_Config_Group_ctor(Joypad_Config_Group *self)
 {
-	AS3_STORE_WB(FlxBitmapFont *, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("JOYPAD CONFIG", "left", 5, 20, NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->instructions, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("h", "left", 5, 65, NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->yesno, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Yes   No", "center", 20, 140, NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->debugtext, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(".", "left", 2, 150, NULL, "apple_white")));
-	AS3_STORE_WB(FlxSprite *, self->selector, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->move_square, FlxSprite_new(100, 110, NULL));
-	AS3_STORE_WB(FlxSprite *, self->goal_square, FlxSprite_new(20, 130, NULL));
-	AS3_STORE_WB(FlxSprite *, self->blackscrn, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("JOYPAD CONFIG", "left", 5, 20, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->instructions, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("h", "left", 5, 65, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->yesno, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Yes   No", "center", 20, 140, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->debugtext, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(".", "left", 2, 150, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxSprite *, self, self->selector, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->move_square, FlxSprite_new(100, 110, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->goal_square, FlxSprite_new(20, 130, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->blackscrn, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 0));
 	FlxSprite_makeGraphic((FlxSprite *)self->blackscrn, 160, 180, 0xff000000u, false, NULL);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->blackscrn)->scrollFactor, FlxPoint_new(0, 0));

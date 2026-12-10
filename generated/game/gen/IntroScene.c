@@ -24,7 +24,7 @@ IntroScene *IntroScene_new(void)
 	IntroScene *self = as3_alloc_obj(sizeof *self);
 	self->klass = &IntroScene_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->started_dialogue = false;
@@ -38,8 +38,8 @@ IntroScene *IntroScene_new(void)
 
 void IntroScene_ctor(IntroScene *self)
 {
-	AS3_STORE_WB(FlxSprite *, self->darkness, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(DialogueState *, self->dialogue_state, DialogueState_new());
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(DialogueState *, self, self->dialogue_state, DialogueState_new());
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -57,7 +57,7 @@ void IntroScene_create(IntroScene *self)
 	Registry_ENTRANCE_PLAYER_X = (int32_t)(uint32_t)(((int64_t)397 - 320));
 	Registry_ENTRANCE_PLAYER_Y = 107;
 	Registry_CURRENT_MAP_NAME = "BLANK";
-	AS3_STORE_WB(FlxBitmapFont *, self->c_sprite, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), "center", 146, 165, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->c_sprite, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(any_coerce_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), "center", 146, 165, NULL, "apple_white")));
 	V_FlxSprite_set_color((FlxSprite *)self->c_sprite, AS3_UINT(0xff2222));
 }
 
@@ -136,9 +136,9 @@ void IntroScene_destroy(IntroScene *self)
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)Registry_keywatch, true);
 	V_FlxBasic_destroy(self->dialogue_state);
-	AS3_STORE_WB(DialogueState *, self->dialogue_state, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->c_sprite, NULL);
-	AS3_STORE_WB(FlxSprite *, self->darkness, NULL);
+	AS3_STORE_FIELD(DialogueState *, self, self->dialogue_state, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->c_sprite, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

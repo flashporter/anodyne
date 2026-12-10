@@ -140,7 +140,7 @@ Trade_NPC *Trade_NPC_new(As3List *args)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	AS3_STORE_WB_ANY(self->do_update, ANY_NULL);
 	self->s_monst_out_present = 0;
@@ -171,11 +171,11 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 	FlxSprite *item = NULL;
 	int _s1;
 	Number _t2;
-	AS3_STORE_WB(Point *, self->midpoint, Point_alloc(0, 0));
-	AS3_STORE_WB(As3List *, self->shop_array, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
+	AS3_STORE_FIELD(Point *, self, self->midpoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->shop_array, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	self->immovable = true;
-	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->active_region, 20, 20, AS3_UINT(0x00000000), false, NULL);
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 	/* Registry.cleanup_on_map_change dealsw ith removnig the cat from memory. */
@@ -209,14 +209,14 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 	case 1:
 		if (any_eq(any_bool(false), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BOX)) && any_eq(any_bool(false), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequesthelpedshopkeeper))) {
 			/* Box is not taken, and not given to shop guy yet. */
-			AS3_STORE_WB(FlxSprite *, self->monster_box, FlxSprite_new(self->x, (self->y - 20), NULL));
+			AS3_STORE_FIELD(FlxSprite *, self, self->monster_box, FlxSprite_new(self->x, (self->y - 20), NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->monster_box, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			V_FlxSprite_addAnimation(self->monster_box, "closed", LIST(any_num(31)), 1, true);
 			V_FlxSprite_addAnimation(self->monster_box, "open", LIST(any_num(32)), 1, true);
 			FlxSprite_play((FlxSprite *)self->monster_box, "closed", false);
 			AS3_NN(FlxSprite *, self->monster_box)->immovable = true;
-			AS3_STORE_WB(FlxSprite *, self->monster_box_ar, FlxSprite_new(self->x, self->y, NULL));
-			AS3_STORE_WB(FlxSprite *, self->other_cat, FlxSprite_new(self->x, (self->y - 30), NULL));
+			AS3_STORE_FIELD(FlxSprite *, self, self->monster_box_ar, FlxSprite_new(self->x, self->y, NULL));
+			AS3_STORE_FIELD(FlxSprite *, self, self->other_cat, FlxSprite_new(self->x, (self->y - 30), NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->other_cat, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			V_FlxSprite_addAnimation(self->other_cat, "walk_d", LIST(any_num(10), any_num(11)), 4, true);
 			V_FlxSprite_addAnimation(self->other_cat, "walk_r", LIST(any_num(12), any_num(13)), 4, true);
@@ -260,7 +260,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 				self->state = self->s_monst_in_helped;
 			} else {
 				self->state = self->s_monst_in_unhelped;
-				AS3_STORE_WB(FlxGroup *, self->dusts, FlxGroup_new(3));
+				AS3_STORE_FIELD(FlxGroup *, self, self->dusts, FlxGroup_new(3));
 				for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->dusts)); i++) {
 					dust = Dust_new(0, 0, NULL, self->parent);
 					AS3_NN(Dust *, dust)->x = (self->tl->x + 16);
@@ -283,7 +283,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 		} else {
 			self->state = self->s_shop_unhelped;
 		}
-		AS3_STORE_WB(FlxGroup *, self->items, FlxGroup_new(3));
+		AS3_STORE_FIELD(FlxGroup *, self, self->items, FlxGroup_new(3));
 		for (i = 0; i < 3; i++) {
 			item = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)item, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
@@ -301,7 +301,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			V_FlxGroup_add(self->items, (FlxBasic *)item);
 		}
 		dyn_callv_site(&_dx12, &Trade_NPC_class, dyn_get_site(&_dx11, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->items)});
-		AS3_STORE_WB(FlxSprite *, self->card, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->card, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->card, PauseState_card_sheet_embed, true, false, 24, 24, false);
 		FlxSprite_set_frame(self->card, AS3_UINT(Registry_CARD_GOLDMAN_IDX));
 		AS3_NN(FlxSprite *, self->card)->visible = false;
@@ -330,22 +330,22 @@ void Trade_NPC_destroy(Trade_NPC *self)
 	dyn_callv_site(&_dx16, &Trade_NPC_class, dyn_get_site(&_dx15, &Trade_NPC_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->monster_box), any_bool(true)});
 	if (self->monster_box != NULL) {
 		V_FlxBasic_destroy(self->monster_box);
-		AS3_STORE_WB(FlxSprite *, self->monster_box, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->monster_box, NULL);
 	}
 	dyn_callv_site(&_dx18, &Trade_NPC_class, dyn_get_site(&_dx17, &Trade_NPC_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->other_cat), any_bool(true)});
 	if (self->other_cat != NULL) {
 		V_FlxBasic_destroy(self->other_cat);
-		AS3_STORE_WB(FlxSprite *, self->other_cat, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->other_cat, NULL);
 	}
 	dyn_callv_site(&_dx20, &Trade_NPC_class, dyn_get_site(&_dx19, &Trade_NPC_class, self->parent, "intra_bg_bg2_sprites"), "remove", 2, (Any[]){any_obj(self->dusts), any_bool(true)});
 	if (self->dusts != NULL) {
 		V_FlxBasic_destroy(self->dusts);
-		AS3_STORE_WB(FlxGroup *, self->dusts, NULL);
+		AS3_STORE_FIELD(FlxGroup *, self, self->dusts, NULL);
 	}
-	AS3_STORE_WB(FlxSprite *, self->card, NULL);
-	AS3_STORE_WB(FlxGroup *, self->items, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->card, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->items, NULL);
 	V_FlxBasic_destroy(self->active_region);
-	AS3_STORE_WB(FlxSprite *, self->active_region, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 }
 

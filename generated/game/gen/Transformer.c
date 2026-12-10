@@ -63,7 +63,7 @@ Transformer *Transformer_new(Player *_p, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_idle = 0;
 	self->s_ready = (-1);
@@ -81,12 +81,12 @@ void Transformer_ctor(Transformer *self, Player *_p, Any _parent)
 	Any _t1;
 	Any _t2;
 	Any _t3;
-	AS3_STORE_WB(FlxSprite *, self->selector, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->selected, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxTilemap *, self->map, FlxTilemap_new());
-	AS3_STORE_WB(Point *, self->g_off, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->selector, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->selected, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, FlxTilemap_new());
+	AS3_STORE_FIELD(Point *, self, self->g_off, Point_alloc(0, 0));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(Player *, self->p, _p);
+	AS3_STORE_FIELD(Player *, self, self->p, _p);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	Transformer_reset_next((Transformer *)self);
 	FlxSprite_loadGraphic((FlxSprite *)self->selector, Transformer_embed_selector, true, false, 16, 16, false);
@@ -98,8 +98,8 @@ void Transformer_ctor(Transformer *self, Player *_p, Any _parent)
 	self->visible = false;
 	AS3_NN(FlxSprite *, self->selector)->visible = false;
 	AS3_NN(FlxSprite *, self->selected)->visible = false;
-	AS3_STORE_WB(As3List *, self->okay_places, LIST(any_str("GO"), any_str("CIRCUS"), any_str("HOTEL"), any_str("APARTMENT")));
-	AS3_STORE_WB(As3List *, self->okay_rooms, (_t1 = any_point(Point_alloc(2, 3)), _t2 = any_point(Point_alloc(7, 0)), _t3 = any_point(Point_alloc(8, 11)), LIST(_t1, _t2, _t3, any_point(Point_alloc(8, 7)))));
+	AS3_STORE_FIELD(As3List *, self, self->okay_places, LIST(any_str("GO"), any_str("CIRCUS"), any_str("HOTEL"), any_str("APARTMENT")));
+	AS3_STORE_FIELD(As3List *, self, self->okay_rooms, (_t1 = any_point(Point_alloc(2, 3)), _t2 = any_point(Point_alloc(7, 0)), _t3 = any_point(Point_alloc(8, 11)), LIST(_t1, _t2, _t3, any_point(Point_alloc(8, 7)))));
 }
 
 void Transformer_update(Transformer *self)
@@ -118,7 +118,7 @@ void Transformer_update(Transformer *self)
 		self->did_init = true;
 	}
 	/* hack */
-	AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Transformer_class, self->parent, "curMapBuf"))));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Transformer_class, self->parent, "curMapBuf"))));
 	self->g_off->x = ((Number)Registry_CURRENT_GRID_X * 160);
 	self->g_off->y = (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT);
 	_t2 = self->state;
@@ -287,7 +287,7 @@ void Transformer_reset_next(Transformer *self)
 		self->g_off->x = 0;
 		self->g_off->y = Registry_HEADER_HEIGHT;
 	}
-	AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx8, &Transformer_class, self->parent, "curMapBuf"))));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx8, &Transformer_class, self->parent, "curMapBuf"))));
 }
 
 bool Transformer_inited;

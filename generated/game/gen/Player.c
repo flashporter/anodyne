@@ -129,13 +129,13 @@ Player *Player_new(int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprite *darkness,
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->ORIGINAL_WIDTH = 16;
 	self->ORIGINAL_HEIGHT = 16;
 	self->DEFAULT_Y_OFFSET = 4;
 	self->HITBOX_HEIGHT = 12;
 	self->HITBOX_WIDTH = 10;
-	AS3_STORE_WB(const char *, self->TRANSITION_IDLE, "idle_u");
+	AS3_STORE_FIELD(const char *, self, self->TRANSITION_IDLE, "idle_u");
 	self->gridX = 0;
 	self->gridY = 0;
 	self->hasnt_stepped_off_the_door_yet = true;
@@ -285,9 +285,9 @@ void Player_reset_anodyne(Player *self)
 void Player_ctor(Player *self, int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprite *darkness, Any _parent)
 {
 	self->cid = CLASS_ID_PLAYER;
-	AS3_STORE_WB(FlxSprite *, self->UL_Sentinel, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->LR_Sentinel, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(Point *, self->midpoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->UL_Sentinel, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->LR_Sentinel, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Point *, self, self->midpoint, Point_alloc(0, 0));
 	self->ON_CONVEYER = FlxObject_NONE;
 	self->sink_timer_max = ((Number)3 / 16);
 	self->sink_timer = self->sink_timer_max;
@@ -295,28 +295,28 @@ void Player_ctor(Player *self, int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprit
 	self->auto_jump_timer = self->auto_jump_period;
 	self->FALL_TIMER_DEFAULT = ((0.016 * 8) + 0.001);
 	self->fallTimer = self->FALL_TIMER_DEFAULT;
-	AS3_STORE_WB(Point *, self->lastGoodPt, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->fall_pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->lastGoodPt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->fall_pt, Point_alloc(0, 0));
 	AS3_STORE_WB_ANY(self->last_frame, any_obj(Dict_of(4, "walk_l", any_num(0), "walk_r", any_num(0), "walk_u", any_num(0), "walk_d", any_num(0))));
 	self->step_noise_timer = self->step_noise_timer_max;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, (Number)(((int64_t)_y + self->DEFAULT_Y_OFFSET)), NULL));
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	/* Init reflection thiniges */
-	AS3_STORE_WB(FlxSprite *, self->reflection, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->reflection, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->reflection, Player_Player_reflection_Sprite, true, false, 16, 16, false);
 	AS3_NN(FlxSprite *, self->reflection)->exists = false;
-	AS3_STORE_WB(FlxSprite *, self->reflection_broom, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->reflection_broom, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->reflection_broom, Player_broom_reflection_sprite, true, false, 16, 16, false);
 	AS3_NN(FlxSprite *, self->reflection_broom)->exists = false;
-	AS3_STORE_WB(FlxSprite *, self->mobile_current, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->mobile_current, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->mobile_current, Player_Player_Mobile_Indicator_Sprite, true, false, 5, 5, false);
 	FlxSprite_set_alpha(self->mobile_current, 0.8);
 	if (Intra_is_mobile == false) {
 		AS3_NN(FlxSprite *, self->mobile_current)->exists = false;
 	}
-	AS3_STORE_WB(Dust *, self->raft, Dust_new(0, 0, NULL, self->parent));
+	AS3_STORE_FIELD(Dust *, self, self->raft, Dust_new(0, 0, NULL, self->parent));
 	AS3_NN(Dust *, self->raft)->exists = false;
-	AS3_STORE_WB(Keys *, self->keyWatch, _keyWatch);
+	AS3_STORE_FIELD(Keys *, self, self->keyWatch, _keyWatch);
 	FlxSprite_loadGraphic((FlxSprite *)self, Player_Player_Sprite, true, false, 16, 16, false);
 	/* add anims */
 	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(1), any_num(0)), 6, true);
@@ -360,27 +360,27 @@ void Player_ctor(Player *self, int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprit
 	self->lastGoodPt->x = self->x;
 	self->lastGoodPt->y = self->y;
 	/* Init items */
-	AS3_STORE_WB(Broom *, self->broom, Broom_new(self, AS3_INT(self->x), AS3_INT(self->y)));
+	AS3_STORE_FIELD(Broom *, self, self->broom, Broom_new(self, AS3_INT(self->x), AS3_INT(self->y)));
 	AS3_NN(Broom *, self->broom)->visible = false;
-	AS3_STORE_WB(Transformer *, self->transformer, Transformer_new(self, self->parent));
-	AS3_STORE_WB(HealthBar *, self->health_bar, HealthBar_new(155, 2, Registry_MAX_HEALTH));
+	AS3_STORE_FIELD(Transformer *, self, self->transformer, Transformer_new(self, self->parent));
+	AS3_STORE_FIELD(HealthBar *, self, self->health_bar, HealthBar_new(155, 2, Registry_MAX_HEALTH));
 	HealthBar_modify_health((HealthBar *)self->health_bar, AS3_INT(((Number)(-1) * (((int64_t)Registry_MAX_HEALTH - Registry_CUR_HEALTH)))));
 	/* Add light */
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEDROOM")) {
-		AS3_STORE_WB(Light *, self->light, Light_new(0, 0, darkness, Light_T_BEDROOM_BOUNCE, false, (FlxSprite *)self, 0, Light_L_BEDROOM_BOUNCE));
+		AS3_STORE_FIELD(Light *, self, self->light, Light_new(0, 0, darkness, Light_T_BEDROOM_BOUNCE, false, (FlxSprite *)self, 0, Light_L_BEDROOM_BOUNCE));
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Bedroom_Boss_Dead_Idx))) {
 			AS3_NN(Light *, self->light)->visible = false;
 		}
 	} else {
-		AS3_STORE_WB(Light *, self->light, Light_new(0, 0, darkness, Light_T_GLOW_LIGHT, true, (FlxSprite *)self, 6, Light_L_PLAYER));
+		AS3_STORE_FIELD(Light *, self, self->light, Light_new(0, 0, darkness, Light_T_GLOW_LIGHT, true, (FlxSprite *)self, 6, Light_L_PLAYER));
 		AS3_NN(Light *, self->light)->exists = false;
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "STREET")) {
 			AS3_NN(Light *, self->light)->exists = true;
 		}
 	}
-	AS3_STORE_WB(FlxSprite *, self->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 20)));
-	AS3_STORE_WB(Foot_Overlay *, self->foot_overlay, Foot_Overlay_new(self));
-	AS3_STORE_WB(Foot_Overlay *, self->foot_overlay_bg_bg2, Foot_Overlay_new(self));
+	AS3_STORE_FIELD(FlxSprite *, self, self->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 20)));
+	AS3_STORE_FIELD(Foot_Overlay *, self, self->foot_overlay, Foot_Overlay_new(self));
+	AS3_STORE_FIELD(Foot_Overlay *, self, self->foot_overlay_bg_bg2, Foot_Overlay_new(self));
 }
 
 void Player_postUpdate(Player *self)
@@ -695,7 +695,7 @@ void Player_ground_movement(Player *self)
 			_raft = Dust_new(AS3_INT(self->x), AS3_INT(self->y), NULL, self->parent);
 			AS3_NN(Dust *, _raft)->ON_CONVEYER = true;
 			dyn_callv_site(&_dx7, &Player_class, dyn_get_site(&_dx6, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
-			AS3_STORE_WB(Dust *, self->raft, _raft);
+			AS3_STORE_FIELD(Dust *, self, self->raft, _raft);
 			dyn_callv_site(&_dx10, &Player_class, dyn_get_site(&_dx9, &Player_class, dyn_get_site(&_dx8, &Player_class, self->parent, "player_group"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->raft)});
 			_t1 = any_to_num(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length")), dyn_set_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length", any_add(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length"), any_num(1))), _t1;
 		} else if (self->conveyer_fudge_factor == 1) {
@@ -775,7 +775,7 @@ void Player_ground_movement(Player *self)
 				dyn_callv_site(&_dx32, &Player_class, dyn_get_site(&_dx31, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
 				List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), any_obj(self->raft));
 				dyn_callv_site(&_dx34, &Player_class, dyn_get_site(&_dx33, &Player_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->raft)});
-				AS3_STORE_WB(Dust *, self->raft, NULL);
+				AS3_STORE_FIELD(Dust *, self, self->raft, NULL);
 			}
 		}
 	}
@@ -805,7 +805,7 @@ void Player_unraftify_safely(Player *self)
 {
 	AS3_SELF(self);
 	dyn_callv_site(&_dx36, &Player_class, dyn_get_site(&_dx35, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
-	AS3_STORE_WB(Dust *, self->raft, NULL);
+	AS3_STORE_FIELD(Dust *, self, self->raft, NULL);
 }
 
 /* visual fx with jumping (shadow, offset interpolation) */

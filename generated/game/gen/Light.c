@@ -66,7 +66,7 @@ Light *Light_new(int32_t _x, int32_t _y, FlxSprite *_darkness, int32_t type, boo
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->locked_on = false;
 	self->lock_latency = 2.0;
 	self->lock_latency_max = 2.0;
@@ -92,16 +92,16 @@ Light *Light_new(int32_t _x, int32_t _y, FlxSprite *_darkness, int32_t type, boo
  */
 void Light_ctor(Light *self, int32_t _x, int32_t _y, FlxSprite *_darkness, int32_t type, bool follows, FlxSprite *_followee, int32_t _flicker_rate, int32_t _special_type)
 {
-	AS3_STORE_WB(Point *, self->current_room, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->current_room, Point_alloc(0, 0));
 	self->flicker_timer = self->flicker_rate;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, Xml_parse("<Light/>"));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse("<Light/>"));
 	Light_setlighttype((Light *)self, type);
 	self->flicker_rate = _flicker_rate;
-	AS3_STORE_WB(FlxSprite *, self->darkness, _darkness);
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, _darkness);
 	self->special_type = _special_type;
-	AS3_STORE_WB(const char *, self->blend, "screen");
-	AS3_STORE_WB(FlxSprite *, self->followee, _followee);
+	AS3_STORE_FIELD(const char *, self, self->blend, "screen");
+	AS3_STORE_FIELD(FlxSprite *, self, self->followee, _followee);
 	if (follows) {
 		self->x = (AS3_NN(FlxSprite *, self->followee)->x - (((Number)((AS3_NN(FlxSprite *, self->followee)->width - self->width)) / 2)));
 		self->y = (AS3_NN(FlxSprite *, self->followee)->y - (((Number)((AS3_NN(FlxSprite *, self->followee)->height - self->height)) / 2)));
@@ -234,11 +234,11 @@ void Light_setlighttype(Light *self, int32_t type)
 	} else if (type == Light_T_BEACH_GLOW) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Light_BEACH_GLOW, false, false, 160, 160, false);
 		self->base_x_scale = (self->base_y_scale = 1);
-		AS3_STORE_WB(FlxPoint *, self->scrollFactor, FlxPoint_new(0, 0));
+		AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, FlxPoint_new(0, 0));
 	} else if (type == Light_T_BEDROOM_BOUNCE) {
 		self->special_type = Light_L_BEDROOM_BOUNCE;
 		FlxSprite_loadGraphic((FlxSprite *)self, Light_GLOW_LIGHT, false, false, 64, 64, false);
-		AS3_STORE_WB(FlxPoint *, self->scrollFactor, FlxPoint_new(0, 0));
+		AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, FlxPoint_new(0, 0));
 		self->x = (160 * Math_random());
 		self->y = (160 * Math_random());
 		Light_randomize_velocity((Light *)self);

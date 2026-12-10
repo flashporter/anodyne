@@ -63,7 +63,7 @@ Health_Cicada *Health_Cicada_new(Player *_player, Any _parent, As3Xml *_xml)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->s_invisible = 0;
 	self->s_visible = 1;
 	self->s_animating = 2;
@@ -83,11 +83,11 @@ void Health_Cicada_ctor(Health_Cicada *self, Player *_player, Any _parent, As3Xm
 	int32_t i = 0;
 	FlxSprite *box = NULL;
 	Number _t1;
-	AS3_STORE_WB(Point *, self->target, Point_alloc(0, 0));
-	AS3_STORE_WB(FlxGroup *, self->boxes, FlxGroup_new(10));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Point *, self, self->target, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->boxes, FlxGroup_new(10));
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Health_Cicada_health_cicada_embed, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
@@ -106,7 +106,7 @@ void Health_Cicada_ctor(Health_Cicada *self, Player *_player, Any _parent, As3Xm
 	self->y += 4;
 	self->visible = false;
 	if (Registry_is_playstate) {
-		AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
+		AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
 		self->tl->x = ((Number)Registry_CURRENT_GRID_X * 160);
 		self->tl->y = (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT);
 		AS3_STORE_WB_ANY(self->logic, any_fn(self, (void *)Health_Cicada_dungeon_logic));
@@ -359,13 +359,13 @@ void Health_Cicada_update(Health_Cicada *self)
 void Health_Cicada_destroy(Health_Cicada *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Point *, self->tl, NULL);
+	AS3_STORE_FIELD(Point *, self, self->tl, NULL);
 	AS3_STORE_WB_ANY(self->logic, any_obj(NULL));
 	(DH_inited ? (void)0 : DH_static_init()), DH_enable_menu();
 	FlxSound_stop((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->cicada_chirp));
 	dyn_callv_site(&_dx6, &Health_Cicada_class, dyn_get_site(&_dx5, &Health_Cicada_class, self->parent, "header_group"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
 	dyn_callv_site(&_dx8, &Health_Cicada_class, dyn_get_site(&_dx7, &Health_Cicada_class, self->parent, "header_group"), "remove", 2, (Any[]){any_obj(self->boxes), any_bool(true)});
-	AS3_STORE_WB(FlxGroup *, self->boxes, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->boxes, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

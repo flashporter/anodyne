@@ -29,7 +29,7 @@ HealthBar *HealthBar_new(int32_t _x, int32_t _y, int32_t _max_health)
 	HealthBar *self = as3_alloc_obj(sizeof *self);
 	self->klass = &HealthBar_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->BOX_WIDTH = 11;
@@ -46,7 +46,7 @@ HealthBar *HealthBar_new(int32_t _x, int32_t _y, int32_t _max_health)
 void HealthBar_ctor(HealthBar *self, int32_t _x, int32_t _y, int32_t _max_health)
 {
 	int32_t i = 0;
-	AS3_STORE_WB(FlxPoint *, self->NO_SCROLL, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->NO_SCROLL, FlxPoint_new(0, 0));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 16));
 	self->x = _x;
 	self->y = _y;
@@ -74,7 +74,7 @@ void HealthBar_make_box(HealthBar *self, int32_t i)
 	AS3_NN(FlxSprite *, health_box)->y = (_t2 = self->y, (_t2 + ((Number)(AS3_INT(((Number)i / 8))) * (((int64_t)self->BOX_HEIGHT + 1)))));
 	FlxSprite_loadGraphic((FlxSprite *)health_box, HealthBar_health_piece_sprite, true, false, AS3_UINT(self->BOX_WIDTH), AS3_UINT(self->BOX_HEIGHT), false);
 	FlxSprite_set_alpha(health_box, 1);
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, health_box)->scrollFactor, self->NO_SCROLL);
+	AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, health_box), AS3_NN(FlxSprite *, health_box)->scrollFactor, self->NO_SCROLL);
 	V_FlxSprite_addAnimation(health_box, "flash", LIST(any_num(0), any_num(2)), 7, true);
 	V_FlxSprite_addAnimation(health_box, "full", LIST(any_num(0)), 0, false);
 	V_FlxGroup_add(self, (FlxBasic *)health_box);

@@ -35,7 +35,7 @@ Cutscene *Cutscene_new(Any v_parent)
 	Cutscene *self = as3_alloc_obj(sizeof *self);
 	self->klass = &Cutscene_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	AS3_STORE_WB_ANY(self->transition_in, ANY_NULL);
@@ -56,8 +56,8 @@ Cutscene *Cutscene_new(Any v_parent)
 
 void Cutscene_ctor(Cutscene *self, Any v_parent)
 {
-	AS3_STORE_WB(As3List *, self->tran_in_args, LIST(any_num(1), any_num(2)));
-	AS3_STORE_WB(As3List *, self->tran_out_args, LIST(any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->tran_in_args, LIST(any_num(1), any_num(2)));
+	AS3_STORE_FIELD(As3List *, self, self->tran_out_args, LIST(any_num(3), any_num(4)));
 	SUPER(PushableFlxState_ctor((PushableFlxState *)self));
 	AS3_STORE_WB_ANY(self->_parent, v_parent);
 	V_FlxState_create(self);
@@ -417,11 +417,11 @@ void Cutscene_inst_red_cave_left(Cutscene *self)
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "REDSEA", TileData_Red_Sea_Tiles, 2, 4, 10, 10, 0, 0));
 	ss = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Solid_Sprite", "48", "68", "red_cave_r_ss", "true", "0", "0")), Solid_Sprite_new(_t1, true, NULL));
 	V_FlxGroup_add(self, (FlxBasic *)ss);
-	AS3_STORE_WB(FlxSprite *, self->pushee, (FlxSprite *)ss);
+	AS3_STORE_FIELD(FlxSprite *, self, self->pushee, (FlxSprite *)ss);
 	self->pushdown = (AS3_NN(Solid_Sprite *, ss)->framePixels_y_push = 64);
 	overlay = FlxSprite_new(0, 20, Common_Sprites_redsea_blend);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
-	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
+	AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, overlay), AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
 	V_FlxGroup_add(self, (FlxBasic *)overlay);
 }
 
@@ -436,9 +436,9 @@ void Cutscene_inst_red_cave_right(Cutscene *self)
 	V_FlxGroup_add(self, (FlxBasic *)ss);
 	overlay = FlxSprite_new(0, 20, Common_Sprites_redsea_blend);
 	V_FlxGroup_add(self, (FlxBasic *)overlay);
-	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
+	AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, overlay), AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
-	AS3_STORE_WB(FlxSprite *, self->pushee, (FlxSprite *)ss);
+	AS3_STORE_FIELD(FlxSprite *, self, self->pushee, (FlxSprite *)ss);
 	self->pushdown = (AS3_NN(Solid_Sprite *, ss)->framePixels_y_push = 64);
 }
 
@@ -451,10 +451,10 @@ void Cutscene_inst_red_cave_north(Cutscene *self)
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "REDSEA", TileData_Red_Sea_Tiles, 3, 3, 10, 10, 0, 0));
 	ss = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Solid_Sprite", "48", "68", "red_cave_n_ss", "true", "0", "0")), Solid_Sprite_new(_t1, true, NULL));
 	V_FlxGroup_add(self, (FlxBasic *)ss);
-	AS3_STORE_WB(FlxSprite *, self->pushee, (FlxSprite *)ss);
+	AS3_STORE_FIELD(FlxSprite *, self, self->pushee, (FlxSprite *)ss);
 	overlay = FlxSprite_new(0, 20, Common_Sprites_redsea_blend);
 	V_FlxGroup_add(self, (FlxBasic *)overlay);
-	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
+	AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, overlay), AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
 	self->pushdown = (AS3_NN(Solid_Sprite *, ss)->framePixels_y_push = 64);
 }
@@ -474,26 +474,26 @@ void Cutscene_inst_terminal_gate(Cutscene *self)
 	V_FlxGroup_add(grp, (FlxBasic *)AS3_NN(Terminal_Gate *, tg)->gate_redcave);
 	FlxGroup_setAll((FlxGroup *)grp, "scrollFactor", any_obj(FlxPoint_new(0, 0)), true);
 	V_FlxGroup_add(self, (FlxBasic *)grp);
-	AS3_STORE_WB(FlxSprite *, self->entity_1, (FlxSprite *)tg);
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_1, (FlxSprite *)tg);
 }
 
 void Cutscene_inst_windmill(Cutscene *self)
 {
 	AS3_SELF(self);
 	List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), Cutscene_Windmill_Opening, any_num(1));
-	AS3_STORE_WB(FlxTilemap *, self->scene_1, Cutscene_load_cutscene_view((Cutscene *)self, "BEDROOM", TileData__Bedroom_Tiles, 4, 0, 10, 10, 0, 0));
-	AS3_STORE_WB(FlxSprite *, self->entity_1, FlxSprite_new(((Number)5 * 16), (((Number)2 * 16) + 20), NULL));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->scene_1, Cutscene_load_cutscene_view((Cutscene *)self, "BEDROOM", TileData__Bedroom_Tiles, 4, 0, 10, 10, 0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_1, FlxSprite_new(((Number)5 * 16), (((Number)2 * 16) + 20), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->entity_1, Dungeon_Statue_statue_bedroom_embed, true, false, 32, 48, false);
 	FlxSprite_set_frame(self->entity_1, 0);
-	AS3_STORE_WB(FlxTilemap *, self->scene_2, Cutscene_load_cutscene_view((Cutscene *)self, "REDCAVE", TileData_REDCAVE_Tiles, 6, 2, 10, 10, 0, 0));
-	AS3_STORE_WB(FlxSprite *, self->entity_2, FlxSprite_new(((Number)4 * 16), (((Number)4 * 16) + 20), NULL));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->scene_2, Cutscene_load_cutscene_view((Cutscene *)self, "REDCAVE", TileData_REDCAVE_Tiles, 6, 2, 10, 10, 0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_2, FlxSprite_new(((Number)4 * 16), (((Number)4 * 16) + 20), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->entity_2, Dungeon_Statue_statue_bedroom_embed, true, false, 32, 48, false);
 	FlxSprite_set_frame(self->entity_2, 1);
-	AS3_STORE_WB(FlxTilemap *, self->scene_3, Cutscene_load_cutscene_view((Cutscene *)self, "CROWD", TileData__Crowd_Tiles, 9, 4, 10, 10, 0, 0));
-	AS3_STORE_WB(FlxSprite *, self->entity_3, FlxSprite_new(((Number)4 * 16), (((Number)2 * 16) + 20), NULL));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->scene_3, Cutscene_load_cutscene_view((Cutscene *)self, "CROWD", TileData__Crowd_Tiles, 9, 4, 10, 10, 0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_3, FlxSprite_new(((Number)4 * 16), (((Number)2 * 16) + 20), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->entity_3, Dungeon_Statue_statue_bedroom_embed, true, false, 32, 48, false);
 	FlxSprite_set_frame(self->entity_3, 2);
-	AS3_STORE_WB(FlxSprite *, self->fade, FlxSprite_new(0, 20, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->fade, FlxSprite_new(0, 20, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->fade, 160, 160, 0xff000000u, false, NULL);
 	FlxSprite_set_alpha(self->fade, 1);
 	V_FlxGroup_add(self, (FlxBasic *)self->scene_1);
@@ -510,18 +510,18 @@ void Cutscene_inst_windmill(Cutscene *self)
 void Cutscene_destroy(Cutscene *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->entity_1, NULL);
-	AS3_STORE_WB(FlxSprite *, self->entity_2, NULL);
-	AS3_STORE_WB(FlxSprite *, self->entity_3, NULL);
-	AS3_STORE_WB(FlxSprite *, self->pushee, NULL);
-	AS3_STORE_WB(As3List *, self->tran_in_args, NULL);
-	AS3_STORE_WB(As3List *, self->tran_out_args, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_1, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_2, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->entity_3, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->pushee, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->tran_in_args, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->tran_out_args, NULL);
 	AS3_STORE_WB_ANY(self->transition_in, any_obj(NULL));
 	AS3_STORE_WB_ANY(self->transition_out, any_obj(NULL));
 	AS3_STORE_WB_ANY(self->step_cutscene, any_obj(NULL));
-	AS3_STORE_WB(FlxTilemap *, self->scene_1, NULL);
-	AS3_STORE_WB(FlxTilemap *, self->scene_2, NULL);
-	AS3_STORE_WB(FlxTilemap *, self->scene_3, NULL);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->scene_1, NULL);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->scene_2, NULL);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->scene_3, NULL);
 	SUPER(PushableFlxState_destroy((PushableFlxState *)self));
 }
 

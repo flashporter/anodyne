@@ -85,7 +85,7 @@ Mitra *Mitra_new(Player *_player, Any _parent, As3Xml *_xml)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	AS3_STORE_WB_ANY(self->logic, ANY_NULL);
 	self->fields_state = 0;
 	self->FS_cards = 1;
@@ -114,10 +114,10 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 	int _s2;
 	const char *_t3;
 	self->cid = CLASS_ID_MITRA;
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->dame_frame = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	self->tl->x = ((Number)Registry_CURRENT_GRID_X * 160);
 	self->tl->y = (20 + ((Number)Registry_CURRENT_GRID_Y * 160));
@@ -137,7 +137,7 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(7)), 8, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Mitra_on_anim_change));
 	FlxSprite_play((FlxSprite *)self, "idle_d", false);
-	AS3_STORE_WB(FlxSprite *, self->bike, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bike, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->bike, Mitra_bike_sprite, true, false, 20, 20, false);
 	V_FlxSprite_addAnimation(self->bike, "r", LIST(any_num(1)), 2, true);
 	V_FlxSprite_addAnimation(self->bike, "d", LIST(any_num(0)), 2, true);
@@ -149,8 +149,8 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bike)->offset)->x = 2;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bike)->offset)->y = 11;
 	dyn_callv_site(&_dx2, &Mitra_class, dyn_get_site(&_dx1, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bike)});
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
-	AS3_STORE_WB(FlxObject *, self->sage_active_region, FlxObject_new(self->x, self->y, 20, 20));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
+	AS3_STORE_FIELD(FlxObject *, self, self->sage_active_region, FlxObject_new(self->x, self->y, 20, 20));
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 	_t3 = Registry_CURRENT_MAP_NAME;
 	_s2 = as3_streq(_t3, "OVERWORLD") ? 0 : as3_streq(_t3, "FIELDS") ? 1 : as3_streq(_t3, "CLIFF") ? 2 : as3_streq(_t3, "GO") ? 3 : -1;
@@ -198,7 +198,7 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 		}
 		FlxSprite_loadGraphic((FlxSprite *)self, Mitra_mitra_on_bike_sprite, true, false, 20, 20, false);
 		self->visible = false;
-		AS3_STORE_WB(FlxSprite *, self->sage, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->sage, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sage, Sage_sage_sprite, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self->sage, "walk_d", LIST(any_num(0), any_num(1)), 6, true);
 		V_FlxSprite_addAnimation(self->sage, "walk_r", LIST(any_num(2), any_num(3)), 6, true);
@@ -210,7 +210,7 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 		V_FlxSprite_addAnimation(self->sage, "idle_u", LIST(any_num(8)), 0, true);
 		AS3_NN(FlxSprite *, self->sage)->visible = false;
 		dyn_callv_site(&_dx4, &Mitra_class, dyn_get_site(&_dx3, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->sage)});
-		AS3_STORE_WB(FlxSprite *, self->bullet, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->bullet, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->bullet, Sage_Boss_embed_sage_attacks, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self->bullet, "a", LIST(any_num(0), any_num(1)), 8, true);
 		FlxSprite_play((FlxSprite *)self->bullet, "a", false);
@@ -912,21 +912,21 @@ void Mitra_destroy(Mitra *self)
 	AS3_SELF(self);
 	dyn_callv_site(&_dx16, &Mitra_class, dyn_get_site(&_dx15, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bike), any_bool(true)});
 	V_FlxBasic_destroy(self->bike);
-	AS3_STORE_WB(FlxSprite *, self->bike, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bike, NULL);
 	if (self->sage != NULL) {
 		dyn_callv_site(&_dx18, &Mitra_class, dyn_get_site(&_dx17, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->sage), any_bool(true)});
 		V_FlxBasic_destroy(self->sage);
-		AS3_STORE_WB(FlxSprite *, self->sage, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->sage, NULL);
 	}
 	if (self->bullet != NULL) {
 		dyn_callv_site(&_dx20, &Mitra_class, dyn_get_site(&_dx19, &Mitra_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->bullet), any_bool(true)});
 		V_FlxBasic_destroy(self->bullet);
-		AS3_STORE_WB(FlxSprite *, self->bullet, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->bullet, NULL);
 	}
 	V_FlxBasic_destroy(self->active_region);
-	AS3_STORE_WB(FlxObject *, self->active_region, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, NULL);
 	V_FlxBasic_destroy(self->sage_active_region);
-	AS3_STORE_WB(FlxObject *, self->sage_active_region, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->sage_active_region, NULL);
 	(DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_just_finished();
 	(DH_inited ? (void)0 : DH_static_init()), DH_enable_menu();
 	SUPER(FlxSprite_destroy((FlxSprite *)self));

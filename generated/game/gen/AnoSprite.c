@@ -53,7 +53,7 @@ AnoSprite *AnoSprite_new(As3List *args)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	AnoSprite_ctor(self, args);
 	return self;
@@ -68,20 +68,20 @@ AnoSprite *AnoSprite_new(As3List *args)
 void AnoSprite_ctor(AnoSprite *self, As3List *args)
 {
 	Number _t1;
-	AS3_STORE_WB(As3Xml *, self->xml, any_to_xml(List_get(args, 0)));
-	AS3_STORE_WB(Player *, self->player, ((Player *)List_getObj(args, 1)));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, any_to_xml(List_get(args, 0)));
+	AS3_STORE_FIELD(Player *, self, self->player, ((Player *)List_getObj(args, 1)));
 	AS3_STORE_WB_ANY(self->parent, List_get(args, 2));
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	if ((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)3) {
 		any_to_bool(List_get(args, 3)) ? (self->y += Registry_HEADER_HEIGHT) : 1;
 	}
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(((Number)Registry_CURRENT_GRID_X * 160), (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT)));
 }
 
 void AnoSprite_destroy(AnoSprite *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Point *, self->tl, NULL);
+	AS3_STORE_FIELD(Point *, self, self->tl, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

@@ -60,7 +60,7 @@ Gasguy *Gasguy_new(As3Xml *_x, Player *_p, Any _pa)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 1;
 	self->s_normal = 0;
 	self->s_shoot = 1;
@@ -84,10 +84,10 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 	int32_t i = 0;
 	FlxSprite *gas = NULL;
 	Number _t1;
-	AS3_STORE_WB(FlxGroup *, self->gas_group, FlxGroup_new(3));
+	AS3_STORE_FIELD(FlxGroup *, self, self->gas_group, FlxGroup_new(3));
 	self->cid = CLASS_ID_GASGUY;
-	AS3_STORE_WB(As3Xml *, self->xml, _x);
-	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _x);
+	AS3_STORE_FIELD(Player *, self, self->player, _p);
 	AS3_STORE_WB_ANY(self->parent, _pa);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* add gas guy anims */

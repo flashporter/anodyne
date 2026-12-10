@@ -59,7 +59,7 @@ Jump_Trigger *Jump_Trigger_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->time_ = NAN;
 	self->dame_type = 0;
 	self->T_NORMAL = 0;
@@ -78,10 +78,10 @@ void Jump_Trigger_ctor(Jump_Trigger *self, As3Xml *_xml, Player *_player, Any _p
 	int _s2;
 	Number _t3;
 	self->cid = CLASS_ID_JUMP_TRIGGER;
-	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	self->dame_type = AS3_INT(parseInt(Xml_attr(self->xml, "type")));
 	if (self->dame_type == self->T_SPRING) {
@@ -89,7 +89,7 @@ void Jump_Trigger_ctor(Jump_Trigger *self, As3Xml *_xml, Player *_player, Any _p
 		V_FlxSprite_addAnimation(self, "still", LIST(any_num(0)), 0, false);
 		V_FlxSprite_addAnimation(self, "wobble", LIST(any_num(0), any_num(2), any_num(0), any_num(1), any_num(0), any_num(2), any_num(0), any_num(1), any_num(0), any_num(0)), 10, false);
 		FlxSprite_play((FlxSprite *)self, "still", false);
-		AS3_STORE_WB(FlxSprite *, self->active_region, (FlxSprite *)self);
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, (FlxSprite *)self);
 	} else {
 		FlxSprite_makeGraphic((FlxSprite *)self, 16, 2, AS3_UINT(0x00000000), false, NULL);
 		self->immovable = true;

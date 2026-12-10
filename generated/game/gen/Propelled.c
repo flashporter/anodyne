@@ -80,7 +80,7 @@ Propelled *Propelled_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->pushed_to_front = false;
 	self->Propel_Speed = 33;
 	self->is_active = false;
@@ -111,11 +111,11 @@ void Propelled_ctor(Propelled *self, As3Xml *_xml, Player *_player, Any _parent)
 	int _s2;
 	Number _t3;
 	self->cid = CLASS_ID_PROPELLED;
-	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(Point *, self->init_pt, Point_alloc(0, 0));
-	AS3_STORE_WB(FlxSprite *, self->dust_poof, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Point *, self, self->init_pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->dust_poof, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->active_region, 10, 10, AS3_UINT(0x00123456), false, NULL);
@@ -378,8 +378,8 @@ void Propelled_stop_from_stop_marker(Propelled *self, Stop_Marker *stop_marker)
 void Propelled_destroy(Propelled *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->dust_poof, NULL);
-	AS3_STORE_WB(Point *, self->init_pt, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->dust_poof, NULL);
+	AS3_STORE_FIELD(Point *, self, self->init_pt, NULL);
 	dyn_callv_site(&_dx20, &Propelled_class, dyn_get_site(&_dx19, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self), any_bool(true)});
 	dyn_callv_site(&_dx22, &Propelled_class, dyn_get_site(&_dx21, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self->active_region), any_bool(true)});
 	dyn_callv_site(&_dx24, &Propelled_class, dyn_get_site(&_dx23, &Propelled_class, self->parent, "bg_sprites"), "remove", 2, (Any[]){any_obj(self->dust_poof), any_bool(true)});

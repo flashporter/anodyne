@@ -65,7 +65,7 @@ Shadow_Briar *Shadow_Briar_new(As3List *args)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->IDX_BEACH = 0;
 	self->IDX_FOREST = 1;
@@ -101,7 +101,7 @@ void Shadow_Briar_ctor(Shadow_Briar *self, As3List *args)
 	}
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BLUE")) {
 		if (self->exists) {
-			AS3_STORE_WB(FlxSprite *, self->mitra, FlxSprite_new((self->tl->x + 160), (self->tl->y + 76), NULL));
+			AS3_STORE_FIELD(FlxSprite *, self, self->mitra, FlxSprite_new((self->tl->x + 160), (self->tl->y + 76), NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->mitra, Mitra_mitra_on_bike_sprite, true, false, 20, 20, false);
 			V_FlxSprite_addAnimation(self->mitra, "bike_r", LIST(any_num(2), any_num(3)), 8, true);
 			V_FlxSprite_addAnimation(self->mitra, "bike_l", LIST(any_num(2), any_num(3)), 8, true);
@@ -133,9 +133,9 @@ void Shadow_Briar_destroy(Shadow_Briar *self)
 {
 	AS3_SELF(self);
 	dyn_callv_site(&_dx4, &Shadow_Briar_class, dyn_get_site(&_dx3, &Shadow_Briar_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->mitra), any_bool(true)});
-	AS3_STORE_WB(FlxSprite *, self->mitra, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->mitra, NULL);
 	(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
-	AS3_STORE_WB(FlxSprite *, self->wheel, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->wheel, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 }
 

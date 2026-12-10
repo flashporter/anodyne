@@ -64,7 +64,7 @@ Sun_Guy *Sun_Guy_new(int32_t _x, int32_t _y, FlxSprite *_darkness, PlayState *_p
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->times_hurt_player = 0;
 	self->S_INTRO_1 = 0;
 	self->S_INTRO_2 = 6;
@@ -105,18 +105,18 @@ void Sun_Guy_ctor(Sun_Guy *self, int32_t _x, int32_t _y, FlxSprite *_darkness, P
 {
 	int32_t i = 0;
 	Dust *dust = NULL;
-	AS3_STORE_WB(FlxGroup *, self->dusts, FlxGroup_new(3));
-	AS3_STORE_WB(FlxSprite *, self->white_overlay, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxPoint *, self->center_pt, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->dusts, FlxGroup_new(3));
+	AS3_STORE_FIELD(FlxSprite *, self, self->white_overlay, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxPoint *, self, self->center_pt, FlxPoint_new(0, 0));
 	self->cid = CLASS_ID_SUN_GUY;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
-	AS3_STORE_WB(Point *, self->base_pt, Point_alloc(_x, _y));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(Point *, self, self->base_pt, Point_alloc(_x, _y));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->health = self->MAX_HEALTH;
-	AS3_STORE_WB(Player *, self->player, _player);
-	AS3_STORE_WB(FlxSprite *, self->darkness, _darkness);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, _darkness);
 	self->immovable = true;
-	AS3_STORE_WB(PlayState *, self->parent, _parent);
+	AS3_STORE_FIELD(PlayState *, self, self->parent, _parent);
 	if (Registry_FUCK_IT_MODE_ON) {
 		self->MAX_HEALTH = 1;
 		Xml_setAttr(self->xml, "alive", "false");
@@ -134,11 +134,11 @@ void Sun_Guy_ctor(Sun_Guy *self, int32_t _x, int32_t _y, FlxSprite *_darkness, P
 	if (self->STATE == self->S_DEAD) {
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(self->DEAD_FRAME));
 	}
-	AS3_STORE_WB(Light *, self->light_cone_1, Light_new(AS3_INT((self->x - 12)), AS3_INT((self->y - 32)), self->darkness, Light_T_CONE_LIGHT, false, NULL, 0, 0));
-	AS3_STORE_WB(Light *, self->light_cone_2, Light_new(AS3_INT((self->x - 6)), AS3_INT((self->y - 32)), self->darkness, Light_T_CONE_LIGHT, false, NULL, 0, 0));
+	AS3_STORE_FIELD(Light *, self, self->light_cone_1, Light_new(AS3_INT((self->x - 12)), AS3_INT((self->y - 32)), self->darkness, Light_T_CONE_LIGHT, false, NULL, 0, 0));
+	AS3_STORE_FIELD(Light *, self, self->light_cone_2, Light_new(AS3_INT((self->x - 6)), AS3_INT((self->y - 32)), self->darkness, Light_T_CONE_LIGHT, false, NULL, 0, 0));
 	/* ANIMS FOR ORBS */
-	AS3_STORE_WB(FlxSprite *, self->light_orb_1, FlxSprite_new((self->x - 16), self->y, NULL));
-	AS3_STORE_WB(FlxSprite *, self->light_orb_2, FlxSprite_new((self->x + 32), self->y, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->light_orb_1, FlxSprite_new((self->x - 16), self->y, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->light_orb_2, FlxSprite_new((self->x + 32), self->y, NULL));
 	V_FlxSprite_addAnimation(self->light_orb_1, "glow", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 10, true);
 	/*, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12*/
 	V_FlxSprite_addAnimation(self->light_orb_2, "glow", LIST(any_num(2), any_num(3), any_num(4), any_num(0), any_num(1)), 10, true);
@@ -150,15 +150,15 @@ void Sun_Guy_ctor(Sun_Guy *self, int32_t _x, int32_t _y, FlxSprite *_darkness, P
 	AS3_NN(FlxSprite *, self->light_orb_1)->width = (AS3_NN(FlxSprite *, self->light_orb_1)->height = (AS3_NN(FlxSprite *, self->light_orb_2)->height = (AS3_NN(FlxSprite *, self->light_orb_2)->width = 12)));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->light_orb_1)->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->light_orb_1)->offset)->y = 2);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->light_orb_2)->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->light_orb_2)->offset)->y = 2);
-	AS3_STORE_WB(Light *, self->orb_illum_1, Light_new(AS3_INT(self->x), AS3_INT(self->y), self->darkness, Light_T_FIVE_FRAME_GLOW, true, self->light_orb_1, 5, Light_L_SUN_GUY_ORBS));
-	AS3_STORE_WB(Light *, self->orb_illum_2, Light_new(AS3_INT(self->x), AS3_INT(self->y), self->darkness, Light_T_FIVE_FRAME_GLOW, true, self->light_orb_2, 5, Light_L_SUN_GUY_ORBS));
+	AS3_STORE_FIELD(Light *, self, self->orb_illum_1, Light_new(AS3_INT(self->x), AS3_INT(self->y), self->darkness, Light_T_FIVE_FRAME_GLOW, true, self->light_orb_1, 5, Light_L_SUN_GUY_ORBS));
+	AS3_STORE_FIELD(Light *, self, self->orb_illum_2, Light_new(AS3_INT(self->x), AS3_INT(self->y), self->darkness, Light_T_FIVE_FRAME_GLOW, true, self->light_orb_2, 5, Light_L_SUN_GUY_ORBS));
 	AS3_NN(Light *, self->orb_illum_1)->base_x_scale = (AS3_NN(Light *, self->orb_illum_1)->base_y_scale = (AS3_NN(Light *, self->orb_illum_2)->base_y_scale = (AS3_NN(Light *, self->orb_illum_2)->base_x_scale = 0.8)));
 	V_FlxSprite_addAnimation(self->orb_illum_1, "flicker", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1)), 6, true);
 	V_FlxSprite_addAnimation(self->orb_illum_2, "flicker", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1)), 6, true);
 	FlxSprite_play((FlxSprite *)self->orb_illum_1, "flicker", false);
 	FlxSprite_play((FlxSprite *)self->orb_illum_2, "flicker", false);
 	/* BIG WAVE ANIMS */
-	AS3_STORE_WB(FlxSprite *, self->sun_guy_wave, FlxSprite_new((self->base_pt->x - 50), (self->base_pt->y + 8), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sun_guy_wave, FlxSprite_new((self->base_pt->x - 50), (self->base_pt->y + 8), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->sun_guy_wave, Sun_Guy_C_SUN_GUY_WAVE, true, false, 128, 8, false);
 	V_FlxSprite_addAnimation(self->sun_guy_wave, "play", LIST(any_num(3), any_num(4), any_num(5)), 8, true);
 	V_FlxSprite_addAnimation(self->sun_guy_wave, "evaporate", LIST(any_num(2), any_num(1), any_num(0)), 8, false);
@@ -259,7 +259,7 @@ void Sun_Guy_intro_state_0(Sun_Guy *self)
 {
 	AS3_SELF(self);
 	if (AS3_NN(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->sun_guy_scream)->playing) {
-		AS3_STORE_WB(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->sun_guy_scream, FlxSound_new());
+		AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, Registry_sound_data), AS3_NN(SoundData *, Registry_sound_data)->sun_guy_scream, FlxSound_new());
 		FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->sun_guy_scream), SoundData_S_SUN_GUY_SCREAM, false, 0, 0);
 	}
 	if (!self->stopped_song) {
@@ -660,8 +660,8 @@ void Sun_Guy_destroy(Sun_Guy *self)
 	FlxGroup_remove((FlxGroup *)self->parent, (FlxBasic *)self->orb_illum_1, true);
 	FlxGroup_remove((FlxGroup *)self->parent, (FlxBasic *)self->sun_guy_wave, true);
 	FlxGroup_remove((FlxGroup *)self->parent, (FlxBasic *)self->orb_illum_2, true);
-	AS3_STORE_WB(Light *, self->light_cone_1, (AS3_STORE_WB(Light *, self->light_cone_2, (AS3_STORE_WB(Light *, self->orb_illum_1, (AS3_STORE_WB(Light *, self->orb_illum_2, NULL)))))));
-	AS3_STORE_WB(FlxSprite *, self->light_orb_1, (AS3_STORE_WB(FlxSprite *, self->light_orb_2, (AS3_STORE_WB(FlxSprite *, self->sun_guy_wave, NULL)))));
+	AS3_STORE_FIELD(Light *, self, self->light_cone_1, (AS3_STORE_FIELD(Light *, self, self->light_cone_2, (AS3_STORE_FIELD(Light *, self, self->orb_illum_1, (AS3_STORE_FIELD(Light *, self, self->orb_illum_2, NULL)))))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->light_orb_1, (AS3_STORE_FIELD(FlxSprite *, self, self->light_orb_2, (AS3_STORE_FIELD(FlxSprite *, self, self->sun_guy_wave, NULL)))));
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

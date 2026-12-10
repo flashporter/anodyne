@@ -54,8 +54,8 @@ Eye_Light *Eye_Light_new(int32_t x, int32_t y, As3Xml *_xml, FlxSprite *_darknes
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->type, "Eye_Light");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->type, "Eye_Light");
 	Eye_Light_ctor(self, x, y, _xml, _darkness);
 	return self;
 }
@@ -64,13 +64,13 @@ void Eye_Light_ctor(Eye_Light *self, int32_t x, int32_t y, As3Xml *_xml, FlxSpri
 {
 	self->cid = CLASS_ID_EYE_LIGHT;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, x, y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Eye_Light_Eye_Light_Sprite, true, false, 16, 16, false);
 	self->immovable = true;
 	V_FlxSprite_addAnimation(self, "glow", LIST(any_num(0), any_num(1), any_num(2)), 5, true);
 	FlxSprite_play((FlxSprite *)self, "glow", false);
-	AS3_STORE_WB(FlxSprite *, self->darkness, _darkness);
-	AS3_STORE_WB(FlxSprite *, self->light, (FlxSprite *)Light_new((int32_t)(uint32_t)(((int64_t)x - 16)), (int32_t)(uint32_t)(((int64_t)y - 36)), self->darkness, Light_T_FIVE_FRAME_GLOW, false, NULL, 0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, _darkness);
+	AS3_STORE_FIELD(FlxSprite *, self, self->light, (FlxSprite *)Light_new((int32_t)(uint32_t)(((int64_t)x - 16)), (int32_t)(uint32_t)(((int64_t)y - 36)), self->darkness, Light_T_FIVE_FRAME_GLOW, false, NULL, 0, 0));
 	V_FlxSprite_addAnimation(self->light, "glow", LIST(any_num(0), any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1), any_num(0), any_num(0), any_num(0)), 7, true);
 	FlxSprite_play((FlxSprite *)self->light, "glow", false);
 }

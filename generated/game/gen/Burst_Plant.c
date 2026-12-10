@@ -60,7 +60,7 @@ Burst_Plant *Burst_Plant_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->added_to_parent = false;
 	self->t_timeout = 0;
 	self->tm_timeout = 1;
@@ -88,10 +88,10 @@ void Burst_Plant_ctor(Burst_Plant *self, As3Xml *_xml, Player *_player, Any _par
 	FlxSprite *_t2;
 	Number _t3;
 	Number _t4;
-	AS3_STORE_WB(FlxGroup *, self->bullets, FlxGroup_new(8));
+	AS3_STORE_FIELD(FlxGroup *, self, self->bullets, FlxGroup_new(8));
 	self->cid = CLASS_ID_BURSTPLANT;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Burst Plant Anims */
@@ -107,13 +107,13 @@ void Burst_Plant_ctor(Burst_Plant *self, As3Xml *_xml, Player *_player, Any _par
 		V_FlxSprite_addAnimation(bullet, "move", LIST(any_num(0), any_num(1)), 12, true);
 		V_FlxSprite_addAnimation(bullet, "explode", LIST(any_num(2), any_num(3), any_num(4), any_num(4)), 10, false);
 		FlxSprite_play((FlxSprite *)bullet, "move", false);
-		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, bullet), AS3_NN(FlxSprite *, bullet)->my_shadow, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)(AS3_NN(FlxSprite *, bullet)->my_shadow), Common_Sprites_shadow_sprite_8_8, true, false, 8, 8, false);
 		V_FlxSprite_addAnimation(AS3_NN(FlxSprite *, bullet)->my_shadow, "get_big", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 8, false);
 		V_FlxSprite_addAnimation(AS3_NN(FlxSprite *, bullet)->my_shadow, "get_small", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 8, false);
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, bullet)->my_shadow), "get_big", false);
 		V_FlxGroup_add(self->bullets, (FlxBasic *)bullet);
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, bullet)->parabola_thing, (_t2 = bullet, _t3 = (Number)(((int64_t)24 + (AS3_INT((10 * Math_random()))))), _t4 = (0.7 + Math_random()), Parabola_Thing_new(_t2, _t3, _t4, "offset", "y")));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, bullet), AS3_NN(FlxSprite *, bullet)->parabola_thing, (_t2 = bullet, _t3 = (Number)(((int64_t)24 + (AS3_INT((10 * Math_random()))))), _t4 = (0.7 + Math_random()), Parabola_Thing_new(_t2, _t3, _t4, "offset", "y")));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = 10;
 	}
 	self->tm_timeout = (0.4 + Math_random());

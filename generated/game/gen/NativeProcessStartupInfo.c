@@ -21,7 +21,7 @@ void NativeProcessStartupInfo_ctor(NativeProcessStartupInfo *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void NativeProcessStartupInfo_fields(NativeProcessStartupInfo *self)
 {
-	AS3_STORE_WB(As3List *, self->arguments, Vector_make(List_new(), false));
+	AS3_STORE_FIELD(As3List *, self, self->arguments, Vector_make(List_new(), false));
 }
 
 void NativeProcessStartupInfo_static_init(void)

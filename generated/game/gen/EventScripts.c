@@ -122,7 +122,7 @@ EventScripts *EventScripts_new(void)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	EventScripts_ctor(self);
 	return self;
 }
@@ -132,7 +132,7 @@ void EventScripts_ctor(EventScripts *self)
 	self->cid = CLASS_ID_EVENT_SCRIPT;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self, 1, 1, AS3_UINT(0x00ffffff), false, NULL);
-	AS3_STORE_WB(As3Xml *, self->xml, Xml_parse("<event></event>"));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse("<event></event>"));
 }
 
 void EventScripts_move_to_x_and_stop(FlxSprite *o, Number vel, Number x)
@@ -333,7 +333,7 @@ void EventScripts_boss_drop_health_up(int32_t x, int32_t y)
 	const char *_t3;
 	As3_traceOn ? as3_trace("Boss dropping health up") : (void)0;
 	hp = HealthPickup_new(x, y, HealthPickup_HP_EXTEND, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), NULL);
-	AS3_STORE_WB(As3Xml *, AS3_NN(HealthPickup *, hp)->xml, (_t1 = as3_num_toString(x, 10), _t2 = as3_num_toString(y, 10), _t3 = as3_num_toString(HealthPickup_HP_EXTEND, 10), EventScripts_fake_xml("HealthPickup", _t1, _t2, _t3, "true", "2", "0")));
+	AS3_STORE_FIELD(As3Xml *, AS3_NN(HealthPickup *, hp), AS3_NN(HealthPickup *, hp)->xml, (_t1 = as3_num_toString(x, 10), _t2 = as3_num_toString(y, 10), _t3 = as3_num_toString(HealthPickup_HP_EXTEND, 10), EventScripts_fake_xml("HealthPickup", _t1, _t2, _t3, "true", "2", "0")));
 	dyn_callv_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(HealthPickup *, hp)->xml)});
 	dyn_callv_site(&_dx21, NULL, dyn_get_site(&_dx20, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
 }

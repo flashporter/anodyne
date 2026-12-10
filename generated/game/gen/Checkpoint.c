@@ -90,7 +90,7 @@ Checkpoint *Checkpoint_new(Player *_player, Any _parent, As3Xml *_xml)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->s_inactive = 0;
 	self->s_stepped_on = 1;
@@ -114,9 +114,9 @@ void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xm
 {
 	Number _t1;
 	const char *_t2;
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Checkpoint_checkpoint_sprite, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
@@ -132,16 +132,16 @@ void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xm
 	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 4);
 	self->x += 4;
 	self->y += 4;
-	AS3_STORE_WB(FlxSprite *, self->save_dialog_bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_bg, Checkpoint_checkpoint_save_box_sprite, true, false, 80, 29, false);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->x = ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->width)) / 2);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->y = (20 + ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->height)) / 2));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_bg)->scrollFactor, FlxPoint_new(0, 0));
 	/* save_dialog_text = EventScripts.init_bitmap_font("Save game?\n  Yes\n  No", "left", save_dialog_bg.x + 5, save_dialog_bg.y + 2, null, "apple_white"); */
-	AS3_STORE_WB(FlxBitmapFont *, self->save_dialog_text, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
 	V_FlxSprite_set_color((FlxSprite *)self->save_dialog_text, AS3_UINT(0xffffff));
 	AS3_NN(FlxBitmapFont *, self->save_dialog_text)->drop_shadow = true;
-	AS3_STORE_WB(FlxSprite *, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scrollFactor, FlxPoint_new(0, 0));
 	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);
@@ -342,8 +342,8 @@ void Checkpoint_destroy(Checkpoint *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
-	AS3_STORE_WB(FlxSprite *, self->save_dialog_bg, (AS3_STORE_WB(FlxSprite *, self->save_dialog_selector, NULL)));
-	AS3_STORE_WB(FlxBitmapFont *, self->save_dialog_text, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_bg, (AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, NULL)));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, NULL);
 	if (!any_is_null(dyn_get_site(&_dx32, &Checkpoint_class, self->parent, "autosave_icon"))) {
 		dyn_set_site(&_dx34, &Checkpoint_class, dyn_get_site(&_dx33, &Checkpoint_class, self->parent, "autosave_icon"), "visible", any_bool(false));
 	}

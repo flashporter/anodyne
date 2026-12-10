@@ -58,11 +58,11 @@ FlxWeapon *FlxWeapon_new(const char *name, Any parentRef, const char *xVariable,
  */
 void FlxWeapon_ctor(FlxWeapon *self, const char *name, Any parentRef, const char *xVariable, const char *yVariable)
 {
-	AS3_STORE_WB(FlxPoint *, self->rndFactorPosition, FlxPoint_new(0, 0));
-	AS3_STORE_WB(const char *, self->name, name);
-	AS3_STORE_WB(FlxRect *, self->bounds, FlxRect_new(0, 0, (Number)(FlxG_width), (Number)(FlxG_height)));
-	AS3_STORE_WB(FlxPoint *, self->positionOffset, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->velocity, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->rndFactorPosition, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(const char *, self, self->name, name);
+	AS3_STORE_FIELD(FlxRect *, self, self->bounds, FlxRect_new(0, 0, (Number)(FlxG_width), (Number)(FlxG_height)));
+	AS3_STORE_FIELD(FlxPoint *, self, self->positionOffset, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxPoint_new(0, 0));
 	if (any_to_bool(parentRef)) {
 		FlxWeapon_setParent((FlxWeapon *)self, parentRef, xVariable, yVariable, 0, 0, false);
 	}
@@ -83,7 +83,7 @@ void FlxWeapon_makePixelBullet(FlxWeapon *self, uint32_t quantity, int32_t width
 	uint32_t b = 0;
 	Bullet *tempBullet = NULL;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxGroup *, self->group, FlxGroup_new(quantity));
+	AS3_STORE_FIELD(FlxGroup *, self, self->group, FlxGroup_new(quantity));
 	for (b = 0; b < quantity; b++) {
 		tempBullet = Bullet_new(self, b);
 		FlxSprite_makeGraphic((FlxSprite *)tempBullet, AS3_UINT(width), AS3_UINT(height), color, false, NULL);
@@ -111,7 +111,7 @@ void FlxWeapon_makeImageBullet(FlxWeapon *self, uint32_t quantity, const void *i
 	uint32_t b = 0;
 	Bullet *tempBullet = NULL;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxGroup *, self->group, FlxGroup_new(quantity));
+	AS3_STORE_FIELD(FlxGroup *, self, self->group, FlxGroup_new(quantity));
 	self->rotateToAngle = autoRotate;
 	for (b = 0; b < quantity; b++) {
 		tempBullet = Bullet_new(self, b);
@@ -144,7 +144,7 @@ void FlxWeapon_makeAnimatedBullet(FlxWeapon *self, uint32_t quantity, const void
 	uint32_t b = 0;
 	Bullet *tempBullet = NULL;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxGroup *, self->group, FlxGroup_new(quantity));
+	AS3_STORE_FIELD(FlxGroup *, self, self->group, FlxGroup_new(quantity));
 	for (b = 0; b < quantity; b++) {
 		tempBullet = Bullet_new(self, b);
 		FlxSprite_loadGraphic((FlxSprite *)tempBullet, imageSequence, true, false, frameWidth, frameHeight, false);
@@ -172,7 +172,7 @@ bool FlxWeapon_runFire(FlxWeapon *self, uint32_t method, int32_t x, int32_t y, F
 	if (((int64_t)self->fireRate > (int64_t)0) && (((int64_t)(as3_getTimer()) < (int64_t)self->nextFire))) {
 		return false;
 	}
-	AS3_STORE_WB(Bullet *, self->currentBullet, FlxWeapon_getFreeBullet((FlxWeapon *)self));
+	AS3_STORE_FIELD(Bullet *, self, self->currentBullet, FlxWeapon_getFreeBullet((FlxWeapon *)self));
 	if (self->currentBullet == NULL) {
 		return false;
 	}
@@ -197,7 +197,7 @@ bool FlxWeapon_runFire(FlxWeapon *self, uint32_t method, int32_t x, int32_t y, F
 		launchY += self->fireY;
 	}
 	if (self->directionFromParent) {
-		AS3_STORE_WB(FlxPoint *, self->velocity, FlxVelocity_velocityFromFacing(((FlxSprite *)any_to_obj(self->parent)), (int32_t)(self->bulletSpeed)));
+		AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxVelocity_velocityFromFacing(((FlxSprite *)any_to_obj(self->parent)), (int32_t)(self->bulletSpeed)));
 	}
 	/* Faster (less CPU) to use this small if-else ladder than a switch statement */
 	if (method == FlxWeapon_FIRE) {
@@ -316,8 +316,8 @@ void FlxWeapon_setParent(FlxWeapon *self, Any parentRef, const char *xVariable, 
 	if (any_to_bool(parentRef)) {
 		self->fireFromParent = true;
 		AS3_STORE_WB_ANY(self->parent, parentRef);
-		AS3_STORE_WB(const char *, self->parentXVariable, xVariable);
-		AS3_STORE_WB(const char *, self->parentYVariable, yVariable);
+		AS3_STORE_FIELD(const char *, self, self->parentXVariable, xVariable);
+		AS3_STORE_FIELD(const char *, self, self->parentYVariable, yVariable);
 		AS3_NN(FlxPoint *, self->positionOffset)->x = offsetX;
 		AS3_NN(FlxPoint *, self->positionOffset)->y = offsetY;
 		self->directionFromParent = useDirection;
@@ -388,7 +388,7 @@ void FlxWeapon_setFireRate(FlxWeapon *self, uint32_t rate)
 void FlxWeapon_setBulletBounds(FlxWeapon *self, FlxRect *bounds)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxRect *, self->bounds, bounds);
+	AS3_STORE_FIELD(FlxRect *, self, self->bounds, bounds);
 }
 
 /**
@@ -402,7 +402,7 @@ void FlxWeapon_setBulletBounds(FlxWeapon *self, FlxRect *bounds)
 void FlxWeapon_setBulletDirection(FlxWeapon *self, int32_t angle, uint32_t speed)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxPoint *, self->velocity, FlxVelocity_velocityFromAngle(angle, (int32_t)(speed)));
+	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxVelocity_velocityFromAngle(angle, (int32_t)(speed)));
 }
 
 /**
@@ -472,7 +472,7 @@ void FlxWeapon_setBulletRandomFactor(FlxWeapon *self, uint32_t randomAngle, uint
 	self->rndFactorAngle = randomAngle;
 	self->rndFactorSpeed = randomSpeed;
 	if (randomPosition != NULL) {
-		AS3_STORE_WB(FlxPoint *, self->rndFactorPosition, randomPosition);
+		AS3_STORE_FIELD(FlxPoint *, self, self->rndFactorPosition, randomPosition);
 	}
 	self->rndFactorLifeSpan = randomLifeSpan;
 }
@@ -540,7 +540,7 @@ void FlxWeapon_setPreFireCallback(FlxWeapon *self, Any callback, FlxSound *sound
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->onPreFireCallback, callback);
-	AS3_STORE_WB(FlxSound *, self->onPreFireSound, sound);
+	AS3_STORE_FIELD(FlxSound *, self, self->onPreFireSound, sound);
 }
 
 /**
@@ -553,7 +553,7 @@ void FlxWeapon_setFireCallback(FlxWeapon *self, Any callback, FlxSound *sound)
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->onFireCallback, callback);
-	AS3_STORE_WB(FlxSound *, self->onFireSound, sound);
+	AS3_STORE_FIELD(FlxSound *, self, self->onFireSound, sound);
 }
 
 /**
@@ -566,7 +566,7 @@ void FlxWeapon_setPostFireCallback(FlxWeapon *self, Any callback, FlxSound *soun
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->onPostFireCallback, callback);
-	AS3_STORE_WB(FlxSound *, self->onPostFireSound, sound);
+	AS3_STORE_FIELD(FlxSound *, self, self->onPostFireSound, sound);
 }
 
 /* TODO */

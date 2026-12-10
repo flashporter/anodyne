@@ -57,7 +57,7 @@ Redsea_NPC *Redsea_NPC_new(As3List *a)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->S_exploding = 1;
 	self->s_exploded = 2;
@@ -99,7 +99,7 @@ void Redsea_NPC_ctor(Redsea_NPC *self, As3List *a)
 		break;
 		;
 	}
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(0, 0, 20, 20));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(0, 0, 20, 20));
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 }
 

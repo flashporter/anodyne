@@ -56,7 +56,7 @@ Mover *Mover_new(int32_t _x, int32_t _y, FlxSprite *_target, Number _move_timer,
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->move_timer = NAN;
 	self->move_timer_init = NAN;
 	self->INCREMENTED_REG = false;
@@ -75,11 +75,11 @@ void Mover_ctor(Mover *self, int32_t _x, int32_t _y, FlxSprite *_target, Number 
 	FlxSprite_play((FlxSprite *)self, "foom", false);
 	self->move_timer = _move_timer;
 	self->move_timer_init = self->move_timer;
-	AS3_STORE_WB(FlxSprite *, self->target, _target);
+	AS3_STORE_FIELD(FlxSprite *, self, self->target, _target);
 	AS3_NN(FlxPoint *, self->drag)->x = 100;
 	AS3_NN(FlxPoint *, self->drag)->y = 100;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _p);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	FlxSprite_add_sfx((FlxSprite *)self, "move", any_obj(AS3_NN(SoundData *, Registry_sound_data)->mover_move_group));
 	FlxSprite_add_sfx((FlxSprite *)self, "die", any_obj(AS3_NN(SoundData *, Registry_sound_data)->mover_die_group));

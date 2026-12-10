@@ -64,8 +64,8 @@ KeyBlock *KeyBlock_new(int32_t _x, int32_t _y, int32_t _frame, Player *_player, 
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->type, "KeyBlock");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->type, "KeyBlock");
 	self->O = 16;
 	self->is_big = false;
 	self->start_unlock_anim = false;
@@ -87,14 +87,14 @@ void KeyBlock_ctor(KeyBlock *self, int32_t _x, int32_t _y, int32_t _frame, Playe
 {
 	self->cid = CLASS_ID_KEYBLOCK;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
-	AS3_STORE_WB(FlxSprite *, self->sentinel, FlxSprite_new((self->x - 2), (self->y - 2), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sentinel, FlxSprite_new((self->x - 2), (self->y - 2), NULL));
 	AS3_NN(FlxSprite *, self->sentinel)->immovable = true;
 	FlxSprite_makeGraphic((FlxSprite *)self->sentinel, 20, 20, AS3_UINT(0x00ffffff), false, NULL);
 	FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_C_KEYBLOCK_SPRITE, true, false, 16, 16, false);
 	FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(_frame));
 	self->immovable = true;
 	if (_xml != NULL) {
-		AS3_STORE_WB(As3Xml *, self->xml, _xml);
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	}
 	if (((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)2) && as3_streq(Registry_CURRENT_MAP_NAME, "OVERWORLD")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
@@ -170,7 +170,7 @@ void KeyBlock_ctor(KeyBlock *self, int32_t _x, int32_t _y, int32_t _frame, Playe
 			FlxSprite_set_frame((FlxSprite *)self, 15);
 			V_FlxSprite_addAnimation(self, "open", LIST(any_num(15), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
 		}
-		AS3_STORE_WB(FlxSprite *, self->active_region, self->sentinel);
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, self->sentinel);
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "FIELDS")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
@@ -184,7 +184,7 @@ void KeyBlock_ctor(KeyBlock *self, int32_t _x, int32_t _y, int32_t _frame, Playe
 		V_FlxSprite_addAnimation(self, "open", LIST(any_num(self->O), any_num(((int64_t)self->O + 1)), any_num(((int64_t)self->O + 2)), any_num(((int64_t)self->O + 3)), any_num(((int64_t)self->O + 4))), 10, false);
 		self->tm = 0.2;
 	}
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 }
 
 void KeyBlock_unlock(KeyBlock *self)
@@ -223,7 +223,7 @@ void KeyBlock_update(KeyBlock *self)
 		}
 	}
 	if (KeyBlock_sig_change) {
-		AS3_STORE_WB(FlxSprite *, self->explosion, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->explosion, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->explosion, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
 		AS3_NN(FlxSprite *, self->explosion)->x = (self->x + 4);
 		AS3_NN(FlxSprite *, self->explosion)->y = (self->y - 4);
@@ -380,7 +380,7 @@ void KeyBlock_update(KeyBlock *self)
 void KeyBlock_destroy(KeyBlock *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->active_region, (AS3_STORE_WB(FlxSprite *, self->sentinel, NULL)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, (AS3_STORE_FIELD(FlxSprite *, self, self->sentinel, NULL)));
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -393,7 +393,7 @@ void KeyBlock_unlock_anim(KeyBlock *self)
 	if (self->ctr == 0) {
 		AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;
 		Player_be_idle((Player *)self->player);
-		AS3_STORE_WB(FlxSprite *, self->key_sprite, FlxSprite_new(AS3_NN(Player *, self->player)->x, (AS3_NN(Player *, self->player)->y - 16), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->key_sprite, FlxSprite_new(AS3_NN(Player *, self->player)->x, (AS3_NN(Player *, self->player)->y - 16), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->key_sprite, NPC_key_green_embed, true, false, 16, 16, false);
 		FlxSprite_set_alpha(self->key_sprite, 0);
 		dyn_callv_site(&_dx6, &KeyBlock_class, dyn_get_site(&_dx5, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(self->key_sprite)});

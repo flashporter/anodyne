@@ -67,7 +67,7 @@ Shieldy *Shieldy_new(int32_t x, int32_t y, As3Xml *_xml, PlayState *_parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->just_hit = false;
 	self->hit_timer_max = 0.4;
 	self->hit_timer = 0.4;
@@ -82,8 +82,8 @@ void Shieldy_ctor(Shieldy *self, int32_t x, int32_t y, As3Xml *_xml, PlayState *
 	Number _t2;
 	self->cid = CLASS_ID_SHIELDY;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (Number)(((int64_t)x + 2)), y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(PlayState *, self->parent, _parent);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(PlayState *, self, self->parent, _parent);
 	FlxSprite_loadGraphic((FlxSprite *)self, Shieldy_SPRITE_SHIELDY, true, false, 16, 16, false);
 	V_FlxSprite_addAnimation(self, "float", LIST(any_num(1), any_num(2), any_num(1), any_num(0)), 5, true);
 	/* addAnimation("unhurt", [4], 7, true); */
@@ -122,11 +122,11 @@ void Shieldy_ctor(Shieldy *self, int32_t x, int32_t y, As3Xml *_xml, PlayState *
 		break;
 		;
 	}
-	AS3_STORE_WB(FlxSprite *, self->ul_pt, FlxSprite_new(x, y, NULL));
-	AS3_STORE_WB(FlxSprite *, self->dr_pt, FlxSprite_new(x, (Number)(((int64_t)y + 10)), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->ul_pt, FlxSprite_new(x, y, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->dr_pt, FlxSprite_new(x, (Number)(((int64_t)y + 10)), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->ul_pt, 10, 1, 0xffff0000u, false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->dr_pt, 10, 1, 0xffff0000u, false, NULL);
-	AS3_STORE_WB(Player *, self->player, AS3_NN(PlayState *, _parent)->player);
+	AS3_STORE_FIELD(Player *, self, self->player, AS3_NN(PlayState *, _parent)->player);
 	FlxSprite_add_sfx((FlxSprite *)self, "ineffective", any_obj(AS3_NN(SoundData *, Registry_sound_data)->shieldy_ineffective));
 }
 

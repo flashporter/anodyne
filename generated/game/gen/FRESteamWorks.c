@@ -29,7 +29,7 @@ FRESteamWorks *FRESteamWorks_new(void *target)
 
 void FRESteamWorks_ctor(FRESteamWorks *self, void *target)
 {
-	AS3_STORE_WB(ExtensionContext *, self->_ExtensionContext, ExtensionContext_createExtensionContext("com.amanitadesign.steam.FRESteamWorks", NULL));
+	AS3_STORE_FIELD(ExtensionContext *, self, self->_ExtensionContext, ExtensionContext_createExtensionContext("com.amanitadesign.steam.FRESteamWorks", NULL));
 	V_EventDispatcher_addEventListener(self->_ExtensionContext, StatusEvent_STATUS, any_fn(self, (void *)FRESteamWorks_handleStatusEvent), false, 0, false);
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, target));
 }

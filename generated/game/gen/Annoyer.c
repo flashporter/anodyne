@@ -68,7 +68,7 @@ Annoyer *Annoyer_new(int32_t x, int32_t y, As3Xml *_xml, Player *_player, Any _p
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = (-1);
 	self->S_WAIT = (-1);
 	self->S_APPROACH = 0;
@@ -102,12 +102,12 @@ void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_pl
 {
 	int32_t i = 0;
 	FlxSprite *fireball = NULL;
-	AS3_STORE_WB(Point *, self->swoop_to_point, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->swoop_to_point, Point_alloc(0, 0));
 	self->cid = CLASS_ID_ANNOYER;
-	AS3_STORE_WB(FlxGroup *, self->fireballs, FlxGroup_new(4));
+	AS3_STORE_FIELD(FlxGroup *, self, self->fireballs, FlxGroup_new(4));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, x, y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->target, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->target, _player);
 	FlxSprite_loadGraphic((FlxSprite *)self, Annoyer_S_ANNOYER_SPRITE, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
 		V_FlxSprite_addAnimation(self, "flap", LIST(any_num(6), any_num(7)), 4, true);

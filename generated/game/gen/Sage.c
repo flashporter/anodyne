@@ -88,7 +88,7 @@ Sage *Sage_new(Player *_player, Any _parent, As3Xml *_xml)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	AS3_STORE_WB_ANY(self->logic, ANY_NULL);
 	self->state_counter = 0;
 	self->b1 = false;
@@ -106,11 +106,11 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 	Number _t1;
 	int _s2;
 	const char *_t3;
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
 	AS3_STORE_WB_ANY(self->blank, any_obj(Dict_of(1, "played", any_bool(false))));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->dame_frame = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Sage_sage_sprite, true, false, 16, 16, false);
@@ -193,7 +193,7 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 		}
 		AS3_NN(Player *, self->player)->grid_entrance_x = AS3_INT((self->tl->x + 75));
 		AS3_NN(Player *, self->player)->grid_entrance_y = AS3_INT((self->tl->y + 140));
-		AS3_STORE_WB(FlxSprite *, self->briar_ref, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->briar_ref, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->briar_ref, Shadow_Briar_embed_briar, true, false, 16, 16, false);
 		V_FlxSprite_addAnimation(self->briar_ref, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
 		V_FlxSprite_addAnimation(self->briar_ref, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
@@ -203,7 +203,7 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 		AS3_NN(FlxSprite *, self->briar_ref)->x = (self->tl->x + ((Number)16 * 4));
 		AS3_NN(FlxSprite *, self->briar_ref)->y = (self->tl->y + 60);
 		AS3_NN(FlxSprite *, self->briar_ref)->framePixels_y_push = 8;
-		AS3_STORE_WB(FlxSprite *, self->whitelayer, FlxSprite_new(self->tl->x, self->tl->y, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->whitelayer, FlxSprite_new(self->tl->x, self->tl->y, NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->whitelayer, 160, 160, 0xffffffffu, false, NULL);
 		FlxSprite_set_alpha(self->whitelayer, 0);
 		AS3_NN(FlxSprite *, self->whitelayer)->height = 2;
@@ -220,7 +220,7 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 	}
 	self->immovable = true;
 	/* Where the player can talk to sage */
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
 }
 
 void Sage_update(Sage *self)
@@ -812,12 +812,12 @@ void Sage_destroy(Sage *self)
 	if (self->briar_ref != NULL) {
 		dyn_callv_site(&_dx23, &Sage_class, dyn_get_site(&_dx22, &Sage_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->briar_ref), any_bool(true)});
 		V_FlxBasic_destroy(self->briar_ref);
-		AS3_STORE_WB(FlxSprite *, self->briar_ref, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->briar_ref, NULL);
 	}
 	if (self->whitelayer != NULL) {
 		dyn_callv_site(&_dx25, &Sage_class, dyn_get_site(&_dx24, &Sage_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->whitelayer), any_bool(true)});
 		V_FlxBasic_destroy(self->whitelayer);
-		AS3_STORE_WB(FlxSprite *, self->whitelayer, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->whitelayer, NULL);
 	}
 	(DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_just_finished();
 	(DH_inited ? (void)0 : DH_static_init()), DH_enable_menu();

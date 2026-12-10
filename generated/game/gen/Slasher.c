@@ -56,7 +56,7 @@ Slasher *Slasher_new(As3Xml *_xml, PlayState *_parent, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->SPRITE_WIDTH = 16;
 	self->state = 0;
 	self->S_MOVE = 0;
@@ -84,20 +84,20 @@ Slasher *Slasher_new(As3Xml *_xml, PlayState *_parent, Player *_player)
 void Slasher_ctor(Slasher *self, As3Xml *_xml, PlayState *_parent, Player *_player)
 {
 	Number _t1;
-	AS3_STORE_WB(As3List *, self->harmful_wide_atk_frames, LIST(any_num(0), any_num(1), any_num(2)));
-	AS3_STORE_WB(As3List *, self->harmful_long_atk_frames, LIST(any_num(3), any_num(4), any_num(5)));
+	AS3_STORE_FIELD(As3List *, self, self->harmful_wide_atk_frames, LIST(any_num(0), any_num(1), any_num(2)));
+	AS3_STORE_FIELD(As3List *, self, self->harmful_long_atk_frames, LIST(any_num(3), any_num(4), any_num(5)));
 	self->cid = CLASS_ID_SLASHER;
-	AS3_STORE_WB(FlxSprite *, self->long_sprite, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->wide_sprite, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->long_sprite, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->wide_sprite, FlxSprite_new(0, 0, NULL));
 	self->LONG_ATK_TIMEOUT = self->LONG_ATK_TIMEOUT_MAX;
 	self->WIDE_ATK_DELAY = self->WIDE_ATK_DELAY_MAX;
 	self->WIDE_ATK_TIMER = self->WIDE_ATK_TIMER_MAX;
 	/* anims: */
 	/* walk urdl */
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
-	AS3_STORE_WB(PlayState *, self->parent, _parent);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
+	AS3_STORE_FIELD(PlayState *, self, self->parent, _parent);
 	/** Note to Marina:
 	 * All scalings are taken care of for the attack, the default facings of the attacks that
 	 * i've programmed for are commented below */

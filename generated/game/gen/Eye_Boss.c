@@ -73,7 +73,7 @@ Eye_Boss *Eye_Boss_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->gs_land = 1;
 	self->gs_water = 2;
@@ -118,30 +118,30 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 	Number _t1;
 	FlxSprite *_t2;
 	Number _t3;
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
-	AS3_STORE_WB(As3List *, self->tm_shoot, LIST(any_num(1), any_num(1), any_num(0.9), any_num(0.8), any_num(0.7), any_num(0.65)));
-	AS3_STORE_WB(FlxGroup *, self->grp_land_splashes, FlxGroup_new(18));
-	AS3_STORE_WB(Point *, self->base_pt, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->rel_coords, Point_alloc(1, 1));
-	AS3_STORE_WB(FlxSprite *, self->land_hitbox, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxGroup *, self->grp_water_bullets, FlxGroup_new(8));
-	AS3_STORE_WB(As3List *, self->tm_blink, LIST(any_num(1.1), any_num(0.95), any_num(0.9), any_num(0.8), any_num(0.7), any_num(0.65)));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->tm_shoot, LIST(any_num(1), any_num(1), any_num(0.9), any_num(0.8), any_num(0.7), any_num(0.65)));
+	AS3_STORE_FIELD(FlxGroup *, self, self->grp_land_splashes, FlxGroup_new(18));
+	AS3_STORE_FIELD(Point *, self, self->base_pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->rel_coords, Point_alloc(1, 1));
+	AS3_STORE_FIELD(FlxSprite *, self, self->land_hitbox, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxGroup *, self, self->grp_water_bullets, FlxGroup_new(8));
+	AS3_STORE_FIELD(As3List *, self, self->tm_blink, LIST(any_num(1.1), any_num(0.95), any_num(0.9), any_num(0.8), any_num(0.7), any_num(0.65)));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	self->tl->x = (((Number)Registry_CURRENT_GRID_X * 160) + 16);
 	self->tl->y = ((((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT) + 16);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Set hitboxes/sprites */
 	if ((Eye_Boss_global_state == self->gs_water) || (Eye_Boss_global_state == Eye_Boss_gs_new)) {
-		AS3_STORE_WB(FlxSprite *, self->hitbox, (FlxSprite *)self);
+		AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, (FlxSprite *)self);
 	} else {
 		FlxSprite_makeGraphic((FlxSprite *)self->land_hitbox, 24, 11, 0xff123123u, false, NULL);
-		AS3_STORE_WB(FlxSprite *, self->hitbox, self->land_hitbox);
+		AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->land_hitbox);
 	}
 	FlxSprite_loadGraphic((FlxSprite *)self, Eye_Boss_eye_boss_water_sprite, true, false, 24, 24, false);
-	AS3_STORE_WB(Parabola_Thing *, self->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 16, 0.6, "offset", "y"));
-	AS3_STORE_WB(FlxSprite *, self->my_shadow, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Parabola_Thing *, self, self->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 16, 0.6, "offset", "y"));
+	AS3_STORE_FIELD(FlxSprite *, self, self->my_shadow, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->my_shadow, Common_Sprites_shadow_sprite_28_10, true, false, 28, 10, false);
 	/* Water anims for Eye */
 	V_FlxSprite_addAnimation(self, "blink", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1), any_num(0)), 10, false);
@@ -163,11 +163,11 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 		FlxSprite_play((FlxSprite *)b, "move", false);
 		AS3_NN(FlxSprite *, b)->width = (AS3_NN(FlxSprite *, b)->height = 8);
 		FlxSprite_centerOffsets((FlxSprite *)b, true);
-		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false;
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->visible = true;
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_big", false);
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, b)->parabola_thing, Parabola_Thing_new(b, 45, 1.5, "offset", "y"));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->parabola_thing, Parabola_Thing_new(b, 45, 1.5, "offset", "y"));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 		V_FlxGroup_add(self->grp_water_bullets, (FlxBasic *)b);
 	}
@@ -181,10 +181,10 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 		V_FlxSprite_addAnimation(splash, "move", LIST(any_num(0), any_num(1)), 10, true);
 		V_FlxSprite_addAnimation(splash, "explode", LIST(any_num(2), any_num(3), any_num(3)), 12, false);
 		FlxSprite_play((FlxSprite *)splash, "move", false);
-		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, splash)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, splash), AS3_NN(FlxSprite *, splash)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, splash)->my_shadow), "get_big", false);
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, splash)->my_shadow)->exists = false;
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, splash)->parabola_thing, (_t2 = splash, _t3 = (1 + (0.4 * Math_random())), Parabola_Thing_new(_t2, 36, _t3, "offset", "y")));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, splash), AS3_NN(FlxSprite *, splash)->parabola_thing, (_t2 = splash, _t3 = (1 + (0.4 * Math_random())), Parabola_Thing_new(_t2, 36, _t3, "offset", "y")));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, splash)->parabola_thing), "get_big");
 		V_FlxGroup_add(self->grp_land_splashes, (FlxBasic *)splash);
 	}

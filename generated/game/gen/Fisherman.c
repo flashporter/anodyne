@@ -55,7 +55,7 @@ Fisherman *Fisherman_new(As3Xml *_xml, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_normal = 0;
 	self->s_dying = 1;
@@ -69,11 +69,11 @@ void Fisherman_ctor(Fisherman *self, As3Xml *_xml, Player *_player)
 	Number _t1;
 	self->cid = CLASS_ID_FISHERMAN;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_beach_npcs, true, false, 16, 16, false);
 	self->immovable = true;
 	self->health = 2;
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	V_FlxSprite_addAnimation(self, "idle", LIST(any_num(10), any_num(11)), 3, true);
 	V_FlxSprite_addAnimation(self, "dead", LIST(any_num(12)), 3, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);

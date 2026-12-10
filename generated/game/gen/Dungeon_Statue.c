@@ -54,7 +54,7 @@ Dungeon_Statue *Dungeon_Statue_new(Player *_p, Any _pa, As3Xml *_xml)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Dungeon_Statue_ctor(self, _p, _pa, _xml);
 	return self;
 }
@@ -64,12 +64,12 @@ void Dungeon_Statue_ctor(Dungeon_Statue *self, Player *_p, Any _pa, As3Xml *_xml
 	Number _t1;
 	int _s2;
 	const char *_t3;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_WB_ANY(self->parent, _pa);
-	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_FIELD(Player *, self, self->player, _p);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	self->immovable = true;
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(self->x, self->y, 34, 20));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(self->x, self->y, 34, 20));
 	_t3 = Registry_CURRENT_MAP_NAME;
 	_s2 = as3_streq(_t3, "BEDROOM") ? 0 : as3_streq(_t3, "REDCAVE") ? 1 : as3_streq(_t3, "CROWD") ? 2 : -1;
 	switch (_s2) {

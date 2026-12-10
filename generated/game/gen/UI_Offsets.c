@@ -25,16 +25,16 @@ UI_Offsets *UI_Offsets_new(void)
 
 void UI_Offsets_ctor(UI_Offsets *self)
 {
-	AS3_STORE_WB(Point *, self->portrait_dpad, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->portrait_x_a1, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->portrait_c_a2, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->portrait_pause, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->portrait_game, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->landscape_dpad, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->landscape_x_a1, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->landscape_c_a2, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->landscape_pause, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->landscape_game, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->portrait_dpad, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->portrait_x_a1, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->portrait_c_a2, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->portrait_pause, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->portrait_game, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->landscape_dpad, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->landscape_x_a1, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->landscape_c_a2, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->landscape_pause, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->landscape_game, Point_alloc(0, 0));
 	/* Set defaults */
 }
 
@@ -53,7 +53,7 @@ void UI_Offsets_load_save_array(UI_Offsets *self, As3List *a)
 	if (a == NULL) {
 		return;
 	}
-	AS3_STORE_WB(As3List *, self->save_array, a);
+	AS3_STORE_FIELD(As3List *, self, self->save_array, a);
 	self->portrait_dpad->x = any_to_num(List_get(a, 0));
 	self->portrait_dpad->y = any_to_num(List_get(a, 1));
 	self->scale_portrait_dpad = any_to_num(List_get(a, 2));

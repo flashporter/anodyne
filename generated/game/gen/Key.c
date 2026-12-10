@@ -57,8 +57,8 @@ Key *Key_new(int32_t _x, int32_t _y, Player *_player, Any _parent, As3Xml *_xml)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->type, "Key");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->type, "Key");
 	Key_ctor(self, _x, _y, _player, _parent, _xml);
 	return self;
 }
@@ -69,7 +69,7 @@ void Key_ctor(Key *self, int32_t _x, int32_t _y, Player *_player, Any _parent, A
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Key_C_KEY_SPRITE, false, false, 16, 16, false);
 	if (_xml == NULL) {
-		AS3_STORE_WB(As3Xml *, self->xml, Xml_parse("<Key/>"));
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse("<Key/>"));
 		Xml_setAttr(self->xml, "x", as3_num_toString(_x, 10));
 		Xml_setAttr(self->xml, "y", as3_num_toString(_y, 10));
 		Xml_setAttr(self->xml, "p", "2");
@@ -77,13 +77,13 @@ void Key_ctor(Key *self, int32_t _x, int32_t _y, Player *_player, Any _parent, A
 		Xml_setAttr(self->xml, "alive", "true");
 		/* Presumably, uh. */
 	} else {
-		AS3_STORE_WB(As3Xml *, self->xml, _xml);
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 			self->visible = false;
 		}
 		self->y -= 20;
 	}
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 }
 

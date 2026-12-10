@@ -15,8 +15,8 @@ ObjectPool *ObjectPool_new(const void *ObjectClass)
 
 void ObjectPool_ctor(ObjectPool *self, const void *ObjectClass)
 {
-	AS3_STORE_WB(const void *, self->_objectClass, ObjectClass);
-	AS3_STORE_WB(As3List *, self->_objects, List_new());
+	AS3_STORE_FIELD(const void *, self, self->_objectClass, ObjectClass);
+	AS3_STORE_FIELD(As3List *, self, self->_objects, List_new());
 }
 
 Any ObjectPool_getNew(ObjectPool *self)

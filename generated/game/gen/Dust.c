@@ -116,7 +116,7 @@ Dust *Dust_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->ON_CONVEYER = false;
 	self->fell_in_hole = false;
 	self->on_propelled = false;
@@ -133,12 +133,12 @@ Dust *Dust_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 void Dust_ctor(Dust *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
 	self->cid = CLASS_ID_DUST;
-	AS3_STORE_WB(Point *, self->midpoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->midpoint, Point_alloc(0, 0));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	if (self->xml == NULL) {
-		AS3_STORE_WB(As3Xml *, self->xml, Xml_parse("<Dust></Dust>"));
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse("<Dust></Dust>"));
 	}
 	FlxSprite_loadGraphic((FlxSprite *)self, Dust_DUST_SPRITE, true, false, 16, 16, false);
 	FlxSound_loadEmbedded((FlxSound *)Dust_dust_sound, Dust_S_DUST_POOF, false, 0, 0);

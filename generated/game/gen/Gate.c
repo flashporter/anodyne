@@ -68,8 +68,8 @@ Gate *Gate_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->type, "Gate");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->type, "Gate");
 	self->REQUIRED_ENEMIES = 10;
 	self->REQUIRED_PUZZLES = 10;
 	self->is_temporary = false;
@@ -83,11 +83,11 @@ void Gate_ctor(Gate *self, int32_t _x, int32_t _y, As3Xml *_xml, Player *_player
 	int _s1;
 	int32_t _t2;
 	self->cid = CLASS_ID_GATE;
-	AS3_STORE_WB(Point *, self->grid_coords, Point_alloc(0, 0));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(const char *, self->type, Xml_name(self->xml));
+	AS3_STORE_FIELD(Point *, self, self->grid_coords, Point_alloc(0, 0));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(const char *, self, self->type, Xml_name(self->xml));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	self->grid_coords->x = Registry_CURRENT_GRID_X;
 	self->grid_coords->y = Registry_CURRENT_GRID_Y;
 	self->immovable = true;

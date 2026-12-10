@@ -21,7 +21,7 @@ FlxEmitter *FlxEmitter_new(Number X, Number Y, Number Size)
 	FlxEmitter *self = as3_alloc_obj(sizeof *self);
 	self->klass = &FlxEmitter_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->x = NAN;
@@ -54,13 +54,13 @@ void FlxEmitter_ctor(FlxEmitter *self, Number X, Number Y, Number Size)
 	self->y = Y;
 	self->width = 0;
 	self->height = 0;
-	AS3_STORE_WB(FlxPoint *, self->minParticleSpeed, FlxPoint_new((-100), (-100)));
-	AS3_STORE_WB(FlxPoint *, self->maxParticleSpeed, FlxPoint_new(100, 100));
+	AS3_STORE_FIELD(FlxPoint *, self, self->minParticleSpeed, FlxPoint_new((-100), (-100)));
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxParticleSpeed, FlxPoint_new(100, 100));
 	self->minRotation = (-360);
 	self->maxRotation = 360;
 	self->gravity = 0;
-	AS3_STORE_WB(const void *, self->particleClass, NULL);
-	AS3_STORE_WB(FlxPoint *, self->particleDrag, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(const void *, self, self->particleClass, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->particleDrag, FlxPoint_new(0, 0));
 	self->frequency = 0.1;
 	self->lifespan = 3;
 	self->bounce = 0;
@@ -68,7 +68,7 @@ void FlxEmitter_ctor(FlxEmitter *self, Number X, Number Y, Number Size)
 	self->_counter = 0;
 	self->_explode = true;
 	self->on = false;
-	AS3_STORE_WB(FlxPoint *, self->_point, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
 }
 
 /**
@@ -77,11 +77,11 @@ void FlxEmitter_ctor(FlxEmitter *self, Number X, Number Y, Number Size)
 void FlxEmitter_destroy(FlxEmitter *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxPoint *, self->minParticleSpeed, NULL);
-	AS3_STORE_WB(FlxPoint *, self->maxParticleSpeed, NULL);
-	AS3_STORE_WB(FlxPoint *, self->particleDrag, NULL);
-	AS3_STORE_WB(const void *, self->particleClass, NULL);
-	AS3_STORE_WB(FlxPoint *, self->_point, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->minParticleSpeed, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxParticleSpeed, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->particleDrag, NULL);
+	AS3_STORE_FIELD(const void *, self, self->particleClass, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

@@ -54,11 +54,11 @@ CrackedTile *CrackedTile_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_play
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->on = false;
 	self->broken = false;
 	self->TIMER_DEFAULT = 1.0;
-	AS3_STORE_WB(const char *, self->type, "CrackedTile");
+	AS3_STORE_FIELD(const char *, self, self->type, "CrackedTile");
 	CrackedTile_ctor(self, _x, _y, _xml, _player);
 	return self;
 }
@@ -68,7 +68,7 @@ void CrackedTile_ctor(CrackedTile *self, int32_t _x, int32_t _y, As3Xml *_xml, P
 	self->timer = self->TIMER_DEFAULT;
 	self->cid = CLASS_ID_CRACKEDTILE;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->immovable = true;
 	FlxObject_set_solid((FlxObject *)self, false);
 	FlxSprite_loadGraphic((FlxSprite *)self, CrackedTile_C_CRACKED_TILES, false, false, 16, 16, false);
@@ -76,9 +76,9 @@ void CrackedTile_ctor(CrackedTile *self, int32_t _x, int32_t _y, As3Xml *_xml, P
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEDROOM")) {
 		FlxSprite_set_frame((FlxSprite *)self, 0);
 	}
-	AS3_STORE_WB(Hole *, self->hole, Hole_new(AS3_INT(self->x), AS3_INT(self->y), NULL, _player, (int32_t)(FlxSprite_get_frame((FlxSprite *)self))));
+	AS3_STORE_FIELD(Hole *, self, self->hole, Hole_new(AS3_INT(self->x), AS3_INT(self->y), NULL, _player, (int32_t)(FlxSprite_get_frame((FlxSprite *)self))));
 	AS3_NN(Hole *, self->hole)->visible = false;
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 }
 
 void CrackedTile_update(CrackedTile *self)

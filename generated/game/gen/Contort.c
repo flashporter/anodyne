@@ -70,7 +70,7 @@ Contort *Contort_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->BIG_HEALTH = 3;
 	self->t_big_hit = 0;
 	self->tm_big_hit = 1.5;
@@ -97,10 +97,10 @@ void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 	int32_t i = 0;
 	FlxSprite *ss = NULL;
 	Number _t1;
-	AS3_STORE_WB(FlxGroup *, self->small_sprites, FlxGroup_new(3));
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxGroup *, self, self->small_sprites, FlxGroup_new(3));
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Add anims for the big sprite */
@@ -137,8 +137,8 @@ void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 		AS3_NN(FlxSprite *, ss)->visible = false;
 		FlxSprite_play((FlxSprite *)ss, "move", false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->offset)->y = ((Number)12 * i);
-		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, ss)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, ss)->parabola_thing, Parabola_Thing_new(ss, (16 + ((Number)8 * i)), 1.2, "offset", "y"));
+		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, ss), AS3_NN(FlxSprite *, ss)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, ss), AS3_NN(FlxSprite *, ss)->parabola_thing, Parabola_Thing_new(ss, (16 + ((Number)8 * i)), 1.2, "offset", "y"));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, ss)->parabola_thing), "get_big");
 		V_FlxGroup_add(self->small_sprites, (FlxBasic *)ss);
 		dyn_callv_site(&_dx2, &Contort_class, dyn_get_site(&_dx1, &Contort_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, ss)->my_shadow)});
@@ -331,7 +331,7 @@ void Contort_destroy(Contort *self)
 {
 	AS3_SELF(self);
 	dyn_callv_site(&_dx14, &Contort_class, dyn_get_site(&_dx13, &Contort_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->small_sprites), any_bool(true)});
-	AS3_STORE_WB(FlxGroup *, self->small_sprites, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->small_sprites, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

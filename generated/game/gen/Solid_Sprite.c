@@ -55,7 +55,7 @@ Solid_Sprite *Solid_Sprite_new(As3Xml *_xml, bool is_cutscene, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Solid_Sprite_ctor(self, _xml, is_cutscene, _player);
 	return self;
 }
@@ -65,11 +65,11 @@ void Solid_Sprite_ctor(Solid_Sprite *self, As3Xml *_xml, bool is_cutscene, Playe
 	self->cid = CLASS_ID_SOLID_SPRITE;
 	self->x = parseInt(Xml_attr(_xml, "x"));
 	self->y = parseInt(Xml_attr(_xml, "y"));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(const char *, self->type_str, Xml_attr(_xml, "type"));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(const char *, self, self->type_str, Xml_attr(_xml, "type"));
 	self->dame_frame = AS3_INT(parseInt(Xml_attr(_xml, "frame")));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->x, self->y, NULL));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	if ((as3_streq(self->type_str, "red_cave_l_ss") && (Registry_CURRENT_GRID_X != 3)) && (Registry_CURRENT_GRID_Y > 3)) {
 		self->immovable = true;
 		if (!is_cutscene && !(any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), Cutscene_Red_Cave_Left)))) {
@@ -157,7 +157,7 @@ void Solid_Sprite_ctor(Solid_Sprite *self, As3Xml *_xml, bool is_cutscene, Playe
 	} else if (as3_streq(self->type_str, "sign")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, NPC_note_rock, true, false, 16, 16, false);
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(parseInt(Xml_attr(self->xml, "frame"))));
-		AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new((self->x - 2), (self->y + 14), 20, 5));
+		AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new((self->x - 2), (self->y + 14), 20, 5));
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 		self->immovable = true;
 	}

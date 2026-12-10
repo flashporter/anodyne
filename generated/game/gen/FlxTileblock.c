@@ -53,7 +53,7 @@ FlxTileblock *FlxTileblock_new(int32_t X, int32_t Y, uint32_t Width, uint32_t He
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	FlxTileblock_ctor(self, X, Y, Width, Height);
 	return self;
 }

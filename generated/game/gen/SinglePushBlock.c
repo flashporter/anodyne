@@ -54,11 +54,11 @@ SinglePushBlock *SinglePushBlock_new(int32_t _x, int32_t _y, As3Xml *_xml, Playe
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->hasBeenPushed = false;
 	self->sound_played = false;
 	self->startedMoving = false;
-	AS3_STORE_WB(const char *, self->type, "SinglePushBlock");
+	AS3_STORE_FIELD(const char *, self, self->type, "SinglePushBlock");
 	self->timeToPush = 0.3;
 	self->MOVE_VEL = 24;
 	self->INCREMENTED_REG = false;
@@ -75,13 +75,13 @@ void SinglePushBlock_ctor(SinglePushBlock *self, int32_t _x, int32_t _y, As3Xml 
 	int _s1;
 	Number _t2;
 	self->distanceToGo = Registry_TILE_HEIGHT;
-	AS3_STORE_WB(FlxSprite *, self->sentinel, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(Point *, self->initial_coords, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sentinel, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Point *, self, self->initial_coords, Point_alloc(0, 0));
 	self->cid = CLASS_ID_SINGLEPUSHBLOCK;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
 	self->initial_coords->x = self->x;
 	self->initial_coords->y = self->y;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	_t2 = as3_mod(parseInt(Xml_attr(self->xml, "frame")), 4);
 	_s1 = (_t2 == 0) ? 0 : (_t2 == 1) ? 1 : (_t2 == 2) ? 2 : (_t2 == 3) ? 3 : -1;
 	switch (_s1) {
@@ -111,7 +111,7 @@ void SinglePushBlock_ctor(SinglePushBlock *self, int32_t _x, int32_t _y, As3Xml 
 	}
 	self->immovable = true;
 	SinglePushBlock_createSentinel((SinglePushBlock *)self);
-	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_FIELD(Player *, self, self->player, _p);
 }
 
 void SinglePushBlock_update(SinglePushBlock *self)

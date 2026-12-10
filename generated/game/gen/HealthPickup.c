@@ -69,7 +69,7 @@ HealthPickup *HealthPickup_new(int32_t x, int32_t y, int32_t _pickup_type, Any _
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->LATENCY = 0.5;
 	HealthPickup_ctor(self, x, y, _pickup_type, _parent, _xml);
 	return self;
@@ -103,10 +103,10 @@ void HealthPickup_ctor(HealthPickup *self, int32_t x, int32_t y, int32_t _pickup
 		break;
 		;
 	}
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	if (self->xml == NULL) {
 		/* Usually when a health-pickup is dropped by an enemy */
-		AS3_STORE_WB(As3Xml *, self->xml, Xml_parse("<HealthPickup/>"));
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse("<HealthPickup/>"));
 	} else {
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 			self->exists = false;

@@ -23,7 +23,7 @@ ShaderFilter *ShaderFilter_new(Shader *shader)
 void ShaderFilter_ctor(ShaderFilter *self, Shader *shader)
 {
 	SUPER(BitmapFilter_ctor((BitmapFilter *)self));
-	AS3_STORE_WB(Shader *, self->shader, shader);
+	AS3_STORE_FIELD(Shader *, self, self->shader, shader);
 }
 
 BitmapFilter *ShaderFilter_clone(ShaderFilter *self)

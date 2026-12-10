@@ -68,7 +68,7 @@ Dog *Dog_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->timer = 0;
 	self->state = 0;
 	self->s_pace = 0;
@@ -99,11 +99,11 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 	Any _t4;
 	Number _t5;
 	self->cid = CLASS_ID_DOG;
-	AS3_STORE_WB(As3List *, self->attack_pts, (_t1 = any_point(Point_alloc(0, 0)), _t2 = any_point(Point_alloc(0, 0)), _t3 = any_point(Point_alloc(0, 0)), _t4 = any_point(Point_alloc(0, 0)), LIST(_t1, _t2, _t3, _t4, any_point(Point_alloc(0, 0)))));
-	AS3_STORE_WB(As3List *, self->attack_speeds, LIST(any_num(1.1), any_num(1.4), any_num(1.4), any_num(1.6), any_num(1.7)));
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(0, 0, 96, 96));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3List *, self, self->attack_pts, (_t1 = any_point(Point_alloc(0, 0)), _t2 = any_point(Point_alloc(0, 0)), _t3 = any_point(Point_alloc(0, 0)), _t4 = any_point(Point_alloc(0, 0)), LIST(_t1, _t2, _t3, _t4, any_point(Point_alloc(0, 0)))));
+	AS3_STORE_FIELD(As3List *, self, self->attack_speeds, LIST(any_num(1.1), any_num(1.4), any_num(1.4), any_num(1.6), any_num(1.7)));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(0, 0, 96, 96));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t5 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t5, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* DOG ANIMATIONS*/

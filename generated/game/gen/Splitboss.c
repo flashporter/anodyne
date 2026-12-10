@@ -64,7 +64,7 @@ Splitboss *Splitboss_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->added_to_parent = false;
 	self->is_damaged = false;
 	self->t_damaged = 0;
@@ -102,21 +102,21 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxSprite *DETHBALL = NULL;
 	FlxSprite *copy = NULL;
 	Number _t1;
-	AS3_STORE_WB(FlxGroup *, self->DETHBALLZ, FlxGroup_new(12));
-	AS3_STORE_WB(FlxGroup *, self->copies, FlxGroup_new(2));
-	AS3_STORE_WB(As3List *, self->h_dethballz_counts, LIST(any_num(2), any_num(1), any_num(4)));
-	AS3_STORE_WB(As3List *, self->h_dethballz_shots, LIST(any_num(4), any_num(10), any_num(7)));
-	AS3_STORE_WB(As3List *, self->h_dethballz_timeouts, LIST(any_num(0.7), any_num(0.2), any_num(0.8)));
-	AS3_STORE_WB(As3List *, self->dethball_queue, List_new());
-	AS3_STORE_WB(As3List *, self->h_dash_vel, LIST(any_num(80), any_num(100), any_num(120)));
-	AS3_STORE_WB(As3List *, self->h_dash_ball_vel, LIST(any_num(80), any_num(100), any_num(120)));
-	AS3_STORE_WB(As3List *, self->nr_dashes, LIST(any_num(2), any_num(3), any_num(4)));
-	AS3_STORE_WB(As3List *, self->h_dash_ball_pos, LIST(any_num(1), any_num(4)));
-	AS3_STORE_WB(As3List *, self->nr_to_drop, LIST(any_num(2), any_num(3), any_num(4)));
-	AS3_STORE_WB(As3List *, self->split_vels, LIST(any_num(40), any_num(50), any_num(60)));
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxGroup *, self, self->DETHBALLZ, FlxGroup_new(12));
+	AS3_STORE_FIELD(FlxGroup *, self, self->copies, FlxGroup_new(2));
+	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_counts, LIST(any_num(2), any_num(1), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_shots, LIST(any_num(4), any_num(10), any_num(7)));
+	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_timeouts, LIST(any_num(0.7), any_num(0.2), any_num(0.8)));
+	AS3_STORE_FIELD(As3List *, self, self->dethball_queue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->h_dash_vel, LIST(any_num(80), any_num(100), any_num(120)));
+	AS3_STORE_FIELD(As3List *, self, self->h_dash_ball_vel, LIST(any_num(80), any_num(100), any_num(120)));
+	AS3_STORE_FIELD(As3List *, self, self->nr_dashes, LIST(any_num(2), any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->h_dash_ball_pos, LIST(any_num(1), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->nr_to_drop, LIST(any_num(2), any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->split_vels, LIST(any_num(40), any_num(50), any_num(60)));
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxObject_set_solid((FlxObject *)self, false);
@@ -169,8 +169,8 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 		FlxObject_set_solid((FlxObject *)copy, false);
 		V_FlxGroup_add(self->copies, (FlxBasic *)copy);
 	}
-	AS3_STORE_WB(FlxSprite *, self->copy_1, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->copies)->members, 0)));
-	AS3_STORE_WB(FlxSprite *, self->copy_2, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->copies)->members, 1)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->copy_1, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->copies)->members, 0)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->copy_2, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->copies)->members, 1)));
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		Registry_GRID_ENEMIES_DEAD++;
 		self->exists = false;
@@ -202,7 +202,7 @@ void Splitboss_update(Splitboss *self)
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
 		dyn_callv_site(&_dx4, &Splitboss_class, dyn_get_site(&_dx3, &Splitboss_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->copies)});
-		AS3_STORE_WB(FlxSprite *, self->white_overlay, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->white_overlay, FlxSprite_new(0, 0, NULL));
 		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->white_overlay)->scrollFactor, FlxPoint_new(0, 0));
 		FlxSprite_makeGraphic((FlxSprite *)self->white_overlay, 160, (uint32_t)(((int64_t)160 + Registry_HEADER_HEIGHT)), 0xffffffffu, false, NULL);
 		FlxSprite_set_alpha(self->white_overlay, 0);

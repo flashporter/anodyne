@@ -55,7 +55,7 @@ Four_Shooter *Four_Shooter_new(As3Xml *_xml, PlayState *_parent, Player *_player
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->timer_max = 1.5;
 	self->state = 0;
 	self->S_STRAIGHT = 0;
@@ -74,8 +74,8 @@ void Four_Shooter_ctor(Four_Shooter *self, As3Xml *_xml, PlayState *_parent, Pla
 	self->cid = CLASS_ID_FOUR_SHOOTER;
 	self->timer = self->timer_max;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(FlxGroup *, self->bullets, FlxGroup_new(0));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(FlxGroup *, self, self->bullets, FlxGroup_new(0));
 	for (i = 0; i < self->NR_BULLETS; i++) {
 		bullet = FlxSprite_new(0, 0, NULL);
 		/* Animations for bullets */
@@ -90,9 +90,9 @@ void Four_Shooter_ctor(Four_Shooter *self, As3Xml *_xml, PlayState *_parent, Pla
 	}
 	self->immovable = true;
 	FlxGroup_setAll((FlxGroup *)self->bullets, "alive", any_bool(false), true);
-	AS3_STORE_WB(PlayState *, self->parent, _parent);
+	AS3_STORE_FIELD(PlayState *, self, self->parent, _parent);
 	List_push(AS3_NN(As3List *, AS3_NN(PlayState *, self->parent)->otherObjects), any_obj(self->bullets));
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	/* Animations for four_shooter */
 	FlxSprite_loadGraphic((FlxSprite *)self, Four_Shooter_four_shooter_sprite, true, false, 16, 16, false);
 	V_FlxSprite_addAnimation(self, "nesw", LIST(any_num(0)), 0, true);

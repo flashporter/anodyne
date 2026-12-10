@@ -60,7 +60,7 @@ Rat *Rat_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->move_vel = 40;
 	self->state = 0;
 	self->s_normal = 0;
@@ -75,12 +75,12 @@ void Rat_ctor(Rat *self, As3Xml *_xml, Player *_player, Any _parent)
 {
 	int32_t o = 0;
 	Number _t1;
-	AS3_STORE_WB(FlxSprite *, self->lookahead, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(Point *, self->pp_off, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->lookahead, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Point *, self, self->pp_off, Point_alloc(0, 0));
 	self->cid = CLASS_ID_RAT;
-	AS3_STORE_WB(FlxSprite *, self->hurt_box, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxSprite *, self, self->hurt_box, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxObject_set_solid((FlxObject *)self, false);

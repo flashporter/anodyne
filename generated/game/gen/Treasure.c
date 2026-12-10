@@ -104,7 +104,7 @@ Treasure *Treasure_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->CLOSED_BEDROOM = 0;
 	self->OPEN_BEDROOM = 1;
 	self->CLOSED_STREET = 0;
@@ -125,10 +125,10 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 	int32_t _t2;
 	Number _t3;
 	self->cid = CLASS_ID_TREASURE;
-	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
 	AS3_STORE_WB_ANY(self->parent, _parent);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->immovable = true;
 	FlxSprite_loadGraphic((FlxSprite *)self, Treasure_S_TREASURE_SPRITE, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEDROOM")) {
@@ -139,7 +139,7 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 		FlxSprite_set_frame((FlxSprite *)self, 4);
 	}
 	self->CONTENT = AS3_INT(as3_str_num(Xml_attr(self->xml, "frame")));
-	AS3_STORE_WB(FlxSprite *, self->item, FlxSprite_new(self->x, self->y, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->item, FlxSprite_new(self->x, self->y, NULL));
 	if ((self->CONTENT >= Treasure_IDX_goldenpoo) && (self->CONTENT <= Treasure_IDX_SECRETS_MAX)) {
 		FlxSprite_loadGraphic((FlxSprite *)self->item, Treasure_embed_secret_trophies, true, false, 16, 16, false);
 	}
@@ -456,8 +456,8 @@ void Treasure_destroy(Treasure *self)
 	if (self->active_region != NULL) {
 		V_FlxBasic_destroy(self->active_region);
 	}
-	AS3_STORE_WB(FlxSprite *, self->active_region, NULL);
-	AS3_STORE_WB(FlxSprite *, self->item, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->item, NULL);
 }
 
 bool Treasure_inited;

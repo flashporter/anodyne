@@ -48,7 +48,7 @@ EndingState *EndingState_new(void)
 	EndingState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &EndingState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->state = 1;
@@ -57,7 +57,7 @@ EndingState *EndingState_new(void)
 	self->s_ctr = 0;
 	self->ctr = 0;
 	self->timer = 0;
-	AS3_STORE_WB(const char *, self->filler, "\n                      \n");
+	AS3_STORE_FIELD(const char *, self, self->filler, "\n                      \n");
 	self->PG_SPRITES_START = 12;
 	self->text_ctr = 0;
 	self->bg_ctr = 0;
@@ -98,15 +98,15 @@ void EndingState_ctor(EndingState *self)
 	Any _t24;
 	Any _t25;
 	Any _t26;
-	AS3_STORE_WB(FlxGroup *, self->sprites_1, FlxGroup_new(12));
-	AS3_STORE_WB(FlxGroup *, self->sprites_2, FlxGroup_new(12));
-	AS3_STORE_WB(As3List *, self->init_sprites, List_newLength(30));
-	AS3_STORE_WB(As3List *, self->positions_1, (_t1 = any_point(Point_alloc(0, 0)), _t2 = any_point(Point_alloc(0, 0)), _t3 = any_point(Point_alloc(0, 0)), _t4 = any_point(Point_alloc(0, 0)), _t5 = any_point(Point_alloc(0, 0)), _t6 = any_point(Point_alloc(0, 0)), _t7 = any_point(Point_alloc(0, 0)), _t8 = any_point(Point_alloc(0, 0)), _t9 = any_point(Point_alloc(0, 0)), _t10 = any_point(Point_alloc(0, 0)), _t11 = any_point(Point_alloc(0, 0)), _t12 = any_point(Point_alloc(0, 0)), _t13 = any_point(Point_alloc(0, 0)), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, _t10, _t11, _t12, _t13, any_point(Point_alloc(0, 0)))));
-	AS3_STORE_WB(As3List *, self->positions_2, (_t14 = any_point(Point_alloc(0, 0)), _t15 = any_point(Point_alloc(0, 0)), _t16 = any_point(Point_alloc(0, 0)), _t17 = any_point(Point_alloc(0, 0)), _t18 = any_point(Point_alloc(0, 0)), _t19 = any_point(Point_alloc(0, 0)), _t20 = any_point(Point_alloc(0, 0)), _t21 = any_point(Point_alloc(0, 0)), _t22 = any_point(Point_alloc(0, 0)), _t23 = any_point(Point_alloc(0, 0)), _t24 = any_point(Point_alloc(0, 0)), _t25 = any_point(Point_alloc(0, 0)), _t26 = any_point(Point_alloc(0, 0)), LIST(_t14, _t15, _t16, _t17, _t18, _t19, _t20, _t21, _t22, _t23, _t24, _t25, _t26, any_point(Point_alloc(0, 0)))));
-	AS3_STORE_WB(FlxText *, self->timer_text, FlxText_new(0, 0, 200, NULL, true));
-	AS3_STORE_WB(FlxSprite *, self->overlay, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->bg, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3List *, self->dialogue, List_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->sprites_1, FlxGroup_new(12));
+	AS3_STORE_FIELD(FlxGroup *, self, self->sprites_2, FlxGroup_new(12));
+	AS3_STORE_FIELD(As3List *, self, self->init_sprites, List_newLength(30));
+	AS3_STORE_FIELD(As3List *, self, self->positions_1, (_t1 = any_point(Point_alloc(0, 0)), _t2 = any_point(Point_alloc(0, 0)), _t3 = any_point(Point_alloc(0, 0)), _t4 = any_point(Point_alloc(0, 0)), _t5 = any_point(Point_alloc(0, 0)), _t6 = any_point(Point_alloc(0, 0)), _t7 = any_point(Point_alloc(0, 0)), _t8 = any_point(Point_alloc(0, 0)), _t9 = any_point(Point_alloc(0, 0)), _t10 = any_point(Point_alloc(0, 0)), _t11 = any_point(Point_alloc(0, 0)), _t12 = any_point(Point_alloc(0, 0)), _t13 = any_point(Point_alloc(0, 0)), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, _t10, _t11, _t12, _t13, any_point(Point_alloc(0, 0)))));
+	AS3_STORE_FIELD(As3List *, self, self->positions_2, (_t14 = any_point(Point_alloc(0, 0)), _t15 = any_point(Point_alloc(0, 0)), _t16 = any_point(Point_alloc(0, 0)), _t17 = any_point(Point_alloc(0, 0)), _t18 = any_point(Point_alloc(0, 0)), _t19 = any_point(Point_alloc(0, 0)), _t20 = any_point(Point_alloc(0, 0)), _t21 = any_point(Point_alloc(0, 0)), _t22 = any_point(Point_alloc(0, 0)), _t23 = any_point(Point_alloc(0, 0)), _t24 = any_point(Point_alloc(0, 0)), _t25 = any_point(Point_alloc(0, 0)), _t26 = any_point(Point_alloc(0, 0)), LIST(_t14, _t15, _t16, _t17, _t18, _t19, _t20, _t21, _t22, _t23, _t24, _t25, _t26, any_point(Point_alloc(0, 0)))));
+	AS3_STORE_FIELD(FlxText *, self, self->timer_text, FlxText_new(0, 0, 200, NULL, true));
+	AS3_STORE_FIELD(FlxSprite *, self, self->overlay, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3List *, self, self->dialogue, List_new());
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -114,11 +114,11 @@ void EndingState_destroy(EndingState *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
-	AS3_STORE_WB(FlxSprite *, self->save_dialog_bg, (AS3_STORE_WB(FlxSprite *, self->save_dialog_selector, (FlxSprite *)(AS3_STORE_WB(FlxBitmapFont *, self->save_dialog_text, NULL)))));
-	AS3_STORE_WB(FlxSprite *, self->overlay, NULL);
-	AS3_STORE_WB(FlxText *, self->timer_text, NULL);
-	AS3_STORE_WB(FlxSprite *, self->bg, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text, (AS3_STORE_WB(FlxBitmapFont *, self->text2, NULL)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_bg, (AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, (FlxSprite *)(AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, NULL)))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->overlay, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->timer_text, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, (AS3_STORE_FIELD(FlxBitmapFont *, self, self->text2, NULL)));
 }
 
 void EndingState_create(EndingState *self)
@@ -129,15 +129,15 @@ void EndingState_create(EndingState *self)
 	AS3_SELF(self);
 	/* debug */
 	/* ctr = 8; */
-	AS3_STORE_WB(As3List *, self->dialogue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->dialogue, List_new());
 	for (i = 0; i < 24; i++) {
 		List_push(AS3_NN(As3List *, self->dialogue), any_str(((DH_inited ? (void)0 : DH_static_init()), DH_lk("ending", i))));
 	}
 	/* REMOVE ABOVE LATER */
-	AS3_STORE_WB(FlxBitmapFont *, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(Registry_C_FONT_APPLE_WHITE_STRING, "center", 1, 180, NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->text2, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(Registry_C_FONT_APPLE_WHITE_STRING, "center", 1, 360, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(Registry_C_FONT_APPLE_WHITE_STRING, "center", 1, 180, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text2, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(Registry_C_FONT_APPLE_WHITE_STRING, "center", 1, 360, NULL, "apple_white")));
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-		AS3_STORE_WB(const char *, self->filler, "\n             \n");
+		AS3_STORE_FIELD(const char *, self, self->filler, "\n             \n");
 	}
 	/* text.text = "thanks for playing lol"; */
 	FlxBitmapFont_set_text(self->text, AS3_CAT(as3_any_add_str(List_get(self->dialogue, self->ctr), self->filler)));
@@ -147,7 +147,7 @@ void EndingState_create(EndingState *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, self->text)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, self->text2)->velocity)->y = (-15));
 	/* -15 is good */
 	AS3_NN(FlxBitmapFont *, self->text)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = true);
-	AS3_STORE_WB(FlxSprite *, self->dimoverlay, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->dimoverlay, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->dimoverlay, 160, 180, 0xff000000u, false, NULL);
 	FlxSprite_set_alpha(self->dimoverlay, 0.2);
 	FlxSprite_loadGraphic((FlxSprite *)self->bg, EndingState_embed_go, false, false, 160, 480, false);
@@ -249,7 +249,7 @@ void EndingState_update(EndingState *self)
 		self->ctr++;
 		FlxBitmapFont_set_text(self->text, AS3_CAT(as3_any_add_str(List_get(self->dialogue, self->ctr), self->filler)));
 		if (self->ctr == ((int64_t)(AS3_NN(As3List *, self->dialogue)->length) - 1)) {
-			AS3_STORE_WB(FlxBitmapFont *, self->stop_text, self->text);
+			AS3_STORE_FIELD(FlxBitmapFont *, self, self->stop_text, self->text);
 		} else if (self->ctr >= self->PG_SPRITES_START) {
 			EndingState_make_sprites((EndingState *)self, self->ctr, self->text);
 		}
@@ -258,7 +258,7 @@ void EndingState_update(EndingState *self)
 		self->ctr++;
 		FlxBitmapFont_set_text(self->text2, AS3_CAT(as3_any_add_str(List_get(self->dialogue, self->ctr), self->filler)));
 		if (self->ctr == ((int64_t)(AS3_NN(As3List *, self->dialogue)->length) - 1)) {
-			AS3_STORE_WB(FlxBitmapFont *, self->stop_text, self->text2);
+			AS3_STORE_FIELD(FlxBitmapFont *, self, self->stop_text, self->text2);
 		} else if (self->ctr >= self->PG_SPRITES_START) {
 			EndingState_make_sprites((EndingState *)self, self->ctr, self->text2);
 		}
@@ -622,14 +622,14 @@ void EndingState_poopy_save_stuff(EndingState *self)
 {
 	const char *_t1;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->save_dialog_bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_bg, Checkpoint_checkpoint_save_box_sprite, true, false, 80, 29, false);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->x = ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->width)) / 2);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->y = (20 + ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->height)) / 2));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_bg)->scrollFactor, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxBitmapFont *, self->save_dialog_text, (_t1 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, (_t1 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
 	AS3_NN(FlxBitmapFont *, self->save_dialog_text)->drop_shadow = true;
-	AS3_STORE_WB(FlxSprite *, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scrollFactor, FlxPoint_new(0, 0));
 	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);

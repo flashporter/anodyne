@@ -57,7 +57,7 @@ Miniminimap *Miniminimap_new(void)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->RED_IDX = 9;
 	Miniminimap_ctor(self);
 	return self;
@@ -71,8 +71,8 @@ void Miniminimap_ctor(Miniminimap *self)
 	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	self->x = 55;
 	self->y = 0;
-	AS3_STORE_WB(FlxSprite *, self->bm, FlxSprite_new(0, 0, Miniminimap_embed_miniminimap_tiles));
-	AS3_STORE_WB(FlxTilemap *, self->t, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxSprite *, self, self->bm, FlxSprite_new(0, 0, Miniminimap_embed_miniminimap_tiles));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->t, FlxTilemap_new());
 }
 
 /**
@@ -182,9 +182,9 @@ void Miniminimap_switch_map(Miniminimap *self)
 	}
 	self->visible = true;
 	s = any_coerce_str(as3_newv(any_to_classref(dyn_index_in(&Miniminimap_class, (*((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), &CSV_Data_minimap_csv)), any_str(Registry_CURRENT_MAP_NAME))), 0, NULL));
-	AS3_STORE_WB(FlxTilemap *, self->t, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->t, FlxTilemap_new());
 	FlxTilemap_loadMap((FlxTilemap *)self->t, s, Miniminimap_embed_miniminimap_tiles, 5, 5, FlxTilemap_OFF, 0, 1, 1);
-	AS3_STORE_WB(FlxTilemap *, self->minimap, _minimap);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->minimap, _minimap);
 }
 
 bool Miniminimap_inited;

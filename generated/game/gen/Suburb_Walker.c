@@ -62,7 +62,7 @@ Suburb_Walker *Suburb_Walker_new(As3List *args)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->s_alive = 0;
 	self->s_dead = 1;
@@ -96,13 +96,13 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 	self->state = self->s_alive;
 	self->immovable = true;
 	self->tm_walk = (1.0 + Math_random());
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(0, 0, 22, 22));
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(0, 0, 22, 22));
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		FlxSprite_play((FlxSprite *)self, "dead", false);
 		self->state = self->s_dead;
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 	}
-	AS3_STORE_WB(FlxSprite *, self->blood, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->blood, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->blood, Suburb_Walker_embed_suburb_folk, true, false, 16, 16, false);
 	V_FlxSprite_addAnimation(self->blood, "a", LIST(any_num(63), any_num(64), any_num(65), any_num(66)), 3, false);
 	AS3_NN(FlxSprite *, self->blood)->visible = false;
@@ -140,7 +140,7 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 		} else if ((self->gx == 1) && (self->gy == 6)) {
 			/* Hanged guy */
 			/* Do weird stuff with the rope */
-			AS3_STORE_WB(FlxGroup *, self->ropes, FlxGroup_new(3));
+			AS3_STORE_FIELD(FlxGroup *, self, self->ropes, FlxGroup_new(3));
 			for (r = 0; r < 3; r++) {
 				rope = FlxSprite_new(self->x, (self->y - ((Number)16 * (((int64_t)r + 1)))), NULL);
 				FlxSprite_loadGraphic((FlxSprite *)rope, Suburb_Walker_embed_suburb_folk, true, false, 16, 16, false);
@@ -177,11 +177,11 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 		FlxSprite_play((FlxSprite *)self, "dead", false);
 	}
 	if (((Number)off / w) < 2) {
-		AS3_STORE_WB(const char *, self->dialogue_scene_name, DH_scene_suburb_walker_words_adult);
+		AS3_STORE_FIELD(const char *, self, self->dialogue_scene_name, DH_scene_suburb_walker_words_adult);
 	} else if (((Number)off / w) < 4) {
-		AS3_STORE_WB(const char *, self->dialogue_scene_name, DH_scene_suburb_walker_words_teen);
+		AS3_STORE_FIELD(const char *, self, self->dialogue_scene_name, DH_scene_suburb_walker_words_teen);
 	} else {
-		AS3_STORE_WB(const char *, self->dialogue_scene_name, DH_scene_suburb_walker_words_kid);
+		AS3_STORE_FIELD(const char *, self, self->dialogue_scene_name, DH_scene_suburb_walker_words_kid);
 	}
 	self->dialogue_choices = ((DH_inited ? (void)0 : DH_static_init()), DH_get_scene_length(DH_name_suburb_walker, self->dialogue_scene_name, ""));
 }
@@ -361,7 +361,7 @@ void Suburb_Walker_destroy(Suburb_Walker *self)
 {
 	AS3_SELF(self);
 	V_FlxBasic_destroy(self->active_region);
-	AS3_STORE_WB(FlxObject *, self->active_region, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 }
 

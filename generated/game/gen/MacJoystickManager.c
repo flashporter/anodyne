@@ -36,9 +36,9 @@ MacJoystickManager *MacJoystickManager_new(void)
 
 void MacJoystickManager_ctor(MacJoystickManager *self)
 {
-	AS3_STORE_WB(As3List *, self->joysticks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->joysticks, List_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(ExtensionContext *, self->context, ExtensionContext_createExtensionContext(MacJoystickManager_EXTENSION_ID, NULL));
+	AS3_STORE_FIELD(ExtensionContext *, self, self->context, ExtensionContext_createExtensionContext(MacJoystickManager_EXTENSION_ID, NULL));
 	V_EventDispatcher_addEventListener(self->context, StatusEvent_STATUS, any_fn(self, (void *)MacJoystickManager_onStatus), false, 0, false);
 	ExtensionContext_call((ExtensionContext *)self->context, "initializeGamepads", LIST(any_obj(NULL)));
 }

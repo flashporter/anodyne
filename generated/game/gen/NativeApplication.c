@@ -74,14 +74,14 @@ void NativeApplication_activate(NativeApplication *self, Any window)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void NativeApplication_fields(NativeApplication *self)
 {
-	AS3_STORE_WB(const char *, self->applicationID, "");
-	AS3_STORE_WB(As3Xml *, self->applicationDescriptor, NULL);
+	AS3_STORE_FIELD(const char *, self, self->applicationID, "");
+	AS3_STORE_FIELD(As3Xml *, self, self->applicationDescriptor, NULL);
 	AS3_STORE_WB_ANY(self->activeWindow, any_obj(NULL));
-	AS3_STORE_WB(const char *, self->systemIdleMode, "normal");
+	AS3_STORE_FIELD(const char *, self, self->systemIdleMode, "normal");
 	self->autoExit = true;
 	self->idleThreshold = 300;
-	AS3_STORE_WB(const char *, self->runtimeVersion, "");
-	AS3_STORE_WB(const char *, self->publisherID, "");
+	AS3_STORE_FIELD(const char *, self, self->runtimeVersion, "");
+	AS3_STORE_FIELD(const char *, self, self->publisherID, "");
 }
 
 void NativeApplication_static_init(void)

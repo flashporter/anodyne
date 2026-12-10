@@ -34,7 +34,7 @@ DialogueState *DialogueState_new(void)
 	DialogueState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &DialogueState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->is_finished = false;
@@ -65,9 +65,9 @@ DialogueState *DialogueState_new(void)
 
 void DialogueState_ctor(DialogueState *self)
 {
-	AS3_STORE_WB(FlxSprite *, self->dialogue_box, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->dialogue_box, FlxSprite_new(0, 0, NULL));
 	self->state = self->s_writing;
-	AS3_STORE_WB(FlxSprite *, self->blinky_box, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->blinky_box, FlxSprite_new(0, 0, NULL));
 	SUPER(PushableFlxState_ctor((PushableFlxState *)self));
 	V_FlxState_create(self);
 }
@@ -79,8 +79,8 @@ void DialogueState_create_bitmap_text(DialogueState *self)
 	AS3_SELF(self);
 	idx_1 = List_indexOf(AS3_NN(As3List *, self->members), any_obj(self->dialogue));
 	idx_2 = List_indexOf(AS3_NN(As3List *, self->members), any_obj(self->dialogue_shadow));
-	AS3_STORE_WB(FlxBitmapFont *, self->dialogue, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->x + 4)), AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->y + 7)), NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->dialogue_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->x + 4)), AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->y + 7)), NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->dialogue, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->x + 4)), AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->y + 7)), NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->dialogue_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->x + 4)), AS3_INT((AS3_NN(FlxSprite *, self->dialogue_box)->y + 7)), NULL, "apple_white")));
 	if ((idx_1 != (-1)) && (idx_2 != (-1))) {
 		List_set(self->members, idx_1, any_obj(self->dialogue));
 		List_set(self->members, idx_2, any_obj(self->dialogue_shadow));
@@ -147,7 +147,7 @@ void DialogueState_update(DialogueState *self)
 	AS3_SELF(self);
 	if (!self->chunked_dialogue && !self->is_finished) {
 		DialogueState_set_box_position((DialogueState *)self, DialogueState_box_align);
-		AS3_STORE_WB(As3List *, self->lines, DialogueState_get_chunks((DialogueState *)self, Registry_cur_dialogue));
+		AS3_STORE_FIELD(As3List *, self, self->lines, DialogueState_get_chunks((DialogueState *)self, Registry_cur_dialogue));
 		self->chunked_dialogue = true;
 		self->did_initial_read = false;
 		DialogueState_change_visibility((DialogueState *)self, true);

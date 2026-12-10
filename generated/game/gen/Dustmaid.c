@@ -56,7 +56,7 @@ Dustmaid *Dustmaid_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_idle = 0;
 	self->s_chasing = 1;
@@ -73,11 +73,11 @@ Dustmaid *Dustmaid_new(As3Xml *_xml, Player *_player, Any _parent)
 void Dustmaid_ctor(Dustmaid *self, As3Xml *_xml, Player *_player, Any _parent)
 {
 	Number _t1;
-	AS3_STORE_WB(Point *, self->player_pt, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->player_pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->pt, Point_alloc(0, 0));
 	self->cid = CLASS_ID_DUSTMAID;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	self->health = 3;

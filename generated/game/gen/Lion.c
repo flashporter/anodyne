@@ -70,7 +70,7 @@ Lion *Lion_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->max_health = 4;
 	self->is_hurt = false;
 	self->H_OFF_X = 3;
@@ -107,13 +107,13 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 	int32_t i = 0;
 	FlxSprite *fireball = NULL;
 	Number _t1;
-	AS3_STORE_WB(FlxSprite *, self->hori_hitbox, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->vert_hitbox, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxGroup *, self->fireballs, FlxGroup_new(10));
-	AS3_STORE_WB(FlxSprite *, self->h_shadow, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->v_shadow, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxSprite *, self, self->hori_hitbox, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->vert_hitbox, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxGroup *, self, self->fireballs, FlxGroup_new(10));
+	AS3_STORE_FIELD(FlxSprite *, self, self->h_shadow, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->v_shadow, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	self->health = self->max_health;
@@ -147,10 +147,10 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->v_shadow)->scale)->x = 0.5;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->v_shadow)->scale)->y = 2;
 	/* Remove when you add teha ctual shadows */
-	AS3_STORE_WB(Parabola_Thing *, self->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 12, 1.0, "offset", "y"));
+	AS3_STORE_FIELD(Parabola_Thing *, self, self->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 12, 1.0, "offset", "y"));
 	FlxSprite_makeGraphic((FlxSprite *)self->hori_hitbox, 26, 13, AS3_UINT(0x00ff0000), false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->vert_hitbox, 10, 20, AS3_UINT(0x0000ff00), false, NULL);
-	AS3_STORE_WB(FlxSprite *, self->hitbox, self->hori_hitbox);
+	AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->hori_hitbox);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = self->vel_pace;
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->fireballs)); i++) {
 		fireball = FlxSprite_new(0, 0, NULL);
@@ -283,28 +283,28 @@ void Lion_pace_state(Lion *self)
 		}
 		switch (self->ctr_pace) {
 		case 0:
-			AS3_STORE_WB(FlxSprite *, self->hitbox, self->hori_hitbox);
+			AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->hori_hitbox);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = self->vel_pace;
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0;
 			Lion_center_hitboxes((Lion *)self);
 			FlxSprite_play((FlxSprite *)self, "walk_r", false);
 			break;
 		case 1:
-			AS3_STORE_WB(FlxSprite *, self->hitbox, self->vert_hitbox);
+			AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->vert_hitbox);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = 0;
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = self->vel_pace;
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
 			Lion_center_hitboxes((Lion *)self);
 			break;
 		case 2:
-			AS3_STORE_WB(FlxSprite *, self->hitbox, self->hori_hitbox);
+			AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->hori_hitbox);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0;
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (-self->vel_pace);
 			FlxSprite_play((FlxSprite *)self, "walk_l", false);
 			Lion_center_hitboxes((Lion *)self);
 			break;
 		case 3:
-			AS3_STORE_WB(FlxSprite *, self->hitbox, self->vert_hitbox);
+			AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->vert_hitbox);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = 0;
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = (-self->vel_pace);
 			FlxSprite_play((FlxSprite *)self, "walk_u", false);
@@ -459,7 +459,7 @@ void Lion_charge_state(Lion *self)
 	AS3_SELF(self);
 	if (self->ctr_charge == 0) {
 		/* Walk away forom the player */
-		AS3_STORE_WB(FlxSprite *, self->hitbox, self->hori_hitbox);
+		AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, self->hori_hitbox);
 		Lion_center_hitboxes((Lion *)self);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = 20;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0;
@@ -606,12 +606,12 @@ void Lion_face_player(Lion *self)
 void Lion_destroy(Lion *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxGroup *, self->fireballs, NULL);
-	AS3_STORE_WB(FlxSprite *, self->h_shadow, NULL);
-	AS3_STORE_WB(FlxSprite *, self->hori_hitbox, NULL);
-	AS3_STORE_WB(FlxSprite *, self->hitbox, NULL);
-	AS3_STORE_WB(FlxSprite *, self->v_shadow, NULL);
-	AS3_STORE_WB(FlxSprite *, self->vert_hitbox, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->fireballs, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->h_shadow, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->hori_hitbox, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->v_shadow, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->vert_hitbox, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

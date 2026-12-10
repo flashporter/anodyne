@@ -36,9 +36,9 @@ void FileStream_open(FileStream *self, File *file, const char *fileMode)
 {
 	const char *text = NULL;
 	AS3_SELF(self);
-	AS3_STORE_WB(File *, self->file, file);
-	AS3_STORE_WB(const char *, self->mode, fileMode);
-	AS3_STORE_WB(As3Bytes *, self->bytes, As3Bytes_new());
+	AS3_STORE_FIELD(File *, self, self->file, file);
+	AS3_STORE_FIELD(const char *, self, self->mode, fileMode);
+	AS3_STORE_FIELD(As3Bytes *, self, self->bytes, As3Bytes_new());
 	text = NativeFile_readData(AS3_NN(File *, file)->nativePath);
 	if ((text == NULL) && as3_streq(fileMode, FileMode_READ)) {
 		as3_throw(any_obj(IOError_new("Error #3003: File or directory does not exist.", 3003)));
@@ -63,7 +63,7 @@ void FileStream_close(FileStream *self)
 		AS3_NN(As3Bytes *, self->bytes)->position = 0;
 		_t1 = AS3_NN(File *, self->file)->nativePath, NativeFile_writeData(_t1, As3Bytes_readUTFBytes(self->bytes, AS3_NN(As3Bytes *, self->bytes)->length));
 	}
-	AS3_STORE_WB(As3Bytes *, self->bytes, NULL);
+	AS3_STORE_FIELD(As3Bytes *, self, self->bytes, NULL);
 }
 
 uint32_t FileStream_get_bytesAvailable(FileStream *self)

@@ -61,7 +61,7 @@ Fire_Pillar *Fire_Pillar_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->added_to_parent = false;
 	self->t = 0;
 	self->tm_idle = 0.74;
@@ -76,10 +76,10 @@ Fire_Pillar *Fire_Pillar_new(As3Xml *_xml, Player *_player, Any _parent)
 void Fire_Pillar_ctor(Fire_Pillar *self, As3Xml *_xml, Player *_player, Any _parent)
 {
 	Number _t1;
-	AS3_STORE_WB(FlxSprite *, self->hitbox, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->base, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxSprite *, self, self->hitbox, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->base, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Fire_Pillar_fire_pillar_sprite, true, false, 16, 32, false);

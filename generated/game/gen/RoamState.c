@@ -29,7 +29,7 @@ RoamState *RoamState_new(void)
 	RoamState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &RoamState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->state = 5;
@@ -56,21 +56,21 @@ RoamState *RoamState_new(void)
 
 void RoamState_ctor(RoamState *self)
 {
-	AS3_STORE_WB(FlxTilemap *, self->map_bg_2, FlxTilemap_new());
-	AS3_STORE_WB(FlxTilemap *, self->map_fg, FlxTilemap_new());
-	AS3_STORE_WB(FlxGroup *, self->player_group, FlxGroup_new(0));
-	AS3_STORE_WB(As3List *, self->entities, List_new());
-	AS3_STORE_WB(FlxGroup *, self->anim_tiles_group, FlxGroup_new(0));
-	AS3_STORE_WB(FlxGroup *, self->sortables, FlxGroup_new(0));
-	AS3_STORE_WB(FlxGroup *, self->bg_sprites, FlxGroup_new(0));
-	AS3_STORE_WB(FlxGroup *, self->fg_sprites, FlxGroup_new(0));
-	AS3_STORE_WB(PauseState *, self->pause_state, PauseState_new());
-	AS3_STORE_WB(DialogueState *, self->dialogue_state, DialogueState_new());
-	AS3_STORE_WB(FlxGroup *, self->header_group, FlxGroup_new(0));
-	AS3_STORE_WB(FlxSprite *, self->header, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->darkness, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->black_overlay, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxPoint *, self->noScrollPt, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map_bg_2, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map_fg, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->player_group, FlxGroup_new(0));
+	AS3_STORE_FIELD(As3List *, self, self->entities, List_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->anim_tiles_group, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->sortables, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->bg_sprites, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->fg_sprites, FlxGroup_new(0));
+	AS3_STORE_FIELD(PauseState *, self, self->pause_state, PauseState_new());
+	AS3_STORE_FIELD(DialogueState *, self, self->dialogue_state, DialogueState_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->header_group, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->header, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->black_overlay, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxPoint *, self, self->noScrollPt, FlxPoint_new(0, 0));
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -86,13 +86,13 @@ void RoamState_create(RoamState *self)
 	if (Registry_keywatch == NULL) {
 		Registry_keywatch = Keys_new();
 	}
-	AS3_STORE_WB(Keys *, self->keywatch, Registry_keywatch);
+	AS3_STORE_FIELD(Keys *, self, self->keywatch, Registry_keywatch);
 	(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)) = any_obj(self);
 	/* Load the background if needed. */
 	/* Determine the proper CSV and tileset to use. */
 	/* Load a tilemap and add it. */
 	csv = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 1));
-	AS3_STORE_WB(FlxTilemap *, self->map, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, FlxTilemap_new());
 	(TileData_inited ? (void)0 : TileData_static_init()), TileData_setTileset(Registry_CURRENT_MAP_NAME);
 	FlxTilemap_loadMap((FlxTilemap *)self->map, csv, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_NN(FlxTilemap *, self->map)->y += Registry_HEADER_HEIGHT;
@@ -105,12 +105,12 @@ void RoamState_create(RoamState *self)
 	_t2 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 3)), FlxTilemap_loadMap((FlxTilemap *)self->map_fg, _t2, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_NN(FlxTilemap *, self->map_fg)->y += Registry_HEADER_HEIGHT;
 	/* Make darkness */
-	AS3_STORE_WB(FlxSprite *, self->darkness, FlxSprite_new(0, Registry_HEADER_HEIGHT, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, FlxSprite_new(0, Registry_HEADER_HEIGHT, NULL));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->darkness)->scrollFactor, self->noScrollPt);
 	RoamState_set_darkness((RoamState *)self, self->darkness);
 	/* Find the entrance and make the player there. Done before */
 	/* sprite init because sprites use the player ref. */
-	AS3_STORE_WB(Player *, self->player, Player_new(0, 0, self->keywatch, self->darkness, any_obj(self)));
+	AS3_STORE_FIELD(Player *, self, self->player, Player_new(0, 0, self->keywatch, self->darkness, any_obj(self)));
 	AS3_STORE_WB(Foot_Overlay *, AS3_NN(Player *, self->player)->foot_overlay, Foot_Overlay_new(self->player));
 	AS3_STORE_WB(FlxTilemap *, AS3_NN(Foot_Overlay *, AS3_NN(Player *, self->player)->foot_overlay)->map, self->map);
 	AS3_NN(Player *, self->player)->x = Registry_ENTRANCE_PLAYER_X;
@@ -124,8 +124,8 @@ void RoamState_create(RoamState *self)
 	V_FlxGroup_add(self, (FlxBasic *)self->anim_tiles_group);
 	V_FlxGroup_add(self, (FlxBasic *)self->map_bg_2);
 	V_FlxGroup_add(self, (FlxBasic *)self->bg_sprites);
-	AS3_STORE_WB(As3List *, self->statelesses, self->entities);
-	AS3_STORE_WB(FlxTilemap *, self->curMapBuf, self->map);
+	AS3_STORE_FIELD(As3List *, self, self->statelesses, self->entities);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->curMapBuf, self->map);
 	/* for now... */
 	/* Draw player on top of everything. */
 	Player_init_player_group((Player *)self->player, self->player_group, self->player, self->map);
@@ -137,27 +137,27 @@ void RoamState_create(RoamState *self)
 	/* Make the  header */
 	FlxSprite_loadGraphic((FlxSprite *)self->header, PlayState_Header, false, false, 160, 20, false);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->header)->scrollFactor, self->noScrollPt);
-	AS3_STORE_WB(FlxBitmapFont *, self->number_of_keys_text, (_t3 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t3, "left", 42, 7, NULL, "apple_white"))));
-	AS3_STORE_WB(FlxSprite *, self->autosave_icon, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_autosave_icon(self->autosave_icon, RoamState_autosave_icon_embed)));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->number_of_keys_text, (_t3 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t3, "left", 42, 7, NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->autosave_icon, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_autosave_icon(self->autosave_icon, RoamState_autosave_icon_embed)));
 	V_FlxGroup_add(self->header_group, (FlxBasic *)self->autosave_icon);
 	V_FlxGroup_add(self->header_group, (FlxBasic *)self->header);
 	V_FlxGroup_add(self->header_group, (FlxBasic *)self->number_of_keys_text);
 	V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 	V_FlxGroup_add(self, (FlxBasic *)self->header_group);
 	/* Death entities */
-	AS3_STORE_WB(FlxSprite *, self->death_fadein, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->death_fadein, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->death_fadein)->scrollFactor, self->noScrollPt);
 	FlxSprite_makeGraphic((FlxSprite *)self->death_fadein, AS3_UINT(Registry_SCREEN_WIDTH_IN_PIXELS), (uint32_t)(((int64_t)Registry_SCREEN_HEIGHT_IN_PIXELS + Registry_HEADER_HEIGHT)), 0xffffffffu, false, NULL);
 	FlxSprite_set_alpha(self->death_fadein, 0);
-	AS3_STORE_WB(FlxBitmapFont *, self->death_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Keep exploring?", "center", 0, 60, NULL, "apple_black")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->death_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Keep exploring?", "center", 0, 60, NULL, "apple_black")));
 	AS3_NN(FlxBitmapFont *, self->death_text)->visible = false;
 	V_FlxGroup_add(self, (FlxBasic *)self->death_fadein);
 	V_FlxGroup_add(self, (FlxBasic *)self->death_text);
 	/* Add the darkness */
 	V_FlxGroup_add(self, (FlxBasic *)self->darkness);
 	/* add screen fade effects */
-	AS3_STORE_WB(ScreenFade *, self->downsample_fade, ScreenFade_new(Registry_SCREEN_WIDTH_IN_PIXELS, (int32_t)(uint32_t)(((int64_t)Registry_SCREEN_HEIGHT_IN_PIXELS + Registry_HEADER_HEIGHT)), AS3_AS((void *)self, FlxState), ScreenFade_T_DS));
-	AS3_STORE_WB(ScreenFade *, self->upsample_fade, ScreenFade_new(Registry_SCREEN_WIDTH_IN_PIXELS, (int32_t)(uint32_t)(((int64_t)Registry_SCREEN_HEIGHT_IN_PIXELS + Registry_HEADER_HEIGHT)), AS3_AS((void *)self, FlxState), ScreenFade_T_US));
+	AS3_STORE_FIELD(ScreenFade *, self, self->downsample_fade, ScreenFade_new(Registry_SCREEN_WIDTH_IN_PIXELS, (int32_t)(uint32_t)(((int64_t)Registry_SCREEN_HEIGHT_IN_PIXELS + Registry_HEADER_HEIGHT)), AS3_AS((void *)self, FlxState), ScreenFade_T_DS));
+	AS3_STORE_FIELD(ScreenFade *, self, self->upsample_fade, ScreenFade_new(Registry_SCREEN_WIDTH_IN_PIXELS, (int32_t)(uint32_t)(((int64_t)Registry_SCREEN_HEIGHT_IN_PIXELS + Registry_HEADER_HEIGHT)), AS3_AS((void *)self, FlxState), ScreenFade_T_US));
 	FlxSprite_makeGraphic((FlxSprite *)self->black_overlay, AS3_UINT(Registry_SCREEN_WIDTH_IN_PIXELS), (uint32_t)(((int64_t)Registry_SCREEN_HEIGHT_IN_PIXELS + Registry_HEADER_HEIGHT)), 0xff000000u, false, NULL);
 	FlxSprite_set_alpha(self->black_overlay, 1);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->black_overlay)->scrollFactor, self->noScrollPt);
@@ -171,7 +171,7 @@ void RoamState_create(RoamState *self)
 	/* Make the camera follow the player */
 	FlxCamera_follow((FlxCamera *)FlxG_camera, (FlxObject *)self->player, FlxCamera_STYLE_LOCKON);
 	FlxCamera_setBounds((FlxCamera *)FlxG_camera, 0, 0, AS3_NN(FlxTilemap *, self->map)->width, (AS3_NN(FlxTilemap *, self->map)->height + 20), true);
-	AS3_STORE_WB(FlxRect *, AS3_NN(FlxCamera *, FlxG_camera)->deadzone, FlxRect_new(50, 80, (Number)(((int64_t)160 - 100)), (Number)(((int64_t)160 - 120))));
+	AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, FlxG_camera), AS3_NN(FlxCamera *, FlxG_camera)->deadzone, FlxRect_new(50, 80, (Number)(((int64_t)160 - 100)), (Number)(((int64_t)160 - 120))));
 }
 
 void RoamState_update(RoamState *self)
@@ -250,7 +250,7 @@ void RoamState_check_events(RoamState *self)
 	if (Registry_E_Load_Cutscene) {
 		self->state = self->S_CUTSCENE;
 		Registry_E_Load_Cutscene = false;
-		AS3_STORE_WB(Cutscene *, self->cutscene, Cutscene_new(any_obj(self)));
+		AS3_STORE_FIELD(Cutscene *, self, self->cutscene, Cutscene_new(any_obj(self)));
 		V_PushableFlxState_push(self->cutscene, AS3_AS((void *)self, FlxState));
 	}
 }
@@ -410,7 +410,7 @@ void RoamState_state_player_died(RoamState *self)
 		FlxSprite_set_alpha((FlxSprite *)self->death_text, (FlxSprite_get_alpha((FlxSprite *)self->death_text) - 0.02));
 		if (FlxSprite_get_alpha(self->black_overlay) == 1) {
 			FlxSound_stop((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver));
-			AS3_STORE_WB(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->GameOver, FlxSound_new());
+			AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, Registry_sound_data), AS3_NN(SoundData *, Registry_sound_data)->GameOver, FlxSound_new());
 			FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver), SoundData_GameOver_Song, false, 0, 0);
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx1, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx2, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
@@ -449,7 +449,7 @@ void RoamState_initXML(RoamState *self)
 			continue;
 		map = any_to_xml(List_get(_l1, _i1));
 		if (as3_streq(Xml_attr(map, "name"), Registry_CURRENT_MAP_NAME)) {
-			AS3_STORE_WB(As3Xml *, self->stateful_mapXML, map);
+			AS3_STORE_FIELD(As3Xml *, self, self->stateful_mapXML, map);
 			break;
 		}
 	}
@@ -458,7 +458,7 @@ void RoamState_initXML(RoamState *self)
 			continue;
 		map = any_to_xml(List_get(_l2, _i2));
 		if (as3_streq(Xml_attr(map, "name"), Registry_CURRENT_MAP_NAME)) {
-			AS3_STORE_WB(As3Xml *, self->stateless_mapXML, map);
+			AS3_STORE_FIELD(As3Xml *, self, self->stateless_mapXML, map);
 			break;
 		}
 	}
@@ -531,33 +531,33 @@ void RoamState_destroy(RoamState *self)
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->keywatch, true);
 	/* Might change this to use recycling. */
-	AS3_STORE_WB(As3List *, self->entities, NULL);
-	AS3_STORE_WB(As3List *, self->statelesses, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->entities, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->statelesses, NULL);
 	if (self->downsample_fade != NULL) {
 		ScreenFade_destroy((ScreenFade *)self->downsample_fade);
 	}
-	AS3_STORE_WB(ScreenFade *, self->downsample_fade, NULL);
+	AS3_STORE_FIELD(ScreenFade *, self, self->downsample_fade, NULL);
 	if (self->upsample_fade != NULL) {
 		ScreenFade_destroy((ScreenFade *)self->upsample_fade);
 	}
-	AS3_STORE_WB(ScreenFade *, self->upsample_fade, NULL);
+	AS3_STORE_FIELD(ScreenFade *, self, self->upsample_fade, NULL);
 	if (self->pause_state != NULL) {
 		V_FlxBasic_destroy(self->pause_state);
 	}
-	AS3_STORE_WB(PauseState *, self->pause_state, NULL);
+	AS3_STORE_FIELD(PauseState *, self, self->pause_state, NULL);
 	if (self->dialogue_state != NULL) {
 		V_FlxBasic_destroy(self->dialogue_state);
 	}
-	AS3_STORE_WB(DialogueState *, self->dialogue_state, NULL);
+	AS3_STORE_FIELD(DialogueState *, self, self->dialogue_state, NULL);
 	if (self->cutscene != NULL) {
 		V_FlxBasic_destroy(self->cutscene);
 	}
-	AS3_STORE_WB(Cutscene *, self->cutscene, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->number_of_keys_text, NULL);
-	AS3_STORE_WB(FlxSprite *, self->autosave_icon, NULL);
-	AS3_STORE_WB(FlxTilemap *, self->curMapBuf, (AS3_STORE_WB(FlxTilemap *, self->map, (AS3_STORE_WB(FlxTilemap *, self->map_bg_2, (AS3_STORE_WB(FlxTilemap *, self->map_fg, NULL)))))));
-	AS3_STORE_WB(FlxPoint *, self->noScrollPt, NULL);
-	AS3_STORE_WB(FlxPoint *, self->noScrollPt, NULL);
+	AS3_STORE_FIELD(Cutscene *, self, self->cutscene, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->number_of_keys_text, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->autosave_icon, NULL);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->curMapBuf, (AS3_STORE_FIELD(FlxTilemap *, self, self->map, (AS3_STORE_FIELD(FlxTilemap *, self, self->map_bg_2, (AS3_STORE_FIELD(FlxTilemap *, self, self->map_fg, NULL)))))));
+	AS3_STORE_FIELD(FlxPoint *, self, self->noScrollPt, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->noScrollPt, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 
@@ -566,12 +566,12 @@ void RoamState_set_darkness(RoamState *self, FlxSprite *_darkness)
 	AS3_SELF(self);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEACH")) {
 		FlxSprite_makeGraphic((FlxSprite *)_darkness, AS3_UINT(Registry_SCREEN_WIDTH_IN_PIXELS), AS3_UINT(Registry_SCREEN_HEIGHT_IN_PIXELS), 0xffef8100u, false, NULL);
-		AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, _darkness)->blend, "overlay");
+		AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, _darkness), AS3_NN(FlxSprite *, _darkness)->blend, "overlay");
 		FlxSprite_set_alpha(_darkness, 1);
 		AS3_NN(FlxSprite *, _darkness)->visible = false;
 	} else {
 		FlxSprite_makeGraphic((FlxSprite *)_darkness, AS3_UINT(Registry_SCREEN_WIDTH_IN_PIXELS), AS3_UINT(Registry_SCREEN_HEIGHT_IN_PIXELS), AS3_UINT(0x00ef8100), false, NULL);
-		AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, _darkness)->blend, "overlay");
+		AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, _darkness), AS3_NN(FlxSprite *, _darkness)->blend, "overlay");
 		FlxSprite_set_alpha(_darkness, 1);
 		AS3_NN(FlxSprite *, _darkness)->visible = false;
 	}

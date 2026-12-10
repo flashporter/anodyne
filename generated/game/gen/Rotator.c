@@ -58,7 +58,7 @@ Rotator *Rotator_new(As3Xml *_xml, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->avel = 0.02;
 	self->r = 0;
 	self->t_timeout = 1.4;
@@ -75,10 +75,10 @@ void Rotator_ctor(Rotator *self, As3Xml *_xml, Player *_player)
 {
 	Number _t1;
 	self->cid = CLASS_ID_ROTATOR;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
-	AS3_STORE_WB(FlxSprite *, self->sprite_ball, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sprite_ball, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->sprite_ball, Rotator_rotator_ball_sprite, true, false, 8, 8, false);
 	AS3_NN(FlxSprite *, self->sprite_ball)->rotate_angle = 0;
 	V_FlxSprite_addAnimation(self->sprite_ball, "ball_move", LIST(any_num(0), any_num(1)), 10, true);

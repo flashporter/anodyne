@@ -60,7 +60,7 @@ Steam_Pipe *Steam_Pipe_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->added_to_parent = false;
 	self->eject_vel = 50;
 	self->PUSH_VEL = 50;
@@ -77,10 +77,10 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 	As3List *_t2;
 	int32_t _t3;
 	int64_t _t4;
-	AS3_STORE_WB(FlxGroup *, self->steam_clouds, FlxGroup_new(6));
-	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(FlxGroup *, self, self->steam_clouds, FlxGroup_new(6));
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Steam_Pipe_steam_pipe_sprite, true, false, 16, 16, false);
@@ -89,33 +89,33 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 	/* ADD ANIMATIONS FOR STEAM PIPE (if any) */
 	switch (self->dame_frame) {
 	case 0:
-		AS3_STORE_WB(Point *, self->eject_pt, Point_alloc((self->x + 2), ((self->y + Registry_HEADER_HEIGHT) + 10)));
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new((self->x + 3), ((self->y + 16) + Registry_HEADER_HEIGHT), NULL));
+		AS3_STORE_FIELD(Point *, self, self->eject_pt, Point_alloc((self->x + 2), ((self->y + Registry_HEADER_HEIGHT) + 10)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x + 3), ((self->y + 16) + Registry_HEADER_HEIGHT), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 10, 16, 0xff123123u, false, NULL);
 		FlxSprite_set_frame((FlxSprite *)self, 0);
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)));
 		break;
 	case 1:
-		AS3_STORE_WB(Point *, self->eject_pt, Point_alloc((self->x + 14), ((self->y + 5) + Registry_HEADER_HEIGHT)));
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new((self->x + 16), ((self->y + Registry_HEADER_HEIGHT) + 3), NULL));
+		AS3_STORE_FIELD(Point *, self, self->eject_pt, Point_alloc((self->x + 14), ((self->y + 5) + Registry_HEADER_HEIGHT)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x + 16), ((self->y + Registry_HEADER_HEIGHT) + 3), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 10, 0xff123123u, false, NULL);
 		V_FlxSprite_addAnimation(self, "do_something", LIST(any_num(1)), 12, true);
 		FlxSprite_set_frame((FlxSprite *)self, 1);
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)));
 		break;
 	case 2:
-		AS3_STORE_WB(Point *, self->eject_pt, Point_alloc((self->x + 3), ((self->y - 2) + Registry_HEADER_HEIGHT)));
+		AS3_STORE_FIELD(Point *, self, self->eject_pt, Point_alloc((self->x + 3), ((self->y - 2) + Registry_HEADER_HEIGHT)));
 		FlxSprite_set_frame((FlxSprite *)self, 2);
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)));
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new((self->x + 3), ((self->y + Registry_HEADER_HEIGHT) - 16), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x + 3), ((self->y + Registry_HEADER_HEIGHT) - 16), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 10, 16, 0xff123123u, false, NULL);
 		V_FlxSprite_addAnimation(self, "do_something", LIST(any_num(2)), 12, true);
 		break;
 	case 3:
-		AS3_STORE_WB(Point *, self->eject_pt, Point_alloc((self->x - 6), ((self->y + 3) + Registry_HEADER_HEIGHT)));
+		AS3_STORE_FIELD(Point *, self, self->eject_pt, Point_alloc((self->x - 6), ((self->y + 3) + Registry_HEADER_HEIGHT)));
 		FlxSprite_set_frame((FlxSprite *)self, 3);
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)));
-		AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new((self->x - 16), ((self->y + Registry_HEADER_HEIGHT) + 3), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x - 16), ((self->y + Registry_HEADER_HEIGHT) + 3), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 10, 0xff123123u, false, NULL);
 		V_FlxSprite_addAnimation(self, "do_something", LIST(any_num(3)), 12, true);
 		break;
@@ -123,7 +123,7 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 	}
 	FlxSprite_play((FlxSprite *)self, "do_something", false);
 	AS3_NN(FlxSprite *, self->active_region)->visible = false;
-	AS3_STORE_WB(As3List *, self->timers, List_newLength((Number)(FlxGroup_get_maxSize(self->steam_clouds))));
+	AS3_STORE_FIELD(As3List *, self, self->timers, List_newLength((Number)(FlxGroup_get_maxSize(self->steam_clouds))));
 	/* Randomize the size of the clouds a little */
 	/* ADD ANIMATIONS FOR STEAM CLOU */
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->steam_clouds)); i++) {

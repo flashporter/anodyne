@@ -55,7 +55,7 @@ Bullet *Bullet_new(FlxWeapon *weapon, uint32_t id)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Bullet_ctor(self, weapon, id);
 	return self;
 }
@@ -63,7 +63,7 @@ Bullet *Bullet_new(FlxWeapon *weapon, uint32_t id)
 void Bullet_ctor(Bullet *self, FlxWeapon *weapon, uint32_t id)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(FlxWeapon *, self->weapon, weapon);
+	AS3_STORE_FIELD(FlxWeapon *, self, self->weapon, weapon);
 	self->ID = (int32_t)(id);
 	/* Safe defaults */
 	self->accelerates = false;

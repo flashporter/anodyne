@@ -53,7 +53,7 @@ Stop_Marker *Stop_Marker_new(As3Xml *_xml, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Stop_Marker_ctor(self, _xml, _parent);
 	return self;
 }
@@ -62,7 +62,7 @@ void Stop_Marker_ctor(Stop_Marker *self, As3Xml *_xml, Any _parent)
 {
 	Number _t1;
 	self->cid = CLASS_ID_STOP_MARKER;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self, 16, 16, AS3_UINT(0x69386243), false, NULL);
 	self->visible = false;

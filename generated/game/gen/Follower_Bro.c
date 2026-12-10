@@ -54,7 +54,7 @@ Follower_Bro *Follower_Bro_new(As3Xml *_xml, Player *p)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_hidden = 0;
 	self->s_walk = 1;
@@ -69,8 +69,8 @@ void Follower_Bro_ctor(Follower_Bro *self, As3Xml *_xml, Player *p)
 	Number _t1;
 	self->cid = CLASS_ID_FOLLOWER_BRO;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(Player *, self->player_ref, p);
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player_ref, p);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Follower_Bro_sprite_follower, true, false, 16, 24, false);
 	V_FlxSprite_addAnimation(self, "walk", LIST(any_num(1), any_num(2), any_num(1), any_num(0)), 4, true);
 	FlxSprite_set_alpha((FlxSprite *)self, 0);

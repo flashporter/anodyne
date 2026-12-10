@@ -74,8 +74,8 @@ FlxBitmapFont *FlxBitmapFont_new(const void *font, uint32_t characterWidth, uint
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->align, "left");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->align, "left");
 	self->multiLine = false;
 	self->autoUpperCase = true;
 	self->customSpacingX = 0;
@@ -115,7 +115,7 @@ void FlxBitmapFont_ctor(FlxBitmapFont *self, const void *font, uint32_t characte
 	Number _t8;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	/* Take a copy of the font for internal use */
-	AS3_STORE_WB(BitmapData *, self->fontSet, ((BitmapData *)any_to_obj(dyn_get_site(&_dx1, &FlxBitmapFont_class, (as3_newv(font, 0, NULL)), "bitmapData"))));
+	AS3_STORE_FIELD(BitmapData *, self, self->fontSet, ((BitmapData *)any_to_obj(dyn_get_site(&_dx1, &FlxBitmapFont_class, (as3_newv(font, 0, NULL)), "bitmapData"))));
 	self->characterWidth = characterWidth;
 	self->characterHeight = characterHeight;
 	self->characterSpacingX = xSpacing;
@@ -123,7 +123,7 @@ void FlxBitmapFont_ctor(FlxBitmapFont *self, const void *font, uint32_t characte
 	self->characterPerRow = charsPerRow;
 	self->offsetX = xOffset;
 	self->offsetY = yOffset;
-	AS3_STORE_WB(As3List *, self->grabData, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->grabData, List_new());
 	/* Now generate our rects for faster copyPixels later on */
 	currentX = self->offsetX;
 	currentY = self->offsetY;
@@ -173,7 +173,7 @@ void FlxBitmapFont_set_text(FlxBitmapFont *self, const char *content)
 	}
 	/* Smart update: Only change the bitmap data if the string has changed */
 	if (!as3_streq(newText, self->_text)) {
-		AS3_STORE_WB(const char *, self->_text, newText);
+		AS3_STORE_FIELD(const char *, self, self->_text, newText);
 		FlxBitmapFont_removeUnsupportedCharacters((FlxBitmapFont *)self, self->multiLine);
 		FlxBitmapFont_buildBitmapFontText((FlxBitmapFont *)self);
 	}
@@ -190,7 +190,7 @@ void FlxBitmapFont_setFixedWidth(FlxBitmapFont *self, int32_t width, const char 
 {
 	AS3_SELF(self);
 	self->fixedWidth = AS3_UINT(width);
-	AS3_STORE_WB(const char *, self->align, lineAlignment);
+	AS3_STORE_FIELD(const char *, self, self->align, lineAlignment);
 }
 
 const char *FlxBitmapFont_get_text(FlxBitmapFont *self)
@@ -215,7 +215,7 @@ void FlxBitmapFont_setText(FlxBitmapFont *self, const char *content, bool multiL
 	AS3_SELF(self);
 	self->customSpacingX = characterSpacing;
 	self->customSpacingY = lineSpacing;
-	AS3_STORE_WB(const char *, self->align, lineAlignment);
+	AS3_STORE_FIELD(const char *, self, self->align, lineAlignment);
 	self->multiLine = multiLines;
 	if (allowLowerCase) {
 		self->autoUpperCase = false;

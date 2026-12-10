@@ -28,7 +28,7 @@ TransformGestureEvent *TransformGestureEvent_new(const char *type, bool bubbles,
 void TransformGestureEvent_ctor(TransformGestureEvent *self, const char *type, bool bubbles, bool cancelable, const char *phase, Number localX, Number localY, Number scaleX, Number scaleY, Number rotation, Number offsetX, Number offsetY)
 {
 	SUPER(Event_ctor((Event *)self, type, bubbles, cancelable));
-	AS3_STORE_WB(const char *, self->phase, phase);
+	AS3_STORE_FIELD(const char *, self, self->phase, phase);
 	self->localX = localX;
 	self->localY = localY;
 	self->scaleX = scaleX;

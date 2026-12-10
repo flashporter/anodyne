@@ -55,7 +55,7 @@ Map_Preview *Map_Preview_new(void)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Map_Preview_ctor(self);
 	return self;
 }
@@ -63,7 +63,7 @@ Map_Preview *Map_Preview_new(void)
 void Map_Preview_ctor(Map_Preview *self)
 {
 	int32_t i = 0;
-	AS3_STORE_WB(FlxSprite *, self->erase_mask, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->erase_mask, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self, 16, 16, 0xffff0000u, false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->erase_mask, 16, 16, AS3_UINT(0x00000000), false, NULL);

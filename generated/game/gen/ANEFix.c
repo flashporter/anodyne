@@ -272,9 +272,9 @@ static bool ANEFix_fn4(ANEFix_fixANE_env *_penv, const char *item, int32_t index
 		lnk = FileStream_readUTFBytes((FileStream *)fs, FileStream_get_bytesAvailable(fs));
 		FileStream_close((FileStream *)fs);
 		nativeProcessStartupInfo = NativeProcessStartupInfo_new();
-		AS3_STORE_WB(File *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->executable, File_new("/bin/ln"));
-		AS3_STORE_WB(File *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->workingDirectory, File_get_parent(f));
-		AS3_STORE_WB(As3List *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, Vector_make(List_filled(3, ANY_NULL), true));
+		AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo), AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->executable, File_new("/bin/ln"));
+		AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo), AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->workingDirectory, File_get_parent(f));
+		AS3_STORE_FIELD(As3List *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo), AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, Vector_make(List_filled(3, ANY_NULL), true));
 		List_set(AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, 0, any_str("-Fs"));
 		List_set(AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, 1, any_str(lnk));
 		List_set(AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, 2, any_str(AS3_NN(File *, f)->name));

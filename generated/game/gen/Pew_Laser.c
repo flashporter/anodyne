@@ -107,7 +107,7 @@ Pew_Laser *Pew_Laser_new(Number X, Number Y, As3Xml *_xml, PlayState *_parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->BULLET_TIMER_MAX = 0.5;
 	self->cur_velocity = 0;
 	self->bullet_timer = 1;
@@ -125,7 +125,7 @@ void Pew_Laser_ctor(Pew_Laser *self, Number X, Number Y, As3Xml *_xml, PlayState
 	Number _t2;
 	self->cid = CLASS_ID_PEW_LASER;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	/* determine frame/animations */
 	FlxSprite_loadGraphic((FlxSprite *)self, Pew_Laser_PEW_LASER, true, false, 16, 16, false);
 	if (parseInt(Xml_attr(self->xml, "frame")) > 3) {
@@ -136,8 +136,8 @@ void Pew_Laser_ctor(Pew_Laser *self, Number X, Number Y, As3Xml *_xml, PlayState
 	self->dir_type = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	self->immovable = true;
 	FlxObject_set_solid((FlxObject *)self, false);
-	AS3_STORE_WB(FlxGroup *, self->bullets, FlxGroup_new(5));
-	AS3_STORE_WB(PlayState *, self->parent, _parent);
+	AS3_STORE_FIELD(FlxGroup *, self, self->bullets, FlxGroup_new(5));
+	AS3_STORE_FIELD(PlayState *, self, self->parent, _parent);
 	for (i = 0; i < 5; i++) {
 		bullet = FlxSprite_new(self->x, self->y, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)bullet, Pew_Laser_PEW_LASER_BULLET, true, false, 16, 8, false);

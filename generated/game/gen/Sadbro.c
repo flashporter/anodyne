@@ -58,7 +58,7 @@ Sadbro *Sadbro_new(As3Xml *_xml, Player *player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Sadbro_ctor(self, _xml, player);
 	return self;
 }
@@ -67,13 +67,13 @@ void Sadbro_ctor(Sadbro *self, As3Xml *_xml, Player *player)
 {
 	Number _t1;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Sadbro_sadman_sprite, true, false, 16, 16, false);
 	V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(1)), 2, true);
 	FlxSprite_play((FlxSprite *)self, "a", false);
 	self->immovable = true;
-	AS3_STORE_WB(Player *, self->p, player);
-	AS3_STORE_WB(FlxObject *, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
+	AS3_STORE_FIELD(Player *, self, self->p, player);
+	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(self->x, self->y, 20, 20));
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 }
 

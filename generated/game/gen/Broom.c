@@ -72,7 +72,7 @@ Broom *Broom_new(Player *_root, int32_t _x, int32_t _y)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->has_dust = false;
 	self->just_released_dust = false;
 	self->is_wide = false;
@@ -90,12 +90,12 @@ Broom *Broom_new(Player *_root, int32_t _x, int32_t _y)
 
 void Broom_ctor(Broom *self, Player *_root, int32_t _x, int32_t _y)
 {
-	AS3_STORE_WB(FlxSprite *, self->long_attack_v, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->wide_attack_v, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->long_attack_h, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->wide_attack_h, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->long_attack_v, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->wide_attack_v, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->long_attack_h, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->wide_attack_h, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(Player *, self->root, _root);
+	AS3_STORE_FIELD(Player *, self, self->root, _root);
 	self->x = (AS3_NN(Player *, self->root)->x - 10);
 	self->y = AS3_NN(Player *, self->root)->y;
 	FlxSprite_loadGraphic((FlxSprite *)self, Broom_Broom_Sprite, true, true, 16, 16, false);
@@ -138,7 +138,7 @@ void Broom_update(Broom *self)
 	uint32_t _t2;
 	AS3_SELF(self);
 	if (!self->has_dust && (self->dust != NULL)) {
-		AS3_STORE_WB(Dust *, self->dust, NULL);
+		AS3_STORE_FIELD(Dust *, self, self->dust, NULL);
 	}
 	if (self->finished) {
 		self->visible = false;

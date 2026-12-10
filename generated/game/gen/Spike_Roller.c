@@ -77,7 +77,7 @@ Spike_Roller *Spike_Roller_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->added_extras = false;
 	self->transitioned_in = false;
 	self->dame_type = 0;
@@ -106,13 +106,13 @@ void Spike_Roller_ctor(Spike_Roller *self, As3Xml *_xml, Player *_player, Any _p
 	int _s2;
 	Number _t3;
 	self->cid = CLASS_ID_SPIKE_ROLLER;
-	AS3_STORE_WB(Point *, self->init_pt, Point_alloc(0, 0));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Point *, self, self->init_pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	self->dame_type = AS3_INT(parseInt(Xml_attr(_xml, "frame")));
-	AS3_STORE_WB(FlxSprite *, self->my_shadow, FlxSprite_new(self->x, self->y, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->my_shadow, FlxSprite_new(self->x, self->y, NULL));
 	_t3 = as3_mod(self->dame_type, 4);
 	_s2 = (_t3 == 0) ? 0 : (_t3 == 1) ? 1 : (_t3 == 3) ? 2 : (_t3 == 2) ? 3 : -1;
 	switch (_s2) {

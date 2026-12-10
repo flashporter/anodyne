@@ -59,7 +59,7 @@ Go_Detector *Go_Detector_new(As3List *args)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->RED_ID = 60;
 	self->GREEN_ID = 62;
@@ -74,13 +74,13 @@ Go_Detector *Go_Detector_new(As3List *args)
 
 void Go_Detector_ctor(Go_Detector *self, As3List *args)
 {
-	AS3_STORE_WB(Point *, self->RED_PT, Point_alloc((Number)(((int64_t)0 + 2)), (Number)(((int64_t)4 + 2))));
-	AS3_STORE_WB(Point *, self->BLUE_PT, Point_alloc((Number)(((int64_t)5 + 2)), (Number)(((int64_t)3 + 2))));
-	AS3_STORE_WB(Point *, self->GREEN_PT, Point_alloc((Number)(((int64_t)4 + 2)), (Number)(((int64_t)1 + 2))));
-	AS3_STORE_WB(Point *, self->YELLOW_PT, Point_alloc((Number)(((int64_t)1 + 2)), (Number)(((int64_t)1 + 2))));
+	AS3_STORE_FIELD(Point *, self, self->RED_PT, Point_alloc((Number)(((int64_t)0 + 2)), (Number)(((int64_t)4 + 2))));
+	AS3_STORE_FIELD(Point *, self, self->BLUE_PT, Point_alloc((Number)(((int64_t)5 + 2)), (Number)(((int64_t)3 + 2))));
+	AS3_STORE_FIELD(Point *, self, self->GREEN_PT, Point_alloc((Number)(((int64_t)4 + 2)), (Number)(((int64_t)1 + 2))));
+	AS3_STORE_FIELD(Point *, self, self->YELLOW_PT, Point_alloc((Number)(((int64_t)1 + 2)), (Number)(((int64_t)1 + 2))));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	FlxSprite_makeGraphic((FlxSprite *)self, 4, 4, 0xff151515u, false, NULL);
-	AS3_STORE_WB(FlxSprite *, self->door, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->door, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->door, 16, 16, 0xffff0000u, false, NULL);
 	Xml_setAttr(self->xml, "p", "2");
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
@@ -114,7 +114,7 @@ void Go_Detector_update(Go_Detector *self)
 	}
 	if (!self->did_init) {
 		self->did_init = true;
-		AS3_STORE_WB(FlxTilemap *, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Go_Detector_class, self->parent, "curMapBuf"))));
+		AS3_STORE_FIELD(FlxTilemap *, self, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Go_Detector_class, self->parent, "curMapBuf"))));
 		dyn_callv_site(&_dx3, &Go_Detector_class, dyn_get_site(&_dx2, &Go_Detector_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->door)});
 		AS3_NN(FlxSprite *, self->door)->x = (self->tl->x + 50);
 		AS3_NN(FlxSprite *, self->door)->y = (self->tl->y + 16);
@@ -144,10 +144,10 @@ void Go_Detector_update(Go_Detector *self)
 void Go_Detector_destroy(Go_Detector *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Point *, self->RED_PT, (AS3_STORE_WB(Point *, self->BLUE_PT, (AS3_STORE_WB(Point *, self->GREEN_PT, (AS3_STORE_WB(Point *, self->YELLOW_PT, NULL)))))));
+	AS3_STORE_FIELD(Point *, self, self->RED_PT, (AS3_STORE_FIELD(Point *, self, self->BLUE_PT, (AS3_STORE_FIELD(Point *, self, self->GREEN_PT, (AS3_STORE_FIELD(Point *, self, self->YELLOW_PT, NULL)))))));
 	dyn_callv_site(&_dx5, &Go_Detector_class, dyn_get_site(&_dx4, &Go_Detector_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->door), any_bool(true)});
 	V_FlxBasic_destroy(self->door);
-	AS3_STORE_WB(FlxSprite *, self->door, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->door, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 }
 

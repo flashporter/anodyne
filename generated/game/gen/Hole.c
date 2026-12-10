@@ -54,8 +54,8 @@ Hole *Hole_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player, int32_t _f
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->type, "Hole");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->type, "Hole");
 	Hole_ctor(self, _x, _y, _xml, _player, _frame);
 	return self;
 }
@@ -74,13 +74,13 @@ void Hole_ctor(Hole *self, int32_t _x, int32_t _y, As3Xml *_xml, Player *_player
 	self->x += 6;
 	self->y += 5;
 	if (_xml != NULL) {
-		AS3_STORE_WB(As3Xml *, self->xml, _xml);
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(parseInt(Xml_attr(self->xml, "frame"))));
 	} else {
-		AS3_STORE_WB(As3Xml *, self->xml, Xml_parse("<Hole/>"));
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse("<Hole/>"));
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(_frame));
 	}
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 }
 
 void Hole_update(Hole *self)

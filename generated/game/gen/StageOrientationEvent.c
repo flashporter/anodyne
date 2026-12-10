@@ -25,8 +25,8 @@ StageOrientationEvent *StageOrientationEvent_new(const char *type, bool bubbles,
 void StageOrientationEvent_ctor(StageOrientationEvent *self, const char *type, bool bubbles, bool cancelable, const char *beforeOrientation, const char *afterOrientation)
 {
 	SUPER(Event_ctor((Event *)self, type, bubbles, cancelable));
-	AS3_STORE_WB(const char *, self->beforeOrientation, beforeOrientation);
-	AS3_STORE_WB(const char *, self->afterOrientation, afterOrientation);
+	AS3_STORE_FIELD(const char *, self, self->beforeOrientation, beforeOrientation);
+	AS3_STORE_FIELD(const char *, self, self->afterOrientation, afterOrientation);
 }
 
 Event *StageOrientationEvent_clone(StageOrientationEvent *self)

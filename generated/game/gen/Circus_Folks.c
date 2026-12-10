@@ -88,7 +88,7 @@ Circus_Folks *Circus_Folks_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->T_ARTHUR = 0;
 	self->T_JAVIERA = 1;
 	self->T_BOTH = 2;
@@ -128,14 +128,14 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 	int32_t i = 0;
 	FlxSprite *shockwave = NULL;
 	Number _t1;
-	AS3_STORE_WB(Point *, self->tl, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->ARTHUR_INIT_PT, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->JAVIERA_INIT_PT, Point_alloc(0, 0));
-	AS3_STORE_WB(FlxSprite *, self->javiera, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->arthur, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxGroup *, self->shockwaves, FlxGroup_new(8));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->ARTHUR_INIT_PT, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->JAVIERA_INIT_PT, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->javiera, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->arthur, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxGroup *, self, self->shockwaves, FlxGroup_new(8));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	self->TYPE = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
@@ -161,7 +161,7 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 				self->y += 32;
 				AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
 				FlxSprite_set_frame((FlxSprite *)self, 18);
-				AS3_STORE_WB(Light *, self->light, Light_new(AS3_INT((self->x - 10)), AS3_INT((self->y - 10)), ((FlxSprite *)any_to_obj(dyn_get_site(&_dx1, &Circus_Folks_class, self->parent, "darkness"))), Light_T_GLOW_LIGHT, false, NULL, 0, 0));
+				AS3_STORE_FIELD(Light *, self, self->light, Light_new(AS3_INT((self->x - 10)), AS3_INT((self->y - 10)), ((FlxSprite *)any_to_obj(dyn_get_site(&_dx1, &Circus_Folks_class, self->parent, "darkness"))), Light_T_GLOW_LIGHT, false, NULL, 0, 0));
 			}
 		} else if (self->TYPE == self->T_JAVIERA) {
 			/* load j anims */
@@ -206,8 +206,8 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 			FlxSprite_play((FlxSprite *)self, "walk_l", false);
 			self->visible = false;
 			/* Init shadow and parabola. */
-			AS3_STORE_WB(FlxSprite *, self->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
-			AS3_STORE_WB(Parabola_Thing *, self->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 48, 1.0, "offset", "y"));
+			AS3_STORE_FIELD(FlxSprite *, self, self->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+			AS3_STORE_FIELD(Parabola_Thing *, self, self->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 48, 1.0, "offset", "y"));
 			Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)self->parabola_thing, "get_big");
 			AS3_NN(Parabola_Thing *, self->parabola_thing)->OFFSET = 16;
 			FlxSprite_play((FlxSprite *)self->my_shadow, "get_small", false);
@@ -259,7 +259,7 @@ void Circus_Folks_arthur_logic(Circus_Folks *self)
 		self->added_to_parent = true;
 		AS3_NN(FlxSprite *, self->my_shadow)->visible = true;
 		FlxSprite_set_frame(self->my_shadow, 0);
-		AS3_STORE_WB(Dust *, self->dust_pillow, Dust_new(AS3_INT((self->tl->x + 30)), AS3_INT(self->tl->y), NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))));
+		AS3_STORE_FIELD(Dust *, self, self->dust_pillow, Dust_new(AS3_INT((self->tl->x + 30)), AS3_INT(self->tl->y), NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))));
 		if (self->state != self->s_really_dead) {
 			dyn_callv_site(&_dx3, &Circus_Folks_class, dyn_get_site(&_dx2, &Circus_Folks_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->dust_pillow)});
 		} else {
@@ -1013,9 +1013,9 @@ void Circus_Folks_load_arthur(Circus_Folks *self, FlxSprite *arthur_ref)
 	V_FlxSprite_addAnimation(arthur_ref, "fall_1", LIST(any_num(10)), 8, true);
 	V_FlxSprite_addAnimation(arthur_ref, "fall", LIST(any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(6)), 2, false);
 	/* Should end on an empty frame */
-	AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, arthur_ref)->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 32, 1, "offset", "y"));
+	AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, arthur_ref), AS3_NN(FlxSprite *, arthur_ref)->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 32, 1, "offset", "y"));
 	Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, arthur_ref)->parabola_thing), "get_big");
-	AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, arthur_ref)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
+	AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, arthur_ref), AS3_NN(FlxSprite *, arthur_ref)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
 	FlxSprite_play((FlxSprite *)arthur_ref, "wobble", false);
 }
 
@@ -1066,8 +1066,8 @@ void Circus_Folks_walk_about_perimeter(Circus_Folks *self, FlxSprite *s, int32_t
 void Circus_Folks_destroy(Circus_Folks *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Point *, self->ARTHUR_INIT_PT, (AS3_STORE_WB(Point *, self->JAVIERA_INIT_PT, NULL)));
-	AS3_STORE_WB(Point *, self->tl, NULL);
+	AS3_STORE_FIELD(Point *, self, self->ARTHUR_INIT_PT, (AS3_STORE_FIELD(Point *, self, self->JAVIERA_INIT_PT, NULL)));
+	AS3_STORE_FIELD(Point *, self, self->tl, NULL);
 	if (self->light != NULL) {
 		dyn_callv_site(&_dx21, &Circus_Folks_class, dyn_get_site(&_dx20, &Circus_Folks_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->light), any_bool(true)});
 	}
@@ -1079,8 +1079,8 @@ void Circus_Folks_destroy(Circus_Folks *self)
 		V_FlxBasic_destroy(self->arthur);
 		V_FlxBasic_destroy(self->javiera);
 		V_FlxBasic_destroy(self->shockwaves);
-		AS3_STORE_WB(FlxSprite *, self->arthur, (AS3_STORE_WB(FlxSprite *, self->javiera, NULL)));
-		AS3_STORE_WB(FlxGroup *, self->shockwaves, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->arthur, (AS3_STORE_FIELD(FlxSprite *, self, self->javiera, NULL)));
+		AS3_STORE_FIELD(FlxGroup *, self, self->shockwaves, NULL);
 	}
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }

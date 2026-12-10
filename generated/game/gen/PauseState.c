@@ -313,7 +313,7 @@ PauseState *PauseState_new(void)
 	PauseState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &PauseState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->current_substate_visible = false;
@@ -352,15 +352,15 @@ PauseState *PauseState_new(void)
 
 void PauseState_ctor(PauseState *self)
 {
-	AS3_STORE_WB(FlxPoint *, self->no_scroll_point, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxGroup *, self->base_group, FlxGroup_new(0));
-	AS3_STORE_WB(FlxGroup *, self->selectors, FlxGroup_new(4));
-	AS3_STORE_WB(FlxGroup *, self->equip_boxes, FlxGroup_new(4));
-	AS3_STORE_WB(FlxGroup *, self->key_icons, FlxGroup_new(3));
-	AS3_STORE_WB(FlxGroup *, self->cards, FlxGroup_new(12));
-	AS3_STORE_WB(FlxSprite *, self->volume_bar_overlay, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(ControlsState *, self->controls_state, ControlsState_new());
-	AS3_STORE_WB(As3List *, self->secretz_wordz, List_new());
+	AS3_STORE_FIELD(FlxPoint *, self, self->no_scroll_point, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->base_group, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->selectors, FlxGroup_new(4));
+	AS3_STORE_FIELD(FlxGroup *, self, self->equip_boxes, FlxGroup_new(4));
+	AS3_STORE_FIELD(FlxGroup *, self, self->key_icons, FlxGroup_new(3));
+	AS3_STORE_FIELD(FlxGroup *, self, self->cards, FlxGroup_new(12));
+	AS3_STORE_FIELD(FlxSprite *, self, self->volume_bar_overlay, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(ControlsState *, self, self->controls_state, ControlsState_new());
+	AS3_STORE_FIELD(As3List *, self, self->secretz_wordz, List_new());
 	SUPER(PushableFlxState_ctor((PushableFlxState *)self));
 	V_FlxState_create(self);
 }
@@ -417,39 +417,39 @@ void PauseState_destroy(PauseState *self)
 	if (self->minimap != NULL) {
 		V_FlxBasic_destroy(self->minimap);
 	}
-	AS3_STORE_WB(MinimapState *, self->minimap, NULL);
+	AS3_STORE_FIELD(MinimapState *, self, self->minimap, NULL);
 	if (self->controls_state != NULL) {
 		V_FlxBasic_destroy(self->controls_state);
 	}
-	AS3_STORE_WB(ControlsState *, self->controls_state, NULL);
+	AS3_STORE_FIELD(ControlsState *, self, self->controls_state, NULL);
 	/** NEW **/
 	/* Call destroy on and null all added Flixel objects */
 	/* Pushable flxstates have all of their added objects removed from here*/
 	SUPER(PushableFlxState_destroy((PushableFlxState *)self));
 	/* Remove refs */
-	AS3_STORE_WB(FlxBitmapFont *, self->playtime_text, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text_categories, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text_info, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text_1, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text_2, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->text_3, NULL);
-	AS3_STORE_WB(FlxBitmapFont *, self->window_words, NULL);
-	AS3_STORE_WB(FlxSprite *, self->window_config, NULL);
-	AS3_STORE_WB(FlxSprite *, self->base_menu, NULL);
-	AS3_STORE_WB(FlxSprite *, self->legend_entrance, (AS3_STORE_WB(FlxSprite *, self->legend_cur, NULL)));
-	AS3_STORE_WB(FlxGroup *, self->selectors, NULL);
-	AS3_STORE_WB(FlxSprite *, self->equip_overlay, NULL);
-	AS3_STORE_WB(FlxGroup *, self->equip_boxes, NULL);
-	AS3_STORE_WB(FlxGroup *, self->key_icons, NULL);
-	AS3_STORE_WB(FlxSprite *, self->trade_item, NULL);
-	AS3_STORE_WB(FlxSprite *, self->jump_shoes, NULL);
-	AS3_STORE_WB(FlxGroup *, self->cards, NULL);
-	AS3_STORE_WB(FlxSprite *, self->legend_cur_b, (AS3_STORE_WB(FlxSprite *, self->legend_entrance_b, NULL)));
-	AS3_STORE_WB(FlxSprite *, self->volume_bar_bg, NULL);
-	AS3_STORE_WB(FlxSprite *, self->volume_bar, NULL);
-	AS3_STORE_WB(FlxSprite *, self->volume_bar_overlay, NULL);
-	AS3_STORE_WB(FlxGroup *, self->base_group, NULL);
-	AS3_STORE_WB(FlxGroup *, self->trophies, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->playtime_text, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_categories, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_info, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_1, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_2, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_3, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->window_words, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->window_config, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->base_menu, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->legend_entrance, (AS3_STORE_FIELD(FlxSprite *, self, self->legend_cur, NULL)));
+	AS3_STORE_FIELD(FlxGroup *, self, self->selectors, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->equip_overlay, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->equip_boxes, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->key_icons, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->trade_item, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->jump_shoes, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->cards, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->legend_cur_b, (AS3_STORE_FIELD(FlxSprite *, self, self->legend_entrance_b, NULL)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->volume_bar_bg, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->volume_bar, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->volume_bar_overlay, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->base_group, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->trophies, NULL);
 }
 
 void PauseState_create(PauseState *self)
@@ -468,16 +468,16 @@ void PauseState_create(PauseState *self)
 	i = 0;
 	self->current_substate_visible = false;
 	/* COMMON OBJECTS */
-	AS3_STORE_WB(FlxSprite *, self->base_menu, FlxSprite_new(0, Registry_HEADER_HEIGHT, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->base_menu, FlxSprite_new(0, Registry_HEADER_HEIGHT, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->base_menu, PauseState_menu_bg_sprite, false, false, 0, 0, false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->base_menu)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->base_menu)->scrollFactor)->y = 0);
 	PauseState_set_pausemenu_labels((PauseState *)self);
-	AS3_STORE_WB(As3List *, self->secretz_wordz, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->secretz_wordz, List_new());
 	for (ij = 0; ij < 13; ij++) {
 		List_push(AS3_NN(As3List *, self->secretz_wordz), any_str(((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", ij))));
 	}
-	AS3_STORE_WB(FlxSprite *, self->menu_select_inactive, FlxSprite_new(0, 30, NULL));
-	AS3_STORE_WB(FlxSprite *, self->menu_select_active, FlxSprite_new(0, 30, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->menu_select_inactive, FlxSprite_new(0, 30, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->menu_select_active, FlxSprite_new(0, 30, NULL));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->menu_select_active)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->menu_select_inactive)->scrollFactor, self->no_scroll_point)));
 	V_FlxSprite_addAnimation(self->menu_select_active, "flash", LIST(any_num(0), any_num(1)), 4, true);
 	FlxSprite_play((FlxSprite *)self->menu_select_active, "flash", false);
@@ -492,7 +492,7 @@ void PauseState_create(PauseState *self)
 		V_FlxSprite_addAnimation(selector, "enabled", LIST(any_num(2), any_num(3)), 6, true);
 		FlxSprite_play((FlxSprite *)selector, "disabled", false);
 		AS3_NN(FlxSprite *, selector)->visible = false;
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, selector)->scrollFactor, self->no_scroll_point);
+		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, selector), AS3_NN(FlxSprite *, selector)->scrollFactor, self->no_scroll_point);
 		V_FlxGroup_add(self->selectors, (FlxBasic *)selector);
 	}
 	selector = NULL;
@@ -508,15 +508,15 @@ void PauseState_create(PauseState *self)
 	V_FlxGroup_add(self, (FlxBasic *)self->base_group);
 	V_FlxGroup_add(self, (FlxBasic *)self->selectors);
 	/* MINIMAP */
-	AS3_STORE_WB(MinimapState *, self->minimap, MinimapState_new());
+	AS3_STORE_FIELD(MinimapState *, self, self->minimap, MinimapState_new());
 	V_FlxGroup_add(self, (FlxBasic *)self->minimap);
-	AS3_STORE_WB(FlxSprite *, self->legend_cur, FlxSprite_new(63, 117, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->legend_cur, FlxSprite_new(63, 117, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->legend_cur, 4, 4, 0xffff5949u, false, NULL);
-	AS3_STORE_WB(FlxSprite *, self->legend_entrance, FlxSprite_new(63, 125, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->legend_entrance, FlxSprite_new(63, 125, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->legend_entrance, 4, 4, 0xff0d52afu, false, NULL);
-	AS3_STORE_WB(FlxSprite *, self->legend_cur_b, FlxSprite_new(62, 116, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->legend_cur_b, FlxSprite_new(62, 116, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->legend_cur_b, 6, 6, 0xff000000u, false, NULL);
-	AS3_STORE_WB(FlxSprite *, self->legend_entrance_b, FlxSprite_new(62, 124, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->legend_entrance_b, FlxSprite_new(62, 124, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->legend_entrance_b, 6, 6, 0xff000000u, false, NULL);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->legend_cur_b)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->legend_entrance_b)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->legend_cur)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->legend_entrance)->scrollFactor, self->no_scroll_point)))))));
 	V_FlxGroup_add(self, (FlxBasic *)self->legend_cur_b);
@@ -529,7 +529,7 @@ void PauseState_create(PauseState *self)
 		FlxSprite_loadGraphic((FlxSprite *)equip_box, PauseState_none_icon_sprite, true, false, 18, 18, false);
 		AS3_NN(FlxSprite *, equip_box)->x = 65;
 		AS3_NN(FlxSprite *, equip_box)->y = (25 + ((Number)24 * i));
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, equip_box)->scrollFactor, self->no_scroll_point);
+		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, equip_box), AS3_NN(FlxSprite *, equip_box)->scrollFactor, self->no_scroll_point);
 		V_FlxGroup_add(self->equip_boxes, (FlxBasic *)equip_box);
 		switch (i) {
 		case 0:
@@ -558,14 +558,14 @@ void PauseState_create(PauseState *self)
 	PauseState_set_key_graphics((PauseState *)self);
 	FlxGroup_setAll((FlxGroup *)self->key_icons, "scrollFactor", any_obj(self->no_scroll_point), true);
 	V_FlxGroup_add(self, (FlxBasic *)self->key_icons);
-	AS3_STORE_WB(FlxSprite *, self->trade_item, FlxSprite_new(78, 130, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->trade_item, FlxSprite_new(78, 130, NULL));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->trade_item)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->trade_item)->scrollFactor)->y = 0);
 	PauseState_set_trade_item((PauseState *)self);
 	V_FlxGroup_add(self, (FlxBasic *)self->trade_item);
-	AS3_STORE_WB(FlxSprite *, self->jump_shoes, FlxSprite_new(62, 130, Treasure_embed_jump_shoes));
+	AS3_STORE_FIELD(FlxSprite *, self, self->jump_shoes, FlxSprite_new(62, 130, Treasure_embed_jump_shoes));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->jump_shoes)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->jump_shoes)->scrollFactor)->y = 0);
 	V_FlxGroup_add(self, (FlxBasic *)self->jump_shoes);
-	AS3_STORE_WB(FlxSprite *, self->equip_icon, FlxSprite_new(any_to_num(any_add(dyn_get_site(&_dx4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), any_num(12))), (any_to_num(dyn_get_site(&_dx5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->equip_icon, FlxSprite_new(any_to_num(any_add(dyn_get_site(&_dx4, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "x"), any_num(12))), (any_to_num(dyn_get_site(&_dx5, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, 0), "y")) - 1), NULL));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->equip_icon)->scrollFactor, self->no_scroll_point);
 	FlxSprite_loadGraphic((FlxSprite *)self->equip_icon, PauseState_equipped_icon, true, false, 7, 9, false);
 	V_FlxGroup_add(self, (FlxBasic *)self->equip_icon);
@@ -578,19 +578,19 @@ void PauseState_create(PauseState *self)
 		AS3_NN(FlxSprite *, card)->x = (((int64_t)60 + 8) + ((((int64_t)24 + 6)) * (as3_mod(i, 3))));
 		AS3_NN(FlxSprite *, card)->y = (_t1 = ((int64_t)20 + 8), (_t1 + (_t2 = (((int64_t)24 + 6)), ((Number)_t2 * (AS3_INT(((Number)i / 3)))))));
 		V_FlxGroup_add(self->cards, (FlxBasic *)card);
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, card)->scrollFactor, self->no_scroll_point);
+		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, card), AS3_NN(FlxSprite *, card)->scrollFactor, self->no_scroll_point);
 	}
 	V_FlxGroup_add(self, (FlxBasic *)self->cards);
 	card = NULL;
 	/* SAVE GAME */
 	/* ---- */
 	/* SETTINGS */
-	AS3_STORE_WB(FlxSprite *, self->volume_bar, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->volume_bar, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->volume_bar, 2, 7, 0xffc7003du, false, NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->volume_bar)->scale)->x = AS3_INT((FlxG_get_volume() * 30));
 	AS3_NN(FlxSprite *, self->volume_bar)->x = 73;
 	AS3_NN(FlxSprite *, self->volume_bar)->y = 58;
-	AS3_STORE_WB(FlxSprite *, self->volume_bar_bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->volume_bar_bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->volume_bar_bg, 60, 7, 0xff000000u, false, NULL);
 	AS3_NN(FlxSprite *, self->volume_bar_bg)->x = AS3_NN(FlxSprite *, self->volume_bar)->x;
 	AS3_NN(FlxSprite *, self->volume_bar_bg)->y = AS3_NN(FlxSprite *, self->volume_bar)->y;
@@ -599,10 +599,10 @@ void PauseState_create(PauseState *self)
 	AS3_NN(FlxSprite *, self->volume_bar_overlay)->x = AS3_NN(FlxSprite *, self->volume_bar)->x;
 	AS3_NN(FlxSprite *, self->volume_bar_overlay)->y = (AS3_NN(FlxSprite *, self->volume_bar)->y - 2);
 	AS3_NN(FlxSprite *, self->volume_bar)->x = ((AS3_NN(FlxSprite *, self->volume_bar_overlay)->x + AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->volume_bar)->scale)->x) - 1);
-	AS3_STORE_WB(FlxSprite *, self->window_config, FlxSprite_new((-3), (-3), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->window_config, FlxSprite_new((-3), (-3), NULL));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->window_config)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->window_config)->scrollFactor)->y = 0);
 	FlxSprite_loadGraphic((FlxSprite *)self->window_config, TitleState_embed_screen_config, false, false, 166, 186, false);
-	AS3_STORE_WB(FlxBitmapFont *, self->window_words, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(AS3_CAT("Please use the\narrow keys to resize\nthe window until\nyou cannot see\nany black around\n the borders.\n\nPress ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), "\nwhen done."), "center", 10, 10, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->window_words, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(AS3_CAT("Please use the\narrow keys to resize\nthe window until\nyou cannot see\nany black around\n the borders.\n\nPress ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1)), "\nwhen done."), "center", 10, 10, NULL, "apple_white")));
 	V_FlxGroup_add(self, (FlxBasic *)self->volume_bar_bg);
 	V_FlxGroup_add(self, (FlxBasic *)self->volume_bar);
 	V_FlxGroup_add(self, (FlxBasic *)self->volume_bar_overlay);
@@ -611,7 +611,7 @@ void PauseState_create(PauseState *self)
 	V_FlxGroup_add(self, (FlxBasic *)self->window_words);
 	/* secrets *
 	 * */
-	AS3_STORE_WB(FlxGroup *, self->trophies, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->trophies, FlxGroup_new(0));
 	for (i = 0; i < 16; i++) {
 		trophy = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)trophy, Treasure_embed_secret_trophies, true, false, 16, 16, false);
@@ -624,7 +624,7 @@ void PauseState_create(PauseState *self)
 	}
 	V_FlxGroup_add(self, (FlxBasic *)self->trophies);
 	/* playtime **/
-	AS3_STORE_WB(FlxBitmapFont *, self->playtime_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("00:00:00", "left", 1, 156, NULL, "apple_white_OLD")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->playtime_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("00:00:00", "left", 1, 156, NULL, "apple_white_OLD")));
 	V_FlxSprite_set_color((FlxSprite *)self->playtime_text, AS3_UINT(0xffffff));
 	AS3_NN(FlxBitmapFont *, self->playtime_text)->drop_shadow = true;
 	V_FlxGroup_add(self->base_group, (FlxBasic *)self->playtime_text);
@@ -1747,7 +1747,7 @@ void PauseState_settings_logic(PauseState *self)
 				/* window_words.visible = window_config.visible = true; */
 				/* } */
 				self->ctr_settings = 24;
-				AS3_STORE_WB(const char *, self->entered_lang, DH_language_type);
+				AS3_STORE_FIELD(const char *, self, self->entered_lang, DH_language_type);
 				dyn_callv_site(&_dx177, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "play", 1, (Any[]){any_str("disabled")});
 				dyn_callv_site(&_dx178, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 2), "play", 1, (Any[]){any_str("enabled")});
 				dyn_callv_site(&_dx179, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 3), "play", 1, (Any[]){any_str("enabled")});
@@ -1882,7 +1882,7 @@ void PauseState_settings_logic(PauseState *self)
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 			if (!as3_streq(self->entered_lang, DH_language_type)) {
 				(DH_inited ? (void)0 : DH_static_init()), DH_set_language(DH_language_type);
-				AS3_STORE_WB(const char *, self->entered_lang, DH_language_type);
+				AS3_STORE_FIELD(const char *, self, self->entered_lang, DH_language_type);
 				AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 = true;
 			}
 		}
@@ -2049,7 +2049,7 @@ void PauseState_secretz_logic(PauseState *self)
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		if ((((int64_t)(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->trophies)->members)->length) - 1) >= self->secretz_idx) && dyn_bool_site(&_dx226, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, self->secretz_idx), "visible")) {
-			AS3_STORE_WB(As3List *, self->secretz_wordz, List_new());
+			AS3_STORE_FIELD(As3List *, self, self->secretz_wordz, List_new());
 			for (ij = 0; ij < 13; ij++) {
 				List_push(AS3_NN(As3List *, self->secretz_wordz), any_str(((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", ij))));
 			}
@@ -2463,7 +2463,7 @@ void PauseState_set_pausemenu_labels(PauseState *self)
 	if (self->text_categories != NULL) {
 		idx = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->base_group)->members), any_obj(self->text_categories));
 	}
-	AS3_STORE_WB(FlxBitmapFont *, self->text_categories, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(an_string, "left", 10, (int32_t)(uint32_t)(((int64_t)13 + Registry_HEADER_HEIGHT)), NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_categories, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(an_string, "left", 10, (int32_t)(uint32_t)(((int64_t)13 + Registry_HEADER_HEIGHT)), NULL, "apple_white")));
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
 		AS3_NN(FlxBitmapFont *, self->text_categories)->y -= 3;
 		_t1 = ((int64_t)(AS3_NN(FlxBitmapFont *, self->text_categories)->customSpacingY) + 4), AS3_NN(FlxBitmapFont *, self->text_categories)->customSpacingY = AS3_UINT(_t1), _t1;
@@ -2478,7 +2478,7 @@ void PauseState_set_pausemenu_labels(PauseState *self)
 		idx = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->base_group)->members), any_obj(self->text_info));
 	}
 	/* text_info = EventScripts.init_bitmap_font(Registry.controls[Keys.IDX_ACTION_1] + ":Select " + Registry.controls[Keys.IDX_ACTION_2] + ":Back", "left", 2, 150 + Registry.HEADER_HEIGHT, null, "apple_white"); */
-	AS3_STORE_WB(FlxBitmapFont *, self->text_info, (_t2 = AS3_CAT(as3_any_add_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", 13))), any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_2)), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", 14))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", 2, (int32_t)(uint32_t)(((int64_t)150 + Registry_HEADER_HEIGHT)), NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_info, (_t2 = AS3_CAT(as3_any_add_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", 13))), any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_2)), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", 14))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", 2, (int32_t)(uint32_t)(((int64_t)150 + Registry_HEADER_HEIGHT)), NULL, "apple_white"))));
 	V_FlxSprite_set_color((FlxSprite *)self->text_info, AS3_UINT(0x909ab1));
 	if (idx != (-1)) {
 		List_set(AS3_NN(FlxGroup *, self->base_group)->members, idx, any_obj(self->text_info));
@@ -2488,7 +2488,7 @@ void PauseState_set_pausemenu_labels(PauseState *self)
 	if (self->text_1 != NULL) {
 		idx = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->base_group)->members), any_obj(self->text_1));
 	}
-	AS3_STORE_WB(FlxBitmapFont *, self->text_1, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 0, 0, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_1, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 0, 0, NULL, "apple_white")));
 	if (idx != (-1)) {
 		List_set(AS3_NN(FlxGroup *, self->base_group)->members, idx, any_obj(self->text_1));
 	}
@@ -2496,7 +2496,7 @@ void PauseState_set_pausemenu_labels(PauseState *self)
 	if (self->text_2 != NULL) {
 		idx = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->base_group)->members), any_obj(self->text_2));
 	}
-	AS3_STORE_WB(FlxBitmapFont *, self->text_2, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 0, 0, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_2, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 0, 0, NULL, "apple_white")));
 	if (idx != (-1)) {
 		List_set(AS3_NN(FlxGroup *, self->base_group)->members, idx, any_obj(self->text_2));
 	}
@@ -2504,7 +2504,7 @@ void PauseState_set_pausemenu_labels(PauseState *self)
 	if (self->text_3 != NULL) {
 		idx = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->base_group)->members), any_obj(self->text_3));
 	}
-	AS3_STORE_WB(FlxBitmapFont *, self->text_3, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 0, 0, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->text_3, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "left", 0, 0, NULL, "apple_white")));
 	if (idx != (-1)) {
 		List_set(AS3_NN(FlxGroup *, self->base_group)->members, idx, any_obj(self->text_3));
 	}

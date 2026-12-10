@@ -31,7 +31,7 @@ MinimapState *MinimapState_new(void)
 	MinimapState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &MinimapState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->blank_tile_index = 9;
@@ -49,11 +49,11 @@ MinimapState *MinimapState_new(void)
 
 void MinimapState_ctor(MinimapState *self)
 {
-	AS3_STORE_WB(FlxSprite *, self->entrance, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->player_marker, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->entrance, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->player_marker, FlxSprite_new(0, 0, NULL));
 	SUPER(PushableFlxState_ctor((PushableFlxState *)self));
 	As3_traceOn ? as3_trace("Initializing Minimap") : (void)0;
-	AS3_STORE_WB(FlxTilemap *, self->minimap, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->minimap, FlxTilemap_new());
 	FlxTilemap_loadMap((FlxTilemap *)self->minimap, "0,2", TileData_Minimap_Tiles, 7, 7, FlxTilemap_OFF, 0, 1, 1);
 	MinimapState_reset_minimap((MinimapState *)self);
 	V_FlxGroup_add(self, (FlxBasic *)self->minimap);

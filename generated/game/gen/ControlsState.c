@@ -24,13 +24,13 @@ ControlsState *ControlsState_new(void)
 	ControlsState *self = as3_alloc_obj(sizeof *self);
 	self->klass = &ControlsState_class;
 	self->length = NAN;
-	AS3_STORE_WB(FlxSprite *, self->draw_root, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
 	self->y = 0;
 	self->y_bottom = 0;
 	self->i = 0;
 	self->recent_key_code = 1000;
 	self->updating = false;
-	AS3_STORE_WB(const char *, self->filler, "                   \n");
+	AS3_STORE_FIELD(const char *, self, self->filler, "                   \n");
 	self->is_blank_world = false;
 	ControlsState_ctor(self);
 	return self;
@@ -38,7 +38,7 @@ ControlsState *ControlsState_new(void)
 
 void ControlsState_ctor(ControlsState *self)
 {
-	AS3_STORE_WB(FlxSprite *, self->bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
 	SUPER(PushableFlxState_ctor((PushableFlxState *)self));
 	V_FlxState_create(self);
 }
@@ -47,8 +47,8 @@ void ControlsState_create(ControlsState *self)
 {
 	const char *_t1;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxBitmapFont *, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 8, 16, NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->instruction, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 22, 102, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 8, 16, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->instruction, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 22, 102, NULL, "apple_white")));
 	/* instruction.setText("Press " + Registry.controls[Keys.IDX_LEFT] + "\nto set controls.\n"+Registry.controls[Keys.IDX_PAUSE]+"\n to cancel.", true, 0, 0, "center", true); */
 	_t1 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 0)), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_LEFT)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 1)), "\n", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_PAUSE)), "\n ", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 2))), FlxBitmapFont_setText((FlxBitmapFont *)self->instruction, _t1, true, 0, 0, "center", true);
 	AS3_NN(FlxBitmapFont *, self->instruction)->x = 25;
@@ -75,10 +75,10 @@ void ControlsState_destroy(ControlsState *self)
 	AS3_SELF(self);
 	V_EventDispatcher_removeEventListener(FlxG_get_stage(), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)ControlsState_reportKeyDown), false);
 	V_FlxBasic_destroy(self->controls);
-	AS3_STORE_WB(FlxBitmapFont *, self->controls, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->controls, NULL);
 	V_FlxBasic_destroy(self->instruction);
-	AS3_STORE_WB(FlxBitmapFont *, self->instruction, NULL);
-	AS3_STORE_WB(FlxSprite *, self->bg, NULL);
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->instruction, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, NULL);
 	SUPER(PushableFlxState_destroy((PushableFlxState *)self));
 }
 
@@ -89,8 +89,8 @@ void ControlsState_change_text(ControlsState *self)
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->controls, true);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->instruction, true);
-	AS3_STORE_WB(FlxBitmapFont *, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 8, 16, NULL, "apple_white")));
-	AS3_STORE_WB(FlxBitmapFont *, self->instruction, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 22, 102, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 8, 16, NULL, "apple_white")));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->instruction, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 22, 102, NULL, "apple_white")));
 	if (as3_streq(DH_language_type, DH_LANG_ko)) {
 		_t1 = AS3_CAT(any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_LEFT)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 1)), "\n", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_PAUSE)), "\n ", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 2))), FlxBitmapFont_setText((FlxBitmapFont *)self->instruction, _t1, true, 0, 0, "center", true);
 	} else {
@@ -144,7 +144,7 @@ void ControlsState_update(ControlsState *self)
 	if ((int64_t)self->recent_key_code != (int64_t)1000) {
 		if (self->i != 0) {
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->menu_select_group, 1);
-			AS3_STORE_WB(const char *, self->input, Input_getKeyName((Input *)FlxG_keys, self->recent_key_code));
+			AS3_STORE_FIELD(const char *, self, self->input, Input_getKeyName((Input *)FlxG_keys, self->recent_key_code));
 			self->recent_key_code = 1000;
 		}
 	}
@@ -252,7 +252,7 @@ void ControlsState_update(ControlsState *self)
 		break;
 		;
 	}
-	AS3_STORE_WB(const char *, self->input, "");
+	AS3_STORE_FIELD(const char *, self, self->input, "");
 }
 
 int32_t ControlsState_is_valid(ControlsState *self, int32_t index_, const char *input)

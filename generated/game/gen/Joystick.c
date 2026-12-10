@@ -45,7 +45,7 @@ void Joystick_ctor(Joystick *self, Any mainWindowObject, const char *joystickExt
 	File *file = NULL;
 	AS3_STORE_WB_ANY(self->callerObject, mainWindowObject);
 	file = ((File_inited ? (void)0 : File_static_init()), File_get_applicationDirectory());
-	AS3_STORE_WB(File *, self->extensionPath, File_resolvePath((File *)file, joystickExtensionPath));
+	AS3_STORE_FIELD(File *, self, self->extensionPath, File_resolvePath((File *)file, joystickExtensionPath));
 	self->exists = true;
 }
 
@@ -67,14 +67,14 @@ void Joystick_main(Joystick *self, const char *command)
 	onOutputData = any_fn4(_env, (void *)Joystick_fn2, Joystick_fn2_thunk, 1);
 	onCloseOut = any_fn4(_env, (void *)Joystick_fn3, Joystick_fn3_thunk, 1);
 	processInfo = NativeProcessStartupInfo_new();
-	AS3_STORE_WB(File *, AS3_NN(NativeProcessStartupInfo *, processInfo)->executable, self->extensionPath);
+	AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, processInfo), AS3_NN(NativeProcessStartupInfo *, processInfo)->executable, self->extensionPath);
 	commandSplit = as3_str_split(AS3_NN(const char *, command), " ", 0x7fffffff);
 	args = Vector_make(List_new(), false);
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, commandSplit)->length); i++) {
 		List_push(AS3_NN(As3List *, args), any_str(any_coerce_str(List_get(commandSplit, i))));
 	}
-	AS3_STORE_WB(As3List *, AS3_NN(NativeProcessStartupInfo *, processInfo)->arguments, args);
-	AS3_STORE_WB(NativeProcess *, self->process, NativeProcess_new());
+	AS3_STORE_FIELD(As3List *, AS3_NN(NativeProcessStartupInfo *, processInfo), AS3_NN(NativeProcessStartupInfo *, processInfo)->arguments, args);
+	AS3_STORE_FIELD(NativeProcess *, self, self->process, NativeProcess_new());
 	NativeProcess_start((NativeProcess *)self->process, processInfo);
 	V_EventDispatcher_addEventListener(self->process, NativeProcessExitEvent_EXIT, onExit, false, 0, false);
 	V_EventDispatcher_addEventListener(self->process, ProgressEvent_STANDARD_OUTPUT_DATA, onOutputData, false, 0, false);
@@ -89,8 +89,8 @@ void Joystick_init(Joystick *self, Any speed)
 	if (as3_streq(any_to_str(speed), "auto")) {
 		speed = any_num(((Number)(as3_floor((((Number)1 / (any_to_num(dyn_get_site(&_dx11, &Joystick_class, dyn_get_site(&_dx10, &Joystick_class, self->callerObject, "stage"), "frameRate")))) * 1000))) / 1000));
 	}
-	AS3_STORE_WB(As3List *, self->capable, NULL);
-	AS3_STORE_WB(As3List *, self->inputStatus, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->capable, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->inputStatus, NULL);
 	self->isRunning = true;
 	self->ready = false;
 	self->total = 0;
@@ -102,8 +102,8 @@ void Joystick_kill(Joystick *self)
 {
 	AS3_SELF(self);
 	NativeProcess_exit((NativeProcess *)self->process, true);
-	AS3_STORE_WB(As3List *, self->capable, NULL);
-	AS3_STORE_WB(As3List *, self->inputStatus, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->capable, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->inputStatus, NULL);
 	self->ready = false;
 	self->total = 0;
 	self->isRunning = false;
@@ -250,8 +250,8 @@ static void Joystick_fn1(Joystick_main_env *_penv, NativeProcessExitEvent *e)
 	/* Process arguments. */
 	/* Create process. */
 	/* Listen for program to close. */
-	AS3_STORE_WB(As3List *, self->capable, NULL);
-	AS3_STORE_WB(As3List *, self->inputStatus, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->capable, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->inputStatus, NULL);
 	self->ready = false;
 	self->total = 0;
 }
@@ -327,8 +327,8 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 				dyn_index_set_in(&Joystick_class, List_get(loc_capable, i), any_num(1), dyn_get_site(&_dx6, &Joystick_class, dyn_index_in(&Joystick_class, List_get(loc_inputStatus, i), any_num(1)), "length"));
 			}
 			/* Set the arrays. */
-			AS3_STORE_WB(As3List *, self->capable, loc_capable);
-			AS3_STORE_WB(As3List *, self->inputStatus, loc_inputStatus);
+			AS3_STORE_FIELD(As3List *, self, self->capable, loc_capable);
+			AS3_STORE_FIELD(As3List *, self, self->inputStatus, loc_inputStatus);
 			self->ready = true;
 			as3_try_leave();
 		}

@@ -54,7 +54,7 @@ Switch_Pillar *Switch_Pillar_new(As3Xml *_xml, Player *_player, Any _parent)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->original_state = false;
 	Switch_Pillar_ctor(self, _xml, _player, _parent);
 	return self;
@@ -64,8 +64,8 @@ void Switch_Pillar_ctor(Switch_Pillar *self, As3Xml *_xml, Player *_player, Any 
 {
 	int32_t dame_frame = 0;
 	Number _t1;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Switch_Pillar_switch_pillar_sprite, true, false, 16, 16, false);

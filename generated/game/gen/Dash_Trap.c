@@ -66,7 +66,7 @@ Dash_Trap *Dash_Trap_new(As3Xml *_x, Player *_p, Any _pa)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->state = 0;
 	self->s_idle = 0;
 	self->s_moving = 1;
@@ -86,13 +86,13 @@ Dash_Trap *Dash_Trap_new(As3Xml *_x, Player *_p, Any _pa)
 void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 {
 	Number _t1;
-	AS3_STORE_WB(Point *, self->idle_pt, Point_alloc(0, 0));
-	AS3_STORE_WB(FlxSprite *, self->h_sight, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->v_sight, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(Point *, self->retract_vel, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->idle_pt, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->h_sight, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->v_sight, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(Point *, self, self->retract_vel, Point_alloc(0, 0));
 	self->cid = CLASS_ID_DASHTRAP;
-	AS3_STORE_WB(As3Xml *, self->xml, _x);
-	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _x);
+	AS3_STORE_FIELD(Player *, self, self->player, _p);
 	AS3_STORE_WB_ANY(self->parent, _pa);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Dash Trap anims */

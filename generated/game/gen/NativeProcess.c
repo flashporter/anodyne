@@ -57,9 +57,9 @@ void NativeProcess_closeInput(NativeProcess *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void NativeProcess_fields(NativeProcess *self)
 {
-	AS3_STORE_WB(As3Bytes *, self->standardOutput, As3Bytes_new());
-	AS3_STORE_WB(As3Bytes *, self->standardError, As3Bytes_new());
-	AS3_STORE_WB(As3Bytes *, self->standardInput, As3Bytes_new());
+	AS3_STORE_FIELD(As3Bytes *, self, self->standardOutput, As3Bytes_new());
+	AS3_STORE_FIELD(As3Bytes *, self, self->standardError, As3Bytes_new());
+	AS3_STORE_FIELD(As3Bytes *, self, self->standardInput, As3Bytes_new());
 	self->running = false;
 }
 

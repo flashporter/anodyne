@@ -56,7 +56,7 @@ On_Off_Laser *On_Off_Laser_new(As3Xml *_xml, Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->LASER_WIDTH = 12;
 	self->OFFSET = 0;
 	self->laser_active = false;
@@ -82,13 +82,13 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 	Number _t3;
 	self->cid = CLASS_ID_ON_OFF_LASER;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->immovable = true;
 	dame_frame = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	switch (dame_frame) {
 	case 0:
 		/* up */
-		AS3_STORE_WB(FlxSprite *, self->laser, FlxSprite_new((self->x + self->OFFSET), (self->y - 144), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new((self->x + self->OFFSET), (self->y - 144), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->laser, On_Off_Laser_v_on_off_sprite, true, true, 16, 144, false);
 		AS3_NN(FlxSprite *, self->laser)->height = 112;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->laser)->scale)->y = (-1);
@@ -100,7 +100,7 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 		break;
 	case 1:
 		/* r */
-		AS3_STORE_WB(FlxSprite *, self->laser, FlxSprite_new((self->x + self->width), (self->y + self->OFFSET), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new((self->x + self->width), (self->y + self->OFFSET), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->laser, On_Off_Laser_h_on_off_sprite, true, true, 144, 16, false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->laser)->scale)->x = (-1);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->laser)->offset)->x = 16;
@@ -112,7 +112,7 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 		break;
 	case 2:
 		/* down */
-		AS3_STORE_WB(FlxSprite *, self->laser, FlxSprite_new((self->x + self->OFFSET), (self->y + 16), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new((self->x + self->OFFSET), (self->y + 16), NULL));
 		/* +height ); */
 		FlxSprite_loadGraphic((FlxSprite *)self->laser, On_Off_Laser_v_on_off_sprite, true, false, 16, 144, false);
 		AS3_NN(FlxSprite *, self->laser)->height = 112;
@@ -122,7 +122,7 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 		AS3_NN(FlxSprite *, self->laser)->x += 4;
 		break;
 	case 3:
-		AS3_STORE_WB(FlxSprite *, self->laser, FlxSprite_new((self->x - 144), (self->y + self->OFFSET), NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new((self->x - 144), (self->y + self->OFFSET), NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->laser, On_Off_Laser_h_on_off_sprite, true, false, 144, 16, false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->laser)->offset)->x = (-16);
 		AS3_NN(FlxSprite *, self->laser)->width = 112;
@@ -181,7 +181,7 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 	}
 	FlxSprite_play((FlxSprite *)self->laser, "idle_invisible", false);
 	AS3_NN(FlxSprite *, self->laser)->visible = false;
-	AS3_STORE_WB(Player *, self->player, _player);
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers))), any_obj(self));
 	/* anims: steam from  head, head opening */
 	/* sfx: steam blowing */

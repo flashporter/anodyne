@@ -66,7 +66,7 @@ Sage_Boss *Sage_Boss_new(As3List *args)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->S_RESET = (-1);
 	self->S_WAITING = 0;
@@ -107,13 +107,13 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 	int32_t i = 0;
 	FlxSprite *b = NULL;
 	Dust *d = NULL;
-	AS3_STORE_WB(FlxGroup *, self->s_bullets, FlxGroup_new(6));
-	AS3_STORE_WB(FlxGroup *, self->l_bullets, FlxGroup_new(6));
-	AS3_STORE_WB(FlxGroup *, self->dusts, FlxGroup_new(2));
-	AS3_STORE_WB(As3List *, self->tm_s1, LIST(any_num(1.6), any_num(1.4), any_num(1.2)));
-	AS3_STORE_WB(As3List *, self->s2_dash_vel, LIST(any_num(50), any_num(70), any_num(90)));
-	AS3_STORE_WB(As3List *, self->s3_dash_vel, LIST(any_num(80), any_num(90), any_num(100), any_num(115)));
-	AS3_STORE_WB(As3List *, self->s4_vel, LIST(any_num(50), any_num(60), any_num(70)));
+	AS3_STORE_FIELD(FlxGroup *, self, self->s_bullets, FlxGroup_new(6));
+	AS3_STORE_FIELD(FlxGroup *, self, self->l_bullets, FlxGroup_new(6));
+	AS3_STORE_FIELD(FlxGroup *, self, self->dusts, FlxGroup_new(2));
+	AS3_STORE_FIELD(As3List *, self, self->tm_s1, LIST(any_num(1.6), any_num(1.4), any_num(1.2)));
+	AS3_STORE_FIELD(As3List *, self, self->s2_dash_vel, LIST(any_num(50), any_num(70), any_num(90)));
+	AS3_STORE_FIELD(As3List *, self, self->s3_dash_vel, LIST(any_num(80), any_num(90), any_num(100), any_num(115)));
+	AS3_STORE_FIELD(As3List *, self, self->s4_vel, LIST(any_num(50), any_num(60), any_num(70)));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	/* MARINA_ANIMS */
 	FlxSprite_loadGraphic((FlxSprite *)self, Sage_Boss_embed_sage_boss, true, false, 16, 24, false);
@@ -216,12 +216,12 @@ void Sage_Boss_destroy(Sage_Boss *self)
 	if (self->s_bullets != NULL) {
 		V_FlxBasic_destroy(self->s_bullets);
 	}
-	AS3_STORE_WB(FlxGroup *, self->s_bullets, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->s_bullets, NULL);
 	dyn_callv_site(&_dx8, &Sage_Boss_class, dyn_get_site(&_dx7, &Sage_Boss_class, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->l_bullets), any_bool(true)});
 	if (self->l_bullets != NULL) {
 		V_FlxBasic_destroy(self->l_bullets);
 	}
-	AS3_STORE_WB(FlxGroup *, self->l_bullets, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->l_bullets, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 }
 
@@ -473,9 +473,9 @@ void Sage_Boss_stage_2(Sage_Boss *self)
 		ld = AS3_AS((void *)FlxGroup_getFirstExtant((FlxGroup *)self->l_bullets), FlxSprite);
 		if (!(FlxObject_get_flickering((FlxObject *)ld))) {
 			self->substate_ctr++;
-			AS3_STORE_WB(FlxSprite *, self->s2_d1, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->s_bullets, NULL), FlxSprite));
+			AS3_STORE_FIELD(FlxSprite *, self, self->s2_d1, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->s_bullets, NULL), FlxSprite));
 			AS3_NN(FlxSprite *, self->s2_d1)->exists = true;
-			AS3_STORE_WB(FlxSprite *, self->s2_d2, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->s_bullets, NULL), FlxSprite));
+			AS3_STORE_FIELD(FlxSprite *, self, self->s2_d2, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->s_bullets, NULL), FlxSprite));
 			AS3_NN(FlxSprite *, self->s2_d2)->exists = true;
 		}
 		AS3_NN(FlxPoint *, self->velocity)->x = 40;
@@ -523,8 +523,8 @@ void Sage_Boss_stage_2(Sage_Boss *self)
 	if (self->s2_health <= 0) {
 		self->state = self->S_RESET;
 		self->substate_ctr = 0;
-		AS3_STORE_WB(FlxSprite *, self->s2_d1, NULL);
-		AS3_STORE_WB(FlxSprite *, self->s2_d2, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->s2_d1, NULL);
+		AS3_STORE_FIELD(FlxSprite *, self, self->s2_d2, NULL);
 	}
 }
 
@@ -562,22 +562,22 @@ void Sage_Boss_stage_3(Sage_Boss *self)
 			FlxSound_play((FlxSound *)(*((Dust_inited ? (void)0 : Dust_static_init()), &Dust_dust_sound)));
 			switch (self->s3_nr_dusts_made) {
 			case 0:
-				AS3_STORE_WB(FlxSprite *, self->s3_d1, d);
+				AS3_STORE_FIELD(FlxSprite *, self, self->s3_d1, d);
 				AS3_NN(FlxSprite *, self->s3_d1)->y = ((self->y - 10) - off);
 				AS3_NN(FlxSprite *, self->s3_d1)->x = (self->x + ((Number)((self->width - AS3_NN(FlxSprite *, self->s3_d1)->width)) / 2));
 				break;
 			case 1:
-				AS3_STORE_WB(FlxSprite *, self->s3_d2, d);
+				AS3_STORE_FIELD(FlxSprite *, self, self->s3_d2, d);
 				AS3_NN(FlxSprite *, self->s3_d2)->y = ((self->y + 12) + off);
 				AS3_NN(FlxSprite *, self->s3_d2)->x = (self->x + ((Number)((self->width - AS3_NN(FlxSprite *, self->s3_d2)->width)) / 2));
 				break;
 			case 2:
-				AS3_STORE_WB(FlxSprite *, self->s3_d3, d);
+				AS3_STORE_FIELD(FlxSprite *, self, self->s3_d3, d);
 				AS3_NN(FlxSprite *, self->s3_d3)->x = (self->x - 12);
 				AS3_NN(FlxSprite *, self->s3_d3)->y = self->y;
 				break;
 			case 3:
-				AS3_STORE_WB(FlxSprite *, self->s3_d4, d);
+				AS3_STORE_FIELD(FlxSprite *, self, self->s3_d4, d);
 				AS3_NN(FlxSprite *, self->s3_d4)->x = (self->x + 14);
 				AS3_NN(FlxSprite *, self->s3_d4)->y = self->y;
 				break;

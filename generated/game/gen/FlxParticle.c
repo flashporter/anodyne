@@ -53,7 +53,7 @@ FlxParticle *FlxParticle_new(void)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->lifespan = NAN;
 	self->friction = NAN;
 	FlxParticle_ctor(self);

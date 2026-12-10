@@ -55,8 +55,8 @@ Wall_Laser *Wall_Laser_new(int32_t _x, int32_t _y, const char *_type, int32_t _l
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
-	AS3_STORE_WB(const char *, self->type, "Wall_Laser");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->type, "Wall_Laser");
 	self->is_charging = false;
 	self->charge_timer = 0;
 	self->sound_state = 0;
@@ -68,8 +68,8 @@ Wall_Laser *Wall_Laser_new(int32_t _x, int32_t _y, const char *_type, int32_t _l
 
 void Wall_Laser_ctor(Wall_Laser *self, int32_t _x, int32_t _y, const char *_type, int32_t _local_id)
 {
-	AS3_STORE_WB(FlxSprite *, self->laser, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSound *, self->soundObj, FlxSound_new());
+	AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSound *, self, self->soundObj, FlxSound_new());
 	self->cid = CLASS_ID_WALL_LASER;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
 	self->local_id = _local_id;
@@ -80,7 +80,7 @@ void Wall_Laser_ctor(Wall_Laser *self, int32_t _x, int32_t _y, const char *_type
 		V_FlxSprite_addAnimation(self, "blink", LIST(any_num(0), any_num(1)), 4, true);
 		V_FlxSprite_addAnimation(self, "charge", LIST(any_num(1), any_num(2), any_num(1), any_num(3)), 6, true);
 	}
-	AS3_STORE_WB(FlxSprite *, self->laser, FlxSprite_new((self->x - Registry_SCREEN_WIDTH_IN_PIXELS), self->y, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new((self->x - Registry_SCREEN_WIDTH_IN_PIXELS), self->y, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->laser, AS3_UINT(Registry_SCREEN_WIDTH_IN_PIXELS), 16, 0xffffffffu, false, NULL);
 	AS3_NN(FlxSprite *, self->laser)->visible = false;
 	FlxObject_set_solid((FlxObject *)self->laser, false);

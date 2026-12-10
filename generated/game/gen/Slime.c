@@ -79,7 +79,7 @@ Slime *Slime_new(int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->gotHit = false;
 	self->hitTimer = 0;
 	self->deathTimer = 0;
@@ -114,10 +114,10 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 	Number _t6;
 	As3List *_t7;
 	As3List *_t8;
-	AS3_STORE_WB(FlxSound *, self->slime_hit_sound, FlxSound_new());
+	AS3_STORE_FIELD(FlxSound *, self, self->slime_hit_sound, FlxSound_new());
 	self->cid = CLASS_ID_SLIME;
-	AS3_STORE_WB(FlxGroup *, self->goo_group, FlxGroup_new(7));
-	AS3_STORE_WB(FlxGroup *, self->goo_bullets, FlxGroup_new(4));
+	AS3_STORE_FIELD(FlxGroup *, self, self->goo_group, FlxGroup_new(7));
+	AS3_STORE_FIELD(FlxGroup *, self, self->goo_bullets, FlxGroup_new(4));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, x, y, NULL));
 	FlxSound_loadEmbedded((FlxSound *)self->slime_hit_sound, Slime_Slime_Hit_Sound, false, 0, 0);
 	self->health = 2;
@@ -141,14 +141,14 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 		FlxObject_set_solid((FlxObject *)self, true);
 	}
 	self->local_id = _local_id;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	if (frame_type == Slime_KEY_T) {
 		self->has_key = true;
 	} else if (frame_type == Slime_SUPER_T) {
 		self->VEL = 40;
 	}
 	self->type = frame_type;
-	AS3_STORE_WB(Player *, self->player, _p);
+	AS3_STORE_FIELD(Player *, self, self->player, _p);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->goo_group)); i++) {
 		goo = FlxSprite_new(0, 0, NULL);
@@ -159,14 +159,14 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 			_t2 = LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(1), any_num(3), any_num(1), any_num(2), any_num(1), any_num(0)), V_FlxSprite_addAnimation(goo, "move", _t2, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		}
 		FlxSprite_play((FlxSprite *)goo, "move", false);
-		AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow, FlxSprite_new(0, 0, NULL));
+		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, goo), AS3_NN(FlxSprite *, goo)->my_shadow, FlxSprite_new(0, 0, NULL));
 		FlxSprite_makeGraphic((FlxSprite *)(AS3_NN(FlxSprite *, goo)->my_shadow), 3, 3, 0xff010101u, false, NULL);
 		V_FlxGroup_add(self->goo_group, (FlxBasic *)goo);
 		dyn_callv_site(&_dx2, &Slime_class, dyn_get_site(&_dx1, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, goo)->my_shadow)});
 		AS3_NN(FlxSprite *, goo)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = ((Math_random() > 0.5) ? (_t3 = (-10), (_t3 - (5 * Math_random()))) : (10 + (5 * Math_random())));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = ((Math_random() > 0.5) ? (_t4 = (-10), (_t4 - (5 * Math_random()))) : (10 + (5 * Math_random())));
-		AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, goo)->parabola_thing, (_t5 = goo, _t6 = (0.8 + (0.3 * Math_random())), Parabola_Thing_new(_t5, 16, _t6, "offset", "y")));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, goo), AS3_NN(FlxSprite *, goo)->parabola_thing, (_t5 = goo, _t6 = (0.8 + (0.3 * Math_random())), Parabola_Thing_new(_t5, 16, _t6, "offset", "y")));
 	}
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->goo_bullets)); i++) {
 		goo = FlxSprite_new(0, 0, NULL);
@@ -309,7 +309,7 @@ void Slime_update(Slime *self)
 				}
 				FlxSprite_set_alpha(goo, (FlxSprite_get_alpha(goo) - 0.01));
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false;
-				AS3_STORE_WB(FlxAnim *, AS3_NN(FlxSprite *, goo)->_curAnim, NULL);
+				AS3_STORE_FIELD(FlxAnim *, AS3_NN(FlxSprite *, goo), AS3_NN(FlxSprite *, goo)->_curAnim, NULL);
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
 			} else {
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->x = AS3_NN(FlxSprite *, goo)->x;

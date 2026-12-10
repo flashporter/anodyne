@@ -21,11 +21,11 @@ Parabola_Thing *Parabola_Thing_new(FlxSprite *s, Number _height, Number _period,
 
 void Parabola_Thing_ctor(Parabola_Thing *self, FlxSprite *s, Number _height, Number _period, const char *_property, const char *_subprop)
 {
-	AS3_STORE_WB(FlxSprite *, self->sprite_ref, s);
+	AS3_STORE_FIELD(FlxSprite *, self, self->sprite_ref, s);
 	self->height = _height;
 	self->period = _period;
-	AS3_STORE_WB(const char *, self->prop, _property);
-	AS3_STORE_WB(const char *, self->subprop, _subprop);
+	AS3_STORE_FIELD(const char *, self, self->prop, _property);
+	AS3_STORE_FIELD(const char *, self, self->subprop, _subprop);
 	self->t = 0;
 	self->coeff = Parabola_Thing_get_parabola_coeff(self->height, self->period);
 }
@@ -33,7 +33,7 @@ void Parabola_Thing_ctor(Parabola_Thing *self, FlxSprite *s, Number _height, Num
 void Parabola_Thing_destroy(Parabola_Thing *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->sprite_ref, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->sprite_ref, NULL);
 }
 
 /**
@@ -44,7 +44,7 @@ void Parabola_Thing_destroy(Parabola_Thing *self)
 void Parabola_Thing_set_shadow_fall_animation(Parabola_Thing *self, const char *name)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->shadow_fall_anim, name);
+	AS3_STORE_FIELD(const char *, self, self->shadow_fall_anim, name);
 	self->has_fallen = false;
 }
 

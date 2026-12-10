@@ -54,7 +54,7 @@ Forest_NPC *Forest_NPC_new(As3List *a)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->did_init = false;
 	self->T_LORAX = 0;
 	self->T_MUSHROOM = 1;
@@ -117,7 +117,7 @@ void Forest_NPC_ctor(Forest_NPC *self, As3List *a)
 		break;
 		;
 	}
-	AS3_STORE_WB(FlxSprite *, self->active_region, FlxSprite_new((self->x - 2), (self->y - 2), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x - 2), (self->y - 2), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->active_region, 20, 20, AS3_UINT(0x00ffffff), false, NULL);
 }
 
@@ -125,7 +125,7 @@ void Forest_NPC_destroy(Forest_NPC *self)
 {
 	AS3_SELF(self);
 	V_FlxBasic_destroy(self->active_region);
-	AS3_STORE_WB(FlxSprite *, self->active_region, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, NULL);
 	SUPER(AnoSprite_destroy((AnoSprite *)self));
 }
 

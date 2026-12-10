@@ -70,7 +70,7 @@ Terminal_Gate *Terminal_Gate_new(As3Xml *_xml, Player *_p, Any _parent, bool is_
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	Terminal_Gate_ctor(self, _xml, _p, _parent, is_cutscene);
 	return self;
 }
@@ -78,13 +78,13 @@ Terminal_Gate *Terminal_Gate_new(As3Xml *_xml, Player *_p, Any _parent, bool is_
 void Terminal_Gate_ctor(Terminal_Gate *self, As3Xml *_xml, Player *_p, Any _parent, bool is_cutscene)
 {
 	Number _t1;
-	AS3_STORE_WB(As3Xml *, self->xml, _xml);
-	AS3_STORE_WB(Player *, self->p, _p);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
+	AS3_STORE_FIELD(Player *, self, self->p, _p);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
-	AS3_STORE_WB(FlxSprite *, self->gate_bedroom, FlxSprite_new(self->x, ((self->y + 16) + Registry_HEADER_HEIGHT), NULL));
-	AS3_STORE_WB(FlxSprite *, self->gate_redcave, FlxSprite_new(self->x, ((self->y + 32) + Registry_HEADER_HEIGHT), NULL));
-	AS3_STORE_WB(FlxSprite *, self->gate_crowd, FlxSprite_new(self->x, ((self->y + 48) + Registry_HEADER_HEIGHT), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->gate_bedroom, FlxSprite_new(self->x, ((self->y + 16) + Registry_HEADER_HEIGHT), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->gate_redcave, FlxSprite_new(self->x, ((self->y + 32) + Registry_HEADER_HEIGHT), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->gate_crowd, FlxSprite_new(self->x, ((self->y + 48) + Registry_HEADER_HEIGHT), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->gate_bedroom, 16, 16, 0xff00ee00u, false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->gate_redcave, 16, 16, 0xffee0000u, false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->gate_crowd, 16, 16, 0xff0000eeu, false, NULL);
@@ -98,7 +98,7 @@ void Terminal_Gate_ctor(Terminal_Gate *self, As3Xml *_xml, Player *_p, Any _pare
 		AS3_NN(FlxSprite *, self->gate_crowd)->exists = false;
 	}
 	self->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->button, FlxSprite_new(self->x, (self->y + Registry_HEADER_HEIGHT), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->button, FlxSprite_new(self->x, (self->y + Registry_HEADER_HEIGHT), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->button, 16, 16, 0xff000000u, false, NULL);
 	if (!is_cutscene) {
 		dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->button)});
@@ -121,7 +121,7 @@ void Terminal_Gate_destroy(Terminal_Gate *self)
 	dyn_callv_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_redcave), any_bool(true)});
 	dyn_callv_site(&_dx14, NULL, dyn_get_site(&_dx13, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->gate_crowd), any_bool(true)});
 	dyn_callv_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, self->parent, "sortables"), "remove", 2, (Any[]){any_obj(self->button), any_bool(true)});
-	AS3_STORE_WB(FlxSprite *, self->gate_bedroom, (AS3_STORE_WB(FlxSprite *, self->gate_redcave, (AS3_STORE_WB(FlxSprite *, self->gate_crowd, (AS3_STORE_WB(FlxSprite *, self->button, NULL)))))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->gate_bedroom, (AS3_STORE_FIELD(FlxSprite *, self, self->gate_redcave, (AS3_STORE_FIELD(FlxSprite *, self, self->gate_crowd, (AS3_STORE_FIELD(FlxSprite *, self, self->button, NULL)))))));
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

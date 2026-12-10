@@ -27,7 +27,7 @@ MacJoystickEvent *MacJoystickEvent_new(const char *type, MacJoystick *joystick, 
 void MacJoystickEvent_ctor(MacJoystickEvent *self, const char *type, MacJoystick *joystick, int32_t elementIndex)
 {
 	SUPER(Event_ctor((Event *)self, type, false, false));
-	AS3_STORE_WB(MacJoystick *, self->joystick, joystick);
+	AS3_STORE_FIELD(MacJoystick *, self, self->joystick, joystick);
 	self->elementIndex = elementIndex;
 }
 

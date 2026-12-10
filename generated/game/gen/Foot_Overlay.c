@@ -60,7 +60,7 @@ Foot_Overlay *Foot_Overlay_new(Player *_player)
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	self->rotate_angle = 0;
-	AS3_STORE_WB(const char *, self->HURT_SOUND_NAME, "generic_hurt");
+	AS3_STORE_FIELD(const char *, self, self->HURT_SOUND_NAME, "generic_hurt");
 	self->cur_tile = (-1);
 	self->X_OFF = (-4);
 	self->Y_OFF = 0;
@@ -72,18 +72,18 @@ Foot_Overlay *Foot_Overlay_new(Player *_player)
 
 void Foot_Overlay_ctor(Foot_Overlay *self, Player *_player)
 {
-	AS3_STORE_WB(As3List *, self->debug_tiles, LIST(any_num(2), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->fields_tiles, LIST(any_num(200), any_num(201), any_num(250), any_num(270), any_num(271), any_num(272), any_num(273), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->apartment_tiles, LIST(any_num(206), any_num(231), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->redcave_tiles, LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(28), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->redsea_tiles, LIST(any_num(61), any_num(71), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->circus_tiles, LIST(any_num(110), any_num(111), any_num(112), any_num(113), any_num(114), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->windmill_tiles, LIST(any_num(130), any_num((-1))));
-	AS3_STORE_WB(As3List *, self->working_maps, LIST(any_str("DEBUG"), any_str("FOREST"), any_str("TERMINAL"), any_str("GO"), any_str("FIELDS"), any_str("APARTMENT"), any_str("REDCAVE"), any_str("CIRCUS"), any_str("HOTEL"), any_str("WINDMILL"), any_str("BEACH"), any_str("REDSEA")));
-	AS3_STORE_WB(FlxPoint *, self->player_midpoint, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->debug_tiles, LIST(any_num(2), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->fields_tiles, LIST(any_num(200), any_num(201), any_num(250), any_num(270), any_num(271), any_num(272), any_num(273), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->apartment_tiles, LIST(any_num(206), any_num(231), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->redcave_tiles, LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(28), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->redsea_tiles, LIST(any_num(61), any_num(71), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->circus_tiles, LIST(any_num(110), any_num(111), any_num(112), any_num(113), any_num(114), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->windmill_tiles, LIST(any_num(130), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->working_maps, LIST(any_str("DEBUG"), any_str("FOREST"), any_str("TERMINAL"), any_str("GO"), any_str("FIELDS"), any_str("APARTMENT"), any_str("REDCAVE"), any_str("CIRCUS"), any_str("HOTEL"), any_str("WINDMILL"), any_str("BEACH"), any_str("REDSEA")));
+	AS3_STORE_FIELD(FlxPoint *, self, self->player_midpoint, FlxPoint_new(0, 0));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(Player *, self->player, _player);
-	AS3_STORE_WB(FlxPoint *, self->player_midpoint, FlxObject_getMidpoint((FlxObject *)self->player, self->player_midpoint));
+	AS3_STORE_FIELD(Player *, self, self->player, _player);
+	AS3_STORE_FIELD(FlxPoint *, self, self->player_midpoint, FlxObject_getMidpoint((FlxObject *)self->player, self->player_midpoint));
 	if (List_indexOf(AS3_NN(As3List *, self->working_maps), any_str(Registry_CURRENT_MAP_NAME)) == (-1)) {
 		self->exists = false;
 	}
@@ -99,7 +99,7 @@ void Foot_Overlay_ctor(Foot_Overlay *self, Player *_player)
 	V_FlxSprite_addAnimation(self, "WINDMILL_water", LIST(any_num(0), any_num(1)), 5, true);
 	V_FlxSprite_addAnimation(self, "general_water", LIST(any_num(0)), 5, true);
 	self->visible = false;
-	AS3_STORE_WB(const char *, self->map_name, Registry_CURRENT_MAP_NAME);
+	AS3_STORE_FIELD(const char *, self, self->map_name, Registry_CURRENT_MAP_NAME);
 }
 
 /* When we change a map we need to reset some data */
@@ -107,7 +107,7 @@ void Foot_Overlay_ctor(Foot_Overlay *self, Player *_player)
 void Foot_Overlay_reset_anodyne(Foot_Overlay *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->map_name, Registry_CURRENT_MAP_NAME);
+	AS3_STORE_FIELD(const char *, self, self->map_name, Registry_CURRENT_MAP_NAME);
 	if (List_indexOf(AS3_NN(As3List *, self->working_maps), any_str(Registry_CURRENT_MAP_NAME)) == (-1)) {
 		self->exists = false;
 	} else {
@@ -119,7 +119,7 @@ void Foot_Overlay_update(Foot_Overlay *self)
 {
 	int32_t tile_type = 0;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxPoint *, self->player_midpoint, FlxObject_getMidpoint((FlxObject *)self->player, self->player_midpoint));
+	AS3_STORE_FIELD(FlxPoint *, self, self->player_midpoint, FlxObject_getMidpoint((FlxObject *)self->player, self->player_midpoint));
 	tile_type = (int32_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(((Number)(AS3_NN(FlxPoint *, self->player_midpoint)->x) / 16)), AS3_UINT(((Number)((AS3_NN(FlxPoint *, self->player_midpoint)->y - Registry_HEADER_HEIGHT)) / 16))));
 	if (tile_type != self->cur_tile) {
 		self->cur_tile = tile_type;
