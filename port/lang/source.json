@@ -1,0 +1,8 @@
+{
+ "why": "the code's text of each id the tables name, written by port.py lang-scan: do not edit",
+ "code": {
+  "NPC_Data_EN.sage#1": "Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the arrow keys to move around.",
+  "NPC_Data_EN.sage#3": "' key to interact with objects and people around you.",
+  "NPC_Data_EN.sage#5": "' key to access the menu, which will provide you with information about yourself and your surroundings."
+ }
+}
