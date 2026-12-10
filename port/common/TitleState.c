@@ -3,7 +3,7 @@
    ADAPTATION: as in the author's own console build (Intra.is_ouya), the question is not asked. */
 #include "game/game.h"
 
-/* as2c-base: ed71822dc9d0 */
+/* as2c-base: 1c94f3352a55 */
 void TitleState_create(TitleState *self)
 {
 	Intra_did_window_config = true;
