@@ -1,0 +1,3 @@
+NPC_Data_EN.sage#1	Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the D-Pad to move around.
+NPC_Data_EN.sage#3	' button to interact with objects and people around you.
+NPC_Data_EN.sage#5	' button to access the menu, which will provide you with information about yourself and your surroundings.

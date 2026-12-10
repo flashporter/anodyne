@@ -165,10 +165,7 @@ names no source defines (ReferenceError #1065 when reached, as in Flash Player):
 
 untranslated places (AS2C_TODO): 0
 
-texts changed by port/texts.json "code": 3 of 3
-  'Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the arrow keys to move around.' -> 'Mysterious voice: Hello? ...Young?  ^HEY!  ... oh, you can hear me?  Good, now listen.  You are about to wake up.  You will use the D-Pad to move around.': data/NPC_Data_EN.as:149
-  "' key to interact with objects and people around you." -> "' button to interact with objects and people around you.": data/NPC_Data_EN.as:151
-  "' key to access the menu, which will provide you with information about yourself and your surroundings." -> "' button to access the menu, which will provide you with information about yourself and your surroundings.": data/NPC_Data_EN.as:153
+texts by id (port/lang): 3 of 3 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
