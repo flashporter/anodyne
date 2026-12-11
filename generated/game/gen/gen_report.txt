@@ -1,8 +1,8 @@
 as2c report
-classes written: 301
+classes written: 302
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 149
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 154
   AccessibilityProperties
   ApplicationDomain
   AsyncErrorEvent
@@ -30,7 +30,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   DropShadowFilter
   EOFError
   ElementFormat
-  ErrorEvent
   EvalError
   ExternalInterface
   FRESteamWorksTest
@@ -110,7 +109,13 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageQuality
   StarfieldFX
   SteamThing
+  SwfCharacter
+  SwfClip
+  SwfLive
+  SwfPlace
+  SwfShape
   SwfSound
+  SwfTimeline
   SyntaxError
   TextBlock
   TextElement
