@@ -192,7 +192,7 @@ void Rat_preUpdate(Rat *self)
 		for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			sp = ((Switch_Pillar *)List_getObj(_l1, _i1));
+			sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Switch_Pillar_class);
 			if (sp == NULL) {
 				continue;
 			}
@@ -203,7 +203,7 @@ void Rat_preUpdate(Rat *self)
 		for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			dust = ((Dust *)List_getObj(_l2, _i2));
+			dust = AS3_ITEM_TO(Dust *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Dust_class);
 			if (dust == NULL) {
 				continue;
 			}
@@ -214,7 +214,7 @@ void Rat_preUpdate(Rat *self)
 		for (_l3 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps)), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
-			dash_trap = ((Dash_Trap *)List_getObj(_l3, _i3));
+			dash_trap = AS3_ITEM_TO(Dash_Trap *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Dash_Trap_class);
 			if (dash_trap == NULL) {
 				continue;
 			}
@@ -223,12 +223,12 @@ void Rat_preUpdate(Rat *self)
 			}
 		}
 		/* Check for touching a solid tile to turn right */
-		t = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx3, &Rat_class, self->parent, "curMapBuf")));
+		t = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx3, &Rat_class, self->parent, "curMapBuf"), &FlxTilemap_class);
 		_x = AS3_INT(((Number)(as3_mod(AS3_NN(FlxSprite *, self->lookahead)->x, 160)) / 16));
 		/* FCK IT */
 		_y = AS3_INT(((Number)(as3_mod(((AS3_NN(FlxSprite *, self->lookahead)->y - 20)), 160)) / 16));
 		tile_idx = (int32_t)(FlxTilemap_getTileByIndex((FlxTilemap *)t, AS3_UINT((((Number)_y * 10) + _x))));
-		tile = ((FlxTile *)List_getObj(AS3_NN(FlxTilemap *, t)->_tileObjects, tile_idx));
+		tile = AS3_ITEM_TO(FlxTile *, List_get(AS3_NN(FlxTilemap *, t)->_tileObjects, tile_idx), List_getObj(AS3_NN(FlxTilemap *, t)->_tileObjects, tile_idx), &FlxTile_class);
 		if (!any_is_null(AS3_NN(FlxTile *, tile)->callback) || (AS3_NN(FlxTile *, tile)->allowCollisions != FlxObject_NONE)) {
 			Rat_switch_dir((Rat *)self, NULL, any_obj(NULL));
 		}

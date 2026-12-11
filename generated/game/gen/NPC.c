@@ -696,7 +696,7 @@ void NPC_gu_fields_easter(NPC *self)
 	AS3_SELF(self);
 	self->immovable = true;
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
-	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, ((FlxObject *)any_to_obj(self->active_region)))) {
+	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, AS3_ANY_TO(FlxObject *, self->active_region, &FlxObject_class))) {
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_generic_npc, self->fields_easter_scene, "FIELDS", (-1), false);
 	}
 }
@@ -706,7 +706,7 @@ void NPC_gu_hotel_guy(NPC *self)
 	AS3_SELF(self);
 	self->immovable = true;
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
-	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, ((FlxObject *)any_to_obj(self->active_region)))) {
+	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, AS3_ANY_TO(FlxObject *, self->active_region, &FlxObject_class))) {
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_generic_npc, "one", "HOTEL", (-1), false);
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self), any_obj(self->player), "idle");
 	}
@@ -734,7 +734,7 @@ void NPC_gu_snowman(NPC *self)
 		FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
 	}
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
-		if (((false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing())) && V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+		if (((false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing())) && V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 			(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup("...");
 			Player_be_idle((Player *)self->player);
 		}
@@ -742,7 +742,7 @@ void NPC_gu_snowman(NPC *self)
 	}
 	gx = Registry_CURRENT_GRID_X;
 	gy = Registry_CURRENT_GRID_Y;
-	if ((((false == self->talked) && (false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()))) && V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+	if ((((false == self->talked) && (false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()))) && V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		if ((gx == 0) && (gy == 1)) {
 			(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_generic_npc, DH_scene_snowman_one, "", 0, false);
 		} else if ((gx == 1) && (gy == 1)) {
@@ -798,7 +798,7 @@ void NPC_gu_easter(NPC *self)
 	AS3_SELF(self);
 	self->immovable = true;
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
-	if (V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+	if (V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		Player_be_idle((Player *)self->player);
 		_t2 = Registry_CURRENT_MAP_NAME;
 		_s1 = as3_streq(_t2, "REDCAVE") ? 0 : as3_streq(_t2, "APARTMENT") ? 1 : as3_streq(_t2, "FIELDS") ? 2 : as3_streq(_t2, "DEBUG") ? 3 : -1;
@@ -878,7 +878,7 @@ void NPC_gu_quest_npc(NPC *self)
 	AS3_SELF(self);
 	self->immovable = true;
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
-	if (((false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing())) && V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+	if (((false == ((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing())) && V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		Player_be_idle((Player *)self->player);
 		self->immovable = true;
 		FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
@@ -991,7 +991,7 @@ void NPC_gu_cliff_dog(NPC *self)
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
 	dyn_set_site(&_dx48, &NPC_class, self->active_region, "x", any_num((self->x - 2)));
 	dyn_set_site(&_dx49, &NPC_class, self->active_region, "y", any_num((self->y - 2)));
-	if (V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+	if (V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		Player_be_idle((Player *)self->player);
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_cliff_dog, DH_scene_cliff_dog_top_left, "", (-1), false);
 	}
@@ -1035,7 +1035,7 @@ void NPC_gu_cube_kings(NPC *self)
 {
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
-	if (V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
+	if (V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		switch (self->ctr) {
 		case 0:
 			/* gray */
@@ -1064,7 +1064,7 @@ void NPC_gu_windmill(NPC *self)
 	/* RULD' */
 	self->windmill_invis -= FlxG_elapsed;
 	for (i = 0; i < 3; i++) {
-		b = ((FlxSprite *)List_getObj(self->windmill_blades, i));
+		b = AS3_ITEM_TO(FlxSprite *, List_get(self->windmill_blades, i), List_getObj(self->windmill_blades, i), &FlxSprite_class);
 		if (self->windmill_invis < 0) {
 			AS3_NN(FlxSprite *, b)->visible = true;
 		}
@@ -1217,7 +1217,7 @@ void NPC_gu_suburb_blocker(NPC *self)
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 	if (self->ctr == 0) {
 		if (any_eq(dyn_get_site(&_dx60, &NPC_class, self->parent, "state"), dyn_get_site(&_dx61, &NPC_class, self->parent, "S_NORMAL"))) {
-			if ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL)) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
+			if ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL)) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
 				Player_be_idle((Player *)self->player);
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self->player), any_obj(self), "walk");
 				if (Registry_Event_Nr_Suburb_Killed < 6) {
@@ -1283,7 +1283,7 @@ void NPC_update(NPC *self)
 	dyn_set_site(&_dx66, &NPC_class, self->active_region, "x", any_num((self->x - 2)));
 	dyn_set_site(&_dx67, &NPC_class, self->active_region, "y", any_num((self->y - 2)));
 	if (any_eq(dyn_get_site(&_dx68, &NPC_class, self->parent, "state"), dyn_get_site(&_dx69, &NPC_class, self->parent, "S_NORMAL"))) {
-		if ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL)) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
+		if ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL)) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
 			any_callv(self->get_dialogue, 0, NULL);
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self->player), any_obj(self), "idle");
 		}
@@ -1313,7 +1313,7 @@ void NPC_big_key_update(NPC *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->sparkles)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			sparkle = ((FlxSprite *)List_getObj(_l1, _i1));
+			sparkle = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if (sparkle == NULL) {
 				continue;
 			}
@@ -1344,7 +1344,7 @@ void NPC_big_key_update(NPC *self)
 		dyn_set_site(&_dx70, &NPC_class, self->active_region, "x", any_num((self->x - 2)));
 		dyn_set_site(&_dx71, &NPC_class, self->active_region, "y", any_num((self->y - 2)));
 		if (any_eq(dyn_get_site(&_dx72, &NPC_class, self->parent, "state"), dyn_get_site(&_dx73, &NPC_class, self->parent, "S_NORMAL"))) {
-			if ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && V_FlxObject_overlaps(self->player, ((FlxBasic *)any_to_obj(self->active_region)), false, NULL)) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
+			if ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 && V_FlxObject_overlaps(self->player, AS3_ANY_TO(FlxBasic *, self->active_region, &FlxBasic_class), false, NULL)) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
 				(DH_inited ? (void)0 : DH_static_init()), DH_disable_menu();
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self->player), any_obj(self), "idle");
 				AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;

@@ -238,7 +238,7 @@ void Mitra_preUpdate(Mitra *self)
 {
 	AS3_SELF(self);
 	if (FlxObject_get_solid((FlxObject *)self)) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx7, &Mitra_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx7, &Mitra_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }

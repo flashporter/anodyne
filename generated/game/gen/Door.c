@@ -386,7 +386,7 @@ void Door_update(Door *self)
 	 * collide returns true even though they're separated by 48 pixels */
 	if (!self->is_nexus_door && any_to_bool(dyn_callv_site(&_dx8, &Door_class, dyn_get_site(&_dx7, &Door_class, self->parent, "player"), "touches", 1, (Any[]){any_obj(self)}))) {
 		if (!self->is_entered_door || ((self->is_entered_door && !(dyn_bool_site(&_dx10, &Door_class, dyn_get_site(&_dx9, &Door_class, self->parent, "player"), "hasnt_stepped_off_the_door_yet"))))) {
-			if (Door_doorCallback((Door *)self, self, ((Player *)any_to_obj(dyn_get_site(&_dx11, &Door_class, self->parent, "player"))))) {
+			if (Door_doorCallback((Door *)self, self, AS3_ANY_TO(Player *, dyn_get_site(&_dx11, &Door_class, self->parent, "player"), &Player_class))) {
 				self->exists = false;
 			}
 		}
@@ -420,13 +420,13 @@ void Door_update(Door *self)
 	if (self->is_nexus_door) {
 		if (!self->inactive) {
 			if (self->is_dimmed) {
-				if (V_FlxObject_overlaps(self->undim_region, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx31, &Door_class, self->parent, "player"))), false, NULL)) {
+				if (V_FlxObject_overlaps(self->undim_region, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx31, &Door_class, self->parent, "player"), &FlxBasic_class), false, NULL)) {
 					self->is_dimmed = false;
 					FlxSprite_play((FlxSprite *)self->preview, "a", false);
 				}
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->preview_fade), "alpha", 0.5, 0.01);
 			} else {
-				if (!(V_FlxObject_overlaps(self->undim_region, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx32, &Door_class, self->parent, "player"))), false, NULL))) {
+				if (!(V_FlxObject_overlaps(self->undim_region, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx32, &Door_class, self->parent, "player"), &FlxBasic_class), false, NULL))) {
 					self->is_dimmed = true;
 					FlxSprite_play((FlxSprite *)self->preview, "stop", false);
 				}
@@ -435,7 +435,7 @@ void Door_update(Door *self)
 		}
 		if ((Math_abs((self->x - any_to_num(dyn_get_site(&_dx34, &Door_class, dyn_get_site(&_dx33, &Door_class, self->parent, "player"), "x")))) < 48) && (Math_abs((self->y - any_to_num(dyn_get_site(&_dx36, &Door_class, dyn_get_site(&_dx35, &Door_class, self->parent, "player"), "y")))) < 48)) {
 			if (any_eq(dyn_get_site(&_dx37, &Door_class, self->parent, "state"), dyn_get_site(&_dx38, &Door_class, self->parent, "S_NORMAL"))) {
-				FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx39, &Door_class, self->parent, "player"))), (FlxBasic *)self, any_obj(NULL));
+				FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx39, &Door_class, self->parent, "player"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 			}
 		}
 	} else {
@@ -455,9 +455,9 @@ void Door_nexus_outro(Door *self)
 	dyn_set_site(&_dx41, &Door_class, dyn_get_site(&_dx40, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
 	switch (self->nexus_ctr) {
 	case 0:
-		p = ((Player *)any_to_obj(dyn_get_site(&_dx42, &Door_class, self->parent, "player")));
+		p = AS3_ANY_TO(Player *, dyn_get_site(&_dx42, &Door_class, self->parent, "player"), &Player_class);
 		FlxObject_set_solid((FlxObject *)p, false);
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(Player *, p), AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(((FlxSprite *)any_to_obj(dyn_get_site(&_dx43, &Door_class, self->parent, "player"))), 16, 0.5, "offset", "y"));
+		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(Player *, p), AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(AS3_ANY_TO(FlxSprite *, dyn_get_site(&_dx43, &Door_class, self->parent, "player"), &FlxSprite_class), 16, 0.5, "offset", "y"));
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->visible = true;
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->x = (AS3_NN(Player *, p)->x + 2);
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->y = (AS3_NN(Player *, p)->y + 7);
@@ -482,7 +482,7 @@ void Door_nexus_outro(Door *self)
 			dyn_set_site(&_dx70, &Door_class, dyn_get_site(&_dx69, &Door_class, self->parent, "player"), "state", dyn_get_site(&_dx68, &Door_class, dyn_get_site(&_dx67, &Door_class, self->parent, "player"), "S_GROUND"));
 			dyn_set_site(&_dx73, &Door_class, dyn_get_site(&_dx72, &Door_class, dyn_get_site(&_dx71, &Door_class, self->parent, "player"), "velocity"), "y", any_num(0));
 			dyn_set_site(&_dx76, &Door_class, dyn_get_site(&_dx75, &Door_class, dyn_get_site(&_dx74, &Door_class, self->parent, "player"), "my_shadow"), "visible", any_bool(false));
-			Door_doorCallback((Door *)self, self, ((Player *)any_to_obj(dyn_get_site(&_dx77, &Door_class, self->parent, "player"))));
+			Door_doorCallback((Door *)self, self, AS3_ANY_TO(Player *, dyn_get_site(&_dx77, &Door_class, self->parent, "player"), &Player_class));
 		}
 		;
 	}

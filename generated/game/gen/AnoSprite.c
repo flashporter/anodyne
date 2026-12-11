@@ -69,7 +69,7 @@ void AnoSprite_ctor(AnoSprite *self, As3List *args)
 {
 	Number _t1;
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, any_to_xml(List_get(args, 0)));
-	AS3_STORE_FIELD(Player *, self, self->player, ((Player *)List_getObj(args, 1)));
+	AS3_STORE_FIELD(Player *, self, self->player, AS3_ITEM_TO(Player *, List_get(args, 1), List_getObj(args, 1), &Player_class));
 	AS3_STORE_WB_ANY(self->parent, List_get(args, 2));
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	if ((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)3) {

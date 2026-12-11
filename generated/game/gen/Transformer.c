@@ -118,7 +118,7 @@ void Transformer_update(Transformer *self)
 		self->did_init = true;
 	}
 	/* hack */
-	AS3_STORE_FIELD(FlxTilemap *, self, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Transformer_class, self->parent, "curMapBuf"))));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx1, &Transformer_class, self->parent, "curMapBuf"), &FlxTilemap_class));
 	self->g_off->x = ((Number)Registry_CURRENT_GRID_X * 160);
 	self->g_off->y = (((Number)Registry_CURRENT_GRID_Y * 160) + Registry_HEADER_HEIGHT);
 	_t2 = self->state;
@@ -287,7 +287,7 @@ void Transformer_reset_next(Transformer *self)
 		self->g_off->x = 0;
 		self->g_off->y = Registry_HEADER_HEIGHT;
 	}
-	AS3_STORE_FIELD(FlxTilemap *, self, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx8, &Transformer_class, self->parent, "curMapBuf"))));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx8, &Transformer_class, self->parent, "curMapBuf"), &FlxTilemap_class));
 }
 
 bool Transformer_inited;

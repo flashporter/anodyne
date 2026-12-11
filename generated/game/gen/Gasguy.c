@@ -147,14 +147,14 @@ void Gasguy_update(Gasguy *self)
 	}
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx3, &Gasguy_class, self->parent, "state"), dyn_get_site(&_dx4, &Gasguy_class, self->parent, "S_TRANSITION"))) {
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(AS3_ANY_TO(PlayState *, self->parent, &PlayState_class), (FlxSprite *)self);
 		}
 	}
 	self->ticks += 1;
 	for (_l1 = AS3_NN(FlxGroup *, self->gas_group)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		gas = ((FlxSprite *)List_getObj(_l1, _i1));
+		gas = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		/* broom reduces gas lifepan */
 		if (self->ticks == 3) {
 			if (AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->visible && V_FlxObject_overlaps(AS3_NN(Player *, self->player)->broom, (FlxBasic *)gas, false, NULL)) {
@@ -207,7 +207,7 @@ void Gasguy_update(Gasguy *self)
 		for (_l2 = AS3_NN(FlxGroup *, self->gas_group)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			gas = ((FlxSprite *)List_getObj(_l2, _i2));
+			gas = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(_p1), any_point(p1), any_obj(AS3_NN(FlxSprite *, gas)->velocity), 30);
 			AS3_NN(FlxSprite *, gas)->visible = true;
 			AS3_NN(FlxSprite *, gas)->x = self->x;

@@ -139,7 +139,7 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 void Dog_preUpdate(Dog *self)
 {
 	AS3_SELF(self);
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Dog_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Dog_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 
@@ -160,13 +160,13 @@ void Dog_update(Dog *self)
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx2, &Dog_class, self->parent, "state"), dyn_get_site(&_dx3, &Dog_class, self->parent, "S_TRANSITION"))) {
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(AS3_ANY_TO(PlayState *, self->parent, &PlayState_class), (FlxSprite *)self);
 		}
 	}
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		sp = ((Switch_Pillar *)List_getObj(_l1, _i1));
+		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Switch_Pillar_class);
 		if ((sp != NULL) && (((int64_t)(FlxSprite_get_frame((FlxSprite *)sp)) == (int64_t)(AS3_NN(Switch_Pillar *, sp)->up_frame)))) {
 			FlxG_collide((FlxBasic *)sp, (FlxBasic *)self, any_obj(NULL));
 		}
@@ -177,7 +177,7 @@ void Dog_update(Dog *self)
 	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gates)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		g = ((Gate *)List_getObj(_l2, _i2));
+		g = AS3_ITEM_TO(Gate *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Gate_class);
 		if (g != NULL) {
 			if (V_FlxObject_overlaps(g, (FlxBasic *)self, false, NULL)) {
 				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);

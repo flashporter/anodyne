@@ -466,7 +466,7 @@ void Cutscene_inst_terminal_gate(Cutscene *self)
 	As3Xml *_t1;
 	AS3_SELF(self);
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "WINDMILL", TileData_Terminal_Tiles, 0, 2, 10, 10, 0, 0));
-	tg = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Terminal_Gate", "30", "50", "n", "true", "0", "0")), Terminal_Gate_new(_t1, ((Player *)any_to_obj(dyn_get_site(&_dx3, &Cutscene_class, self->_parent, "player"))), self->_parent, true));
+	tg = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Terminal_Gate", "30", "50", "n", "true", "0", "0")), Terminal_Gate_new(_t1, AS3_ANY_TO(Player *, dyn_get_site(&_dx3, &Cutscene_class, self->_parent, "player"), &Player_class), self->_parent, true));
 	grp = FlxGroup_new(0);
 	V_FlxGroup_add(grp, (FlxBasic *)AS3_NN(Terminal_Gate *, tg)->button);
 	V_FlxGroup_add(grp, (FlxBasic *)AS3_NN(Terminal_Gate *, tg)->gate_bedroom);

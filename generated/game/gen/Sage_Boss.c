@@ -396,7 +396,7 @@ void Sage_Boss_stage_1(Sage_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		b = ((FlxSprite *)List_getObj(_l1, _i1));
+		b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if ((b != NULL) && AS3_NN(FlxSprite *, b)->exists) {
 			if (AS3_NN(FlxSprite *, b)->y > (self->tl->y + ((Number)16 * 9))) {
 				if (!as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->name, "poof")) {
@@ -414,7 +414,7 @@ void Sage_Boss_stage_1(Sage_Boss *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		b = ((FlxSprite *)List_getObj(_l2, _i2));
+		b = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if ((b != NULL) && AS3_NN(FlxSprite *, b)->exists) {
 			if (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND) {
 				if (V_FlxObject_overlaps(b, (FlxBasic *)self->player, false, NULL) && !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->name, "poof")) {
@@ -680,7 +680,7 @@ void Sage_Boss_stage_4(Sage_Boss *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		d = ((FlxSprite *)List_getObj(_l2, _i2));
+		d = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		undo = false;
 		if ((d != NULL) && AS3_NN(FlxSprite *, d)->alive) {
 			if (V_FlxObject_overlaps(d, (FlxBasic *)self->player, false, NULL) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) {
@@ -852,7 +852,7 @@ void Sage_Boss_hit_hurt_logic(Sage_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		s = ((FlxSprite *)List_getObj(_l1, _i1));
+		s = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if (((s != NULL) && AS3_NN(FlxSprite *, s)->exists) && AS3_NN(FlxSprite *, s)->visible) {
 			if (V_FlxObject_overlaps(s, (FlxBasic *)self->player, false, NULL)) {
 				Player_touchDamage((Player *)self->player, 1, " ");
@@ -862,7 +862,7 @@ void Sage_Boss_hit_hurt_logic(Sage_Boss *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		s = ((FlxSprite *)List_getObj(_l2, _i2));
+		s = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if ((s != NULL) && AS3_NN(FlxSprite *, s)->exists) {
 			if (V_FlxObject_overlaps(s, (FlxBasic *)self->player, false, NULL) && AS3_NN(FlxSprite *, s)->visible) {
 				Player_touchDamage((Player *)self->player, 1, " ");
@@ -880,7 +880,7 @@ void Sage_Boss_poof_small(Sage_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		d = ((FlxSprite *)List_getObj(_l1, _i1));
+		d = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if (d != NULL) {
 			FlxSprite_play((FlxSprite *)d, "poof", false);
 			AS3_NN(FlxSprite *, d)->alive = false;
@@ -897,7 +897,7 @@ void Sage_Boss_poof_big(Sage_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		d = ((FlxSprite *)List_getObj(_l1, _i1));
+		d = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if (d != NULL) {
 			FlxSprite_play((FlxSprite *)d, "poof", false);
 			AS3_NN(FlxSprite *, d)->alive = false;

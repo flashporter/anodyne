@@ -51,7 +51,7 @@ void PushableFlxState_push(PushableFlxState *self, FlxState *_parent)
 	AS3_STORE_WB_ANY(self->parent, any_obj(_parent));
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
 		if (!any_is_null(List_get(self->members, i))) {
-			V_FlxGroup_add(_parent, ((FlxBasic *)List_getObj(self->members, i)));
+			V_FlxGroup_add(_parent, AS3_ITEM_TO(FlxBasic *, List_get(self->members, i), List_getObj(self->members, i), &FlxBasic_class));
 		}
 	}
 }
@@ -67,7 +67,7 @@ void PushableFlxState_pop(PushableFlxState *self, FlxState *parent)
 	AS3_SELF(self);
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
 		if (!any_is_null(List_get(self->members, i))) {
-			FlxGroup_remove((FlxGroup *)parent, ((FlxBasic *)List_getObj(self->members, i)), true);
+			FlxGroup_remove((FlxGroup *)parent, AS3_ITEM_TO(FlxBasic *, List_get(self->members, i), List_getObj(self->members, i), &FlxBasic_class), true);
 		}
 	}
 }

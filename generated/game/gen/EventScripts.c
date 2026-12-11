@@ -170,7 +170,7 @@ bool EventScripts_check_x_zero(As3List *args)
 	int32_t i = 0;
 	ret = true;
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, args)->length); i++) {
-		next = ((FlxSprite *)List_getObj(args, i));
+		next = AS3_ITEM_TO(FlxSprite *, List_get(args, i), List_getObj(args, i), &FlxSprite_class);
 		if (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, next)->velocity)->x != 0) {
 			ret = false;
 			break;
@@ -415,7 +415,7 @@ FlxPoint *EventScripts_scale_vector(Any from, Any to, Any out, Number new_mag)
 	scale = ((Number)new_mag / mag);
 	dyn_set_site(&_dx32, NULL, out, "x", any_num((scale * dx)));
 	dyn_set_site(&_dx33, NULL, out, "y", any_num((scale * dy)));
-	return ((FlxPoint *)any_to_obj(out));
+	return AS3_ANY_TO(FlxPoint *, out, &FlxPoint_class);
 	return NULL;
 }
 
@@ -743,7 +743,7 @@ uint32_t EventScripts_get_tile_allow_collisions(int32_t x, int32_t y, FlxTilemap
 		/* FCK IT */
 		_y = AS3_INT(((Number)(as3_mod((((int64_t)y - 20)), 160)) / 16));
 		tile_idx = (int32_t)(FlxTilemap_getTileByIndex((FlxTilemap *)map, AS3_UINT((((Number)_y * 10) + _x))));
-		tile = ((FlxTile *)List_getObj(AS3_NN(FlxTilemap *, map)->_tileObjects, tile_idx));
+		tile = AS3_ITEM_TO(FlxTile *, List_get(AS3_NN(FlxTilemap *, map)->_tileObjects, tile_idx), List_getObj(AS3_NN(FlxTilemap *, map)->_tileObjects, tile_idx), &FlxTile_class);
 		return AS3_NN(FlxTile *, tile)->allowCollisions;
 	}
 	return FlxObject_NONE;

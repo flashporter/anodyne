@@ -115,7 +115,7 @@ void Button_update(Button *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	if (V_FlxObject_overlaps(self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Button_class, self->parent, "player"))), false, NULL) && !any_eq(dyn_get_site(&_dx3, &Button_class, dyn_get_site(&_dx2, &Button_class, self->parent, "player"), "state"), dyn_get_site(&_dx5, &Button_class, dyn_get_site(&_dx4, &Button_class, self->parent, "player"), "S_AIR"))) {
+	if (V_FlxObject_overlaps(self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Button_class, self->parent, "player"), &FlxBasic_class), false, NULL) && !any_eq(dyn_get_site(&_dx3, &Button_class, dyn_get_site(&_dx2, &Button_class, self->parent, "player"), "state"), dyn_get_site(&_dx5, &Button_class, dyn_get_site(&_dx4, &Button_class, self->parent, "player"), "S_AIR"))) {
 		Button_overlap_callback((Button *)self, dyn_get_site(&_dx6, &Button_class, self->parent, "player"), any_obj(self));
 	}
 	for (_l1 = any_values(dyn_get_site(&_dx8, &Button_class, dyn_get_site(&_dx7, &Button_class, self->parent, "sortables"), "members")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -123,7 +123,7 @@ void Button_update(Button *self)
 			continue;
 		o = List_get(_l1, _i1);
 		if (!any_is_null(o) && as3_is(any_to_inst(o), &FlxSprite_class)) {
-			if (V_FlxObject_overlaps(self, ((FlxBasic *)any_to_obj(o)), false, NULL)) {
+			if (V_FlxObject_overlaps(self, AS3_ANY_TO(FlxBasic *, o, &FlxBasic_class), false, NULL)) {
 				Button_overlap_callback((Button *)self, o, any_obj(self));
 			}
 		}

@@ -116,7 +116,7 @@ void Fire_Pillar_update(Fire_Pillar *self)
 	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		dust = ((Dust *)List_getObj(_l2, _i2));
+		dust = AS3_ITEM_TO(Dust *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Dust_class);
 		if (dust == NULL) {
 			continue;
 		}
@@ -128,7 +128,7 @@ void Fire_Pillar_update(Fire_Pillar *self)
 	for (_l3 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_spike_rollers)), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
-		spike_roller = ((Spike_Roller *)List_getObj(_l3, _i3));
+		spike_roller = AS3_ITEM_TO(Spike_Roller *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Spike_Roller_class);
 		if (spike_roller == NULL) {
 			continue;
 		}

@@ -499,7 +499,7 @@ void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t g
 							dyn_set_site(&_dx4, &RoamState_class, List_get(self->entities, prev_len), "gx", any_num(parseInt(Xml_attr(grid, "grid_x"))));
 							dyn_set_site(&_dx5, &RoamState_class, List_get(self->entities, prev_len), "gy", any_num(parseInt(Xml_attr(grid, "grid_y"))));
 						}
-						V_FlxGroup_add(self->sortables, ((FlxBasic *)List_getObj(self->entities, prev_len)));
+						V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->entities, prev_len), List_getObj(self->entities, prev_len), &FlxBasic_class));
 						prev_len++;
 					}
 				}

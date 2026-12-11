@@ -114,7 +114,7 @@ void Go_Detector_update(Go_Detector *self)
 	}
 	if (!self->did_init) {
 		self->did_init = true;
-		AS3_STORE_FIELD(FlxTilemap *, self, self->map, ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Go_Detector_class, self->parent, "curMapBuf"))));
+		AS3_STORE_FIELD(FlxTilemap *, self, self->map, AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx1, &Go_Detector_class, self->parent, "curMapBuf"), &FlxTilemap_class));
 		dyn_callv_site(&_dx3, &Go_Detector_class, dyn_get_site(&_dx2, &Go_Detector_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->door)});
 		AS3_NN(FlxSprite *, self->door)->x = (self->tl->x + 50);
 		AS3_NN(FlxSprite *, self->door)->y = (self->tl->y + 16);

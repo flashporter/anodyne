@@ -93,7 +93,7 @@ void Suburb_Killer_preUpdate(Suburb_Killer *self)
 {
 	AS3_SELF(self);
 	if (self->state == self->s_move) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Suburb_Killer_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Suburb_Killer_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }

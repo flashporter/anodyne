@@ -267,7 +267,7 @@ void Big_Door_update(Big_Door *self)
 		if (self->s_open_anim_ctr == 0) {
 			AS3_NN(Player *, self->player)->dontMove = true;
 			for (i = 0; i < nr_squares; i++) {
-				square = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i));
+				square = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i), &FlxSprite_class);
 				AS3_NN(FlxSprite *, square)->rotate_angle = (i * (((Number)360 / nr_squares)));
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->y = 1);
 				V_FlxSprite_set_color(square, 0xff000000u);
@@ -276,7 +276,7 @@ void Big_Door_update(Big_Door *self)
 		} else if (self->s_open_anim_ctr == 1) {
 			/* rotate, fade in squaers */
 			for (i = 0; i < nr_squares; i++) {
-				square = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i));
+				square = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i), &FlxSprite_class);
 				FlxSprite_set_alpha(square, (FlxSprite_get_alpha(square) + (((((Number)(((int64_t)i + 1)) / nr_squares)) * 0.008))));
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_rotate_about_center_of_sprite(self->center_sprite, any_obj(square), self->init_open_radius, 0.05, (-8), (-8));
 				if (i == ((int64_t)nr_squares - 1)) {
@@ -288,7 +288,7 @@ void Big_Door_update(Big_Door *self)
 		} else if (self->s_open_anim_ctr == 2) {
 			/* move squares to center and outwars */
 			for (i = 0; i < nr_squares; i++) {
-				square = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i));
+				square = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i), &FlxSprite_class);
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_rotate_about_center_of_sprite(self->center_sprite, any_obj(square), self->init_open_radius, 0.1, (-8), (-8));
 			}
 			self->init_open_radius -= 1.4;
@@ -298,7 +298,7 @@ void Big_Door_update(Big_Door *self)
 		} else if (self->s_open_anim_ctr == 3) {
 			/* move back to center */
 			for (i = 0; i < nr_squares; i++) {
-				square = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i));
+				square = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i), &FlxSprite_class);
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_rotate_about_center_of_sprite(self->center_sprite, any_obj(square), self->init_open_radius, 0.15, (-8), (-8));
 			}
 			self->init_open_radius += 1.4;
@@ -313,7 +313,7 @@ void Big_Door_update(Big_Door *self)
 				for (_l7 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
 					if (!list_has_item(_l7, _i7))
 						continue;
-					square = ((FlxSprite *)List_getObj(_l7, _i7));
+					square = AS3_ITEM_TO(FlxSprite *, List_get(_l7, _i7), List_getObj(_l7, _i7), &FlxSprite_class);
 					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->x = (0.5 + (2 * Math_random())));
 					AS3_NN(FlxSprite *, square)->x += ((_t8 = (-80), (_t8 + (160 * Math_random()))));
 					AS3_NN(FlxSprite *, square)->y += ((_t9 = (-80), (_t9 + (160 * Math_random()))));
@@ -334,7 +334,7 @@ void Big_Door_update(Big_Door *self)
 			for (_l10 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 				if (!list_has_item(_l10, _i10))
 					continue;
-				square = ((FlxSprite *)List_getObj(_l10, _i10));
+				square = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
 				if (FlxSprite_get_alpha(square) == 0) {
 					nr_done++;
 					if ((int64_t)nr_done == (int64_t)(FlxGroup_get_maxSize(self->locked_squares))) {

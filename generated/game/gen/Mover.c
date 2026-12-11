@@ -88,7 +88,7 @@ void Mover_ctor(Mover *self, int32_t _x, int32_t _y, FlxSprite *_target, Number 
 void Mover_preUpdate(Mover *self)
 {
 	AS3_SELF(self);
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Mover_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Mover_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 
@@ -141,7 +141,7 @@ void Mover_update(Mover *self)
 		for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 			if (!list_has_item(_l5, _i5))
 				continue;
-			l = ((On_Off_Laser *)List_getObj(_l5, _i5));
+			l = AS3_ITEM_TO(On_Off_Laser *, List_get(_l5, _i5), List_getObj(_l5, _i5), &On_Off_Laser_class);
 			if (l == NULL) {
 				continue;
 			}

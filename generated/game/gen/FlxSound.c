@@ -121,14 +121,14 @@ FlxSound *FlxSound_loadEmbedded(FlxSound *self, const void *EmbeddedSound, bool 
 	FlxSound_stop((FlxSound *)self);
 	FlxSound_init((FlxSound *)self);
 	if (Looped) {
-		AS3_STORE_FIELD(Sound *, self, self->_in, ((Sound *)any_to_obj(as3_newv(EmbeddedSound, 0, NULL))));
+		AS3_STORE_FIELD(Sound *, self, self->_in, AS3_ANY_TO(Sound *, as3_newv(EmbeddedSound, 0, NULL), &Sound_class));
 		AS3_STORE_FIELD(Sound *, self, self->_sound, Sound_new(NULL, NULL));
 		V_EventDispatcher_addEventListener(self->_sound, SampleDataEvent_SAMPLE_DATA, any_fn(self, (void *)FlxSound_sampleData), false, 0, false);
 		self->samplesTotal = AS3_INT((totalSamples - self->MAGIC_DELAY));
 		/* prevents any delay at the end of the track as well. */
 		self->loop_start = _loop_start;
 	} else {
-		AS3_STORE_FIELD(Sound *, self, self->_sound, ((Sound *)any_to_obj(as3_newv(EmbeddedSound, 0, NULL))));
+		AS3_STORE_FIELD(Sound *, self, self->_sound, AS3_ANY_TO(Sound *, as3_newv(EmbeddedSound, 0, NULL), &Sound_class));
 	}
 	/* NOTE: can't pull ID3 info from embedded sound currently */
 	self->_streaming = false;

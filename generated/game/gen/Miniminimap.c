@@ -174,7 +174,7 @@ void Miniminimap_switch_map(Miniminimap *self)
 	FlxTilemap *_minimap = NULL;
 	const char *s = NULL;
 	AS3_SELF(self);
-	mms = ((MinimapState *)any_to_obj(dyn_get_site(&_dx2, &Miniminimap_class, dyn_get_site(&_dx1, &Miniminimap_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "pause_state"), "minimap")));
+	mms = AS3_ANY_TO(MinimapState *, dyn_get_site(&_dx2, &Miniminimap_class, dyn_get_site(&_dx1, &Miniminimap_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "pause_state"), "minimap"), &MinimapState_class);
 	_minimap = MinimapState_get_minimap((MinimapState *)mms);
 	if (_minimap == NULL) {
 		self->visible = false;

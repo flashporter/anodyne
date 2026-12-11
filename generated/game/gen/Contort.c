@@ -153,7 +153,7 @@ void Contort_preUpdate(Contort *self)
 	AS3_SELF(self);
 	if (self->collide_ctr == 3) {
 		self->collide_ctr = 0;
-		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx3, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+		FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx3, &Contort_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 	} else {
 		self->collide_ctr++;
 	}
@@ -260,7 +260,7 @@ void Contort_big_logic(Contort *self)
 			for (_l3 = AS3_NN(FlxGroup *, self->small_sprites)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 				if (!list_has_item(_l3, _i3))
 					continue;
-				ss = ((FlxSprite *)List_getObj(_l3, _i3));
+				ss = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, ss)->my_shadow)->x = (AS3_NN(FlxSprite *, ss)->x + 4);
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, ss)->my_shadow)->y = (AS3_NN(FlxSprite *, ss)->y + 6);
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ss)->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
@@ -277,16 +277,16 @@ void Contort_big_logic(Contort *self)
 		for (_l6 = AS3_NN(FlxGroup *, self->small_sprites)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 			if (!list_has_item(_l6, _i6))
 				continue;
-			_ss = ((FlxSprite *)List_getObj(_l6, _i6));
+			_ss = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, _ss)->parabola_thing)) != 0) {
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->visible = false;
 			}
 			if (!any_eq(dyn_get_site(&_dx10, &Contort_class, self->parent, "state"), dyn_get_site(&_dx11, &Contort_class, self->parent, "S_TRANSITION"))) {
-				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), _ss);
+				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(AS3_ANY_TO(PlayState *, self->parent, &PlayState_class), _ss);
 			}
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->x = (AS3_NN(FlxSprite *, _ss)->x + 4);
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, _ss)->my_shadow)->y = (AS3_NN(FlxSprite *, _ss)->y + 6);
-			FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx12, &Contort_class, self->parent, "curMapBuf"))), (FlxBasic *)_ss, any_obj(NULL));
+			FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx12, &Contort_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)_ss, any_obj(NULL));
 			if (self->t_small_roll > self->tm_small_roll) {
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->x = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _ss)->velocity)->y = ((Math_random() > 0.5) ? self->VEL : (-(Number)self->VEL));

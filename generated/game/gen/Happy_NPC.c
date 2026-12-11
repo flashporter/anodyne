@@ -146,7 +146,7 @@ void Happy_NPC_update(Happy_NPC *self)
 	AS3_NN(FlxObject *, self->active_region)->y = (self->y - 2);
 	self->immovable = true;
 	FlxObject_set_solid((FlxObject *)self->player, true);
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Happy_NPC_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+	FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Happy_NPC_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, self->active_region)) {
 		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);

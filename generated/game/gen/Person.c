@@ -142,7 +142,7 @@ void Person_preUpdate(Person *self)
 	/* allow pushing if touching to olong */
 	if (self->collide_timeout > 1) {
 		self->collide_timeout = 0;
-		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Person_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+		FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Person_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 	} else {
 		self->collide_timeout++;
 	}
@@ -171,7 +171,7 @@ void Person_update(Person *self)
 	}
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx2, &Person_class, self->parent, "state"), dyn_get_site(&_dx3, &Person_class, self->parent, "S_TRANSITION"))) {
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(AS3_ANY_TO(PlayState *, self->parent, &PlayState_class), (FlxSprite *)self);
 		} else {
 			return;
 		}

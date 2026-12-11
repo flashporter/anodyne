@@ -195,8 +195,8 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 void Slime_preUpdate(Slime *self)
 {
 	AS3_SELF(self);
-	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx7, &Slime_class, self->parent, "map_bg_2"))), any_obj(NULL));
-	FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx8, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx7, &Slime_class, self->parent, "map_bg_2"), &FlxBasic_class), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx8, &Slime_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
 
@@ -216,7 +216,7 @@ void Slime_update(Slime *self)
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx9, &Slime_class, self->parent, "state"), dyn_get_site(&_dx10, &Slime_class, self->parent, "S_TRANSITION"))) {
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(((PlayState *)any_to_obj(self->parent)), (FlxSprite *)self);
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(AS3_ANY_TO(PlayState *, self->parent, &PlayState_class), (FlxSprite *)self);
 		}
 	}
 	if (self->state == self->s_dead) {
@@ -301,7 +301,7 @@ void Slime_update(Slime *self)
 	for (_l3 = AS3_NN(FlxGroup *, self->goo_group)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
-		goo = ((FlxSprite *)List_getObj(_l3, _i3));
+		goo = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 		if ((goo != NULL) && AS3_NN(FlxSprite *, goo)->exists) {
 			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, goo)->parabola_thing)) != 0) {
 				if (FlxSprite_get_alpha(goo) == 1) {
@@ -314,7 +314,7 @@ void Slime_update(Slime *self)
 			} else {
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->x = AS3_NN(FlxSprite *, goo)->x;
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->y = AS3_NN(FlxSprite *, goo)->y;
-				FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx15, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL));
+				FlxG_collide((FlxBasic *)goo, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx15, &Slime_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 			}
 		}
 	}
@@ -338,12 +338,12 @@ void Slime_update(Slime *self)
 		for (_l6 = AS3_NN(FlxGroup *, self->goo_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 			if (!list_has_item(_l6, _i6))
 				continue;
-			goo = ((FlxSprite *)List_getObj(_l6, _i6));
+			goo = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 			if ((goo == NULL) || !(AS3_NN(FlxSprite *, goo)->exists)) {
 				continue;
 			}
 			if (self->goo_collide_ticks == 0) {
-				if (FlxG_collide((FlxBasic *)goo, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx16, &Slime_class, self->parent, "curMapBuf"))), any_obj(NULL))) {
+				if (FlxG_collide((FlxBasic *)goo, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx16, &Slime_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL))) {
 					AS3_NN(FlxSprite *, goo)->exists = false;
 				}
 			}

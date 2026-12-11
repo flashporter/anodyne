@@ -197,7 +197,7 @@ bool FlxWeapon_runFire(FlxWeapon *self, uint32_t method, int32_t x, int32_t y, F
 		launchY += self->fireY;
 	}
 	if (self->directionFromParent) {
-		AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxVelocity_velocityFromFacing(((FlxSprite *)any_to_obj(self->parent)), (int32_t)(self->bulletSpeed)));
+		AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxVelocity_velocityFromFacing(AS3_ANY_TO(FlxSprite *, self->parent, &FlxSprite_class), (int32_t)(self->bulletSpeed)));
 	}
 	/* Faster (less CPU) to use this small if-else ladder than a switch statement */
 	if (method == FlxWeapon_FIRE) {
@@ -520,7 +520,7 @@ Bullet *FlxWeapon_getFreeBullet(FlxWeapon *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->group)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		bullet = ((Bullet *)List_getObj(_l1, _i1));
+		bullet = AS3_ITEM_TO(Bullet *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Bullet_class);
 		if (AS3_NN(Bullet *, bullet)->exists == false) {
 			result = bullet;
 			break;

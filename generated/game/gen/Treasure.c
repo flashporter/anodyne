@@ -304,8 +304,8 @@ void Treasure_update(Treasure *self)
 			}
 		}
 	}
-	FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx14, &Treasure_class, self->parent, "player"))), (FlxBasic *)self, any_obj(NULL));
-	if ((Treasure_frontTouches((Treasure *)self, ((FlxSprite *)any_to_obj(dyn_get_site(&_dx15, &Treasure_class, self->parent, "player")))) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) && as3_streq(Xml_attr(self->xml, "alive"), "true")) {
+	FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx14, &Treasure_class, self->parent, "player"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
+	if ((Treasure_frontTouches((Treasure *)self, AS3_ANY_TO(FlxSprite *, dyn_get_site(&_dx15, &Treasure_class, self->parent, "player"), &FlxSprite_class)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) && as3_streq(Xml_attr(self->xml, "alive"), "true")) {
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL") && any_eq(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), Cutscene_Windmill_Opening), any_num(0))) {
 			self->dont_do_shit = true;
 			/* DH.dialogue_popup("Some strange force stops this treasure box from being opened."); */

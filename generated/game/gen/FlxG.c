@@ -355,7 +355,7 @@ const char *FlxG_stopRecording(void)
  */
 void FlxG_resetState(void)
 {
-	AS3_STORE_FIELD(FlxState *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_requestedState, ((FlxState *)any_to_obj(as3_newv((FlxU_getClass(FlxU_getClassName(any_obj(AS3_NN(FlxGame *, FlxG__game)->_state), false))), 0, NULL))));
+	AS3_STORE_FIELD(FlxState *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_requestedState, AS3_ANY_TO(FlxState *, as3_newv((FlxU_getClass(FlxU_getClassName(any_obj(AS3_NN(FlxGame *, FlxG__game)->_state), false))), 0, NULL), &FlxState_class));
 }
 
 /**
@@ -823,7 +823,7 @@ void FlxG_removeCamera(FlxCamera *volatile Camera, bool volatile Destroy)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *E = ((Error *)any_to_obj(_try1.error));
+			Error *E = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)E;
 			FlxG_log(any_str("Error removing camera, not part of game."));
 		}
@@ -967,7 +967,7 @@ bool FlxG_overlap(FlxBasic *ObjectOrGroup1, FlxBasic *ObjectOrGroup2, Any Notify
 		ObjectOrGroup2 = NULL;
 	}
 	FlxQuadTree_divisions = FlxG_worldDivisions;
-	quadTree = ((FlxQuadTree *)any_to_obj(ObjectPool_getNew((ObjectPool *)(*((FlxQuadTree_inited ? (void)0 : FlxQuadTree_static_init()), &FlxQuadTree_quadTreePool)))));
+	quadTree = AS3_ANY_TO(FlxQuadTree *, ObjectPool_getNew((ObjectPool *)(*((FlxQuadTree_inited ? (void)0 : FlxQuadTree_static_init()), &FlxQuadTree_quadTreePool))), &FlxQuadTree_class);
 	FlxQuadTree_init((FlxQuadTree *)quadTree, AS3_NN(FlxRect *, FlxG_worldBounds)->x, AS3_NN(FlxRect *, FlxG_worldBounds)->y, AS3_NN(FlxRect *, FlxG_worldBounds)->width, AS3_NN(FlxRect *, FlxG_worldBounds)->height, NULL);
 	FlxQuadTree_load((FlxQuadTree *)quadTree, ObjectOrGroup1, ObjectOrGroup2, NotifyCallback, ProcessCallback);
 	result = FlxQuadTree_execute((FlxQuadTree *)quadTree);
@@ -1045,7 +1045,7 @@ FlxBasic *FlxG_getPlugin(const void *ClassType)
 	l = AS3_NN(As3List *, pluginList)->length;
 	while (i < l) {
 		if (as3_is_value(List_get(pluginList, (int32_t)(i)), any_classref(ClassType))) {
-			return ((FlxBasic *)List_getObj(FlxG_plugins, (int32_t)(i)));
+			return AS3_ITEM_TO(FlxBasic *, List_get(FlxG_plugins, (int32_t)(i)), List_getObj(FlxG_plugins, (int32_t)(i)), &FlxBasic_class);
 		}
 		i++;
 	}

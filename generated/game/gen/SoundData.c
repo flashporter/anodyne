@@ -652,7 +652,7 @@ void SoundData_start_song_from_title(SoundData *self, const char *title)
 		FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->CROWDBOSS), SoundData_CrowdBoss_Song, true, self->CROWDBOSSSAMPLES, 0);
 	}
 	/* * / */
-	AS3_STORE_FIELD(FlxSound *, self, self->current_song, ((FlxSound *)any_to_obj(dyn_index_in(&SoundData_class, any_obj(Registry_sound_data), any_str(title)))));
+	AS3_STORE_FIELD(FlxSound *, self, self->current_song, AS3_ANY_TO(FlxSound *, dyn_index_in(&SoundData_class, any_obj(Registry_sound_data), any_str(title)), &FlxSound_class));
 	AS3_STORE_FIELD(const char *, self, self->current_song_name, title);
 	if (!any_is_null((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)))) {
 		dyn_set_site(&_dx2, &SoundData_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "last_song_time", any_num(0));
@@ -679,7 +679,7 @@ int32_t SoundData_play_sound_group(SoundData *self, FlxGroup *g, Number vol)
 	for (_l1 = AS3_NN(FlxGroup *, g)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		s = ((FlxSound *)List_getObj(_l1, _i1));
+		s = AS3_ITEM_TO(FlxSound *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSound_class);
 		if (!(AS3_NN(FlxSound *, s)->playing)) {
 			FlxSound_set_volume(s, vol);
 			FlxSound_play((FlxSound *)s);

@@ -140,7 +140,7 @@ bool Joystick_buttonIsDown(Joystick *self, Number volatile joystickNum, Number v
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			return false;
 		}
@@ -168,7 +168,7 @@ Number Joystick_getAxis(Joystick *self, Number volatile joystickNum, Number vola
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			return 0;
 		}
@@ -196,7 +196,7 @@ Number Joystick_getTotalButtons(Joystick *self, Number volatile joystickNum)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			return 0;
 		}
@@ -224,7 +224,7 @@ Number Joystick_getTotalAxes(Joystick *self, Number volatile joystickNum)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			return 0;
 		}
@@ -259,7 +259,7 @@ static void Joystick_fn1(Joystick_main_env *_penv, NativeProcessExitEvent *e)
 static Any Joystick_fn1_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	Joystick_fn1(_penv, (argc > 0 ? ((NativeProcessExitEvent *)any_to_obj(argv[0])) : ((NativeProcessExitEvent *)any_to_obj(ANY_UNDEF))));
+	Joystick_fn1(_penv, (argc > 0 ? AS3_ANY_TO(NativeProcessExitEvent *, argv[0], &NativeProcessExitEvent_class) : AS3_ANY_TO(NativeProcessExitEvent *, ANY_UNDEF, &NativeProcessExitEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -333,7 +333,7 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &TypeError_class)) {
-			TypeError *e = ((TypeError *)any_to_obj(_try1.error));
+			TypeError *e = AS3_ANY_TO(TypeError *, _try1.error, &TypeError_class);
 			(void)e;
 			/* Sometimes the state's number gets formatted wrong, so let's not freeze the game... */
 			As3_traceOn ? as3_trace("Awesome type error we'll ignore it") : (void)0;
@@ -348,7 +348,7 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 static Any Joystick_fn2_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	Joystick_fn2(_penv, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	Joystick_fn2(_penv, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -364,7 +364,7 @@ static void Joystick_fn3(Joystick_main_env *_penv, Event *e)
 static Any Joystick_fn3_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	Joystick_fn3(_penv, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	Joystick_fn3(_penv, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 

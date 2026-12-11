@@ -201,7 +201,7 @@ void Console_sound_test(Console *self)
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_select_1)->scale)->x = (-1);
 		AS3_NN(FlxSprite *, self->sound_select_1)->x = (AS3_NN(FlxBitmapFont *, self->sound_text)->x + 4);
 		AS3_NN(FlxSprite *, self->sound_select_1)->y = (AS3_NN(FlxBitmapFont *, self->sound_text)->y + 8);
-		p = ((PlayState *)any_to_obj((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE))));
+		p = AS3_ANY_TO(PlayState *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), &PlayState_class);
 		V_FlxGroup_add(AS3_NN(PlayState *, p)->fg_sprites, (FlxBasic *)self->sound_bg);
 		V_FlxGroup_add(AS3_NN(PlayState *, p)->fg_sprites, (FlxBasic *)self->sound_text);
 		V_FlxGroup_add(AS3_NN(PlayState *, p)->fg_sprites, (FlxBasic *)self->sound_select_1);
@@ -272,7 +272,7 @@ void Console_do_sfx(Console *self)
 			if (as3_streq("FlxSound", FlxU_getClassName(List_get(Console_sfxs, self->snd_idx), true))) {
 				dyn_callv_site(&_dx15, &Console_class, List_get(Console_sfxs, self->snd_idx), "play", 0, NULL);
 			} else {
-				SoundData_play_sound_group((SoundData *)Registry_sound_data, ((FlxGroup *)List_getObj(Console_sfxs, self->snd_idx)), 1);
+				SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_ITEM_TO(FlxGroup *, List_get(Console_sfxs, self->snd_idx), List_getObj(Console_sfxs, self->snd_idx), &FlxGroup_class), 1);
 			}
 		}
 	}

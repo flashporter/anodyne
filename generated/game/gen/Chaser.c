@@ -151,7 +151,7 @@ void Chaser_update(Chaser *self)
 		}
 		break;
 	case 1:
-		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_allow_collisions(AS3_INT(self->lookahead->x), AS3_INT(self->lookahead->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx1, &Chaser_class, self->parent, "curMapBuf"))), true)) != 0) {
+		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_allow_collisions(AS3_INT(self->lookahead->x), AS3_INT(self->lookahead->y), AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx1, &Chaser_class, self->parent, "curMapBuf"), &FlxTilemap_class), true)) != 0) {
 			_t4 = FlxSprite_get_facing((FlxSprite *)self);
 			_s3 = (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 2 : (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 3 : -1;
 			switch (_s3) {

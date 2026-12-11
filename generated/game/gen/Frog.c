@@ -197,7 +197,7 @@ void Frog_update(Frog *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			b = ((FlxSprite *)List_getObj(_l1, _i1));
+			b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if (b == NULL) {
 				continue;
 			}
@@ -252,7 +252,7 @@ void Frog_update(Frog *self)
 			for (_l3 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 				if (!list_has_item(_l3, _i3))
 					continue;
-				b = ((FlxSprite *)List_getObj(_l3, _i3));
+				b = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 				if (b == NULL) {
 					continue;
 				}
@@ -272,7 +272,7 @@ void Frog_update(Frog *self)
 			for (_l7 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
 				if (!list_has_item(_l7, _i7))
 					continue;
-				b = ((FlxSprite *)List_getObj(_l7, _i7));
+				b = AS3_ITEM_TO(FlxSprite *, List_get(_l7, _i7), List_getObj(_l7, _i7), &FlxSprite_class);
 				if (b == NULL) {
 					continue;
 				}
@@ -328,7 +328,7 @@ void Frog_update(Frog *self)
 		for (_l8 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
 			if (!list_has_item(_l8, _i8))
 				continue;
-			b = ((FlxSprite *)List_getObj(_l8, _i8));
+			b = AS3_ITEM_TO(FlxSprite *, List_get(_l8, _i8), List_getObj(_l8, _i8), &FlxSprite_class);
 			if (b == NULL) {
 				continue;
 			}
@@ -363,7 +363,7 @@ void Frog_destroy(Frog *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		b = ((FlxSprite *)List_getObj(_l1, _i1));
+		b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		dyn_callv_site(&_dx6, &Frog_class, dyn_get_site(&_dx5, &Frog_class, self->parent, "fg_sprites"), "remove", 2, (Any[]){any_obj(b), any_bool(true)});
 	}
 	SUPER(FlxSprite_destroy((FlxSprite *)self));

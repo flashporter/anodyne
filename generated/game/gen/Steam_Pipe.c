@@ -178,7 +178,7 @@ void Steam_Pipe_update(Steam_Pipe *self)
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		dust = ((Dust *)List_getObj(_l1, _i1));
+		dust = AS3_ITEM_TO(Dust *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Dust_class);
 		if (dust != NULL) {
 			if ((V_FlxObject_overlaps(dust, (FlxBasic *)self->active_region, false, NULL) && (((int64_t)(FlxSprite_get_frame((FlxSprite *)dust)) != (int64_t)Dust_EMPTY_FRAME))) && ((dust != AS3_NN(Player *, self->player)->raft))) {
 				self->disabled = true;
@@ -188,12 +188,12 @@ void Steam_Pipe_update(Steam_Pipe *self)
 	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		gas = ((FlxSprite *)List_getObj(_l2, _i2));
+		gas = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if (gas != NULL) {
 			for (_l3 = AS3_NN(FlxGroup *, self->steam_clouds)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 				if (!list_has_item(_l3, _i3))
 					continue;
-				steam_cloud = ((FlxSprite *)List_getObj(_l3, _i3));
+				steam_cloud = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 				if (steam_cloud != NULL) {
 					if (V_FlxObject_overlaps(gas, (FlxBasic *)steam_cloud, false, NULL)) {
 						AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->velocity)->x += (0.01 * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->x);
@@ -208,7 +208,7 @@ void Steam_Pipe_update(Steam_Pipe *self)
 	for (_l4 = AS3_NN(FlxGroup *, self->steam_clouds)->members, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
-		steam = ((FlxSprite *)List_getObj(_l4, _i4));
+		steam = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
 		_t5 = any_to_num(List_get(self->timers, ctr)), List_set(self->timers, ctr, any_num((any_to_num(List_get(self->timers, ctr)) - 1))), _t5;
 		if (any_eq(List_get(self->timers, ctr), any_num(0))) {
 			if (!self->disabled) {

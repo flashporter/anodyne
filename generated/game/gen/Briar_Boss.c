@@ -476,14 +476,14 @@ void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 	uint32_t _t3;
 	AS3_SELF(self);
 	during = List_ofNums(_table16, 100);
-	t = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx47, &Briar_Boss_class, self->parent, "curMapBuf")));
+	t = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx47, &Briar_Boss_class, self->parent, "curMapBuf"), &FlxTilemap_class);
 	if (self->saved_old == false) {
 		self->saved_old = true;
 		for (j = 0; j < 100; j++) {
 			_t1 = self->old, _t2 = j, _t3 = FlxTilemap_getTileByIndex((FlxTilemap *)t, AS3_UINT(j)), List_set(_t1, _t2, any_num(_t3));
 		}
 	}
-	p = ((PlayState *)any_to_obj(self->parent));
+	p = AS3_ANY_TO(PlayState *, self->parent, &PlayState_class);
 	if (done == false) {
 		dyn_set_site(&_dx49, &Briar_Boss_class, dyn_get_site(&_dx48, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(false));
 		FlxGroup_setAll((FlxGroup *)(AS3_NN(PlayState *, p)->anim_tiles_group), "visible", any_bool(false), true);
@@ -631,7 +631,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->thorns)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, ((FlxSprite *)List_getObj(_l1, _i1)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class));
 		if ((self->thorn_ref != NULL) && (AS3_NN(FlxSprite *, self->thorn_ref)->_animations != NULL)) {
 			if (((int64_t)(AS3_NN(FlxSprite *, self->thorn_ref)->_curFrame) >= (int64_t)self->thorn_harmful_idx) && ((int64_t)(AS3_NN(FlxSprite *, self->thorn_ref)->_curFrame) < (int64_t)self->thorn_harmless_idx)) {
 				if (V_FlxObject_overlaps(self->thorn_ref, (FlxBasic *)self->player, false, NULL) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
@@ -648,7 +648,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->bullet_thorns)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, ((FlxSprite *)List_getObj(_l2, _i2)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class));
 		if ((self->thorn_ref != NULL) && (true == AS3_NN(FlxSprite *, self->thorn_ref)->exists)) {
 			if ((AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND) && V_FlxObject_overlaps(self->thorn_ref, (FlxBasic *)self->player, false, NULL)) {
 				Player_touchDamage((Player *)self->player, 1, " ");
@@ -706,7 +706,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 		for (_l3 = AS3_NN(FlxGroup *, self->thorns)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
-			AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, ((FlxSprite *)List_getObj(_l3, _i3)));
+			AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class));
 			if (((self->thorn_ref != NULL) && AS3_NN(FlxSprite *, self->thorn_ref)->exists) && AS3_NN(FlxSprite *, self->thorn_ref)->finished) {
 				AS3_NN(FlxSprite *, self->thorn_ref)->exists = false;
 				self->iter_atk_big += 1;
@@ -752,7 +752,7 @@ void Briar_Boss_state_atk_blue(Briar_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->ice_exs)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		ex_ref = ((FlxSprite *)List_getObj(_l1, _i1));
+		ex_ref = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if ((ex_ref != NULL) && (AS3_NN(FlxSprite *, ex_ref)->exists == true)) {
 			if (AS3_NN(FlxSprite *, ex_ref)->finished) {
 				AS3_NN(FlxSprite *, ex_ref)->exists = false;
@@ -957,7 +957,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->fireballs)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		fireball = ((FlxSprite *)List_getObj(_l1, _i1));
+		fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if ((fireball != NULL) && AS3_NN(FlxSprite *, fireball)->exists) {
 			if ((((AS3_NN(FlxSprite *, fireball)->x < self->tl->x) || (AS3_NN(FlxSprite *, fireball)->x > (self->tl->x + 160))) || (AS3_NN(FlxSprite *, fireball)->y < self->tl->y)) || (AS3_NN(FlxSprite *, fireball)->y > (self->tl->y + 160))) {
 				AS3_NN(FlxSprite *, fireball)->exists = false;
@@ -965,7 +965,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			for (_l2 = AS3_NN(FlxGroup *, self->mists)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 				if (!list_has_item(_l2, _i2))
 					continue;
-				mist = ((FlxSprite *)List_getObj(_l2, _i2));
+				mist = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 				if ((AS3_NN(FlxSprite *, mist)->exists == true) && V_FlxObject_overlaps(fireball, (FlxBasic *)mist, false, NULL)) {
 					AS3_NN(FlxSprite *, fireball)->exists = false;
 				}
@@ -974,7 +974,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			for (_l3 = AS3_NN(FlxGroup *, self->dusts)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 				if (!list_has_item(_l3, _i3))
 					continue;
-				dust = ((Dust *)List_getObj(_l3, _i3));
+				dust = AS3_ITEM_TO(Dust *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Dust_class);
 				if (((dust != NULL) && AS3_NN(Dust *, dust)->exists) && ((int64_t)(FlxSprite_get_frame((FlxSprite *)dust)) == (int64_t)0)) {
 					if (V_FlxObject_overlaps(dust, (FlxBasic *)fireball, false, NULL)) {
 						SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->dust_explode_group, 1);
@@ -1113,7 +1113,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (_l6 = AS3_NN(FlxGroup *, self->dusts)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 			if (!list_has_item(_l6, _i6))
 				continue;
-			dust = ((Dust *)List_getObj(_l6, _i6));
+			dust = AS3_ITEM_TO(Dust *, List_get(_l6, _i6), List_getObj(_l6, _i6), &Dust_class);
 			FlxSprite_play((FlxSprite *)dust, "unpoof", false);
 		}
 		self->t_atk_happy = 0;
@@ -1136,7 +1136,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (_l7 = AS3_NN(FlxGroup *, self->dust_explosions)->members, _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
 			if (!list_has_item(_l7, _i7))
 				continue;
-			dust_explos = ((FlxSprite *)List_getObj(_l7, _i7));
+			dust_explos = AS3_ITEM_TO(FlxSprite *, List_get(_l7, _i7), List_getObj(_l7, _i7), &FlxSprite_class);
 			if (AS3_NN(FlxSprite *, dust_explos)->finished) {
 				AS3_NN(FlxSprite *, dust_explos)->exists = false;
 			}
@@ -1190,7 +1190,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (_l8 = AS3_NN(FlxGroup *, self->dusts)->members, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
 			if (!list_has_item(_l8, _i8))
 				continue;
-			dust = ((Dust *)List_getObj(_l8, _i8));
+			dust = AS3_ITEM_TO(Dust *, List_get(_l8, _i8), List_getObj(_l8, _i8), &Dust_class);
 			if (AS3_NN(Dust *, dust)->exists) {
 				FlxSprite_play((FlxSprite *)dust, "poof", false);
 			}
@@ -1199,7 +1199,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (_l9 = AS3_NN(FlxGroup *, self->mists)->members, _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
 			if (!list_has_item(_l9, _i9))
 				continue;
-			mist = ((FlxSprite *)List_getObj(_l9, _i9));
+			mist = AS3_ITEM_TO(FlxSprite *, List_get(_l9, _i9), List_getObj(_l9, _i9), &FlxSprite_class);
 			FlxObject_flicker((FlxObject *)mist, 1);
 		}
 		self->atk_happy_ctr = 8;

@@ -80,7 +80,7 @@ void Stop_Marker_update(Stop_Marker *self)
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		propelled = ((Propelled *)List_getObj(_l1, _i1));
+		propelled = AS3_ITEM_TO(Propelled *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Propelled_class);
 		if ((AS3_NN(Propelled *, propelled)->is_propelling && (Math_abs((self->x - AS3_NN(Propelled *, propelled)->x)) <= 2)) && (Math_abs((self->y - AS3_NN(Propelled *, propelled)->y)) <= 2)) {
 			Propelled_stop_from_stop_marker((Propelled *)propelled, self);
 		}

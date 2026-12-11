@@ -121,7 +121,7 @@ void HealthPickup_update(HealthPickup *self)
 		self->LATENCY -= FlxG_elapsed;
 	} else {
 		if (any_to_bool(dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, self->parent, "player"), "overlaps", 1, (Any[]){any_obj(self)})) || ((dyn_bool_site(&_dx5, NULL, dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "player"), "broom"), "visible") && any_to_bool(dyn_callv_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, self->parent, "player"), "broom"), "overlaps", 1, (Any[]){any_obj(self)}))))) {
-			HealthPickup_picked_up((HealthPickup *)self, ((Player *)any_to_obj(dyn_get_site(&_dx9, NULL, self->parent, "player"))));
+			HealthPickup_picked_up((HealthPickup *)self, AS3_ANY_TO(Player *, dyn_get_site(&_dx9, NULL, self->parent, "player"), &Player_class));
 		}
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));

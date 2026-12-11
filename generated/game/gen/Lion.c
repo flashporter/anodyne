@@ -195,7 +195,7 @@ void Lion_update(Lion *self)
 		self->y = (AS3_NN(FlxSprite *, self->hitbox)->y - self->H_OFF_Y);
 	}
 	/* Stop moving if touchign solid tile */
-	FlxG_collide((FlxBasic *)self->hitbox, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx13, &Lion_class, self->parent, "curMapBuf"))), any_obj(NULL));
+	FlxG_collide((FlxBasic *)self->hitbox, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx13, &Lion_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	if (AS3_NN(FlxSprite *, self->hitbox)->touching != FlxObject_NONE) {
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 	}
@@ -403,12 +403,12 @@ void Lion_shoot_state(Lion *self)
 	for (_l19 = AS3_NN(FlxGroup *, self->fireballs)->members, _i19 = 0; _l19 != NULL && _i19 < _l19->length; _i19++) {
 		if (!list_has_item(_l19, _i19))
 			continue;
-		fireball = ((FlxSprite *)List_getObj(_l19, _i19));
+		fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l19, _i19), List_getObj(_l19, _i19), &FlxSprite_class);
 		if ((AS3_NN(FlxSprite *, fireball)->_curAnim != NULL) && !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, fireball)->_curAnim)->name, "poof")) {
 			for (_l20 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i20 = 0; _l20 != NULL && _i20 < _l20->length; _i20++) {
 				if (!list_has_item(_l20, _i20))
 					continue;
-				dust = ((Dust *)List_getObj(_l20, _i20));
+				dust = AS3_ITEM_TO(Dust *, List_get(_l20, _i20), List_getObj(_l20, _i20), &Dust_class);
 				if (dust != NULL) {
 					if (AS3_NN(Dust *, dust)->visible && V_FlxObject_overlaps(dust, (FlxBasic *)fireball, false, NULL)) {
 						FlxSprite_play((FlxSprite *)fireball, "poof", false);
@@ -535,7 +535,7 @@ void Lion_charge_state(Lion *self)
 			AS3_NN(FlxSprite *, self->h_shadow)->x = self->x;
 			AS3_NN(FlxSprite *, self->h_shadow)->y = self->y;
 		}
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx14, &Lion_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx14, &Lion_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 		if ((Parabola_Thing_tick((Parabola_Thing *)self->parabola_thing) != 0) || (((self->touching != FlxObject_NONE) && (AS3_NN(FlxPoint *, self->offset)->y > 4)))) {
 			AS3_NN(FlxPoint *, self->offset)->y = 0;
 			Parabola_Thing_reset_time((Parabola_Thing *)self->parabola_thing);

@@ -524,7 +524,7 @@ void Sun_Guy_charge_state(Sun_Guy *self)
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sun_guy_wave)->velocity)->y = 30;
 		if (!self->sun_wave_evaporating) {
 			for (i = 0; i < AS3_NN(FlxGroup *, self->dusts)->length; i++) {
-				if (V_FlxObject_overlaps(self->sun_guy_wave, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->dusts)->members, i)), false, NULL) && dyn_bool_site(&_dx2, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "exists")) {
+				if (V_FlxObject_overlaps(self->sun_guy_wave, AS3_ITEM_TO(FlxBasic *, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), List_getObj(AS3_NN(FlxGroup *, self->dusts)->members, i), &FlxBasic_class), false, NULL) && dyn_bool_site(&_dx2, &Sun_Guy_class, List_get(AS3_NN(FlxGroup *, self->dusts)->members, i), "exists")) {
 					FlxSprite_play((FlxSprite *)self->sun_guy_wave, "evaporate", false);
 					self->sun_wave_evaporating = true;
 					/* sun_guy_wave.visible = false; */

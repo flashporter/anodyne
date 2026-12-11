@@ -137,7 +137,7 @@ void Dash_Trap_preUpdate(Dash_Trap *self)
 	AS3_SELF(self);
 	self->ticker += 1;
 	if (self->ticker == 3) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, &Dash_Trap_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx5, &Dash_Trap_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 		self->ticker = 0;
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
@@ -231,7 +231,7 @@ void Dash_Trap_update(Dash_Trap *self)
 		for (_l3 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps)), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
-			dashtrap = ((Dash_Trap *)List_getObj(_l3, _i3));
+			dashtrap = AS3_ITEM_TO(Dash_Trap *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Dash_Trap_class);
 			if (dashtrap == NULL) {
 				continue;
 			}
@@ -243,7 +243,7 @@ void Dash_Trap_update(Dash_Trap *self)
 		for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 			if (!list_has_item(_l4, _i4))
 				continue;
-			dust = ((Dust *)List_getObj(_l4, _i4));
+			dust = AS3_ITEM_TO(Dust *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Dust_class);
 			if (dust == NULL) {
 				continue;
 			}
@@ -255,7 +255,7 @@ void Dash_Trap_update(Dash_Trap *self)
 		for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 			if (!list_has_item(_l5, _i5))
 				continue;
-			sp = ((Switch_Pillar *)List_getObj(_l5, _i5));
+			sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l5, _i5), List_getObj(_l5, _i5), &Switch_Pillar_class);
 			if (sp == NULL) {
 				continue;
 			}

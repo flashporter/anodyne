@@ -255,7 +255,7 @@ void Red_Boss_destroy(Red_Boss *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->tentacles)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		t = ((FlxSprite *)List_getObj(_l1, _i1));
+		t = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if (t != NULL) {
 			FlxGroup_remove((FlxGroup *)(AS3_NN(PlayState *, self->parent)->sortables), (FlxBasic *)t, true);
 		}
@@ -265,7 +265,7 @@ void Red_Boss_destroy(Red_Boss *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->tentacle_warnings)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		t = ((FlxSprite *)List_getObj(_l2, _i2));
+		t = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if (t != NULL) {
 			FlxGroup_remove((FlxGroup *)(AS3_NN(PlayState *, self->parent)->sortables), (FlxBasic *)t, true);
 		}
@@ -303,7 +303,7 @@ void Red_Boss_update(Red_Boss *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->tentacles)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			t = ((FlxSprite *)List_getObj(_l1, _i1));
+			t = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if (t != NULL) {
 				V_FlxGroup_add(AS3_NN(PlayState *, self->parent)->sortables, (FlxBasic *)t);
 			}
@@ -311,7 +311,7 @@ void Red_Boss_update(Red_Boss *self)
 		for (_l2 = AS3_NN(FlxGroup *, self->tentacle_warnings)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			t = ((FlxSprite *)List_getObj(_l2, _i2));
+			t = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 			if (t != NULL) {
 				V_FlxGroup_add(AS3_NN(PlayState *, self->parent)->sortables, (FlxBasic *)t);
 			}
@@ -587,7 +587,7 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 		for (_l1 = AS3_NN(FlxGroup *, self->tentacles)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			t = ((FlxSprite *)List_getObj(_l1, _i1));
+			t = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if (t != NULL) {
 				AS3_NN(FlxSprite *, t)->exists = true;
 				AS3_NN(FlxSprite *, t)->visible = false;
@@ -628,7 +628,7 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 		for (_l10 = AS3_NN(FlxGroup *, self->tentacle_warnings)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 			if (!list_has_item(_l10, _i10))
 				continue;
-			tw = ((FlxSprite *)List_getObj(_l10, _i10));
+			tw = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
 			if (tw != NULL) {
 				AS3_NN(FlxSprite *, tw)->exists = true;
 				AS3_NN(FlxSprite *, tw)->visible = true;
@@ -644,9 +644,9 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 		for (_l11 = AS3_NN(FlxGroup *, self->tentacles)->members, _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
 			if (!list_has_item(_l11, _i11))
 				continue;
-			t = ((FlxSprite *)List_getObj(_l11, _i11));
+			t = AS3_ITEM_TO(FlxSprite *, List_get(_l11, _i11), List_getObj(_l11, _i11), &FlxSprite_class);
 			if ((t != NULL) && AS3_NN(FlxSprite *, t)->visible) {
-				if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx)), false, NULL)) {
+				if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, AS3_ITEM_TO(FlxBasic *, List_get(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx), List_getObj(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx), &FlxBasic_class), false, NULL)) {
 					Player_touchDamage((Player *)self->player, 1, " ");
 				}
 				if (((any_to_num(List_get(self->tentacle_thrust_timers, idx)) < 0) && (AS3_NN(FlxSprite *, t)->framePixels_y_push == AS3_NN(FlxSprite *, t)->height)) && !(AS3_NN(FlxSprite *, t)->alive)) {
@@ -721,7 +721,7 @@ void Red_Boss_sub_l_splash(Red_Boss *self)
 		for (_l3 = AS3_NN(FlxGroup *, self->bullet_pool)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
-			b = ((FlxSprite *)List_getObj(_l3, _i3));
+			b = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 			if ((b == NULL) || !(AS3_NN(FlxSprite *, b)->exists)) {
 				continue;
 			}

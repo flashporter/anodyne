@@ -194,7 +194,7 @@ void Dust_update(Dust *self)
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		propelled = ((Propelled *)List_getObj(_l1, _i1));
+		propelled = AS3_ITEM_TO(Propelled *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Propelled_class);
 		if (propelled != NULL) {
 			if (V_FlxObject_overlaps(propelled, (FlxBasic *)self, false, NULL)) {
 				/* Instead, if the propelled is inactive, turn it on, and remove teh dust */
@@ -222,7 +222,7 @@ void Dust_update(Dust *self)
 	}
 	self->on_propelled = false;
 	if (!any_eq(dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->parent, "player"), "raft"), any_obj(self))) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, NULL, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx5, NULL, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 		/* Can set ON_CONVEYER to true. */
 	}
 	/* If dust is on the conveyer and player touches it, then the

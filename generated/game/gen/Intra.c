@@ -1444,11 +1444,11 @@ void Intra_position_ui(Intra *self)
 	_env->up = NULL;
 	_env->self = self;
 	scaleBitmapData = any_fn4(_env, (void *)Intra_fn1, Intra_fn1_thunk, 2);
-	Intra_dpad_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_mobile_dpad)));
-	Intra_x_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_mobile_x)));
-	Intra_c_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_mobile_c)));
-	Intra_menu_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_mobile_pause)));
-	Intra_thumb_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_thumb)));
+	Intra_dpad_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_mobile_dpad), &Bitmap_class);
+	Intra_x_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_mobile_x), &Bitmap_class);
+	Intra_c_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_mobile_c), &Bitmap_class);
+	Intra_menu_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_mobile_pause), &Bitmap_class);
+	Intra_thumb_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_thumb), &Bitmap_class);
 	AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_c_a2 = AS3_NN(UI_Offsets *, Main_max_uo)->scale_landscape_c_a2;
 	AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_x_a1 = AS3_NN(UI_Offsets *, Main_max_uo)->scale_landscape_x_a1;
 	AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_pause = AS3_NN(UI_Offsets *, Main_max_uo)->scale_landscape_pause;
@@ -1672,8 +1672,8 @@ void Intra_position_bars(Intra *self)
 	}
 	Intra_left_bar = Bitmap_new(BitmapData_new(4, AS3_INT((self->no_zone->height + 2)), true, 4294967295), "auto", false);
 	Intra_right_bar = Bitmap_new(BitmapData_new(4, AS3_INT((self->no_zone->height + 2)), true, 4294967295), "auto", false);
-	left_bar_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_bar_left)));
-	right_bar_data = ((Bitmap *)any_to_obj(Embed_object(Intra_embed_bar_right)));
+	left_bar_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_bar_left), &Bitmap_class);
+	right_bar_data = AS3_ANY_TO(Bitmap *, Embed_object(Intra_embed_bar_right), &Bitmap_class);
 	r = Rectangle_alloc(0, 0, 4, 2);
 	p = Point_alloc(0, 0);
 	while ((p->y + 2) <= V_DisplayObject_get_height(Intra_left_bar)) {

@@ -397,7 +397,7 @@ void WallBoss_update(WallBoss *self)
 			for (_l1 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				if (!list_has_item(_l1, _i1))
 					continue;
-				s = ((FlxSprite *)List_getObj(_l1, _i1));
+				s = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 				/* BARF */
 				if (s == NULL) {
 					continue;
@@ -421,7 +421,7 @@ void WallBoss_update(WallBoss *self)
 		for (_l6 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 			if (!list_has_item(_l6, _i6))
 				continue;
-			s = ((FlxSprite *)List_getObj(_l6, _i6));
+			s = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->x = AS3_NN(FlxSprite *, s)->x;
 			/* pin shadow to bullet */
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->y = AS3_NN(FlxSprite *, s)->y;
@@ -801,7 +801,7 @@ void WallBoss_update(WallBoss *self)
 			for (_l10 = AS3_NN(FlxGroup *, self->death_explosions)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 				if (!list_has_item(_l10, _i10))
 					continue;
-				de = ((FlxSprite *)List_getObj(_l10, _i10));
+				de = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
 				if (!(AS3_NN(FlxSprite *, de)->visible)) {
 					AS3_NN(FlxSprite *, de)->visible = true;
 					FlxSprite_play((FlxSprite *)de, "explode", false);
@@ -904,7 +904,7 @@ int32_t WallBoss_break_ground(WallBoss *self)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		index_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
-		tm = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx25, &WallBoss_class, self->parent, "curMapBuf")));
+		tm = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx25, &WallBoss_class, self->parent, "curMapBuf"), &FlxTilemap_class);
 		if ((int64_t)(FlxTilemap_getTileByIndex((FlxTilemap *)tm, AS3_UINT(index_))) != (int64_t)cracked_index) {
 			FlxTilemap_setTileByIndex((FlxTilemap *)tm, AS3_UINT(index_), AS3_UINT(cracked_index), true);
 		} else {

@@ -263,7 +263,7 @@ bool Save_save(void)
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try13.error), &IOErrorEvent_class)) {
-					IOErrorEvent *error = ((IOErrorEvent *)any_to_obj(_try13.error));
+					IOErrorEvent *error = AS3_ANY_TO(IOErrorEvent *, _try13.error, &IOErrorEvent_class);
 					(void)error;
 					As3_traceOn ? as3_trace(" Error copying file") : (void)0;
 				}
@@ -296,12 +296,12 @@ bool Save_save(void)
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try15.error), &IOErrorEvent_class)) {
-					IOErrorEvent *error = ((IOErrorEvent *)any_to_obj(_try15.error));
+					IOErrorEvent *error = AS3_ANY_TO(IOErrorEvent *, _try15.error, &IOErrorEvent_class);
 					(void)error;
 					As3_traceOn ? as3_trace(" Error opening or closing or writing README file") : (void)0;
 				}
 				else if (as3_is(any_to_inst(_try15.error), &SecurityError_class)) {
-					SecurityError *sec_error = ((SecurityError *)any_to_obj(_try15.error));
+					SecurityError *sec_error = AS3_ANY_TO(SecurityError *, _try15.error, &SecurityError_class);
 					(void)sec_error;
 					As3_traceOn ? as3_trace("eror with file permssions sry") : (void)0;
 				}

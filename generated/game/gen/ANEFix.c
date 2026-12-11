@@ -105,7 +105,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			ext_dir = ((File *)any_to_obj(ExtensionContext_getExtensionDirectory(_env->extensionID)));
+			ext_dir = AS3_ANY_TO(File *, ExtensionContext_getExtensionDirectory(_env->extensionID), &File_class);
 			as3_try_leave();
 		}
 		else if (true) {
@@ -195,7 +195,7 @@ static void ANEFix_fn1(ANEFix_fixANE_env *_penv, ProgressEvent *event)
 static Any ANEFix_fn1_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ANEFix_fn1(_penv, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	ANEFix_fn1(_penv, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -210,7 +210,7 @@ static void ANEFix_fn2(ANEFix_fixANE_env *_penv, ProgressEvent *event)
 static Any ANEFix_fn2_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ANEFix_fn2(_penv, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	ANEFix_fn2(_penv, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -223,7 +223,7 @@ static void ANEFix_fn3(ANEFix_fixANE_env *_penv, IOErrorEvent *event)
 static Any ANEFix_fn3_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ANEFix_fn3(_penv, (argc > 0 ? ((IOErrorEvent *)any_to_obj(argv[0])) : ((IOErrorEvent *)any_to_obj(ANY_UNDEF))));
+	ANEFix_fn3(_penv, (argc > 0 ? AS3_ANY_TO(IOErrorEvent *, argv[0], &IOErrorEvent_class) : AS3_ANY_TO(IOErrorEvent *, ANY_UNDEF, &IOErrorEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -251,7 +251,7 @@ static void ANEFix_fn5(ANEFix_fn4_env *_penv, NativeProcessExitEvent *event)
 static Any ANEFix_fn5_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ANEFix_fn5(_penv, (argc > 0 ? ((NativeProcessExitEvent *)any_to_obj(argv[0])) : ((NativeProcessExitEvent *)any_to_obj(ANY_UNDEF))));
+	ANEFix_fn5(_penv, (argc > 0 ? AS3_ANY_TO(NativeProcessExitEvent *, argv[0], &NativeProcessExitEvent_class) : AS3_ANY_TO(NativeProcessExitEvent *, ANY_UNDEF, &NativeProcessExitEvent_class)));
 	return ANY_UNDEF;
 }
 

@@ -262,7 +262,7 @@ void Health_Cicada_dungeon_logic(Health_Cicada *self)
 			for (_l5 = AS3_NN(FlxGroup *, self->boxes)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 				if (!list_has_item(_l5, _i5))
 					continue;
-				b = ((FlxSprite *)List_getObj(_l5, _i5));
+				b = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
 				if (b == NULL) {
 					continue;
 				}
@@ -286,7 +286,7 @@ void Health_Cicada_dungeon_logic(Health_Cicada *self)
 			for (_l6 = AS3_NN(FlxGroup *, self->boxes)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 				if (!list_has_item(_l6, _i6))
 					continue;
-				b2 = ((FlxSprite *)List_getObj(_l6, _i6));
+				b2 = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 				if (b2 == NULL) {
 					continue;
 				}
@@ -318,7 +318,7 @@ void Health_Cicada_set_boxes(Health_Cicada *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->boxes)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		box = ((FlxSprite *)List_getObj(_l1, _i1));
+		box = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if (box == NULL) {
 			continue;
 		}

@@ -527,16 +527,16 @@ int32_t SpriteFactory_makeSprite(As3Xml *sprite, int32_t id, As3List *gridObject
 		List_push(AS3_NN(As3List *, gridObjects), any_obj(fire_pillar));
 		return 0;
 	} else if (as3_streq(name, "solid_tile")) {
-		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx33, NULL, parent_state, "curMapBuf")));
+		g = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx33, NULL, parent_state, "curMapBuf"), &FlxTilemap_class);
 		tx = AS3_INT(((Number)(as3_mod(x, 160)) / 16));
 		ty = AS3_INT(((Number)(as3_mod((((int64_t)y - 20)), 160)) / 16));
 		FlxTilemap_setTileByIndex((FlxTilemap *)g, AS3_UINT((((Number)10 * ty) + tx)), 1, false);
 		/* Now set the BG2 and FG2 layers since they don't load dynamically. */
 		tx = AS3_INT(((Number)x / 16));
 		ty = AS3_INT(((Number)(((int64_t)y - 20)) / 16));
-		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx34, NULL, parent_state, "map_bg_2")));
+		g = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx34, NULL, parent_state, "map_bg_2"), &FlxTilemap_class);
 		FlxTilemap_setTileByIndex((FlxTilemap *)g, AS3_UINT((((Number)(AS3_NN(FlxTilemap *, g)->widthInTiles) * ty) + tx)), 1, false);
-		g = ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx35, NULL, parent_state, "map_fg")));
+		g = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx35, NULL, parent_state, "map_fg"), &FlxTilemap_class);
 		FlxTilemap_setTileByIndex((FlxTilemap *)g, AS3_UINT((((Number)(AS3_NN(FlxTilemap *, g)->widthInTiles) * ty) + tx)), 1, false);
 	} else if (as3_streq(name, "Sage")) {
 		sage = Sage_new(player, parent_state, sprite);
@@ -660,7 +660,7 @@ int32_t SpriteFactory_deal_with_event(As3Xml *e, Any parent)
 		Registry_EVENT_CHANGE_VOLUME_SCALE_TARGET = as3_str_num(Xml_attr(e, "type"));
 		break;
 	case 2:
-		checkpoint = Checkpoint_new(((Player *)any_to_obj(dyn_get_site(&_dx40, NULL, parent, "player"))), parent, e);
+		checkpoint = Checkpoint_new(AS3_ANY_TO(Player *, dyn_get_site(&_dx40, NULL, parent, "player"), &Player_class), parent, e);
 		AS3_NN(Checkpoint *, checkpoint)->y += Registry_HEADER_HEIGHT;
 		dyn_callv_site(&_dx42, NULL, dyn_get_site(&_dx41, NULL, parent, "bg_sprites"), "add", 1, (Any[]){any_obj(checkpoint)});
 		break;

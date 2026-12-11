@@ -214,7 +214,7 @@ void Pew_Laser_update(Pew_Laser *self)
 	 parent.members.splice(idx1, 0, this);
 	 }*/
 	for (j = 0; (int64_t)j < (int64_t)(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullets)->members)->length); j++) {
-		b1 = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, j));
+		b1 = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->bullets)->members, j), List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, j), &FlxSprite_class);
 		if (((((AS3_NN(FlxSprite *, b1)->y < AS3_NN(PlayState *, self->parent)->upperBorder)) || (((AS3_NN(FlxSprite *, b1)->y + AS3_NN(FlxSprite *, b1)->height) > AS3_NN(PlayState *, self->parent)->lowerBorder))) || (((AS3_NN(FlxSprite *, b1)->x + AS3_NN(FlxSprite *, b1)->width) > AS3_NN(PlayState *, self->parent)->rightBorder))) || ((AS3_NN(FlxSprite *, b1)->x < AS3_NN(PlayState *, self->parent)->leftBorder))) {
 			AS3_NN(FlxSprite *, b1)->exists = false;
 		}
@@ -257,7 +257,7 @@ void Pew_Laser_update(Pew_Laser *self)
 				}
 			}
 		}
-		if (V_FlxObject_overlaps(AS3_NN(PlayState *, self->parent)->player, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, i)), false, NULL) && dyn_bool_site(&_dx34, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists")) {
+		if (V_FlxObject_overlaps(AS3_NN(PlayState *, self->parent)->player, AS3_ITEM_TO(FlxBasic *, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, i), &FlxBasic_class), false, NULL) && dyn_bool_site(&_dx34, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists")) {
 			Player_touchDamage((Player *)(AS3_NN(PlayState *, self->parent)->player), 1, "zap");
 			dyn_callv_site(&_dx35, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
 			dyn_set_site(&_dx39, &Pew_Laser_class, dyn_get_site(&_dx38, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx37, &Pew_Laser_class, dyn_get_site(&_dx36, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));

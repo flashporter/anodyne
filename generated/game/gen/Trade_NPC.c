@@ -360,7 +360,7 @@ void Trade_NPC_preUpdate(Trade_NPC *self)
 {
 	AS3_SELF(self);
 	if (parseInt(Xml_attr(self->xml, "frame")) == Trade_NPC_T_CAT) {
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx21, &Trade_NPC_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx21, &Trade_NPC_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }
@@ -433,7 +433,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 	case 2:
 		self->immovable = false;
 		/* jank */
-		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT(self->midpoint->y), ((FlxTilemap *)any_to_obj(dyn_get_site(&_dx27, &Trade_NPC_class, self->parent, "curMapBuf"))))) == 250) {
+		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_tile_nr(AS3_INT(self->midpoint->x), AS3_INT(self->midpoint->y), AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx27, &Trade_NPC_class, self->parent, "curMapBuf"), &FlxTilemap_class))) == 250) {
 			self->ON_CONVEYER = true;
 		}
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_point(AS3_NN(Player *, self->player)->midpoint), any_point(self->midpoint))) > 16) {
@@ -706,7 +706,7 @@ void Trade_NPC_u_monster_in(Trade_NPC *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->dusts)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			dust = ((Dust *)List_getObj(_l1, _i1));
+			dust = AS3_ITEM_TO(Dust *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Dust_class);
 			if (!(AS3_NN(Dust *, dust)->fell_in_hole)) {
 				exists_ct++;
 			}
@@ -714,7 +714,7 @@ void Trade_NPC_u_monster_in(Trade_NPC *self)
 		for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			dust = ((Dust *)List_getObj(_l2, _i2));
+			dust = AS3_ITEM_TO(Dust *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Dust_class);
 			if ((dust != NULL) && !(AS3_NN(Dust *, dust)->fell_in_hole)) {
 				exists_ct += 1;
 			}
@@ -843,7 +843,7 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->items)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		item = ((FlxSprite *)List_getObj(_l1, _i1));
+		item = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		AS3_NN(FlxSprite *, item)->immovable = true;
 		FlxG_collide((FlxBasic *)self->player, (FlxBasic *)item, any_obj(NULL));
 		if ((((AS3_NN(Player *, self->player)->x < ((AS3_NN(FlxSprite *, item)->x + AS3_NN(FlxSprite *, item)->width) + 2)) && ((AS3_NN(Player *, self->player)->x + AS3_NN(Player *, self->player)->width) > (AS3_NN(FlxSprite *, item)->x - 2))) && (AS3_NN(Player *, self->player)->y < ((AS3_NN(FlxSprite *, item)->y + AS3_NN(FlxSprite *, item)->height) + 2))) && ((AS3_NN(Player *, self->player)->y + AS3_NN(Player *, self->player)->height) > (AS3_NN(FlxSprite *, item)->y - 2))) {

@@ -152,7 +152,7 @@ void Burst_Plant_update(Burst_Plant *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			b = ((FlxSprite *)List_getObj(_l1, _i1));
+			b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			dyn_callv_site(&_dx4, &Burst_Plant_class, dyn_get_site(&_dx3, &Burst_Plant_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
 		}
 	}
@@ -191,7 +191,7 @@ void Burst_Plant_update(Burst_Plant *self)
 			for (_l2 = AS3_NN(FlxGroup *, self->bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 				if (!list_has_item(_l2, _i2))
 					continue;
-				bullet = ((FlxSprite *)List_getObj(_l2, _i2));
+				bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 				/* init pos, vel etc - randomized a bit of course */
 				AS3_NN(FlxSprite *, bullet)->x = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->x = (self->x + 5));
 				AS3_NN(FlxSprite *, bullet)->y = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->y = (self->y + 6));
@@ -222,7 +222,7 @@ void Burst_Plant_update(Burst_Plant *self)
 		for (_l8 = AS3_NN(FlxGroup *, self->bullets)->members, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
 			if (!list_has_item(_l8, _i8))
 				continue;
-			bullet = ((FlxSprite *)List_getObj(_l8, _i8));
+			bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l8, _i8), List_getObj(_l8, _i8), &FlxSprite_class);
 			/* move the bullets' offsets */
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->x = AS3_NN(FlxSprite *, bullet)->x;
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->y = AS3_NN(FlxSprite *, bullet)->y;
@@ -263,7 +263,7 @@ void Burst_Plant_update(Burst_Plant *self)
 		for (_l9 = AS3_NN(FlxGroup *, self->bullets)->members, _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
 			if (!list_has_item(_l9, _i9))
 				continue;
-			bullet = ((FlxSprite *)List_getObj(_l9, _i9));
+			bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l9, _i9), List_getObj(_l9, _i9), &FlxSprite_class);
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->exists = false;
 		}
 		self->exists = false;

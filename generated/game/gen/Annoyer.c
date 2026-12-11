@@ -191,7 +191,7 @@ void Annoyer_update(Annoyer *self)
 		for (_l3 = AS3_NN(FlxGroup *, self->fireballs)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
-			fireball = ((FlxSprite *)List_getObj(_l3, _i3));
+			fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 			if ((AS3_NN(FlxSprite *, fireball)->_curAnim != NULL) && !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, fireball)->_curAnim)->name, "poof")) {
 				if ((((FlxSprite_get_alpha(fireball) < 0.9) && !(AS3_NN(Player *, self->target)->invincible)) && AS3_NN(FlxSprite *, fireball)->alive) && V_FlxObject_overlaps(self->target, (FlxBasic *)fireball, false, NULL)) {
 					Player_touchDamage((Player *)self->target, 1, " ");
@@ -275,7 +275,7 @@ void Annoyer_update(Annoyer *self)
 		}
 		break;
 	case 4:
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, &Annoyer_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx5, &Annoyer_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 		self->hit_timer -= FlxG_elapsed;
 		if (self->hit_timer < 0) {
 			/* explode */

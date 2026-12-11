@@ -151,7 +151,7 @@ void Four_Shooter_check_overlap(Four_Shooter *self)
 	for (_l1 = AS3_NN(FlxGroup *, self->bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		b = ((FlxSprite *)List_getObj(_l1, _i1));
+		b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		if (b != NULL) {
 			if (((AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR) && AS3_NN(FlxSprite *, b)->alive) && V_FlxObject_overlaps(b, (FlxBasic *)self->player, false, NULL)) {
 				Player_touchDamage((Player *)self->player, 1, " ");
@@ -162,7 +162,7 @@ void Four_Shooter_check_overlap(Four_Shooter *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		s = ((FlxSprite *)List_getObj(_l2, _i2));
+		s = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if ((s == NULL) || !(AS3_NN(FlxSprite *, s)->alive)) {
 			continue;
 		}

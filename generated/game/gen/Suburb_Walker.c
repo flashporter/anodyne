@@ -192,7 +192,7 @@ void Suburb_Walker_preUpdate(Suburb_Walker *self)
 	if (self->state != self->s_dead) {
 		FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
 		self->immovable = false;
-		FlxG_collide(((FlxBasic *)any_to_obj(dyn_get_site(&_dx5, &Suburb_Walker_class, self->parent, "curMapBuf"))), (FlxBasic *)self, any_obj(NULL));
+		FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx5, &Suburb_Walker_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 		self->immovable = true;
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));

@@ -161,7 +161,7 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 				self->y += 32;
 				AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
 				FlxSprite_set_frame((FlxSprite *)self, 18);
-				AS3_STORE_FIELD(Light *, self, self->light, Light_new(AS3_INT((self->x - 10)), AS3_INT((self->y - 10)), ((FlxSprite *)any_to_obj(dyn_get_site(&_dx1, &Circus_Folks_class, self->parent, "darkness"))), Light_T_GLOW_LIGHT, false, NULL, 0, 0));
+				AS3_STORE_FIELD(Light *, self, self->light, Light_new(AS3_INT((self->x - 10)), AS3_INT((self->y - 10)), AS3_ANY_TO(FlxSprite *, dyn_get_site(&_dx1, &Circus_Folks_class, self->parent, "darkness"), &FlxSprite_class), Light_T_GLOW_LIGHT, false, NULL, 0, 0));
 			}
 		} else if (self->TYPE == self->T_JAVIERA) {
 			/* load j anims */
@@ -928,7 +928,7 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			shockwave = ((FlxSprite *)List_getObj(_l1, _i1));
+			shockwave = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if (!as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, shockwave)->_curAnim)->name, "evaporate")) {
 				FlxSprite_play((FlxSprite *)shockwave, "evaporate", false);
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, shockwave)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, shockwave)->velocity)->y = 0);
@@ -941,7 +941,7 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 	for (_l2 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		sw = ((FlxSprite *)List_getObj(_l2, _i2));
+		sw = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if ((sw == NULL) || !(AS3_NN(FlxSprite *, sw)->exists)) {
 			continue;
 		}

@@ -730,7 +730,7 @@ void PauseState_set_equip_vis(PauseState *self, int32_t idx)
 {
 	FlxSprite *equip_box = NULL;
 	AS3_SELF(self);
-	equip_box = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->equip_boxes)->members, idx));
+	equip_box = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->equip_boxes)->members, idx), List_getObj(AS3_NN(FlxGroup *, self->equip_boxes)->members, idx), &FlxSprite_class);
 	switch (idx) {
 	case 1:
 		/* long */
@@ -2005,7 +2005,7 @@ void PauseState_cheatz_logic(PauseState *self)
 			FlxG_scramble_cache();
 			break;
 		case 2:
-			p = ((Player *)any_to_obj(dyn_get_site(&_dx217, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player")));
+			p = AS3_ANY_TO(Player *, dyn_get_site(&_dx217, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), &Player_class);
 			FlxSprite_loadGraphic((FlxSprite *)p, Player_Cell_Player_Sprite, true, false, 16, 16, false);
 			break;
 		case 3:
@@ -2111,7 +2111,7 @@ void PauseState_set_key_graphics(PauseState *self)
 	AS3_SELF(self);
 	/* not working */
 	for (i = 0; i < 3; i++) {
-		key = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->key_icons)->members, i));
+		key = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, i), List_getObj(AS3_NN(FlxGroup *, self->key_icons)->members, i), &FlxSprite_class);
 		FlxSprite_loadGraphic((FlxSprite *)key, NPC_key_green_embed, true, false, 16, 16, false);
 		switch (i) {
 		case 0:

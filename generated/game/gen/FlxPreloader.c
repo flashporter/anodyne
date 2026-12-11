@@ -74,7 +74,7 @@ void FlxPreloader_ctor(FlxPreloader *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *E = ((Error *)any_to_obj(_try1.error));
+			Error *E = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)E;
 			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
 			FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
@@ -178,7 +178,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(Bitmap *, self->_bmpBar)->x = 4;
 	AS3_NN(Bitmap *, self->_bmpBar)->y = (Number)(((int64_t)self->_height - 80));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_bmpBar);
-	is_loading_thing = ((Bitmap *)any_to_obj(Embed_object(FlxPreloader_Is_loading)));
+	is_loading_thing = AS3_ANY_TO(Bitmap *, Embed_object(FlxPreloader_Is_loading), &Bitmap_class);
 	AS3_NN(Bitmap *, is_loading_thing)->scaleX = (AS3_NN(Bitmap *, is_loading_thing)->scaleY = 0.5);
 	AS3_NN(Bitmap *, is_loading_thing)->x = 2;
 	AS3_NN(Bitmap *, is_loading_thing)->y = 80;

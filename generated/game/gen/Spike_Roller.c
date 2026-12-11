@@ -190,7 +190,7 @@ void Spike_Roller_preUpdate(Spike_Roller *self)
 	self->ctr++;
 	if (self->is_bounce && (self->ctr == 4)) {
 		self->ctr = 0;
-		FlxG_collide((FlxBasic *)self, ((FlxBasic *)any_to_obj(dyn_get_site(&_dx1, &Spike_Roller_class, self->parent, "curMapBuf"))), any_obj(NULL));
+		FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Spike_Roller_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	}
 	SUPER(FlxObject_preUpdate((FlxObject *)self));
 }

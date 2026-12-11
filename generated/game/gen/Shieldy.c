@@ -219,7 +219,7 @@ bool Shieldy_touches_something(Shieldy *self)
 	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		sp = ((Switch_Pillar *)List_getObj(_l1, _i1));
+		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Switch_Pillar_class);
 		if (sp == NULL) {
 			continue;
 		}

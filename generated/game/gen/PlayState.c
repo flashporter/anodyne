@@ -370,7 +370,7 @@ void PlayState_create(PlayState *self)
 	/* NEEDS TO STAY */
 	for (id = 0; (int64_t)id < (int64_t)(AS3_NN(As3List *, self->otherObjects)->length); id++) {
 		As3_traceOn ? as3_trace(AS3_CAT("otherObject constructor: ", " ", any_to_str(List_get(self->otherObjects, id)))) : (void)0;
-		V_FlxGroup_add(self->sortables, ((FlxBasic *)List_getObj(self->otherObjects, id)));
+		V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->otherObjects, id), List_getObj(self->otherObjects, id), &FlxBasic_class));
 	}
 	/* Add to player group */
 	AS3_STORE_WB(FlxTilemap *, AS3_NN(Foot_Overlay *, AS3_NN(Player *, self->player)->foot_overlay)->map, self->map);
@@ -844,7 +844,7 @@ void PlayState_stateTransition(PlayState *self)
 		/* Update the XML as necessary */
 		PlayState_loadStatefulSprites((PlayState *)self);
 		for (id = 0; (int64_t)id < (int64_t)(AS3_NN(As3List *, self->otherObjects)->length); id++) {
-			V_FlxGroup_add(self->sortables, ((FlxBasic *)List_getObj(self->otherObjects, id)));
+			V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->otherObjects, id), List_getObj(self->otherObjects, id), &FlxBasic_class));
 		}
 		/* trace("Added ", id, " other objects to grid from XML"); */
 		Player_cleanup_on_grid_transition((Player *)self->player);
@@ -1058,7 +1058,7 @@ void PlayState_loadStatelessSprites(PlayState *self)
 	for (i = 0; _t2 = i, (_t2 < Xml_childCount(self->stateless_gridXML, "*")); i++) {
 		retval = (_t5 = Xml_childAt(self->stateless_gridXML, "*", i), SpriteFactory_makeSprite(_t5, i, self->statelesses, self->otherObjects, self->player, any_obj(self), self->darkness));
 		if (retval != (-1)) {
-			V_FlxGroup_add(self->sortables, ((FlxBasic *)List_getObj(self->statelesses, offset)));
+			V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->statelesses, offset), List_getObj(self->statelesses, offset), &FlxBasic_class));
 			/* trace(statelesses[offset]); */
 			_t6 = ((int64_t)offset + (((int64_t)retval + 1))), offset = AS3_INT(_t6), _t6;
 		}
@@ -1072,7 +1072,7 @@ void PlayState_deletePrevStateless(PlayState *self)
 	AS3_SELF(self);
 	nrKilled = 0;
 	while ((int64_t)(AS3_NN(As3List *, self->oldStateless)->length) > (int64_t)0) {
-		o = ((FlxBasic *)any_to_obj(List_pop(AS3_NN(As3List *, self->oldStateless))));
+		o = AS3_ANY_TO(FlxBasic *, List_pop(AS3_NN(As3List *, self->oldStateless)), &FlxBasic_class);
 		/* trace(o); */
 		FlxGroup_remove((FlxGroup *)self->sortables, o, true);
 		if (o != NULL) {
@@ -1135,7 +1135,7 @@ void PlayState_loadStatefulSprites(PlayState *self)
 	}
 	/* Now add these sprites in */
 	for (id = 0; (int64_t)id < (int64_t)(AS3_NN(As3List *, self->statefuls)->length); id++) {
-		V_FlxGroup_add(self->sortables, ((FlxBasic *)List_getObj(self->statefuls, id)));
+		V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->statefuls, id), List_getObj(self->statefuls, id), &FlxBasic_class));
 	}
 }
 
@@ -1234,12 +1234,12 @@ void PlayState_deleteOtherObjects(PlayState *self)
 		if (any_is_null(o)) {
 			continue;
 		}
-		FlxGroup_remove((FlxGroup *)self->sortables, ((FlxBasic *)any_to_obj(o)), true);
-		FlxGroup_remove((FlxGroup *)self->bg_sprites, ((FlxBasic *)any_to_obj(o)), true);
+		FlxGroup_remove((FlxGroup *)self->sortables, AS3_ANY_TO(FlxBasic *, o, &FlxBasic_class), true);
+		FlxGroup_remove((FlxGroup *)self->bg_sprites, AS3_ANY_TO(FlxBasic *, o, &FlxBasic_class), true);
 		/* lol */
-		FlxGroup_remove((FlxGroup *)self->fg_sprites, ((FlxBasic *)any_to_obj(o)), true);
-		FlxGroup_remove((FlxGroup *)self->intra_bg_bg2_sprites, ((FlxBasic *)any_to_obj(o)), true);
-		FlxGroup_remove((FlxGroup *)self->anim_tiles_group, ((FlxBasic *)any_to_obj(o)), true);
+		FlxGroup_remove((FlxGroup *)self->fg_sprites, AS3_ANY_TO(FlxBasic *, o, &FlxBasic_class), true);
+		FlxGroup_remove((FlxGroup *)self->intra_bg_bg2_sprites, AS3_ANY_TO(FlxBasic *, o, &FlxBasic_class), true);
+		FlxGroup_remove((FlxGroup *)self->anim_tiles_group, AS3_ANY_TO(FlxBasic *, o, &FlxBasic_class), true);
 		dyn_callv_site(&_dx1, &PlayState_class, o, "destroy", 0, NULL);
 	}
 }
