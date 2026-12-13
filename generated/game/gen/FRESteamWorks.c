@@ -26,6 +26,8 @@ const As3Class FRESteamWorks_class = {
 
 FRESteamWorks *FRESteamWorks_new(void *target)
 {
+	if (!FRESteamWorks_inited)
+		FRESteamWorks_static_init();
 	FRESteamWorks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FRESteamWorks_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -36,7 +38,7 @@ FRESteamWorks *FRESteamWorks_new(void *target)
 
 void FRESteamWorks_ctor(FRESteamWorks *self, void *target)
 {
-	AS3_STORE_FIELD(ExtensionContext *, self, self->_ExtensionContext, ExtensionContext_createExtensionContext("com.amanitadesign.steam.FRESteamWorks", NULL));
+	AS3_STORE_FIELD(ExtensionContext *, self, self->_ExtensionContext, ((ExtensionContext_inited ? (void)0 : ExtensionContext_static_init()), ExtensionContext_createExtensionContext("com.amanitadesign.steam.FRESteamWorks", NULL)));
 	V_EventDispatcher_addEventListener(self->_ExtensionContext, StatusEvent_STATUS, any_fn(self, (void *)FRESteamWorks_handleStatusEvent), false, 0, false);
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, target));
 }
@@ -220,6 +222,11 @@ bool FRESteamWorks_setCloudEnabledForApp(FRESteamWorks *self, bool enabled)
 	return false;
 }
 
+bool FRESteamWorks_inited;
 void FRESteamWorks_static_init(void)
 {
+	if (FRESteamWorks_inited)
+		return;
+	FRESteamWorks_inited = true;
+	EventDispatcher_static_init();
 }

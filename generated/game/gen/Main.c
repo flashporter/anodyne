@@ -42,6 +42,7 @@ static const GameVT Main_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -64,7 +65,6 @@ static const As3GcRef Main_gcRefs[] = {
 	{(uint16_t)offsetof(Main, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Main, scale9Grid), 0},
 	{(uint16_t)offsetof(Main, _cacheBd), 0},
-	{(uint16_t)offsetof(Main, _cacheM), 0},
 	{(uint16_t)offsetof(Main, _ct), 0},
 	{(uint16_t)offsetof(Main, focusRect), 1},
 	{(uint16_t)offsetof(Main, contextMenu), 1},
@@ -77,7 +77,7 @@ const As3Class Main_class = {
 	"Main", &Sprite_class, (void *(*)(void))Main_new,
 	.gvt = &Main_gvt,
 	.gcRefs = Main_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 21,
 };
 
 Main *Main_new(void)
@@ -118,13 +118,13 @@ void Main_init(Main *self, Event *event)
 	onFix = any_fn4(_env, (void *)Main_fn2, Main_fn2_thunk, 2);
 	V_EventDispatcher_removeEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)Main_init), false);
 	Intra_is_air = true;
-	if (as3_str_indexOf(AS3_NN(const char *, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->applicationID), "ouya", 0) != (-1)) {
-	} else if (as3_str_indexOf(AS3_NN(const char *, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->applicationID), "humble", 0) != (-1)) {
+	if (as3_str_indexOf(AS3_NN(const char *, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->applicationID), "ouya", 0) != (-1)) {
+	} else if (as3_str_indexOf(AS3_NN(const char *, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->applicationID), "humble", 0) != (-1)) {
 		Intra_is_mobile = true;
 		Intra_is_air = false;
 		Intra_is_ios = false;
 		Achievements_DEBUG_TEXT = AS3_CAT(Achievements_DEBUG_TEXT, "humble\n");
-	} else if (as3_str_indexOf(AS3_NN(const char *, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->applicationID), "mobile", 0) != (-1)) {
+	} else if (as3_str_indexOf(AS3_NN(const char *, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->applicationID), "mobile", 0) != (-1)) {
 		Intra_is_mobile = true;
 		Intra_is_air = false;
 		Intra_is_ios = true;

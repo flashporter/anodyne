@@ -193,6 +193,7 @@ static const GameVT Intra_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -215,7 +216,6 @@ static const As3GcRef Intra_gcRefs[] = {
 	{(uint16_t)offsetof(Intra, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Intra, scale9Grid), 0},
 	{(uint16_t)offsetof(Intra, _cacheBd), 0},
-	{(uint16_t)offsetof(Intra, _cacheM), 0},
 	{(uint16_t)offsetof(Intra, _ct), 0},
 	{(uint16_t)offsetof(Intra, focusRect), 1},
 	{(uint16_t)offsetof(Intra, contextMenu), 1},
@@ -254,7 +254,7 @@ const As3Class Intra_class = {
 	"Intra", &FlxGame_class, (void *(*)(void))Intra_new,
 	.gvt = &Intra_gvt,
 	.gcRefs = Intra_gcRefs,
-	.gcRefCount = 48,
+	.gcRefCount = 47,
 };
 
 Intra *Intra_new(void)
@@ -377,7 +377,7 @@ void Intra_ctor(Intra *self)
 	if (Intra_is_ouya) {
 		(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)) = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("ENTER"), any_str("OUYA_A"), any_str("Z"), any_str("OUYA_START"));
 		Main_debugstring = AS3_CAT(Main_debugstring, "event listener added\n");
-		V_EventDispatcher_addEventListener(NativeApplication_get_nativeApplication(), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)Intra_handle_back_menu), false, 0, true);
+		V_EventDispatcher_addEventListener(((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)Intra_handle_back_menu), false, 0, true);
 	}
 }
 
@@ -476,7 +476,7 @@ void Intra_update(Intra *self)
 			} else {
 				UI_Offsets_set_defaults((UI_Offsets *)Main_ui_offsets, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight, self->oriented_landscape, self->oriented_portrait);
 			}
-			AS3_STORE_WB(const char *, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->systemIdleMode, SystemIdleMode_KEEP_AWAKE);
+			AS3_STORE_WB(const char *, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->systemIdleMode, SystemIdleMode_KEEP_AWAKE);
 			long_length = ((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth > AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight) ? AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth : AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight);
 			AS3_STORE_FIELD(Bitmap *, self, self->mobile_bg, Bitmap_new(BitmapData_new((int32_t)(uint32_t)(((int64_t)long_length + 100)), (int32_t)(uint32_t)(((int64_t)long_length + 100)), true, 0xff06101bu), "auto", false));
 			AS3_NN(Bitmap *, self->mobile_bg)->x = (AS3_NN(Bitmap *, self->mobile_bg)->y = 0);
@@ -505,7 +505,7 @@ void Intra_update(Intra *self)
 			V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), Event_ACTIVATE, any_fn(self, (void *)Intra_handle_activate), false, 0, false);
 			V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), StageOrientationEvent_ORIENTATION_CHANGE, any_fn(self, (void *)Intra_handle_orientation_change), false, 0, false);
 			if (!Intra_is_ios) {
-				V_EventDispatcher_addEventListener(NativeApplication_get_nativeApplication(), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)Intra_handle_back_menu), false, 0, true);
+				V_EventDispatcher_addEventListener(((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)Intra_handle_back_menu), false, 0, true);
 			}
 			/* FlxG.mouse.show(); */
 		}
@@ -560,7 +560,7 @@ void Intra_handle_back_menu(Intra *self, KeyboardEvent *event)
 			As3_traceOn ? as3_trace("Requested to exit!") : (void)0;
 		} else {
 			As3_traceOn ? as3_trace("Exiting!") : (void)0;
-			NativeApplication_exit((NativeApplication *)(NativeApplication_get_nativeApplication()), 0);
+			NativeApplication_exit((NativeApplication *)((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()), 0);
 		}
 	} else if (AS3_NN(KeyboardEvent *, event)->keyCode == flash_ui_Keyboard_MENU) {
 		AS3_NN(Keys *, Registry_keywatch)->JUST_PRESSED_PAUSE = true;
@@ -1117,13 +1117,13 @@ void Intra_resize(Intra *self)
 	Number ratio = NAN;
 	int32_t ssp = 0;
 	AS3_SELF(self);
-	if (any_is_null(AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow)) {
+	if (any_is_null(AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow)) {
 		return;
 	}
 	if (!self->did_init_window_fix) {
 		self->did_init_window_fix = true;
-		dyn_set_site(&_dx98, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_add(dyn_get_site(&_dx98, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width"), any_num(Intra_frame_x_px)));
-		dyn_set_site(&_dx99, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_add(dyn_get_site(&_dx99, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height"), any_num(Intra_frame_y_px)));
+		dyn_set_site(&_dx98, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "width", any_add(dyn_get_site(&_dx98, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "width"), any_num(Intra_frame_x_px)));
+		dyn_set_site(&_dx99, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "height", any_add(dyn_get_site(&_dx99, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "height"), any_num(Intra_frame_y_px)));
 	}
 	if (Intra_scale_factor <= 0) {
 		Intra_scale_factor = 3;
@@ -1133,8 +1133,8 @@ void Intra_resize(Intra *self)
 		/* Windowed */
 		ratio = ((Number)Intra_scale_factor / 3);
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_NORMAL);
-		dyn_set_site(&_dx100, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
-		dyn_set_site(&_dx101, &Intra_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
+		dyn_set_site(&_dx100, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
+		dyn_set_site(&_dx101, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
 		AS3_NN(DisplayObject *, Preloader_display)->scaleX = ratio;
 		AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio;
 		self->x = (self->y = 0);

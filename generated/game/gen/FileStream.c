@@ -28,6 +28,8 @@ const As3Class FileStream_class = {
 
 FileStream *FileStream_new(void)
 {
+	if (!FileStream_inited)
+		FileStream_static_init();
 	FileStream *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FileStream_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -192,6 +194,11 @@ void FileStream_fields(FileStream *self)
 {
 }
 
+bool FileStream_inited;
 void FileStream_static_init(void)
 {
+	if (FileStream_inited)
+		return;
+	FileStream_inited = true;
+	EventDispatcher_static_init();
 }

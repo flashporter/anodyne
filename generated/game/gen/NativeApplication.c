@@ -33,6 +33,8 @@ const As3Class NativeApplication_class = {
 
 NativeApplication *NativeApplication_new(void)
 {
+	if (!NativeApplication_inited)
+		NativeApplication_static_init();
 	NativeApplication *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NativeApplication_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -96,6 +98,11 @@ void NativeApplication_fields(NativeApplication *self)
 	AS3_STORE_FIELD(const char *, self, self->publisherID, "");
 }
 
+bool NativeApplication_inited;
 void NativeApplication_static_init(void)
 {
+	if (NativeApplication_inited)
+		return;
+	NativeApplication_inited = true;
+	EventDispatcher_static_init();
 }

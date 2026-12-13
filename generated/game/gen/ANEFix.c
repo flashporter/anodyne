@@ -84,7 +84,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 	_env->fileToFix = 0;
 	_env->fileFixed = 0;
 	_env->fileFailed = 0;
-	if (!(NativeProcess_get_isSupported())) {
+	if (!((NativeProcess_inited ? (void)0 : NativeProcess_static_init()), NativeProcess_get_isSupported())) {
 		if (!any_is_null(_env->onExit)) {
 			As3_traceOn ? as3_trace("Nope! 30") : (void)0;
 			any_callv(_env->onExit, 2, (Any[]){any_str(_env->extensionID), any_bool(false)});
@@ -107,7 +107,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			ext_dir = AS3_ANY_TO(File *, ExtensionContext_getExtensionDirectory(_env->extensionID), &File_class);
+			ext_dir = AS3_ANY_TO(File *, ((ExtensionContext_inited ? (void)0 : ExtensionContext_static_init()), ExtensionContext_getExtensionDirectory(_env->extensionID)), &File_class);
 			as3_try_leave();
 		}
 		else if (true) {

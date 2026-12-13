@@ -21,6 +21,7 @@ static const GameVT Video_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,14 +44,13 @@ static const As3GcRef Video_gcRefs[] = {
 	{(uint16_t)offsetof(Video, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Video, scale9Grid), 0},
 	{(uint16_t)offsetof(Video, _cacheBd), 0},
-	{(uint16_t)offsetof(Video, _cacheM), 0},
 	{(uint16_t)offsetof(Video, _ct), 0},
 };
 const As3Class Video_class = {
 	"Video", &DisplayObject_class, NULL,
 	.gvt = &Video_gvt,
 	.gcRefs = Video_gcRefs,
-	.gcRefCount = 16,
+	.gcRefCount = 15,
 };
 
 Video *Video_new(int32_t width, int32_t height)

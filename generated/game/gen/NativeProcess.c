@@ -28,6 +28,8 @@ const As3Class NativeProcess_class = {
 
 NativeProcess *NativeProcess_new(void)
 {
+	if (!NativeProcess_inited)
+		NativeProcess_static_init();
 	NativeProcess *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NativeProcess_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -72,6 +74,11 @@ void NativeProcess_fields(NativeProcess *self)
 	self->running = false;
 }
 
+bool NativeProcess_inited;
 void NativeProcess_static_init(void)
 {
+	if (NativeProcess_inited)
+		return;
+	NativeProcess_inited = true;
+	EventDispatcher_static_init();
 }

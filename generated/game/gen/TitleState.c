@@ -979,8 +979,8 @@ void TitleState_window_config_logic(Keys *_keywatch)
 		}
 	}
 	if (((AS3_NN(Keys *, _keywatch)->JP_RIGHT || AS3_NN(Keys *, _keywatch)->JP_LEFT) || AS3_NN(Keys *, _keywatch)->JP_DOWN) || AS3_NN(Keys *, _keywatch)->JP_UP) {
-		dyn_set_site(&_dx7, &TitleState_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "width", any_num(((int64_t)480 + Intra_frame_x_px)));
-		dyn_set_site(&_dx8, &TitleState_class, AS3_NN(NativeApplication *, NativeApplication_get_nativeApplication())->activeWindow, "height", any_num(((int64_t)540 + Intra_frame_y_px)));
+		dyn_set_site(&_dx7, &TitleState_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "width", any_num(((int64_t)480 + Intra_frame_x_px)));
+		dyn_set_site(&_dx8, &TitleState_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "height", any_num(((int64_t)540 + Intra_frame_y_px)));
 	}
 }
 

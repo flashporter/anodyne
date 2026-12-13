@@ -26,6 +26,8 @@ const As3Class ExtensionContext_class = {
 
 ExtensionContext *ExtensionContext_new(void)
 {
+	if (!ExtensionContext_inited)
+		ExtensionContext_static_init();
 	ExtensionContext *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExtensionContext_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -69,6 +71,11 @@ void ExtensionContext_fields(ExtensionContext *self)
 	self->actionScriptData = ANY_NULL;
 }
 
+bool ExtensionContext_inited;
 void ExtensionContext_static_init(void)
 {
+	if (ExtensionContext_inited)
+		return;
+	ExtensionContext_inited = true;
+	EventDispatcher_static_init();
 }

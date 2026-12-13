@@ -1623,14 +1623,14 @@ void PauseState_save_logic(PauseState *self)
 				/* if (Intra.is_ios) { */
 				/* Intra.intraintra.dispatchEvent(new Event(Event.DEACTIVATE,true)); */
 				/* } else { */
-				NativeApplication_exit((NativeApplication *)(NativeApplication_get_nativeApplication()), 0);
+				NativeApplication_exit((NativeApplication *)((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()), 0);
 			}
 			break;
 		case 3:
 			if (Intra_IS_WINDOWS && (Main_joy != NULL)) {
 				Joystick_kill((Joystick *)Main_joy);
 			}
-			NativeApplication_exit((NativeApplication *)(NativeApplication_get_nativeApplication()), 0);
+			NativeApplication_exit((NativeApplication *)((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()), 0);
 			break;
 			;
 		}

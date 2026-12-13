@@ -34,6 +34,8 @@ const As3Class MacJoystickManager_class = {
 
 MacJoystickManager *MacJoystickManager_new(void)
 {
+	if (!MacJoystickManager_inited)
+		MacJoystickManager_static_init();
 	MacJoystickManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MacJoystickManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -46,7 +48,7 @@ void MacJoystickManager_ctor(MacJoystickManager *self)
 {
 	AS3_STORE_FIELD(As3List *, self, self->joysticks, List_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_FIELD(ExtensionContext *, self, self->context, ExtensionContext_createExtensionContext(MacJoystickManager_EXTENSION_ID, NULL));
+	AS3_STORE_FIELD(ExtensionContext *, self, self->context, ((ExtensionContext_inited ? (void)0 : ExtensionContext_static_init()), ExtensionContext_createExtensionContext(MacJoystickManager_EXTENSION_ID, NULL)));
 	V_EventDispatcher_addEventListener(self->context, StatusEvent_STATUS, any_fn(self, (void *)MacJoystickManager_onStatus), false, 0, false);
 	ExtensionContext_call((ExtensionContext *)self->context, "initializeGamepads", LIST(any_obj(NULL)));
 }
@@ -123,6 +125,11 @@ void MacJoystickManager_onStatus(MacJoystickManager *self, StatusEvent *event)
 	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)MacJoystickEvent_new(AS3_NN(StatusEvent *, event)->code, affectedJoystick, elementIndex));
 }
 
+bool MacJoystickManager_inited;
 void MacJoystickManager_static_init(void)
 {
+	if (MacJoystickManager_inited)
+		return;
+	MacJoystickManager_inited = true;
+	EventDispatcher_static_init();
 }
