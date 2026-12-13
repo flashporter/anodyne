@@ -7,11 +7,13 @@ bool MobileConfig_done = false;
 
 const As3Class MobileConfig_class = {
 	"MobileConfig", NULL, (void *(*)(void))MobileConfig_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MobileConfig *MobileConfig_new(void)
 {
-	MobileConfig *self = as3_alloc_obj(sizeof *self);
+	MobileConfig *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MobileConfig_class;
 	MobileConfig_ctor(self);
 	return self;

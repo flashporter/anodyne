@@ -50,16 +50,59 @@ static const GameVT Mitra_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Mitra_gcRefs[] = {
+	{(uint16_t)offsetof(Mitra, cameras), 0},
+	{(uint16_t)offsetof(Mitra, velocity), 0},
+	{(uint16_t)offsetof(Mitra, acceleration), 0},
+	{(uint16_t)offsetof(Mitra, drag), 0},
+	{(uint16_t)offsetof(Mitra, maxVelocity), 0},
+	{(uint16_t)offsetof(Mitra, scrollFactor), 0},
+	{(uint16_t)offsetof(Mitra, _point), 0},
+	{(uint16_t)offsetof(Mitra, _rect), 0},
+	{(uint16_t)offsetof(Mitra, last), 0},
+	{(uint16_t)offsetof(Mitra, path), 0},
+	{(uint16_t)offsetof(Mitra, origin), 0},
+	{(uint16_t)offsetof(Mitra, offset), 0},
+	{(uint16_t)offsetof(Mitra, scale), 0},
+	{(uint16_t)offsetof(Mitra, blend), 0},
+	{(uint16_t)offsetof(Mitra, framePixels), 0},
+	{(uint16_t)offsetof(Mitra, _animations), 0},
+	{(uint16_t)offsetof(Mitra, _curAnim), 0},
+	{(uint16_t)offsetof(Mitra, _callback), 1},
+	{(uint16_t)offsetof(Mitra, _pixels), 0},
+	{(uint16_t)offsetof(Mitra, _flashPoint), 0},
+	{(uint16_t)offsetof(Mitra, _flashRect), 0},
+	{(uint16_t)offsetof(Mitra, _flashRect2), 0},
+	{(uint16_t)offsetof(Mitra, _flashPointZero), 0},
+	{(uint16_t)offsetof(Mitra, _colorTransform), 0},
+	{(uint16_t)offsetof(Mitra, _matrix), 0},
+	{(uint16_t)offsetof(Mitra, parabola_thing), 0},
+	{(uint16_t)offsetof(Mitra, my_shadow), 0},
+	{(uint16_t)offsetof(Mitra, sfx), 1},
+	{(uint16_t)offsetof(Mitra, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Mitra, player), 0},
+	{(uint16_t)offsetof(Mitra, parent), 1},
+	{(uint16_t)offsetof(Mitra, xml), 0},
+	{(uint16_t)offsetof(Mitra, active_region), 0},
+	{(uint16_t)offsetof(Mitra, sage_active_region), 0},
+	{(uint16_t)offsetof(Mitra, bike), 0},
+	{(uint16_t)offsetof(Mitra, sage), 0},
+	{(uint16_t)offsetof(Mitra, logic), 1},
+	{(uint16_t)offsetof(Mitra, tl), 0},
+	{(uint16_t)offsetof(Mitra, bullet), 0},
+};
 const As3Class Mitra_class = {
 	"Mitra", &FlxSprite_class, NULL,
 	.gvt = &Mitra_gvt,
+	.gcRefs = Mitra_gcRefs,
+	.gcRefCount = 39,
 };
 
 Mitra *Mitra_new(Player *_player, Any _parent, As3Xml *_xml)
 {
 	if (!Mitra_inited)
 		Mitra_static_init();
-	Mitra *self = as3_alloc_obj(sizeof *self);
+	Mitra *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Mitra_class;
 	self->x = NAN;
 	self->y = NAN;

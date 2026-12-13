@@ -26,16 +26,54 @@ static const GameVT Fire_Pillar_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Fire_Pillar_gcRefs[] = {
+	{(uint16_t)offsetof(Fire_Pillar, cameras), 0},
+	{(uint16_t)offsetof(Fire_Pillar, velocity), 0},
+	{(uint16_t)offsetof(Fire_Pillar, acceleration), 0},
+	{(uint16_t)offsetof(Fire_Pillar, drag), 0},
+	{(uint16_t)offsetof(Fire_Pillar, maxVelocity), 0},
+	{(uint16_t)offsetof(Fire_Pillar, scrollFactor), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _point), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _rect), 0},
+	{(uint16_t)offsetof(Fire_Pillar, last), 0},
+	{(uint16_t)offsetof(Fire_Pillar, path), 0},
+	{(uint16_t)offsetof(Fire_Pillar, origin), 0},
+	{(uint16_t)offsetof(Fire_Pillar, offset), 0},
+	{(uint16_t)offsetof(Fire_Pillar, scale), 0},
+	{(uint16_t)offsetof(Fire_Pillar, blend), 0},
+	{(uint16_t)offsetof(Fire_Pillar, framePixels), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _animations), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _curAnim), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _callback), 1},
+	{(uint16_t)offsetof(Fire_Pillar, _pixels), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _flashPoint), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _flashRect), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _flashRect2), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _flashPointZero), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _colorTransform), 0},
+	{(uint16_t)offsetof(Fire_Pillar, _matrix), 0},
+	{(uint16_t)offsetof(Fire_Pillar, parabola_thing), 0},
+	{(uint16_t)offsetof(Fire_Pillar, my_shadow), 0},
+	{(uint16_t)offsetof(Fire_Pillar, sfx), 1},
+	{(uint16_t)offsetof(Fire_Pillar, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Fire_Pillar, xml), 0},
+	{(uint16_t)offsetof(Fire_Pillar, player), 0},
+	{(uint16_t)offsetof(Fire_Pillar, parent), 1},
+	{(uint16_t)offsetof(Fire_Pillar, hitbox), 0},
+	{(uint16_t)offsetof(Fire_Pillar, base), 0},
+};
 const As3Class Fire_Pillar_class = {
 	"Fire_Pillar", &FlxSprite_class, NULL,
 	.gvt = &Fire_Pillar_gvt,
+	.gcRefs = Fire_Pillar_gcRefs,
+	.gcRefCount = 34,
 };
 
 Fire_Pillar *Fire_Pillar_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Fire_Pillar_inited)
 		Fire_Pillar_static_init();
-	Fire_Pillar *self = as3_alloc_obj(sizeof *self);
+	Fire_Pillar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Fire_Pillar_class;
 	self->x = NAN;
 	self->y = NAN;

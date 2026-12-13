@@ -11,13 +11,15 @@ Number FlxMath_DEGTORAD = NAN;
 
 const As3Class FlxMath_class = {
 	"FlxMath", NULL, (void *(*)(void))FlxMath_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlxMath *FlxMath_new(void)
 {
 	if (!FlxMath_inited)
 		FlxMath_static_init();
-	FlxMath *self = as3_alloc_obj(sizeof *self);
+	FlxMath *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxMath_class;
 	FlxMath_ctor(self);
 	return self;

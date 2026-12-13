@@ -25,16 +25,55 @@ static const GameVT Rat_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Rat_gcRefs[] = {
+	{(uint16_t)offsetof(Rat, cameras), 0},
+	{(uint16_t)offsetof(Rat, velocity), 0},
+	{(uint16_t)offsetof(Rat, acceleration), 0},
+	{(uint16_t)offsetof(Rat, drag), 0},
+	{(uint16_t)offsetof(Rat, maxVelocity), 0},
+	{(uint16_t)offsetof(Rat, scrollFactor), 0},
+	{(uint16_t)offsetof(Rat, _point), 0},
+	{(uint16_t)offsetof(Rat, _rect), 0},
+	{(uint16_t)offsetof(Rat, last), 0},
+	{(uint16_t)offsetof(Rat, path), 0},
+	{(uint16_t)offsetof(Rat, origin), 0},
+	{(uint16_t)offsetof(Rat, offset), 0},
+	{(uint16_t)offsetof(Rat, scale), 0},
+	{(uint16_t)offsetof(Rat, blend), 0},
+	{(uint16_t)offsetof(Rat, framePixels), 0},
+	{(uint16_t)offsetof(Rat, _animations), 0},
+	{(uint16_t)offsetof(Rat, _curAnim), 0},
+	{(uint16_t)offsetof(Rat, _callback), 1},
+	{(uint16_t)offsetof(Rat, _pixels), 0},
+	{(uint16_t)offsetof(Rat, _flashPoint), 0},
+	{(uint16_t)offsetof(Rat, _flashRect), 0},
+	{(uint16_t)offsetof(Rat, _flashRect2), 0},
+	{(uint16_t)offsetof(Rat, _flashPointZero), 0},
+	{(uint16_t)offsetof(Rat, _colorTransform), 0},
+	{(uint16_t)offsetof(Rat, _matrix), 0},
+	{(uint16_t)offsetof(Rat, parabola_thing), 0},
+	{(uint16_t)offsetof(Rat, my_shadow), 0},
+	{(uint16_t)offsetof(Rat, sfx), 1},
+	{(uint16_t)offsetof(Rat, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Rat, xml), 0},
+	{(uint16_t)offsetof(Rat, player), 0},
+	{(uint16_t)offsetof(Rat, parent), 1},
+	{(uint16_t)offsetof(Rat, lookahead), 0},
+	{(uint16_t)offsetof(Rat, pp_off), 0},
+	{(uint16_t)offsetof(Rat, hurt_box), 0},
+};
 const As3Class Rat_class = {
 	"Rat", &FlxSprite_class, NULL,
 	.gvt = &Rat_gvt,
+	.gcRefs = Rat_gcRefs,
+	.gcRefCount = 35,
 };
 
 Rat *Rat_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Rat_inited)
 		Rat_static_init();
-	Rat *self = as3_alloc_obj(sizeof *self);
+	Rat *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Rat_class;
 	self->x = NAN;
 	self->y = NAN;

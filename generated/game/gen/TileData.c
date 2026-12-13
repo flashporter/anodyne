@@ -253,13 +253,15 @@ int32_t TileData_tilecompare = 0;
 
 const As3Class TileData_class = {
 	"TileData", NULL, (void *(*)(void))TileData_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 TileData *TileData_new(void)
 {
 	if (!TileData_inited)
 		TileData_static_init();
-	TileData *self = as3_alloc_obj(sizeof *self);
+	TileData *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TileData_class;
 	TileData_ctor(self);
 	return self;

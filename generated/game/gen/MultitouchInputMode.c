@@ -7,11 +7,13 @@ const char *MultitouchInputMode_TOUCH_POINT = "touchPoint";
 
 const As3Class MultitouchInputMode_class = {
 	"MultitouchInputMode", NULL, (void *(*)(void))MultitouchInputMode_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MultitouchInputMode *MultitouchInputMode_new(void)
 {
-	MultitouchInputMode *self = as3_alloc_obj(sizeof *self);
+	MultitouchInputMode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MultitouchInputMode_class;
 	MultitouchInputMode_fields((MultitouchInputMode *)self);
 	MultitouchInputMode_ctor(self);

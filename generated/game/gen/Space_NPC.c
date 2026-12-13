@@ -19,16 +19,54 @@ static const GameVT Space_NPC_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Space_NPC_gcRefs[] = {
+	{(uint16_t)offsetof(Space_NPC, cameras), 0},
+	{(uint16_t)offsetof(Space_NPC, velocity), 0},
+	{(uint16_t)offsetof(Space_NPC, acceleration), 0},
+	{(uint16_t)offsetof(Space_NPC, drag), 0},
+	{(uint16_t)offsetof(Space_NPC, maxVelocity), 0},
+	{(uint16_t)offsetof(Space_NPC, scrollFactor), 0},
+	{(uint16_t)offsetof(Space_NPC, _point), 0},
+	{(uint16_t)offsetof(Space_NPC, _rect), 0},
+	{(uint16_t)offsetof(Space_NPC, last), 0},
+	{(uint16_t)offsetof(Space_NPC, path), 0},
+	{(uint16_t)offsetof(Space_NPC, origin), 0},
+	{(uint16_t)offsetof(Space_NPC, offset), 0},
+	{(uint16_t)offsetof(Space_NPC, scale), 0},
+	{(uint16_t)offsetof(Space_NPC, blend), 0},
+	{(uint16_t)offsetof(Space_NPC, framePixels), 0},
+	{(uint16_t)offsetof(Space_NPC, _animations), 0},
+	{(uint16_t)offsetof(Space_NPC, _curAnim), 0},
+	{(uint16_t)offsetof(Space_NPC, _callback), 1},
+	{(uint16_t)offsetof(Space_NPC, _pixels), 0},
+	{(uint16_t)offsetof(Space_NPC, _flashPoint), 0},
+	{(uint16_t)offsetof(Space_NPC, _flashRect), 0},
+	{(uint16_t)offsetof(Space_NPC, _flashRect2), 0},
+	{(uint16_t)offsetof(Space_NPC, _flashPointZero), 0},
+	{(uint16_t)offsetof(Space_NPC, _colorTransform), 0},
+	{(uint16_t)offsetof(Space_NPC, _matrix), 0},
+	{(uint16_t)offsetof(Space_NPC, parabola_thing), 0},
+	{(uint16_t)offsetof(Space_NPC, my_shadow), 0},
+	{(uint16_t)offsetof(Space_NPC, sfx), 1},
+	{(uint16_t)offsetof(Space_NPC, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Space_NPC, xml), 0},
+	{(uint16_t)offsetof(Space_NPC, player), 0},
+	{(uint16_t)offsetof(Space_NPC, parent), 1},
+	{(uint16_t)offsetof(Space_NPC, tl), 0},
+	{(uint16_t)offsetof(Space_NPC, active_region), 0},
+};
 const As3Class Space_NPC_class = {
 	"Space_NPC", &AnoSprite_class, NULL,
 	.gvt = &Space_NPC_gvt,
+	.gcRefs = Space_NPC_gcRefs,
+	.gcRefCount = 34,
 };
 
 Space_NPC *Space_NPC_new(As3List *a)
 {
 	if (!Space_NPC_inited)
 		Space_NPC_static_init();
-	Space_NPC *self = as3_alloc_obj(sizeof *self);
+	Space_NPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Space_NPC_class;
 	self->x = NAN;
 	self->y = NAN;

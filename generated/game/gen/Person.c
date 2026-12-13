@@ -23,16 +23,53 @@ static const GameVT Person_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Person_gcRefs[] = {
+	{(uint16_t)offsetof(Person, cameras), 0},
+	{(uint16_t)offsetof(Person, velocity), 0},
+	{(uint16_t)offsetof(Person, acceleration), 0},
+	{(uint16_t)offsetof(Person, drag), 0},
+	{(uint16_t)offsetof(Person, maxVelocity), 0},
+	{(uint16_t)offsetof(Person, scrollFactor), 0},
+	{(uint16_t)offsetof(Person, _point), 0},
+	{(uint16_t)offsetof(Person, _rect), 0},
+	{(uint16_t)offsetof(Person, last), 0},
+	{(uint16_t)offsetof(Person, path), 0},
+	{(uint16_t)offsetof(Person, origin), 0},
+	{(uint16_t)offsetof(Person, offset), 0},
+	{(uint16_t)offsetof(Person, scale), 0},
+	{(uint16_t)offsetof(Person, blend), 0},
+	{(uint16_t)offsetof(Person, framePixels), 0},
+	{(uint16_t)offsetof(Person, _animations), 0},
+	{(uint16_t)offsetof(Person, _curAnim), 0},
+	{(uint16_t)offsetof(Person, _callback), 1},
+	{(uint16_t)offsetof(Person, _pixels), 0},
+	{(uint16_t)offsetof(Person, _flashPoint), 0},
+	{(uint16_t)offsetof(Person, _flashRect), 0},
+	{(uint16_t)offsetof(Person, _flashRect2), 0},
+	{(uint16_t)offsetof(Person, _flashPointZero), 0},
+	{(uint16_t)offsetof(Person, _colorTransform), 0},
+	{(uint16_t)offsetof(Person, _matrix), 0},
+	{(uint16_t)offsetof(Person, parabola_thing), 0},
+	{(uint16_t)offsetof(Person, my_shadow), 0},
+	{(uint16_t)offsetof(Person, sfx), 1},
+	{(uint16_t)offsetof(Person, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Person, xml), 0},
+	{(uint16_t)offsetof(Person, player), 0},
+	{(uint16_t)offsetof(Person, parent), 1},
+	{(uint16_t)offsetof(Person, init_vel), 0},
+};
 const As3Class Person_class = {
 	"Person", &FlxSprite_class, NULL,
 	.gvt = &Person_gvt,
+	.gcRefs = Person_gcRefs,
+	.gcRefCount = 33,
 };
 
 Person *Person_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Person_inited)
 		Person_static_init();
-	Person *self = as3_alloc_obj(sizeof *self);
+	Person *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Person_class;
 	self->x = NAN;
 	self->y = NAN;

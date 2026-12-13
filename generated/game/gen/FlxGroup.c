@@ -14,14 +14,22 @@ static const GameVT FlxGroup_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxGroup_add = (void *)FlxGroup_add,
 };
+static const As3GcRef FlxGroup_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGroup, cameras), 0},
+	{(uint16_t)offsetof(FlxGroup, members), 0},
+	{(uint16_t)offsetof(FlxGroup, draw_root), 0},
+	{(uint16_t)offsetof(FlxGroup, _sortIndex), 0},
+};
 const As3Class FlxGroup_class = {
 	"FlxGroup", &FlxBasic_class, NULL,
 	.gvt = &FlxGroup_gvt,
+	.gcRefs = FlxGroup_gcRefs,
+	.gcRefCount = 4,
 };
 
 FlxGroup *FlxGroup_new(uint32_t MaxSize)
 {
-	FlxGroup *self = as3_alloc_obj(sizeof *self);
+	FlxGroup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGroup_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

@@ -18,16 +18,51 @@ static const GameVT Stop_Marker_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Stop_Marker_gcRefs[] = {
+	{(uint16_t)offsetof(Stop_Marker, cameras), 0},
+	{(uint16_t)offsetof(Stop_Marker, velocity), 0},
+	{(uint16_t)offsetof(Stop_Marker, acceleration), 0},
+	{(uint16_t)offsetof(Stop_Marker, drag), 0},
+	{(uint16_t)offsetof(Stop_Marker, maxVelocity), 0},
+	{(uint16_t)offsetof(Stop_Marker, scrollFactor), 0},
+	{(uint16_t)offsetof(Stop_Marker, _point), 0},
+	{(uint16_t)offsetof(Stop_Marker, _rect), 0},
+	{(uint16_t)offsetof(Stop_Marker, last), 0},
+	{(uint16_t)offsetof(Stop_Marker, path), 0},
+	{(uint16_t)offsetof(Stop_Marker, origin), 0},
+	{(uint16_t)offsetof(Stop_Marker, offset), 0},
+	{(uint16_t)offsetof(Stop_Marker, scale), 0},
+	{(uint16_t)offsetof(Stop_Marker, blend), 0},
+	{(uint16_t)offsetof(Stop_Marker, framePixels), 0},
+	{(uint16_t)offsetof(Stop_Marker, _animations), 0},
+	{(uint16_t)offsetof(Stop_Marker, _curAnim), 0},
+	{(uint16_t)offsetof(Stop_Marker, _callback), 1},
+	{(uint16_t)offsetof(Stop_Marker, _pixels), 0},
+	{(uint16_t)offsetof(Stop_Marker, _flashPoint), 0},
+	{(uint16_t)offsetof(Stop_Marker, _flashRect), 0},
+	{(uint16_t)offsetof(Stop_Marker, _flashRect2), 0},
+	{(uint16_t)offsetof(Stop_Marker, _flashPointZero), 0},
+	{(uint16_t)offsetof(Stop_Marker, _colorTransform), 0},
+	{(uint16_t)offsetof(Stop_Marker, _matrix), 0},
+	{(uint16_t)offsetof(Stop_Marker, parabola_thing), 0},
+	{(uint16_t)offsetof(Stop_Marker, my_shadow), 0},
+	{(uint16_t)offsetof(Stop_Marker, sfx), 1},
+	{(uint16_t)offsetof(Stop_Marker, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Stop_Marker, xml), 0},
+	{(uint16_t)offsetof(Stop_Marker, parent), 1},
+};
 const As3Class Stop_Marker_class = {
 	"Stop_Marker", &FlxSprite_class, NULL,
 	.gvt = &Stop_Marker_gvt,
+	.gcRefs = Stop_Marker_gcRefs,
+	.gcRefCount = 31,
 };
 
 Stop_Marker *Stop_Marker_new(As3Xml *_xml, Any _parent)
 {
 	if (!Stop_Marker_inited)
 		Stop_Marker_static_init();
-	Stop_Marker *self = as3_alloc_obj(sizeof *self);
+	Stop_Marker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Stop_Marker_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -38,14 +38,39 @@ static const GameVT EndingState_gvt = {
 	.FlxGroup_add = (void *)FlxGroup_add,
 	.FlxState_create = (void *)EndingState_create,
 };
+static const As3GcRef EndingState_gcRefs[] = {
+	{(uint16_t)offsetof(EndingState, cameras), 0},
+	{(uint16_t)offsetof(EndingState, members), 0},
+	{(uint16_t)offsetof(EndingState, draw_root), 0},
+	{(uint16_t)offsetof(EndingState, _sortIndex), 0},
+	{(uint16_t)offsetof(EndingState, text), 0},
+	{(uint16_t)offsetof(EndingState, text2), 0},
+	{(uint16_t)offsetof(EndingState, sprites_1), 0},
+	{(uint16_t)offsetof(EndingState, sprites_2), 0},
+	{(uint16_t)offsetof(EndingState, init_sprites), 0},
+	{(uint16_t)offsetof(EndingState, positions_1), 0},
+	{(uint16_t)offsetof(EndingState, positions_2), 0},
+	{(uint16_t)offsetof(EndingState, save_dialog_bg), 0},
+	{(uint16_t)offsetof(EndingState, save_dialog_text), 0},
+	{(uint16_t)offsetof(EndingState, save_dialog_selector), 0},
+	{(uint16_t)offsetof(EndingState, timer_text), 0},
+	{(uint16_t)offsetof(EndingState, filler), 0},
+	{(uint16_t)offsetof(EndingState, overlay), 0},
+	{(uint16_t)offsetof(EndingState, bg), 0},
+	{(uint16_t)offsetof(EndingState, stop_text), 0},
+	{(uint16_t)offsetof(EndingState, dimoverlay), 0},
+	{(uint16_t)offsetof(EndingState, dialogue), 0},
+};
 const As3Class EndingState_class = {
 	"EndingState", &FlxState_class, (void *(*)(void))EndingState_new,
 	.gvt = &EndingState_gvt,
+	.gcRefs = EndingState_gcRefs,
+	.gcRefCount = 21,
 };
 
 EndingState *EndingState_new(void)
 {
-	EndingState *self = as3_alloc_obj(sizeof *self);
+	EndingState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

@@ -72,16 +72,74 @@ static const GameVT PlayState_gvt = {
 	.FlxGroup_add = (void *)FlxGroup_add,
 	.FlxState_create = (void *)PlayState_create,
 };
+static const As3GcRef PlayState_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState, cameras), 0},
+	{(uint16_t)offsetof(PlayState, members), 0},
+	{(uint16_t)offsetof(PlayState, draw_root), 0},
+	{(uint16_t)offsetof(PlayState, _sortIndex), 0},
+	{(uint16_t)offsetof(PlayState, BACK_TEXT_MOBILE), 0},
+	{(uint16_t)offsetof(PlayState, static_shader), 0},
+	{(uint16_t)offsetof(PlayState, static_shaderFilter), 0},
+	{(uint16_t)offsetof(PlayState, noScrollPt), 0},
+	{(uint16_t)offsetof(PlayState, keyWatch), 0},
+	{(uint16_t)offsetof(PlayState, player), 0},
+	{(uint16_t)offsetof(PlayState, player_group), 0},
+	{(uint16_t)offsetof(PlayState, ambience), 0},
+	{(uint16_t)offsetof(PlayState, stateful_mapXML), 0},
+	{(uint16_t)offsetof(PlayState, stateful_gridXML), 0},
+	{(uint16_t)offsetof(PlayState, statefuls), 0},
+	{(uint16_t)offsetof(PlayState, stateless_mapXML), 0},
+	{(uint16_t)offsetof(PlayState, stateless_gridXML), 0},
+	{(uint16_t)offsetof(PlayState, statelesses), 0},
+	{(uint16_t)offsetof(PlayState, anim_tiles_group), 0},
+	{(uint16_t)offsetof(PlayState, intra_bg_bg2_sprites), 0},
+	{(uint16_t)offsetof(PlayState, bg_sprites), 0},
+	{(uint16_t)offsetof(PlayState, fg_sprites), 0},
+	{(uint16_t)offsetof(PlayState, otherObjects), 0},
+	{(uint16_t)offsetof(PlayState, oldObjects), 0},
+	{(uint16_t)offsetof(PlayState, oldStateless), 0},
+	{(uint16_t)offsetof(PlayState, oldOthers), 0},
+	{(uint16_t)offsetof(PlayState, sortables), 0},
+	{(uint16_t)offsetof(PlayState, bg), 0},
+	{(uint16_t)offsetof(PlayState, map), 0},
+	{(uint16_t)offsetof(PlayState, mapData), 0},
+	{(uint16_t)offsetof(PlayState, curMapBuf), 0},
+	{(uint16_t)offsetof(PlayState, prevMapBuf), 0},
+	{(uint16_t)offsetof(PlayState, map_bg_2), 0},
+	{(uint16_t)offsetof(PlayState, map_fg), 0},
+	{(uint16_t)offsetof(PlayState, pause_state), 0},
+	{(uint16_t)offsetof(PlayState, death_fadein), 0},
+	{(uint16_t)offsetof(PlayState, death_text), 0},
+	{(uint16_t)offsetof(PlayState, cutscene), 0},
+	{(uint16_t)offsetof(PlayState, dialogue_state), 0},
+	{(uint16_t)offsetof(PlayState, debugText), 0},
+	{(uint16_t)offsetof(PlayState, header_group), 0},
+	{(uint16_t)offsetof(PlayState, header), 0},
+	{(uint16_t)offsetof(PlayState, mm_map), 0},
+	{(uint16_t)offsetof(PlayState, item_placeholder_1), 0},
+	{(uint16_t)offsetof(PlayState, item_placeholder_2), 0},
+	{(uint16_t)offsetof(PlayState, number_of_keys_text), 0},
+	{(uint16_t)offsetof(PlayState, autosave_icon), 0},
+	{(uint16_t)offsetof(PlayState, darkness), 0},
+	{(uint16_t)offsetof(PlayState, black_overlay), 0},
+	{(uint16_t)offsetof(PlayState, downsample_fade), 0},
+	{(uint16_t)offsetof(PlayState, upsample_fade), 0},
+	{(uint16_t)offsetof(PlayState, dec_over), 0},
+	{(uint16_t)offsetof(PlayState, before_fg_overlay), 0},
+	{(uint16_t)offsetof(PlayState, arrow), 0},
+};
 const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
+	.gcRefs = PlayState_gcRefs,
+	.gcRefCount = 54,
 };
 
 PlayState *PlayState_new(void)
 {
 	if (!PlayState_inited)
 		PlayState_static_init();
-	PlayState *self = as3_alloc_obj(sizeof *self);
+	PlayState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

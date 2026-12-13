@@ -20,14 +20,30 @@ static const GameVT Joypad_Config_Group_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxGroup_add = (void *)FlxGroup_add,
 };
+static const As3GcRef Joypad_Config_Group_gcRefs[] = {
+	{(uint16_t)offsetof(Joypad_Config_Group, cameras), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, members), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, draw_root), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, _sortIndex), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, controls), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, instructions), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, yesno), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, debugtext), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, selector), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, move_square), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, goal_square), 0},
+	{(uint16_t)offsetof(Joypad_Config_Group, blackscrn), 0},
+};
 const As3Class Joypad_Config_Group_class = {
 	"Joypad_Config_Group", &FlxGroup_class, (void *(*)(void))Joypad_Config_Group_new,
 	.gvt = &Joypad_Config_Group_gvt,
+	.gcRefs = Joypad_Config_Group_gcRefs,
+	.gcRefCount = 12,
 };
 
 Joypad_Config_Group *Joypad_Config_Group_new(void)
 {
-	Joypad_Config_Group *self = as3_alloc_obj(sizeof *self);
+	Joypad_Config_Group *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Joypad_Config_Group_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

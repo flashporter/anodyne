@@ -20,16 +20,51 @@ static const GameVT Fisherman_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Fisherman_gcRefs[] = {
+	{(uint16_t)offsetof(Fisherman, cameras), 0},
+	{(uint16_t)offsetof(Fisherman, velocity), 0},
+	{(uint16_t)offsetof(Fisherman, acceleration), 0},
+	{(uint16_t)offsetof(Fisherman, drag), 0},
+	{(uint16_t)offsetof(Fisherman, maxVelocity), 0},
+	{(uint16_t)offsetof(Fisherman, scrollFactor), 0},
+	{(uint16_t)offsetof(Fisherman, _point), 0},
+	{(uint16_t)offsetof(Fisherman, _rect), 0},
+	{(uint16_t)offsetof(Fisherman, last), 0},
+	{(uint16_t)offsetof(Fisherman, path), 0},
+	{(uint16_t)offsetof(Fisherman, origin), 0},
+	{(uint16_t)offsetof(Fisherman, offset), 0},
+	{(uint16_t)offsetof(Fisherman, scale), 0},
+	{(uint16_t)offsetof(Fisherman, blend), 0},
+	{(uint16_t)offsetof(Fisherman, framePixels), 0},
+	{(uint16_t)offsetof(Fisherman, _animations), 0},
+	{(uint16_t)offsetof(Fisherman, _curAnim), 0},
+	{(uint16_t)offsetof(Fisherman, _callback), 1},
+	{(uint16_t)offsetof(Fisherman, _pixels), 0},
+	{(uint16_t)offsetof(Fisherman, _flashPoint), 0},
+	{(uint16_t)offsetof(Fisherman, _flashRect), 0},
+	{(uint16_t)offsetof(Fisherman, _flashRect2), 0},
+	{(uint16_t)offsetof(Fisherman, _flashPointZero), 0},
+	{(uint16_t)offsetof(Fisherman, _colorTransform), 0},
+	{(uint16_t)offsetof(Fisherman, _matrix), 0},
+	{(uint16_t)offsetof(Fisherman, parabola_thing), 0},
+	{(uint16_t)offsetof(Fisherman, my_shadow), 0},
+	{(uint16_t)offsetof(Fisherman, sfx), 1},
+	{(uint16_t)offsetof(Fisherman, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Fisherman, player), 0},
+	{(uint16_t)offsetof(Fisherman, xml), 0},
+};
 const As3Class Fisherman_class = {
 	"Fisherman", &FlxSprite_class, NULL,
 	.gvt = &Fisherman_gvt,
+	.gcRefs = Fisherman_gcRefs,
+	.gcRefCount = 31,
 };
 
 Fisherman *Fisherman_new(As3Xml *_xml, Player *_player)
 {
 	if (!Fisherman_inited)
 		Fisherman_static_init();
-	Fisherman *self = as3_alloc_obj(sizeof *self);
+	Fisherman *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Fisherman_class;
 	self->x = NAN;
 	self->y = NAN;

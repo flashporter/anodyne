@@ -9,11 +9,13 @@ const char *StageOrientation_UNKNOWN = "unknown";
 
 const As3Class StageOrientation_class = {
 	"StageOrientation", NULL, (void *(*)(void))StageOrientation_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 StageOrientation *StageOrientation_new(void)
 {
-	StageOrientation *self = as3_alloc_obj(sizeof *self);
+	StageOrientation *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StageOrientation_class;
 	StageOrientation_fields((StageOrientation *)self);
 	StageOrientation_ctor(self);

@@ -19,13 +19,15 @@ uint32_t S_NPC_MAX_STATE;
 
 const As3Class S_NPC_class = {
 	"S_NPC", NULL, (void *(*)(void))S_NPC_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 S_NPC *S_NPC_new(void)
 {
 	if (!S_NPC_inited)
 		S_NPC_static_init();
-	S_NPC *self = as3_alloc_obj(sizeof *self);
+	S_NPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &S_NPC_class;
 	S_NPC_ctor(self);
 	return self;

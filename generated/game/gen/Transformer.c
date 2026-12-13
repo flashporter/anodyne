@@ -28,16 +28,57 @@ static const GameVT Transformer_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Transformer_gcRefs[] = {
+	{(uint16_t)offsetof(Transformer, cameras), 0},
+	{(uint16_t)offsetof(Transformer, velocity), 0},
+	{(uint16_t)offsetof(Transformer, acceleration), 0},
+	{(uint16_t)offsetof(Transformer, drag), 0},
+	{(uint16_t)offsetof(Transformer, maxVelocity), 0},
+	{(uint16_t)offsetof(Transformer, scrollFactor), 0},
+	{(uint16_t)offsetof(Transformer, _point), 0},
+	{(uint16_t)offsetof(Transformer, _rect), 0},
+	{(uint16_t)offsetof(Transformer, last), 0},
+	{(uint16_t)offsetof(Transformer, path), 0},
+	{(uint16_t)offsetof(Transformer, origin), 0},
+	{(uint16_t)offsetof(Transformer, offset), 0},
+	{(uint16_t)offsetof(Transformer, scale), 0},
+	{(uint16_t)offsetof(Transformer, blend), 0},
+	{(uint16_t)offsetof(Transformer, framePixels), 0},
+	{(uint16_t)offsetof(Transformer, _animations), 0},
+	{(uint16_t)offsetof(Transformer, _curAnim), 0},
+	{(uint16_t)offsetof(Transformer, _callback), 1},
+	{(uint16_t)offsetof(Transformer, _pixels), 0},
+	{(uint16_t)offsetof(Transformer, _flashPoint), 0},
+	{(uint16_t)offsetof(Transformer, _flashRect), 0},
+	{(uint16_t)offsetof(Transformer, _flashRect2), 0},
+	{(uint16_t)offsetof(Transformer, _flashPointZero), 0},
+	{(uint16_t)offsetof(Transformer, _colorTransform), 0},
+	{(uint16_t)offsetof(Transformer, _matrix), 0},
+	{(uint16_t)offsetof(Transformer, parabola_thing), 0},
+	{(uint16_t)offsetof(Transformer, my_shadow), 0},
+	{(uint16_t)offsetof(Transformer, sfx), 1},
+	{(uint16_t)offsetof(Transformer, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Transformer, selector), 0},
+	{(uint16_t)offsetof(Transformer, selected), 0},
+	{(uint16_t)offsetof(Transformer, map), 0},
+	{(uint16_t)offsetof(Transformer, g_off), 0},
+	{(uint16_t)offsetof(Transformer, p), 0},
+	{(uint16_t)offsetof(Transformer, parent), 1},
+	{(uint16_t)offsetof(Transformer, okay_places), 0},
+	{(uint16_t)offsetof(Transformer, okay_rooms), 0},
+};
 const As3Class Transformer_class = {
 	"Transformer", &FlxSprite_class, NULL,
 	.gvt = &Transformer_gvt,
+	.gcRefs = Transformer_gcRefs,
+	.gcRefCount = 37,
 };
 
 Transformer *Transformer_new(Player *_p, Any _parent)
 {
 	if (!Transformer_inited)
 		Transformer_static_init();
-	Transformer *self = as3_alloc_obj(sizeof *self);
+	Transformer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Transformer_class;
 	self->x = NAN;
 	self->y = NAN;

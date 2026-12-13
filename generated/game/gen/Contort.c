@@ -35,16 +35,54 @@ static const GameVT Contort_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Contort_gcRefs[] = {
+	{(uint16_t)offsetof(Contort, cameras), 0},
+	{(uint16_t)offsetof(Contort, velocity), 0},
+	{(uint16_t)offsetof(Contort, acceleration), 0},
+	{(uint16_t)offsetof(Contort, drag), 0},
+	{(uint16_t)offsetof(Contort, maxVelocity), 0},
+	{(uint16_t)offsetof(Contort, scrollFactor), 0},
+	{(uint16_t)offsetof(Contort, _point), 0},
+	{(uint16_t)offsetof(Contort, _rect), 0},
+	{(uint16_t)offsetof(Contort, last), 0},
+	{(uint16_t)offsetof(Contort, path), 0},
+	{(uint16_t)offsetof(Contort, origin), 0},
+	{(uint16_t)offsetof(Contort, offset), 0},
+	{(uint16_t)offsetof(Contort, scale), 0},
+	{(uint16_t)offsetof(Contort, blend), 0},
+	{(uint16_t)offsetof(Contort, framePixels), 0},
+	{(uint16_t)offsetof(Contort, _animations), 0},
+	{(uint16_t)offsetof(Contort, _curAnim), 0},
+	{(uint16_t)offsetof(Contort, _callback), 1},
+	{(uint16_t)offsetof(Contort, _pixels), 0},
+	{(uint16_t)offsetof(Contort, _flashPoint), 0},
+	{(uint16_t)offsetof(Contort, _flashRect), 0},
+	{(uint16_t)offsetof(Contort, _flashRect2), 0},
+	{(uint16_t)offsetof(Contort, _flashPointZero), 0},
+	{(uint16_t)offsetof(Contort, _colorTransform), 0},
+	{(uint16_t)offsetof(Contort, _matrix), 0},
+	{(uint16_t)offsetof(Contort, parabola_thing), 0},
+	{(uint16_t)offsetof(Contort, my_shadow), 0},
+	{(uint16_t)offsetof(Contort, sfx), 1},
+	{(uint16_t)offsetof(Contort, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Contort, xml), 0},
+	{(uint16_t)offsetof(Contort, player), 0},
+	{(uint16_t)offsetof(Contort, parent), 1},
+	{(uint16_t)offsetof(Contort, small_sprites), 0},
+	{(uint16_t)offsetof(Contort, tl), 0},
+};
 const As3Class Contort_class = {
 	"Contort", &FlxSprite_class, NULL,
 	.gvt = &Contort_gvt,
+	.gcRefs = Contort_gcRefs,
+	.gcRefCount = 34,
 };
 
 Contort *Contort_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Contort_inited)
 		Contort_static_init();
-	Contort *self = as3_alloc_obj(sizeof *self);
+	Contort *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Contort_class;
 	self->x = NAN;
 	self->y = NAN;

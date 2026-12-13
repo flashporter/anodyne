@@ -35,13 +35,15 @@ const char *Achievements_DEBUG_TEXT = "";
 
 const As3Class Achievements_class = {
 	"Achievements", NULL, (void *(*)(void))Achievements_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Achievements *Achievements_new(void)
 {
 	if (!Achievements_inited)
 		Achievements_static_init();
-	Achievements *self = as3_alloc_obj(sizeof *self);
+	Achievements *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Achievements_class;
 	Achievements_ctor(self);
 	return self;

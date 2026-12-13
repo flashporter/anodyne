@@ -186,6 +186,8 @@ static const GameVT Intra_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -198,16 +200,68 @@ static const GameVT Intra_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Intra_gcRefs[] = {
+	{(uint16_t)offsetof(Intra, _listeners), 1},
+	{(uint16_t)offsetof(Intra, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Intra, name), 0},
+	{(uint16_t)offsetof(Intra, _mask), 0},
+	{(uint16_t)offsetof(Intra, _maskOwner), 0},
+	{(uint16_t)offsetof(Intra, _parent), 0},
+	{(uint16_t)offsetof(Intra, loadedBy), 0},
+	{(uint16_t)offsetof(Intra, blendMode), 0},
+	{(uint16_t)offsetof(Intra, filters), 0},
+	{(uint16_t)offsetof(Intra, scrollRect), 0},
+	{(uint16_t)offsetof(Intra, opaqueBackground), 1},
+	{(uint16_t)offsetof(Intra, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Intra, scale9Grid), 0},
+	{(uint16_t)offsetof(Intra, _cacheBd), 0},
+	{(uint16_t)offsetof(Intra, _cacheM), 0},
+	{(uint16_t)offsetof(Intra, _ct), 0},
+	{(uint16_t)offsetof(Intra, focusRect), 1},
+	{(uint16_t)offsetof(Intra, contextMenu), 1},
+	{(uint16_t)offsetof(Intra, _children), 0},
+	{(uint16_t)offsetof(Intra, hitArea), 0},
+	{(uint16_t)offsetof(Intra, soundTransform), 1},
+	{(uint16_t)offsetof(Intra, _graphics), 0},
+	{(uint16_t)offsetof(Intra, screen_fade), 0},
+	{(uint16_t)offsetof(Intra, _state), 0},
+	{(uint16_t)offsetof(Intra, _mouse), 0},
+	{(uint16_t)offsetof(Intra, _iState), 0},
+	{(uint16_t)offsetof(Intra, _requestedState), 0},
+	{(uint16_t)offsetof(Intra, _focus), 0},
+	{(uint16_t)offsetof(Intra, _soundTray), 0},
+	{(uint16_t)offsetof(Intra, _soundTrayBars), 0},
+	{(uint16_t)offsetof(Intra, _debugger), 0},
+	{(uint16_t)offsetof(Intra, _replay), 0},
+	{(uint16_t)offsetof(Intra, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(Intra, _replayCallback), 1},
+	{(uint16_t)offsetof(Intra, full_scale_offset), 0},
+	{(uint16_t)offsetof(Intra, no_zone), 0},
+	{(uint16_t)offsetof(Intra, up_sprite), 0},
+	{(uint16_t)offsetof(Intra, down_sprite), 0},
+	{(uint16_t)offsetof(Intra, left_sprite), 0},
+	{(uint16_t)offsetof(Intra, right_sprite), 0},
+	{(uint16_t)offsetof(Intra, a1_sprite), 0},
+	{(uint16_t)offsetof(Intra, a2_sprite), 0},
+	{(uint16_t)offsetof(Intra, pause_sprite), 0},
+	{(uint16_t)offsetof(Intra, mobile_bg), 0},
+	{(uint16_t)offsetof(Intra, move_ids), 0},
+	{(uint16_t)offsetof(Intra, game_move_ids), 0},
+	{(uint16_t)offsetof(Intra, actually_moved_ids), 0},
+	{(uint16_t)offsetof(Intra, mc_moving_thing), 0},
+};
 const As3Class Intra_class = {
 	"Intra", &FlxGame_class, (void *(*)(void))Intra_new,
 	.gvt = &Intra_gvt,
+	.gcRefs = Intra_gcRefs,
+	.gcRefCount = 48,
 };
 
 Intra *Intra_new(void)
 {
 	if (!Intra_inited)
 		Intra_static_init();
-	Intra *self = as3_alloc_obj(sizeof *self);
+	Intra *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Intra_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

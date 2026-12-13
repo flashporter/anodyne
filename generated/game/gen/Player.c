@@ -94,16 +94,68 @@ static const GameVT Player_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Player_gcRefs[] = {
+	{(uint16_t)offsetof(Player, cameras), 0},
+	{(uint16_t)offsetof(Player, velocity), 0},
+	{(uint16_t)offsetof(Player, acceleration), 0},
+	{(uint16_t)offsetof(Player, drag), 0},
+	{(uint16_t)offsetof(Player, maxVelocity), 0},
+	{(uint16_t)offsetof(Player, scrollFactor), 0},
+	{(uint16_t)offsetof(Player, _point), 0},
+	{(uint16_t)offsetof(Player, _rect), 0},
+	{(uint16_t)offsetof(Player, last), 0},
+	{(uint16_t)offsetof(Player, path), 0},
+	{(uint16_t)offsetof(Player, origin), 0},
+	{(uint16_t)offsetof(Player, offset), 0},
+	{(uint16_t)offsetof(Player, scale), 0},
+	{(uint16_t)offsetof(Player, blend), 0},
+	{(uint16_t)offsetof(Player, framePixels), 0},
+	{(uint16_t)offsetof(Player, _animations), 0},
+	{(uint16_t)offsetof(Player, _curAnim), 0},
+	{(uint16_t)offsetof(Player, _callback), 1},
+	{(uint16_t)offsetof(Player, _pixels), 0},
+	{(uint16_t)offsetof(Player, _flashPoint), 0},
+	{(uint16_t)offsetof(Player, _flashRect), 0},
+	{(uint16_t)offsetof(Player, _flashRect2), 0},
+	{(uint16_t)offsetof(Player, _flashPointZero), 0},
+	{(uint16_t)offsetof(Player, _colorTransform), 0},
+	{(uint16_t)offsetof(Player, _matrix), 0},
+	{(uint16_t)offsetof(Player, parabola_thing), 0},
+	{(uint16_t)offsetof(Player, my_shadow), 0},
+	{(uint16_t)offsetof(Player, sfx), 1},
+	{(uint16_t)offsetof(Player, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Player, keyWatch), 0},
+	{(uint16_t)offsetof(Player, parent), 1},
+	{(uint16_t)offsetof(Player, TRANSITION_IDLE), 0},
+	{(uint16_t)offsetof(Player, UL_Sentinel), 0},
+	{(uint16_t)offsetof(Player, LR_Sentinel), 0},
+	{(uint16_t)offsetof(Player, midpoint), 0},
+	{(uint16_t)offsetof(Player, raft), 0},
+	{(uint16_t)offsetof(Player, lastGoodPt), 0},
+	{(uint16_t)offsetof(Player, fall_pt), 0},
+	{(uint16_t)offsetof(Player, broom), 0},
+	{(uint16_t)offsetof(Player, health_bar), 0},
+	{(uint16_t)offsetof(Player, transformer), 0},
+	{(uint16_t)offsetof(Player, light), 0},
+	{(uint16_t)offsetof(Player, foot_overlay), 0},
+	{(uint16_t)offsetof(Player, foot_overlay_bg_bg2), 0},
+	{(uint16_t)offsetof(Player, reflection), 0},
+	{(uint16_t)offsetof(Player, reflection_broom), 0},
+	{(uint16_t)offsetof(Player, mobile_current), 0},
+	{(uint16_t)offsetof(Player, last_frame), 1},
+};
 const As3Class Player_class = {
 	"Player", &FlxSprite_class, NULL,
 	.gvt = &Player_gvt,
+	.gcRefs = Player_gcRefs,
+	.gcRefCount = 48,
 };
 
 Player *Player_new(int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprite *darkness, Any _parent)
 {
 	if (!Player_inited)
 		Player_static_init();
-	Player *self = as3_alloc_obj(sizeof *self);
+	Player *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_class;
 	self->x = NAN;
 	self->y = NAN;

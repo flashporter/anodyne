@@ -6,14 +6,21 @@ const char *NativeProcessExitEvent_EXIT = "exit";
 static const GameVT NativeProcessExitEvent_gvt = {
 	.Event_clone = (void *)NativeProcessExitEvent_clone,
 };
+static const As3GcRef NativeProcessExitEvent_gcRefs[] = {
+	{(uint16_t)offsetof(NativeProcessExitEvent, type), 0},
+	{(uint16_t)offsetof(NativeProcessExitEvent, target), 1},
+	{(uint16_t)offsetof(NativeProcessExitEvent, currentTarget), 1},
+};
 const As3Class NativeProcessExitEvent_class = {
 	"NativeProcessExitEvent", &Event_class, NULL,
 	.gvt = &NativeProcessExitEvent_gvt,
+	.gcRefs = NativeProcessExitEvent_gcRefs,
+	.gcRefCount = 3,
 };
 
 NativeProcessExitEvent *NativeProcessExitEvent_new(const char *type, bool bubbles, bool cancelable, Number exitCode)
 {
-	NativeProcessExitEvent *self = as3_alloc_obj(sizeof *self);
+	NativeProcessExitEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NativeProcessExitEvent_class;
 	Event_fields((Event *)self);
 	NativeProcessExitEvent_fields((NativeProcessExitEvent *)self);

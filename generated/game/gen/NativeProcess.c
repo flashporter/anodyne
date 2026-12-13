@@ -12,14 +12,23 @@ static const GameVT NativeProcess_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NativeProcess_gcRefs[] = {
+	{(uint16_t)offsetof(NativeProcess, _listeners), 1},
+	{(uint16_t)offsetof(NativeProcess, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NativeProcess, standardOutput), 0},
+	{(uint16_t)offsetof(NativeProcess, standardError), 0},
+	{(uint16_t)offsetof(NativeProcess, standardInput), 0},
+};
 const As3Class NativeProcess_class = {
 	"NativeProcess", &EventDispatcher_class, (void *(*)(void))NativeProcess_new,
 	.gvt = &NativeProcess_gvt,
+	.gcRefs = NativeProcess_gcRefs,
+	.gcRefCount = 5,
 };
 
 NativeProcess *NativeProcess_new(void)
 {
-	NativeProcess *self = as3_alloc_obj(sizeof *self);
+	NativeProcess *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NativeProcess_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	NativeProcess_fields((NativeProcess *)self);

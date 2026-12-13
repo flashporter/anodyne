@@ -44,16 +44,57 @@ static const GameVT Big_Door_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Big_Door_gcRefs[] = {
+	{(uint16_t)offsetof(Big_Door, cameras), 0},
+	{(uint16_t)offsetof(Big_Door, velocity), 0},
+	{(uint16_t)offsetof(Big_Door, acceleration), 0},
+	{(uint16_t)offsetof(Big_Door, drag), 0},
+	{(uint16_t)offsetof(Big_Door, maxVelocity), 0},
+	{(uint16_t)offsetof(Big_Door, scrollFactor), 0},
+	{(uint16_t)offsetof(Big_Door, _point), 0},
+	{(uint16_t)offsetof(Big_Door, _rect), 0},
+	{(uint16_t)offsetof(Big_Door, last), 0},
+	{(uint16_t)offsetof(Big_Door, path), 0},
+	{(uint16_t)offsetof(Big_Door, origin), 0},
+	{(uint16_t)offsetof(Big_Door, offset), 0},
+	{(uint16_t)offsetof(Big_Door, scale), 0},
+	{(uint16_t)offsetof(Big_Door, blend), 0},
+	{(uint16_t)offsetof(Big_Door, framePixels), 0},
+	{(uint16_t)offsetof(Big_Door, _animations), 0},
+	{(uint16_t)offsetof(Big_Door, _curAnim), 0},
+	{(uint16_t)offsetof(Big_Door, _callback), 1},
+	{(uint16_t)offsetof(Big_Door, _pixels), 0},
+	{(uint16_t)offsetof(Big_Door, _flashPoint), 0},
+	{(uint16_t)offsetof(Big_Door, _flashRect), 0},
+	{(uint16_t)offsetof(Big_Door, _flashRect2), 0},
+	{(uint16_t)offsetof(Big_Door, _flashPointZero), 0},
+	{(uint16_t)offsetof(Big_Door, _colorTransform), 0},
+	{(uint16_t)offsetof(Big_Door, _matrix), 0},
+	{(uint16_t)offsetof(Big_Door, parabola_thing), 0},
+	{(uint16_t)offsetof(Big_Door, my_shadow), 0},
+	{(uint16_t)offsetof(Big_Door, sfx), 1},
+	{(uint16_t)offsetof(Big_Door, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Big_Door, xml), 0},
+	{(uint16_t)offsetof(Big_Door, active_region), 0},
+	{(uint16_t)offsetof(Big_Door, player), 0},
+	{(uint16_t)offsetof(Big_Door, center_sprite), 0},
+	{(uint16_t)offsetof(Big_Door, locked_squares), 0},
+	{(uint16_t)offsetof(Big_Door, score_text_1), 0},
+	{(uint16_t)offsetof(Big_Door, score_text_2), 0},
+	{(uint16_t)offsetof(Big_Door, white_flash), 0},
+};
 const As3Class Big_Door_class = {
 	"Big_Door", &FlxSprite_class, NULL,
 	.gvt = &Big_Door_gvt,
+	.gcRefs = Big_Door_gcRefs,
+	.gcRefCount = 37,
 };
 
 Big_Door *Big_Door_new(As3Xml *_xml, Player *_player)
 {
 	if (!Big_Door_inited)
 		Big_Door_static_init();
-	Big_Door *self = as3_alloc_obj(sizeof *self);
+	Big_Door *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Big_Door_class;
 	self->x = NAN;
 	self->y = NAN;

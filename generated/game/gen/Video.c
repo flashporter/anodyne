@@ -14,6 +14,8 @@ static const GameVT Video_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -26,16 +28,36 @@ static const GameVT Video_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Video_gcRefs[] = {
+	{(uint16_t)offsetof(Video, _listeners), 1},
+	{(uint16_t)offsetof(Video, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Video, name), 0},
+	{(uint16_t)offsetof(Video, _mask), 0},
+	{(uint16_t)offsetof(Video, _maskOwner), 0},
+	{(uint16_t)offsetof(Video, _parent), 0},
+	{(uint16_t)offsetof(Video, loadedBy), 0},
+	{(uint16_t)offsetof(Video, blendMode), 0},
+	{(uint16_t)offsetof(Video, filters), 0},
+	{(uint16_t)offsetof(Video, scrollRect), 0},
+	{(uint16_t)offsetof(Video, opaqueBackground), 1},
+	{(uint16_t)offsetof(Video, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Video, scale9Grid), 0},
+	{(uint16_t)offsetof(Video, _cacheBd), 0},
+	{(uint16_t)offsetof(Video, _cacheM), 0},
+	{(uint16_t)offsetof(Video, _ct), 0},
+};
 const As3Class Video_class = {
 	"Video", &DisplayObject_class, NULL,
 	.gvt = &Video_gvt,
+	.gcRefs = Video_gcRefs,
+	.gcRefCount = 16,
 };
 
 Video *Video_new(int32_t width, int32_t height)
 {
 	if (!Video_inited)
 		Video_static_init();
-	Video *self = as3_alloc_obj(sizeof *self);
+	Video *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Video_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

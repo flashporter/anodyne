@@ -19,14 +19,22 @@ static const GameVT MacJoystickManager_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef MacJoystickManager_gcRefs[] = {
+	{(uint16_t)offsetof(MacJoystickManager, _listeners), 1},
+	{(uint16_t)offsetof(MacJoystickManager, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MacJoystickManager, context), 0},
+	{(uint16_t)offsetof(MacJoystickManager, joysticks), 0},
+};
 const As3Class MacJoystickManager_class = {
 	"MacJoystickManager", &EventDispatcher_class, (void *(*)(void))MacJoystickManager_new,
 	.gvt = &MacJoystickManager_gvt,
+	.gcRefs = MacJoystickManager_gcRefs,
+	.gcRefCount = 4,
 };
 
 MacJoystickManager *MacJoystickManager_new(void)
 {
-	MacJoystickManager *self = as3_alloc_obj(sizeof *self);
+	MacJoystickManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MacJoystickManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->numJoysticks = 0;

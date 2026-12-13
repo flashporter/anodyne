@@ -19,16 +19,53 @@ static const GameVT Dungeon_Statue_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Dungeon_Statue_gcRefs[] = {
+	{(uint16_t)offsetof(Dungeon_Statue, cameras), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, velocity), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, acceleration), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, drag), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, maxVelocity), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, scrollFactor), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _point), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _rect), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, last), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, path), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, origin), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, offset), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, scale), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, blend), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, framePixels), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _animations), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _curAnim), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _callback), 1},
+	{(uint16_t)offsetof(Dungeon_Statue, _pixels), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _flashPoint), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _flashRect), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _flashRect2), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _flashPointZero), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _colorTransform), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, _matrix), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, parabola_thing), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, my_shadow), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, sfx), 1},
+	{(uint16_t)offsetof(Dungeon_Statue, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, xml), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, parent), 1},
+	{(uint16_t)offsetof(Dungeon_Statue, player), 0},
+	{(uint16_t)offsetof(Dungeon_Statue, active_region), 0},
+};
 const As3Class Dungeon_Statue_class = {
 	"Dungeon_Statue", &FlxSprite_class, NULL,
 	.gvt = &Dungeon_Statue_gvt,
+	.gcRefs = Dungeon_Statue_gcRefs,
+	.gcRefCount = 33,
 };
 
 Dungeon_Statue *Dungeon_Statue_new(Player *_p, Any _pa, As3Xml *_xml)
 {
 	if (!Dungeon_Statue_inited)
 		Dungeon_Statue_static_init();
-	Dungeon_Statue *self = as3_alloc_obj(sizeof *self);
+	Dungeon_Statue *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dungeon_Statue_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -6,11 +6,13 @@ const char *InterpolationMethod_RGB = "rgb";
 
 const As3Class InterpolationMethod_class = {
 	"InterpolationMethod", NULL, (void *(*)(void))InterpolationMethod_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 InterpolationMethod *InterpolationMethod_new(void)
 {
-	InterpolationMethod *self = as3_alloc_obj(sizeof *self);
+	InterpolationMethod *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &InterpolationMethod_class;
 	InterpolationMethod_fields((InterpolationMethod *)self);
 	InterpolationMethod_ctor(self);

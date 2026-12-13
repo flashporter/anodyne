@@ -23,16 +23,52 @@ static const GameVT Sadbro_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Sadbro_gcRefs[] = {
+	{(uint16_t)offsetof(Sadbro, cameras), 0},
+	{(uint16_t)offsetof(Sadbro, velocity), 0},
+	{(uint16_t)offsetof(Sadbro, acceleration), 0},
+	{(uint16_t)offsetof(Sadbro, drag), 0},
+	{(uint16_t)offsetof(Sadbro, maxVelocity), 0},
+	{(uint16_t)offsetof(Sadbro, scrollFactor), 0},
+	{(uint16_t)offsetof(Sadbro, _point), 0},
+	{(uint16_t)offsetof(Sadbro, _rect), 0},
+	{(uint16_t)offsetof(Sadbro, last), 0},
+	{(uint16_t)offsetof(Sadbro, path), 0},
+	{(uint16_t)offsetof(Sadbro, origin), 0},
+	{(uint16_t)offsetof(Sadbro, offset), 0},
+	{(uint16_t)offsetof(Sadbro, scale), 0},
+	{(uint16_t)offsetof(Sadbro, blend), 0},
+	{(uint16_t)offsetof(Sadbro, framePixels), 0},
+	{(uint16_t)offsetof(Sadbro, _animations), 0},
+	{(uint16_t)offsetof(Sadbro, _curAnim), 0},
+	{(uint16_t)offsetof(Sadbro, _callback), 1},
+	{(uint16_t)offsetof(Sadbro, _pixels), 0},
+	{(uint16_t)offsetof(Sadbro, _flashPoint), 0},
+	{(uint16_t)offsetof(Sadbro, _flashRect), 0},
+	{(uint16_t)offsetof(Sadbro, _flashRect2), 0},
+	{(uint16_t)offsetof(Sadbro, _flashPointZero), 0},
+	{(uint16_t)offsetof(Sadbro, _colorTransform), 0},
+	{(uint16_t)offsetof(Sadbro, _matrix), 0},
+	{(uint16_t)offsetof(Sadbro, parabola_thing), 0},
+	{(uint16_t)offsetof(Sadbro, my_shadow), 0},
+	{(uint16_t)offsetof(Sadbro, sfx), 1},
+	{(uint16_t)offsetof(Sadbro, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Sadbro, xml), 0},
+	{(uint16_t)offsetof(Sadbro, p), 0},
+	{(uint16_t)offsetof(Sadbro, active_region), 0},
+};
 const As3Class Sadbro_class = {
 	"Sadbro", &FlxSprite_class, NULL,
 	.gvt = &Sadbro_gvt,
+	.gcRefs = Sadbro_gcRefs,
+	.gcRefCount = 32,
 };
 
 Sadbro *Sadbro_new(As3Xml *_xml, Player *player)
 {
 	if (!Sadbro_inited)
 		Sadbro_static_init();
-	Sadbro *self = as3_alloc_obj(sizeof *self);
+	Sadbro *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sadbro_class;
 	self->x = NAN;
 	self->y = NAN;

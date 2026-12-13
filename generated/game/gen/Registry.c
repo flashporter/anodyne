@@ -226,13 +226,15 @@ const char *Registry_jp_string = "ぁあぃいぅうぇえぉおかがきぎく�
 
 const As3Class Registry_class = {
 	"Registry", NULL, (void *(*)(void))Registry_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Registry *Registry_new(void)
 {
 	if (!Registry_inited)
 		Registry_static_init();
-	Registry *self = as3_alloc_obj(sizeof *self);
+	Registry *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Registry_class;
 	Registry_ctor(self);
 	return self;

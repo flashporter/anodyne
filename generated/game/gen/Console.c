@@ -45,16 +45,57 @@ static const GameVT Console_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Console_gcRefs[] = {
+	{(uint16_t)offsetof(Console, cameras), 0},
+	{(uint16_t)offsetof(Console, velocity), 0},
+	{(uint16_t)offsetof(Console, acceleration), 0},
+	{(uint16_t)offsetof(Console, drag), 0},
+	{(uint16_t)offsetof(Console, maxVelocity), 0},
+	{(uint16_t)offsetof(Console, scrollFactor), 0},
+	{(uint16_t)offsetof(Console, _point), 0},
+	{(uint16_t)offsetof(Console, _rect), 0},
+	{(uint16_t)offsetof(Console, last), 0},
+	{(uint16_t)offsetof(Console, path), 0},
+	{(uint16_t)offsetof(Console, origin), 0},
+	{(uint16_t)offsetof(Console, offset), 0},
+	{(uint16_t)offsetof(Console, scale), 0},
+	{(uint16_t)offsetof(Console, blend), 0},
+	{(uint16_t)offsetof(Console, framePixels), 0},
+	{(uint16_t)offsetof(Console, _animations), 0},
+	{(uint16_t)offsetof(Console, _curAnim), 0},
+	{(uint16_t)offsetof(Console, _callback), 1},
+	{(uint16_t)offsetof(Console, _pixels), 0},
+	{(uint16_t)offsetof(Console, _flashPoint), 0},
+	{(uint16_t)offsetof(Console, _flashRect), 0},
+	{(uint16_t)offsetof(Console, _flashRect2), 0},
+	{(uint16_t)offsetof(Console, _flashPointZero), 0},
+	{(uint16_t)offsetof(Console, _colorTransform), 0},
+	{(uint16_t)offsetof(Console, _matrix), 0},
+	{(uint16_t)offsetof(Console, parabola_thing), 0},
+	{(uint16_t)offsetof(Console, my_shadow), 0},
+	{(uint16_t)offsetof(Console, sfx), 1},
+	{(uint16_t)offsetof(Console, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Console, xml), 0},
+	{(uint16_t)offsetof(Console, active_region), 0},
+	{(uint16_t)offsetof(Console, p), 0},
+	{(uint16_t)offsetof(Console, sound_bg), 0},
+	{(uint16_t)offsetof(Console, sound_text), 0},
+	{(uint16_t)offsetof(Console, sound_select_1), 0},
+	{(uint16_t)offsetof(Console, sound_select_2), 0},
+	{(uint16_t)offsetof(Console, snd_text), 0},
+};
 const As3Class Console_class = {
 	"Console", &FlxSprite_class, NULL,
 	.gvt = &Console_gvt,
+	.gcRefs = Console_gcRefs,
+	.gcRefCount = 37,
 };
 
 Console *Console_new(int32_t x, int32_t y, As3Xml *_xml, Player *_p)
 {
 	if (!Console_inited)
 		Console_static_init();
-	Console *self = as3_alloc_obj(sizeof *self);
+	Console *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Console_class;
 	self->x = NAN;
 	self->y = NAN;

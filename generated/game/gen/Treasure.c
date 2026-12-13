@@ -69,16 +69,53 @@ static const GameVT Treasure_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Treasure_gcRefs[] = {
+	{(uint16_t)offsetof(Treasure, cameras), 0},
+	{(uint16_t)offsetof(Treasure, velocity), 0},
+	{(uint16_t)offsetof(Treasure, acceleration), 0},
+	{(uint16_t)offsetof(Treasure, drag), 0},
+	{(uint16_t)offsetof(Treasure, maxVelocity), 0},
+	{(uint16_t)offsetof(Treasure, scrollFactor), 0},
+	{(uint16_t)offsetof(Treasure, _point), 0},
+	{(uint16_t)offsetof(Treasure, _rect), 0},
+	{(uint16_t)offsetof(Treasure, last), 0},
+	{(uint16_t)offsetof(Treasure, path), 0},
+	{(uint16_t)offsetof(Treasure, origin), 0},
+	{(uint16_t)offsetof(Treasure, offset), 0},
+	{(uint16_t)offsetof(Treasure, scale), 0},
+	{(uint16_t)offsetof(Treasure, blend), 0},
+	{(uint16_t)offsetof(Treasure, framePixels), 0},
+	{(uint16_t)offsetof(Treasure, _animations), 0},
+	{(uint16_t)offsetof(Treasure, _curAnim), 0},
+	{(uint16_t)offsetof(Treasure, _callback), 1},
+	{(uint16_t)offsetof(Treasure, _pixels), 0},
+	{(uint16_t)offsetof(Treasure, _flashPoint), 0},
+	{(uint16_t)offsetof(Treasure, _flashRect), 0},
+	{(uint16_t)offsetof(Treasure, _flashRect2), 0},
+	{(uint16_t)offsetof(Treasure, _flashPointZero), 0},
+	{(uint16_t)offsetof(Treasure, _colorTransform), 0},
+	{(uint16_t)offsetof(Treasure, _matrix), 0},
+	{(uint16_t)offsetof(Treasure, parabola_thing), 0},
+	{(uint16_t)offsetof(Treasure, my_shadow), 0},
+	{(uint16_t)offsetof(Treasure, sfx), 1},
+	{(uint16_t)offsetof(Treasure, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Treasure, xml), 0},
+	{(uint16_t)offsetof(Treasure, parent), 1},
+	{(uint16_t)offsetof(Treasure, item), 0},
+	{(uint16_t)offsetof(Treasure, active_region), 0},
+};
 const As3Class Treasure_class = {
 	"Treasure", &FlxSprite_class, NULL,
 	.gvt = &Treasure_gvt,
+	.gcRefs = Treasure_gcRefs,
+	.gcRefCount = 33,
 };
 
 Treasure *Treasure_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
 	if (!Treasure_inited)
 		Treasure_static_init();
-	Treasure *self = as3_alloc_obj(sizeof *self);
+	Treasure *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Treasure_class;
 	self->x = NAN;
 	self->y = NAN;

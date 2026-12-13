@@ -25,15 +25,28 @@ Number FlxQuadTree__checkObjectHullWidth = NAN;
 Number FlxQuadTree__checkObjectHullHeight = NAN;
 ObjectPool *FlxQuadTree_quadTreePool;
 
+static const As3GcRef FlxQuadTree_gcRefs[] = {
+	{(uint16_t)offsetof(FlxQuadTree, _headA), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _tailA), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _headB), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _tailB), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _northWestTree), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _northEastTree), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _southEastTree), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _southWestTree), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _listPool), 0},
+};
 const As3Class FlxQuadTree_class = {
 	"FlxQuadTree", &FlxRect_class, (void *(*)(void))FlxQuadTree_new,
+	.gcRefs = FlxQuadTree_gcRefs,
+	.gcRefCount = 9,
 };
 
 FlxQuadTree *FlxQuadTree_new(void)
 {
 	if (!FlxQuadTree_inited)
 		FlxQuadTree_static_init();
-	FlxQuadTree *self = as3_alloc_obj(sizeof *self);
+	FlxQuadTree *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxQuadTree_class;
 	self->x = NAN;
 	self->y = NAN;

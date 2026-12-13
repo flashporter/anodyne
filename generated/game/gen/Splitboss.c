@@ -29,16 +29,68 @@ static const GameVT Splitboss_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Splitboss_gcRefs[] = {
+	{(uint16_t)offsetof(Splitboss, cameras), 0},
+	{(uint16_t)offsetof(Splitboss, velocity), 0},
+	{(uint16_t)offsetof(Splitboss, acceleration), 0},
+	{(uint16_t)offsetof(Splitboss, drag), 0},
+	{(uint16_t)offsetof(Splitboss, maxVelocity), 0},
+	{(uint16_t)offsetof(Splitboss, scrollFactor), 0},
+	{(uint16_t)offsetof(Splitboss, _point), 0},
+	{(uint16_t)offsetof(Splitboss, _rect), 0},
+	{(uint16_t)offsetof(Splitboss, last), 0},
+	{(uint16_t)offsetof(Splitboss, path), 0},
+	{(uint16_t)offsetof(Splitboss, origin), 0},
+	{(uint16_t)offsetof(Splitboss, offset), 0},
+	{(uint16_t)offsetof(Splitboss, scale), 0},
+	{(uint16_t)offsetof(Splitboss, blend), 0},
+	{(uint16_t)offsetof(Splitboss, framePixels), 0},
+	{(uint16_t)offsetof(Splitboss, _animations), 0},
+	{(uint16_t)offsetof(Splitboss, _curAnim), 0},
+	{(uint16_t)offsetof(Splitboss, _callback), 1},
+	{(uint16_t)offsetof(Splitboss, _pixels), 0},
+	{(uint16_t)offsetof(Splitboss, _flashPoint), 0},
+	{(uint16_t)offsetof(Splitboss, _flashRect), 0},
+	{(uint16_t)offsetof(Splitboss, _flashRect2), 0},
+	{(uint16_t)offsetof(Splitboss, _flashPointZero), 0},
+	{(uint16_t)offsetof(Splitboss, _colorTransform), 0},
+	{(uint16_t)offsetof(Splitboss, _matrix), 0},
+	{(uint16_t)offsetof(Splitboss, parabola_thing), 0},
+	{(uint16_t)offsetof(Splitboss, my_shadow), 0},
+	{(uint16_t)offsetof(Splitboss, sfx), 1},
+	{(uint16_t)offsetof(Splitboss, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Splitboss, xml), 0},
+	{(uint16_t)offsetof(Splitboss, player), 0},
+	{(uint16_t)offsetof(Splitboss, parent), 1},
+	{(uint16_t)offsetof(Splitboss, white_overlay), 0},
+	{(uint16_t)offsetof(Splitboss, DETHBALLZ), 0},
+	{(uint16_t)offsetof(Splitboss, copies), 0},
+	{(uint16_t)offsetof(Splitboss, copy_1), 0},
+	{(uint16_t)offsetof(Splitboss, copy_2), 0},
+	{(uint16_t)offsetof(Splitboss, h_dethballz_counts), 0},
+	{(uint16_t)offsetof(Splitboss, h_dethballz_shots), 0},
+	{(uint16_t)offsetof(Splitboss, h_dethballz_timeouts), 0},
+	{(uint16_t)offsetof(Splitboss, dethball_queue), 0},
+	{(uint16_t)offsetof(Splitboss, h_dash_vel), 0},
+	{(uint16_t)offsetof(Splitboss, h_dash_ball_vel), 0},
+	{(uint16_t)offsetof(Splitboss, nr_dashes), 0},
+	{(uint16_t)offsetof(Splitboss, h_dash_ball_pos), 0},
+	{(uint16_t)offsetof(Splitboss, nr_to_drop), 0},
+	{(uint16_t)offsetof(Splitboss, split_vels), 0},
+	{(uint16_t)offsetof(Splitboss, tl), 0},
+};
 const As3Class Splitboss_class = {
 	"Splitboss", &FlxSprite_class, NULL,
 	.gvt = &Splitboss_gvt,
+	.gcRefs = Splitboss_gcRefs,
+	.gcRefCount = 48,
 };
 
 Splitboss *Splitboss_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Splitboss_inited)
 		Splitboss_static_init();
-	Splitboss *self = as3_alloc_obj(sizeof *self);
+	Splitboss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Splitboss_class;
 	self->x = NAN;
 	self->y = NAN;

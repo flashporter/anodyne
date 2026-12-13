@@ -1,13 +1,28 @@
 /* helper/UI_Offsets.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef UI_Offsets_gcRefs[] = {
+	{(uint16_t)offsetof(UI_Offsets, save_array), 0},
+	{(uint16_t)offsetof(UI_Offsets, portrait_dpad), 0},
+	{(uint16_t)offsetof(UI_Offsets, portrait_x_a1), 0},
+	{(uint16_t)offsetof(UI_Offsets, portrait_c_a2), 0},
+	{(uint16_t)offsetof(UI_Offsets, portrait_pause), 0},
+	{(uint16_t)offsetof(UI_Offsets, portrait_game), 0},
+	{(uint16_t)offsetof(UI_Offsets, landscape_dpad), 0},
+	{(uint16_t)offsetof(UI_Offsets, landscape_x_a1), 0},
+	{(uint16_t)offsetof(UI_Offsets, landscape_c_a2), 0},
+	{(uint16_t)offsetof(UI_Offsets, landscape_pause), 0},
+	{(uint16_t)offsetof(UI_Offsets, landscape_game), 0},
+};
 const As3Class UI_Offsets_class = {
 	"UI_Offsets", NULL, (void *(*)(void))UI_Offsets_new,
+	.gcRefs = UI_Offsets_gcRefs,
+	.gcRefCount = 11,
 };
 
 UI_Offsets *UI_Offsets_new(void)
 {
-	UI_Offsets *self = as3_alloc_obj(sizeof *self);
+	UI_Offsets *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UI_Offsets_class;
 	self->scale_portrait_dpad = 1;
 	self->scale_portrait_x_a1 = 1;

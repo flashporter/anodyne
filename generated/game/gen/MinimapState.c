@@ -19,16 +19,28 @@ static const GameVT MinimapState_gvt = {
 	.FlxState_create = (void *)PushableFlxState_create,
 	.PushableFlxState_push = (void *)MinimapState_push,
 };
+static const As3GcRef MinimapState_gcRefs[] = {
+	{(uint16_t)offsetof(MinimapState, cameras), 0},
+	{(uint16_t)offsetof(MinimapState, members), 0},
+	{(uint16_t)offsetof(MinimapState, draw_root), 0},
+	{(uint16_t)offsetof(MinimapState, _sortIndex), 0},
+	{(uint16_t)offsetof(MinimapState, parent), 1},
+	{(uint16_t)offsetof(MinimapState, minimap), 0},
+	{(uint16_t)offsetof(MinimapState, entrance), 0},
+	{(uint16_t)offsetof(MinimapState, player_marker), 0},
+};
 const As3Class MinimapState_class = {
 	"MinimapState", &PushableFlxState_class, (void *(*)(void))MinimapState_new,
 	.gvt = &MinimapState_gvt,
+	.gcRefs = MinimapState_gcRefs,
+	.gcRefCount = 8,
 };
 
 MinimapState *MinimapState_new(void)
 {
 	if (!MinimapState_inited)
 		MinimapState_static_init();
-	MinimapState *self = as3_alloc_obj(sizeof *self);
+	MinimapState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MinimapState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

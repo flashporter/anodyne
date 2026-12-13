@@ -42,16 +42,53 @@ static const GameVT Spike_Roller_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Spike_Roller_gcRefs[] = {
+	{(uint16_t)offsetof(Spike_Roller, cameras), 0},
+	{(uint16_t)offsetof(Spike_Roller, velocity), 0},
+	{(uint16_t)offsetof(Spike_Roller, acceleration), 0},
+	{(uint16_t)offsetof(Spike_Roller, drag), 0},
+	{(uint16_t)offsetof(Spike_Roller, maxVelocity), 0},
+	{(uint16_t)offsetof(Spike_Roller, scrollFactor), 0},
+	{(uint16_t)offsetof(Spike_Roller, _point), 0},
+	{(uint16_t)offsetof(Spike_Roller, _rect), 0},
+	{(uint16_t)offsetof(Spike_Roller, last), 0},
+	{(uint16_t)offsetof(Spike_Roller, path), 0},
+	{(uint16_t)offsetof(Spike_Roller, origin), 0},
+	{(uint16_t)offsetof(Spike_Roller, offset), 0},
+	{(uint16_t)offsetof(Spike_Roller, scale), 0},
+	{(uint16_t)offsetof(Spike_Roller, blend), 0},
+	{(uint16_t)offsetof(Spike_Roller, framePixels), 0},
+	{(uint16_t)offsetof(Spike_Roller, _animations), 0},
+	{(uint16_t)offsetof(Spike_Roller, _curAnim), 0},
+	{(uint16_t)offsetof(Spike_Roller, _callback), 1},
+	{(uint16_t)offsetof(Spike_Roller, _pixels), 0},
+	{(uint16_t)offsetof(Spike_Roller, _flashPoint), 0},
+	{(uint16_t)offsetof(Spike_Roller, _flashRect), 0},
+	{(uint16_t)offsetof(Spike_Roller, _flashRect2), 0},
+	{(uint16_t)offsetof(Spike_Roller, _flashPointZero), 0},
+	{(uint16_t)offsetof(Spike_Roller, _colorTransform), 0},
+	{(uint16_t)offsetof(Spike_Roller, _matrix), 0},
+	{(uint16_t)offsetof(Spike_Roller, parabola_thing), 0},
+	{(uint16_t)offsetof(Spike_Roller, my_shadow), 0},
+	{(uint16_t)offsetof(Spike_Roller, sfx), 1},
+	{(uint16_t)offsetof(Spike_Roller, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Spike_Roller, xml), 0},
+	{(uint16_t)offsetof(Spike_Roller, player), 0},
+	{(uint16_t)offsetof(Spike_Roller, parent), 1},
+	{(uint16_t)offsetof(Spike_Roller, init_pt), 0},
+};
 const As3Class Spike_Roller_class = {
 	"Spike_Roller", &FlxSprite_class, NULL,
 	.gvt = &Spike_Roller_gvt,
+	.gcRefs = Spike_Roller_gcRefs,
+	.gcRefCount = 33,
 };
 
 Spike_Roller *Spike_Roller_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Spike_Roller_inited)
 		Spike_Roller_static_init();
-	Spike_Roller *self = as3_alloc_obj(sizeof *self);
+	Spike_Roller *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Spike_Roller_class;
 	self->x = NAN;
 	self->y = NAN;

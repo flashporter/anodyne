@@ -6,14 +6,22 @@ const char *SteamEvent_STEAM_RESPONSE = "steamResponse";
 static const GameVT SteamEvent_gvt = {
 	.Event_clone = (void *)SteamEvent_clone,
 };
+static const As3GcRef SteamEvent_gcRefs[] = {
+	{(uint16_t)offsetof(SteamEvent, type), 0},
+	{(uint16_t)offsetof(SteamEvent, target), 1},
+	{(uint16_t)offsetof(SteamEvent, currentTarget), 1},
+	{(uint16_t)offsetof(SteamEvent, _data), 1},
+};
 const As3Class SteamEvent_class = {
 	"SteamEvent", &Event_class, NULL,
 	.gvt = &SteamEvent_gvt,
+	.gcRefs = SteamEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 SteamEvent *SteamEvent_new(const char *type, int32_t req_type, int32_t response, bool bubbles, bool cancelable)
 {
-	SteamEvent *self = as3_alloc_obj(sizeof *self);
+	SteamEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SteamEvent_class;
 	Event_fields((Event *)self);
 	self->_req_type = (-1);

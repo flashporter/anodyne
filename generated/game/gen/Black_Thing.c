@@ -18,16 +18,57 @@ static const GameVT Black_Thing_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Black_Thing_gcRefs[] = {
+	{(uint16_t)offsetof(Black_Thing, cameras), 0},
+	{(uint16_t)offsetof(Black_Thing, velocity), 0},
+	{(uint16_t)offsetof(Black_Thing, acceleration), 0},
+	{(uint16_t)offsetof(Black_Thing, drag), 0},
+	{(uint16_t)offsetof(Black_Thing, maxVelocity), 0},
+	{(uint16_t)offsetof(Black_Thing, scrollFactor), 0},
+	{(uint16_t)offsetof(Black_Thing, _point), 0},
+	{(uint16_t)offsetof(Black_Thing, _rect), 0},
+	{(uint16_t)offsetof(Black_Thing, last), 0},
+	{(uint16_t)offsetof(Black_Thing, path), 0},
+	{(uint16_t)offsetof(Black_Thing, origin), 0},
+	{(uint16_t)offsetof(Black_Thing, offset), 0},
+	{(uint16_t)offsetof(Black_Thing, scale), 0},
+	{(uint16_t)offsetof(Black_Thing, blend), 0},
+	{(uint16_t)offsetof(Black_Thing, framePixels), 0},
+	{(uint16_t)offsetof(Black_Thing, _animations), 0},
+	{(uint16_t)offsetof(Black_Thing, _curAnim), 0},
+	{(uint16_t)offsetof(Black_Thing, _callback), 1},
+	{(uint16_t)offsetof(Black_Thing, _pixels), 0},
+	{(uint16_t)offsetof(Black_Thing, _flashPoint), 0},
+	{(uint16_t)offsetof(Black_Thing, _flashRect), 0},
+	{(uint16_t)offsetof(Black_Thing, _flashRect2), 0},
+	{(uint16_t)offsetof(Black_Thing, _flashPointZero), 0},
+	{(uint16_t)offsetof(Black_Thing, _colorTransform), 0},
+	{(uint16_t)offsetof(Black_Thing, _matrix), 0},
+	{(uint16_t)offsetof(Black_Thing, parabola_thing), 0},
+	{(uint16_t)offsetof(Black_Thing, my_shadow), 0},
+	{(uint16_t)offsetof(Black_Thing, sfx), 1},
+	{(uint16_t)offsetof(Black_Thing, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Black_Thing, xml), 0},
+	{(uint16_t)offsetof(Black_Thing, player), 0},
+	{(uint16_t)offsetof(Black_Thing, parent), 1},
+	{(uint16_t)offsetof(Black_Thing, tl), 0},
+	{(uint16_t)offsetof(Black_Thing, mm1), 0},
+	{(uint16_t)offsetof(Black_Thing, mm2), 0},
+	{(uint16_t)offsetof(Black_Thing, mm3), 0},
+	{(uint16_t)offsetof(Black_Thing, sin_table_180), 0},
+};
 const As3Class Black_Thing_class = {
 	"Black_Thing", &AnoSprite_class, NULL,
 	.gvt = &Black_Thing_gvt,
+	.gcRefs = Black_Thing_gcRefs,
+	.gcRefCount = 37,
 };
 
 Black_Thing *Black_Thing_new(As3List *a)
 {
 	if (!Black_Thing_inited)
 		Black_Thing_static_init();
-	Black_Thing *self = as3_alloc_obj(sizeof *self);
+	Black_Thing *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Black_Thing_class;
 	self->x = NAN;
 	self->y = NAN;

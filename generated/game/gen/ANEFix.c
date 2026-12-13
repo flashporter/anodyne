@@ -35,13 +35,15 @@ Any ANEFix_callback_output = {.tag = ANY_T_NULL};
 
 const As3Class ANEFix_class = {
 	"ANEFix", NULL, (void *(*)(void))ANEFix_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ANEFix *ANEFix_new(void)
 {
 	if (!ANEFix_inited)
 		ANEFix_static_init();
-	ANEFix *self = as3_alloc_obj(sizeof *self);
+	ANEFix *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ANEFix_class;
 	ANEFix_ctor(self);
 	return self;

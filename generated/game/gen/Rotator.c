@@ -23,16 +23,52 @@ static const GameVT Rotator_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Rotator_gcRefs[] = {
+	{(uint16_t)offsetof(Rotator, cameras), 0},
+	{(uint16_t)offsetof(Rotator, velocity), 0},
+	{(uint16_t)offsetof(Rotator, acceleration), 0},
+	{(uint16_t)offsetof(Rotator, drag), 0},
+	{(uint16_t)offsetof(Rotator, maxVelocity), 0},
+	{(uint16_t)offsetof(Rotator, scrollFactor), 0},
+	{(uint16_t)offsetof(Rotator, _point), 0},
+	{(uint16_t)offsetof(Rotator, _rect), 0},
+	{(uint16_t)offsetof(Rotator, last), 0},
+	{(uint16_t)offsetof(Rotator, path), 0},
+	{(uint16_t)offsetof(Rotator, origin), 0},
+	{(uint16_t)offsetof(Rotator, offset), 0},
+	{(uint16_t)offsetof(Rotator, scale), 0},
+	{(uint16_t)offsetof(Rotator, blend), 0},
+	{(uint16_t)offsetof(Rotator, framePixels), 0},
+	{(uint16_t)offsetof(Rotator, _animations), 0},
+	{(uint16_t)offsetof(Rotator, _curAnim), 0},
+	{(uint16_t)offsetof(Rotator, _callback), 1},
+	{(uint16_t)offsetof(Rotator, _pixels), 0},
+	{(uint16_t)offsetof(Rotator, _flashPoint), 0},
+	{(uint16_t)offsetof(Rotator, _flashRect), 0},
+	{(uint16_t)offsetof(Rotator, _flashRect2), 0},
+	{(uint16_t)offsetof(Rotator, _flashPointZero), 0},
+	{(uint16_t)offsetof(Rotator, _colorTransform), 0},
+	{(uint16_t)offsetof(Rotator, _matrix), 0},
+	{(uint16_t)offsetof(Rotator, parabola_thing), 0},
+	{(uint16_t)offsetof(Rotator, my_shadow), 0},
+	{(uint16_t)offsetof(Rotator, sfx), 1},
+	{(uint16_t)offsetof(Rotator, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Rotator, xml), 0},
+	{(uint16_t)offsetof(Rotator, player), 0},
+	{(uint16_t)offsetof(Rotator, sprite_ball), 0},
+};
 const As3Class Rotator_class = {
 	"Rotator", &FlxSprite_class, NULL,
 	.gvt = &Rotator_gvt,
+	.gcRefs = Rotator_gcRefs,
+	.gcRefCount = 32,
 };
 
 Rotator *Rotator_new(As3Xml *_xml, Player *_player)
 {
 	if (!Rotator_inited)
 		Rotator_static_init();
-	Rotator *self = as3_alloc_obj(sizeof *self);
+	Rotator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Rotator_class;
 	self->x = NAN;
 	self->y = NAN;

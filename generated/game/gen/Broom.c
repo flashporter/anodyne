@@ -37,16 +37,57 @@ static const GameVT Broom_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Broom_gcRefs[] = {
+	{(uint16_t)offsetof(Broom, cameras), 0},
+	{(uint16_t)offsetof(Broom, velocity), 0},
+	{(uint16_t)offsetof(Broom, acceleration), 0},
+	{(uint16_t)offsetof(Broom, drag), 0},
+	{(uint16_t)offsetof(Broom, maxVelocity), 0},
+	{(uint16_t)offsetof(Broom, scrollFactor), 0},
+	{(uint16_t)offsetof(Broom, _point), 0},
+	{(uint16_t)offsetof(Broom, _rect), 0},
+	{(uint16_t)offsetof(Broom, last), 0},
+	{(uint16_t)offsetof(Broom, path), 0},
+	{(uint16_t)offsetof(Broom, origin), 0},
+	{(uint16_t)offsetof(Broom, offset), 0},
+	{(uint16_t)offsetof(Broom, scale), 0},
+	{(uint16_t)offsetof(Broom, blend), 0},
+	{(uint16_t)offsetof(Broom, framePixels), 0},
+	{(uint16_t)offsetof(Broom, _animations), 0},
+	{(uint16_t)offsetof(Broom, _curAnim), 0},
+	{(uint16_t)offsetof(Broom, _callback), 1},
+	{(uint16_t)offsetof(Broom, _pixels), 0},
+	{(uint16_t)offsetof(Broom, _flashPoint), 0},
+	{(uint16_t)offsetof(Broom, _flashRect), 0},
+	{(uint16_t)offsetof(Broom, _flashRect2), 0},
+	{(uint16_t)offsetof(Broom, _flashPointZero), 0},
+	{(uint16_t)offsetof(Broom, _colorTransform), 0},
+	{(uint16_t)offsetof(Broom, _matrix), 0},
+	{(uint16_t)offsetof(Broom, parabola_thing), 0},
+	{(uint16_t)offsetof(Broom, my_shadow), 0},
+	{(uint16_t)offsetof(Broom, sfx), 1},
+	{(uint16_t)offsetof(Broom, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Broom, root), 0},
+	{(uint16_t)offsetof(Broom, horizontal_broom), 0},
+	{(uint16_t)offsetof(Broom, vertical_broom), 0},
+	{(uint16_t)offsetof(Broom, dust), 0},
+	{(uint16_t)offsetof(Broom, long_attack_v), 0},
+	{(uint16_t)offsetof(Broom, wide_attack_v), 0},
+	{(uint16_t)offsetof(Broom, long_attack_h), 0},
+	{(uint16_t)offsetof(Broom, wide_attack_h), 0},
+};
 const As3Class Broom_class = {
 	"Broom", &FlxSprite_class, NULL,
 	.gvt = &Broom_gvt,
+	.gcRefs = Broom_gcRefs,
+	.gcRefCount = 37,
 };
 
 Broom *Broom_new(Player *_root, int32_t _x, int32_t _y)
 {
 	if (!Broom_inited)
 		Broom_static_init();
-	Broom *self = as3_alloc_obj(sizeof *self);
+	Broom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Broom_class;
 	self->x = NAN;
 	self->y = NAN;

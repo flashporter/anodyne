@@ -31,16 +31,56 @@ static const GameVT Dash_Trap_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Dash_Trap_gcRefs[] = {
+	{(uint16_t)offsetof(Dash_Trap, cameras), 0},
+	{(uint16_t)offsetof(Dash_Trap, velocity), 0},
+	{(uint16_t)offsetof(Dash_Trap, acceleration), 0},
+	{(uint16_t)offsetof(Dash_Trap, drag), 0},
+	{(uint16_t)offsetof(Dash_Trap, maxVelocity), 0},
+	{(uint16_t)offsetof(Dash_Trap, scrollFactor), 0},
+	{(uint16_t)offsetof(Dash_Trap, _point), 0},
+	{(uint16_t)offsetof(Dash_Trap, _rect), 0},
+	{(uint16_t)offsetof(Dash_Trap, last), 0},
+	{(uint16_t)offsetof(Dash_Trap, path), 0},
+	{(uint16_t)offsetof(Dash_Trap, origin), 0},
+	{(uint16_t)offsetof(Dash_Trap, offset), 0},
+	{(uint16_t)offsetof(Dash_Trap, scale), 0},
+	{(uint16_t)offsetof(Dash_Trap, blend), 0},
+	{(uint16_t)offsetof(Dash_Trap, framePixels), 0},
+	{(uint16_t)offsetof(Dash_Trap, _animations), 0},
+	{(uint16_t)offsetof(Dash_Trap, _curAnim), 0},
+	{(uint16_t)offsetof(Dash_Trap, _callback), 1},
+	{(uint16_t)offsetof(Dash_Trap, _pixels), 0},
+	{(uint16_t)offsetof(Dash_Trap, _flashPoint), 0},
+	{(uint16_t)offsetof(Dash_Trap, _flashRect), 0},
+	{(uint16_t)offsetof(Dash_Trap, _flashRect2), 0},
+	{(uint16_t)offsetof(Dash_Trap, _flashPointZero), 0},
+	{(uint16_t)offsetof(Dash_Trap, _colorTransform), 0},
+	{(uint16_t)offsetof(Dash_Trap, _matrix), 0},
+	{(uint16_t)offsetof(Dash_Trap, parabola_thing), 0},
+	{(uint16_t)offsetof(Dash_Trap, my_shadow), 0},
+	{(uint16_t)offsetof(Dash_Trap, sfx), 1},
+	{(uint16_t)offsetof(Dash_Trap, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Dash_Trap, xml), 0},
+	{(uint16_t)offsetof(Dash_Trap, player), 0},
+	{(uint16_t)offsetof(Dash_Trap, parent), 1},
+	{(uint16_t)offsetof(Dash_Trap, idle_pt), 0},
+	{(uint16_t)offsetof(Dash_Trap, h_sight), 0},
+	{(uint16_t)offsetof(Dash_Trap, v_sight), 0},
+	{(uint16_t)offsetof(Dash_Trap, retract_vel), 0},
+};
 const As3Class Dash_Trap_class = {
 	"Dash_Trap", &FlxSprite_class, NULL,
 	.gvt = &Dash_Trap_gvt,
+	.gcRefs = Dash_Trap_gcRefs,
+	.gcRefCount = 36,
 };
 
 Dash_Trap *Dash_Trap_new(As3Xml *_x, Player *_p, Any _pa)
 {
 	if (!Dash_Trap_inited)
 		Dash_Trap_static_init();
-	Dash_Trap *self = as3_alloc_obj(sizeof *self);
+	Dash_Trap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dash_Trap_class;
 	self->x = NAN;
 	self->y = NAN;

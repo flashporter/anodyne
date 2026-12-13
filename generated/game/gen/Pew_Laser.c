@@ -72,16 +72,52 @@ static const GameVT Pew_Laser_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Pew_Laser_gcRefs[] = {
+	{(uint16_t)offsetof(Pew_Laser, cameras), 0},
+	{(uint16_t)offsetof(Pew_Laser, velocity), 0},
+	{(uint16_t)offsetof(Pew_Laser, acceleration), 0},
+	{(uint16_t)offsetof(Pew_Laser, drag), 0},
+	{(uint16_t)offsetof(Pew_Laser, maxVelocity), 0},
+	{(uint16_t)offsetof(Pew_Laser, scrollFactor), 0},
+	{(uint16_t)offsetof(Pew_Laser, _point), 0},
+	{(uint16_t)offsetof(Pew_Laser, _rect), 0},
+	{(uint16_t)offsetof(Pew_Laser, last), 0},
+	{(uint16_t)offsetof(Pew_Laser, path), 0},
+	{(uint16_t)offsetof(Pew_Laser, origin), 0},
+	{(uint16_t)offsetof(Pew_Laser, offset), 0},
+	{(uint16_t)offsetof(Pew_Laser, scale), 0},
+	{(uint16_t)offsetof(Pew_Laser, blend), 0},
+	{(uint16_t)offsetof(Pew_Laser, framePixels), 0},
+	{(uint16_t)offsetof(Pew_Laser, _animations), 0},
+	{(uint16_t)offsetof(Pew_Laser, _curAnim), 0},
+	{(uint16_t)offsetof(Pew_Laser, _callback), 1},
+	{(uint16_t)offsetof(Pew_Laser, _pixels), 0},
+	{(uint16_t)offsetof(Pew_Laser, _flashPoint), 0},
+	{(uint16_t)offsetof(Pew_Laser, _flashRect), 0},
+	{(uint16_t)offsetof(Pew_Laser, _flashRect2), 0},
+	{(uint16_t)offsetof(Pew_Laser, _flashPointZero), 0},
+	{(uint16_t)offsetof(Pew_Laser, _colorTransform), 0},
+	{(uint16_t)offsetof(Pew_Laser, _matrix), 0},
+	{(uint16_t)offsetof(Pew_Laser, parabola_thing), 0},
+	{(uint16_t)offsetof(Pew_Laser, my_shadow), 0},
+	{(uint16_t)offsetof(Pew_Laser, sfx), 1},
+	{(uint16_t)offsetof(Pew_Laser, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Pew_Laser, xml), 0},
+	{(uint16_t)offsetof(Pew_Laser, parent), 0},
+	{(uint16_t)offsetof(Pew_Laser, bullets), 0},
+};
 const As3Class Pew_Laser_class = {
 	"Pew_Laser", &FlxSprite_class, NULL,
 	.gvt = &Pew_Laser_gvt,
+	.gcRefs = Pew_Laser_gcRefs,
+	.gcRefCount = 32,
 };
 
 Pew_Laser *Pew_Laser_new(Number X, Number Y, As3Xml *_xml, PlayState *_parent)
 {
 	if (!Pew_Laser_inited)
 		Pew_Laser_static_init();
-	Pew_Laser *self = as3_alloc_obj(sizeof *self);
+	Pew_Laser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Pew_Laser_class;
 	self->x = NAN;
 	self->y = NAN;

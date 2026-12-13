@@ -1,13 +1,21 @@
 /* helper/Parabola_Thing.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef Parabola_Thing_gcRefs[] = {
+	{(uint16_t)offsetof(Parabola_Thing, sprite_ref), 0},
+	{(uint16_t)offsetof(Parabola_Thing, prop), 0},
+	{(uint16_t)offsetof(Parabola_Thing, subprop), 0},
+	{(uint16_t)offsetof(Parabola_Thing, shadow_fall_anim), 0},
+};
 const As3Class Parabola_Thing_class = {
 	"Parabola_Thing", NULL, NULL,
+	.gcRefs = Parabola_Thing_gcRefs,
+	.gcRefCount = 4,
 };
 
 Parabola_Thing *Parabola_Thing_new(FlxSprite *s, Number _height, Number _period, const char *_property, const char *_subprop)
 {
-	Parabola_Thing *self = as3_alloc_obj(sizeof *self);
+	Parabola_Thing *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Parabola_Thing_class;
 	self->height = NAN;
 	self->period = NAN;

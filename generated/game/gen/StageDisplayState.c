@@ -7,11 +7,13 @@ const char *StageDisplayState_NORMAL = "normal";
 
 const As3Class StageDisplayState_class = {
 	"StageDisplayState", NULL, (void *(*)(void))StageDisplayState_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 StageDisplayState *StageDisplayState_new(void)
 {
-	StageDisplayState *self = as3_alloc_obj(sizeof *self);
+	StageDisplayState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StageDisplayState_class;
 	StageDisplayState_fields((StageDisplayState *)self);
 	StageDisplayState_ctor(self);

@@ -21,16 +21,52 @@ static const GameVT On_Off_Laser_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef On_Off_Laser_gcRefs[] = {
+	{(uint16_t)offsetof(On_Off_Laser, cameras), 0},
+	{(uint16_t)offsetof(On_Off_Laser, velocity), 0},
+	{(uint16_t)offsetof(On_Off_Laser, acceleration), 0},
+	{(uint16_t)offsetof(On_Off_Laser, drag), 0},
+	{(uint16_t)offsetof(On_Off_Laser, maxVelocity), 0},
+	{(uint16_t)offsetof(On_Off_Laser, scrollFactor), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _point), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _rect), 0},
+	{(uint16_t)offsetof(On_Off_Laser, last), 0},
+	{(uint16_t)offsetof(On_Off_Laser, path), 0},
+	{(uint16_t)offsetof(On_Off_Laser, origin), 0},
+	{(uint16_t)offsetof(On_Off_Laser, offset), 0},
+	{(uint16_t)offsetof(On_Off_Laser, scale), 0},
+	{(uint16_t)offsetof(On_Off_Laser, blend), 0},
+	{(uint16_t)offsetof(On_Off_Laser, framePixels), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _animations), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _curAnim), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _callback), 1},
+	{(uint16_t)offsetof(On_Off_Laser, _pixels), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _flashPoint), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _flashRect), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _flashRect2), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _flashPointZero), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _colorTransform), 0},
+	{(uint16_t)offsetof(On_Off_Laser, _matrix), 0},
+	{(uint16_t)offsetof(On_Off_Laser, parabola_thing), 0},
+	{(uint16_t)offsetof(On_Off_Laser, my_shadow), 0},
+	{(uint16_t)offsetof(On_Off_Laser, sfx), 1},
+	{(uint16_t)offsetof(On_Off_Laser, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(On_Off_Laser, xml), 0},
+	{(uint16_t)offsetof(On_Off_Laser, laser), 0},
+	{(uint16_t)offsetof(On_Off_Laser, player), 0},
+};
 const As3Class On_Off_Laser_class = {
 	"On_Off_Laser", &FlxSprite_class, NULL,
 	.gvt = &On_Off_Laser_gvt,
+	.gcRefs = On_Off_Laser_gcRefs,
+	.gcRefCount = 32,
 };
 
 On_Off_Laser *On_Off_Laser_new(As3Xml *_xml, Player *_player)
 {
 	if (!On_Off_Laser_inited)
 		On_Off_Laser_static_init();
-	On_Off_Laser *self = as3_alloc_obj(sizeof *self);
+	On_Off_Laser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &On_Off_Laser_class;
 	self->x = NAN;
 	self->y = NAN;

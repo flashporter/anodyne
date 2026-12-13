@@ -81,16 +81,52 @@ static const GameVT Dust_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Dust_gcRefs[] = {
+	{(uint16_t)offsetof(Dust, cameras), 0},
+	{(uint16_t)offsetof(Dust, velocity), 0},
+	{(uint16_t)offsetof(Dust, acceleration), 0},
+	{(uint16_t)offsetof(Dust, drag), 0},
+	{(uint16_t)offsetof(Dust, maxVelocity), 0},
+	{(uint16_t)offsetof(Dust, scrollFactor), 0},
+	{(uint16_t)offsetof(Dust, _point), 0},
+	{(uint16_t)offsetof(Dust, _rect), 0},
+	{(uint16_t)offsetof(Dust, last), 0},
+	{(uint16_t)offsetof(Dust, path), 0},
+	{(uint16_t)offsetof(Dust, origin), 0},
+	{(uint16_t)offsetof(Dust, offset), 0},
+	{(uint16_t)offsetof(Dust, scale), 0},
+	{(uint16_t)offsetof(Dust, blend), 0},
+	{(uint16_t)offsetof(Dust, framePixels), 0},
+	{(uint16_t)offsetof(Dust, _animations), 0},
+	{(uint16_t)offsetof(Dust, _curAnim), 0},
+	{(uint16_t)offsetof(Dust, _callback), 1},
+	{(uint16_t)offsetof(Dust, _pixels), 0},
+	{(uint16_t)offsetof(Dust, _flashPoint), 0},
+	{(uint16_t)offsetof(Dust, _flashRect), 0},
+	{(uint16_t)offsetof(Dust, _flashRect2), 0},
+	{(uint16_t)offsetof(Dust, _flashPointZero), 0},
+	{(uint16_t)offsetof(Dust, _colorTransform), 0},
+	{(uint16_t)offsetof(Dust, _matrix), 0},
+	{(uint16_t)offsetof(Dust, parabola_thing), 0},
+	{(uint16_t)offsetof(Dust, my_shadow), 0},
+	{(uint16_t)offsetof(Dust, sfx), 1},
+	{(uint16_t)offsetof(Dust, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Dust, xml), 0},
+	{(uint16_t)offsetof(Dust, midpoint), 0},
+	{(uint16_t)offsetof(Dust, parent), 1},
+};
 const As3Class Dust_class = {
 	"Dust", &FlxSprite_class, NULL,
 	.gvt = &Dust_gvt,
+	.gcRefs = Dust_gcRefs,
+	.gcRefCount = 32,
 };
 
 Dust *Dust_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
 	if (!Dust_inited)
 		Dust_static_init();
-	Dust *self = as3_alloc_obj(sizeof *self);
+	Dust *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dust_class;
 	self->x = NAN;
 	self->y = NAN;

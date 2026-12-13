@@ -3,11 +3,13 @@
 
 const As3Class Accessibility_class = {
 	"Accessibility", NULL, (void *(*)(void))Accessibility_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Accessibility *Accessibility_new(void)
 {
-	Accessibility *self = as3_alloc_obj(sizeof *self);
+	Accessibility *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Accessibility_class;
 	Accessibility_fields((Accessibility *)self);
 	Accessibility_ctor(self);

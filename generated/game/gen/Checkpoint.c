@@ -55,16 +55,55 @@ static const GameVT Checkpoint_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Checkpoint_gcRefs[] = {
+	{(uint16_t)offsetof(Checkpoint, cameras), 0},
+	{(uint16_t)offsetof(Checkpoint, velocity), 0},
+	{(uint16_t)offsetof(Checkpoint, acceleration), 0},
+	{(uint16_t)offsetof(Checkpoint, drag), 0},
+	{(uint16_t)offsetof(Checkpoint, maxVelocity), 0},
+	{(uint16_t)offsetof(Checkpoint, scrollFactor), 0},
+	{(uint16_t)offsetof(Checkpoint, _point), 0},
+	{(uint16_t)offsetof(Checkpoint, _rect), 0},
+	{(uint16_t)offsetof(Checkpoint, last), 0},
+	{(uint16_t)offsetof(Checkpoint, path), 0},
+	{(uint16_t)offsetof(Checkpoint, origin), 0},
+	{(uint16_t)offsetof(Checkpoint, offset), 0},
+	{(uint16_t)offsetof(Checkpoint, scale), 0},
+	{(uint16_t)offsetof(Checkpoint, blend), 0},
+	{(uint16_t)offsetof(Checkpoint, framePixels), 0},
+	{(uint16_t)offsetof(Checkpoint, _animations), 0},
+	{(uint16_t)offsetof(Checkpoint, _curAnim), 0},
+	{(uint16_t)offsetof(Checkpoint, _callback), 1},
+	{(uint16_t)offsetof(Checkpoint, _pixels), 0},
+	{(uint16_t)offsetof(Checkpoint, _flashPoint), 0},
+	{(uint16_t)offsetof(Checkpoint, _flashRect), 0},
+	{(uint16_t)offsetof(Checkpoint, _flashRect2), 0},
+	{(uint16_t)offsetof(Checkpoint, _flashPointZero), 0},
+	{(uint16_t)offsetof(Checkpoint, _colorTransform), 0},
+	{(uint16_t)offsetof(Checkpoint, _matrix), 0},
+	{(uint16_t)offsetof(Checkpoint, parabola_thing), 0},
+	{(uint16_t)offsetof(Checkpoint, my_shadow), 0},
+	{(uint16_t)offsetof(Checkpoint, sfx), 1},
+	{(uint16_t)offsetof(Checkpoint, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Checkpoint, player), 0},
+	{(uint16_t)offsetof(Checkpoint, parent), 1},
+	{(uint16_t)offsetof(Checkpoint, xml), 0},
+	{(uint16_t)offsetof(Checkpoint, save_dialog_bg), 0},
+	{(uint16_t)offsetof(Checkpoint, save_dialog_text), 0},
+	{(uint16_t)offsetof(Checkpoint, save_dialog_selector), 0},
+};
 const As3Class Checkpoint_class = {
 	"Checkpoint", &FlxSprite_class, NULL,
 	.gvt = &Checkpoint_gvt,
+	.gcRefs = Checkpoint_gcRefs,
+	.gcRefCount = 35,
 };
 
 Checkpoint *Checkpoint_new(Player *_player, Any _parent, As3Xml *_xml)
 {
 	if (!Checkpoint_inited)
 		Checkpoint_static_init();
-	Checkpoint *self = as3_alloc_obj(sizeof *self);
+	Checkpoint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Checkpoint_class;
 	self->x = NAN;
 	self->y = NAN;

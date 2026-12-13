@@ -3,15 +3,21 @@
 
 ObjectPool *FlxList_listPool;
 
+static const As3GcRef FlxList_gcRefs[] = {
+	{(uint16_t)offsetof(FlxList, object), 0},
+	{(uint16_t)offsetof(FlxList, next), 0},
+};
 const As3Class FlxList_class = {
 	"FlxList", NULL, (void *(*)(void))FlxList_new,
+	.gcRefs = FlxList_gcRefs,
+	.gcRefCount = 2,
 };
 
 FlxList *FlxList_new(void)
 {
 	if (!FlxList_inited)
 		FlxList_static_init();
-	FlxList *self = as3_alloc_obj(sizeof *self);
+	FlxList *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxList_class;
 	FlxList_ctor(self);
 	return self;

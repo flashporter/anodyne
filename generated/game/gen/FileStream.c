@@ -12,14 +12,23 @@ static const GameVT FileStream_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FileStream_gcRefs[] = {
+	{(uint16_t)offsetof(FileStream, _listeners), 1},
+	{(uint16_t)offsetof(FileStream, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FileStream, file), 0},
+	{(uint16_t)offsetof(FileStream, mode), 0},
+	{(uint16_t)offsetof(FileStream, bytes), 0},
+};
 const As3Class FileStream_class = {
 	"FileStream", &EventDispatcher_class, (void *(*)(void))FileStream_new,
 	.gvt = &FileStream_gvt,
+	.gcRefs = FileStream_gcRefs,
+	.gcRefCount = 5,
 };
 
 FileStream *FileStream_new(void)
 {
-	FileStream *self = as3_alloc_obj(sizeof *self);
+	FileStream *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FileStream_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	FileStream_fields((FileStream *)self);

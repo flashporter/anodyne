@@ -22,16 +22,30 @@ static const GameVT DialogueState_gvt = {
 	.FlxState_create = (void *)DialogueState_create,
 	.PushableFlxState_push = (void *)DialogueState_push,
 };
+static const As3GcRef DialogueState_gcRefs[] = {
+	{(uint16_t)offsetof(DialogueState, cameras), 0},
+	{(uint16_t)offsetof(DialogueState, members), 0},
+	{(uint16_t)offsetof(DialogueState, draw_root), 0},
+	{(uint16_t)offsetof(DialogueState, _sortIndex), 0},
+	{(uint16_t)offsetof(DialogueState, parent), 1},
+	{(uint16_t)offsetof(DialogueState, dialogue_box), 0},
+	{(uint16_t)offsetof(DialogueState, dialogue), 0},
+	{(uint16_t)offsetof(DialogueState, dialogue_shadow), 0},
+	{(uint16_t)offsetof(DialogueState, lines), 0},
+	{(uint16_t)offsetof(DialogueState, blinky_box), 0},
+};
 const As3Class DialogueState_class = {
 	"DialogueState", &PushableFlxState_class, (void *(*)(void))DialogueState_new,
 	.gvt = &DialogueState_gvt,
+	.gcRefs = DialogueState_gcRefs,
+	.gcRefCount = 10,
 };
 
 DialogueState *DialogueState_new(void)
 {
 	if (!DialogueState_inited)
 		DialogueState_static_init();
-	DialogueState *self = as3_alloc_obj(sizeof *self);
+	DialogueState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DialogueState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

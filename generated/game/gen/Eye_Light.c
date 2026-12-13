@@ -19,16 +19,53 @@ static const GameVT Eye_Light_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Eye_Light_gcRefs[] = {
+	{(uint16_t)offsetof(Eye_Light, cameras), 0},
+	{(uint16_t)offsetof(Eye_Light, velocity), 0},
+	{(uint16_t)offsetof(Eye_Light, acceleration), 0},
+	{(uint16_t)offsetof(Eye_Light, drag), 0},
+	{(uint16_t)offsetof(Eye_Light, maxVelocity), 0},
+	{(uint16_t)offsetof(Eye_Light, scrollFactor), 0},
+	{(uint16_t)offsetof(Eye_Light, _point), 0},
+	{(uint16_t)offsetof(Eye_Light, _rect), 0},
+	{(uint16_t)offsetof(Eye_Light, last), 0},
+	{(uint16_t)offsetof(Eye_Light, path), 0},
+	{(uint16_t)offsetof(Eye_Light, origin), 0},
+	{(uint16_t)offsetof(Eye_Light, offset), 0},
+	{(uint16_t)offsetof(Eye_Light, scale), 0},
+	{(uint16_t)offsetof(Eye_Light, blend), 0},
+	{(uint16_t)offsetof(Eye_Light, framePixels), 0},
+	{(uint16_t)offsetof(Eye_Light, _animations), 0},
+	{(uint16_t)offsetof(Eye_Light, _curAnim), 0},
+	{(uint16_t)offsetof(Eye_Light, _callback), 1},
+	{(uint16_t)offsetof(Eye_Light, _pixels), 0},
+	{(uint16_t)offsetof(Eye_Light, _flashPoint), 0},
+	{(uint16_t)offsetof(Eye_Light, _flashRect), 0},
+	{(uint16_t)offsetof(Eye_Light, _flashRect2), 0},
+	{(uint16_t)offsetof(Eye_Light, _flashPointZero), 0},
+	{(uint16_t)offsetof(Eye_Light, _colorTransform), 0},
+	{(uint16_t)offsetof(Eye_Light, _matrix), 0},
+	{(uint16_t)offsetof(Eye_Light, parabola_thing), 0},
+	{(uint16_t)offsetof(Eye_Light, my_shadow), 0},
+	{(uint16_t)offsetof(Eye_Light, sfx), 1},
+	{(uint16_t)offsetof(Eye_Light, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Eye_Light, type), 0},
+	{(uint16_t)offsetof(Eye_Light, xml), 0},
+	{(uint16_t)offsetof(Eye_Light, darkness), 0},
+	{(uint16_t)offsetof(Eye_Light, light), 0},
+};
 const As3Class Eye_Light_class = {
 	"Eye_Light", &FlxSprite_class, NULL,
 	.gvt = &Eye_Light_gvt,
+	.gcRefs = Eye_Light_gcRefs,
+	.gcRefCount = 33,
 };
 
 Eye_Light *Eye_Light_new(int32_t x, int32_t y, As3Xml *_xml, FlxSprite *_darkness)
 {
 	if (!Eye_Light_inited)
 		Eye_Light_static_init();
-	Eye_Light *self = as3_alloc_obj(sizeof *self);
+	Eye_Light *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Eye_Light_class;
 	self->x = NAN;
 	self->y = NAN;

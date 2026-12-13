@@ -28,16 +28,56 @@ static const GameVT Health_Cicada_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Health_Cicada_gcRefs[] = {
+	{(uint16_t)offsetof(Health_Cicada, cameras), 0},
+	{(uint16_t)offsetof(Health_Cicada, velocity), 0},
+	{(uint16_t)offsetof(Health_Cicada, acceleration), 0},
+	{(uint16_t)offsetof(Health_Cicada, drag), 0},
+	{(uint16_t)offsetof(Health_Cicada, maxVelocity), 0},
+	{(uint16_t)offsetof(Health_Cicada, scrollFactor), 0},
+	{(uint16_t)offsetof(Health_Cicada, _point), 0},
+	{(uint16_t)offsetof(Health_Cicada, _rect), 0},
+	{(uint16_t)offsetof(Health_Cicada, last), 0},
+	{(uint16_t)offsetof(Health_Cicada, path), 0},
+	{(uint16_t)offsetof(Health_Cicada, origin), 0},
+	{(uint16_t)offsetof(Health_Cicada, offset), 0},
+	{(uint16_t)offsetof(Health_Cicada, scale), 0},
+	{(uint16_t)offsetof(Health_Cicada, blend), 0},
+	{(uint16_t)offsetof(Health_Cicada, framePixels), 0},
+	{(uint16_t)offsetof(Health_Cicada, _animations), 0},
+	{(uint16_t)offsetof(Health_Cicada, _curAnim), 0},
+	{(uint16_t)offsetof(Health_Cicada, _callback), 1},
+	{(uint16_t)offsetof(Health_Cicada, _pixels), 0},
+	{(uint16_t)offsetof(Health_Cicada, _flashPoint), 0},
+	{(uint16_t)offsetof(Health_Cicada, _flashRect), 0},
+	{(uint16_t)offsetof(Health_Cicada, _flashRect2), 0},
+	{(uint16_t)offsetof(Health_Cicada, _flashPointZero), 0},
+	{(uint16_t)offsetof(Health_Cicada, _colorTransform), 0},
+	{(uint16_t)offsetof(Health_Cicada, _matrix), 0},
+	{(uint16_t)offsetof(Health_Cicada, parabola_thing), 0},
+	{(uint16_t)offsetof(Health_Cicada, my_shadow), 0},
+	{(uint16_t)offsetof(Health_Cicada, sfx), 1},
+	{(uint16_t)offsetof(Health_Cicada, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Health_Cicada, player), 0},
+	{(uint16_t)offsetof(Health_Cicada, parent), 1},
+	{(uint16_t)offsetof(Health_Cicada, xml), 0},
+	{(uint16_t)offsetof(Health_Cicada, logic), 1},
+	{(uint16_t)offsetof(Health_Cicada, tl), 0},
+	{(uint16_t)offsetof(Health_Cicada, target), 0},
+	{(uint16_t)offsetof(Health_Cicada, boxes), 0},
+};
 const As3Class Health_Cicada_class = {
 	"Health_Cicada", &FlxSprite_class, NULL,
 	.gvt = &Health_Cicada_gvt,
+	.gcRefs = Health_Cicada_gcRefs,
+	.gcRefCount = 36,
 };
 
 Health_Cicada *Health_Cicada_new(Player *_player, Any _parent, As3Xml *_xml)
 {
 	if (!Health_Cicada_inited)
 		Health_Cicada_static_init();
-	Health_Cicada *self = as3_alloc_obj(sizeof *self);
+	Health_Cicada *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Health_Cicada_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -38,16 +38,61 @@ static const GameVT Eye_Boss_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Eye_Boss_gcRefs[] = {
+	{(uint16_t)offsetof(Eye_Boss, cameras), 0},
+	{(uint16_t)offsetof(Eye_Boss, velocity), 0},
+	{(uint16_t)offsetof(Eye_Boss, acceleration), 0},
+	{(uint16_t)offsetof(Eye_Boss, drag), 0},
+	{(uint16_t)offsetof(Eye_Boss, maxVelocity), 0},
+	{(uint16_t)offsetof(Eye_Boss, scrollFactor), 0},
+	{(uint16_t)offsetof(Eye_Boss, _point), 0},
+	{(uint16_t)offsetof(Eye_Boss, _rect), 0},
+	{(uint16_t)offsetof(Eye_Boss, last), 0},
+	{(uint16_t)offsetof(Eye_Boss, path), 0},
+	{(uint16_t)offsetof(Eye_Boss, origin), 0},
+	{(uint16_t)offsetof(Eye_Boss, offset), 0},
+	{(uint16_t)offsetof(Eye_Boss, scale), 0},
+	{(uint16_t)offsetof(Eye_Boss, blend), 0},
+	{(uint16_t)offsetof(Eye_Boss, framePixels), 0},
+	{(uint16_t)offsetof(Eye_Boss, _animations), 0},
+	{(uint16_t)offsetof(Eye_Boss, _curAnim), 0},
+	{(uint16_t)offsetof(Eye_Boss, _callback), 1},
+	{(uint16_t)offsetof(Eye_Boss, _pixels), 0},
+	{(uint16_t)offsetof(Eye_Boss, _flashPoint), 0},
+	{(uint16_t)offsetof(Eye_Boss, _flashRect), 0},
+	{(uint16_t)offsetof(Eye_Boss, _flashRect2), 0},
+	{(uint16_t)offsetof(Eye_Boss, _flashPointZero), 0},
+	{(uint16_t)offsetof(Eye_Boss, _colorTransform), 0},
+	{(uint16_t)offsetof(Eye_Boss, _matrix), 0},
+	{(uint16_t)offsetof(Eye_Boss, parabola_thing), 0},
+	{(uint16_t)offsetof(Eye_Boss, my_shadow), 0},
+	{(uint16_t)offsetof(Eye_Boss, sfx), 1},
+	{(uint16_t)offsetof(Eye_Boss, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Eye_Boss, xml), 0},
+	{(uint16_t)offsetof(Eye_Boss, parent), 1},
+	{(uint16_t)offsetof(Eye_Boss, player), 0},
+	{(uint16_t)offsetof(Eye_Boss, tl), 0},
+	{(uint16_t)offsetof(Eye_Boss, hitbox), 0},
+	{(uint16_t)offsetof(Eye_Boss, tm_shoot), 0},
+	{(uint16_t)offsetof(Eye_Boss, grp_land_splashes), 0},
+	{(uint16_t)offsetof(Eye_Boss, base_pt), 0},
+	{(uint16_t)offsetof(Eye_Boss, rel_coords), 0},
+	{(uint16_t)offsetof(Eye_Boss, land_hitbox), 0},
+	{(uint16_t)offsetof(Eye_Boss, grp_water_bullets), 0},
+	{(uint16_t)offsetof(Eye_Boss, tm_blink), 0},
+};
 const As3Class Eye_Boss_class = {
 	"Eye_Boss", &FlxSprite_class, NULL,
 	.gvt = &Eye_Boss_gvt,
+	.gcRefs = Eye_Boss_gcRefs,
+	.gcRefCount = 41,
 };
 
 Eye_Boss *Eye_Boss_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Eye_Boss_inited)
 		Eye_Boss_static_init();
-	Eye_Boss *self = as3_alloc_obj(sizeof *self);
+	Eye_Boss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Eye_Boss_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -21,16 +21,54 @@ static const GameVT Dustmaid_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Dustmaid_gcRefs[] = {
+	{(uint16_t)offsetof(Dustmaid, cameras), 0},
+	{(uint16_t)offsetof(Dustmaid, velocity), 0},
+	{(uint16_t)offsetof(Dustmaid, acceleration), 0},
+	{(uint16_t)offsetof(Dustmaid, drag), 0},
+	{(uint16_t)offsetof(Dustmaid, maxVelocity), 0},
+	{(uint16_t)offsetof(Dustmaid, scrollFactor), 0},
+	{(uint16_t)offsetof(Dustmaid, _point), 0},
+	{(uint16_t)offsetof(Dustmaid, _rect), 0},
+	{(uint16_t)offsetof(Dustmaid, last), 0},
+	{(uint16_t)offsetof(Dustmaid, path), 0},
+	{(uint16_t)offsetof(Dustmaid, origin), 0},
+	{(uint16_t)offsetof(Dustmaid, offset), 0},
+	{(uint16_t)offsetof(Dustmaid, scale), 0},
+	{(uint16_t)offsetof(Dustmaid, blend), 0},
+	{(uint16_t)offsetof(Dustmaid, framePixels), 0},
+	{(uint16_t)offsetof(Dustmaid, _animations), 0},
+	{(uint16_t)offsetof(Dustmaid, _curAnim), 0},
+	{(uint16_t)offsetof(Dustmaid, _callback), 1},
+	{(uint16_t)offsetof(Dustmaid, _pixels), 0},
+	{(uint16_t)offsetof(Dustmaid, _flashPoint), 0},
+	{(uint16_t)offsetof(Dustmaid, _flashRect), 0},
+	{(uint16_t)offsetof(Dustmaid, _flashRect2), 0},
+	{(uint16_t)offsetof(Dustmaid, _flashPointZero), 0},
+	{(uint16_t)offsetof(Dustmaid, _colorTransform), 0},
+	{(uint16_t)offsetof(Dustmaid, _matrix), 0},
+	{(uint16_t)offsetof(Dustmaid, parabola_thing), 0},
+	{(uint16_t)offsetof(Dustmaid, my_shadow), 0},
+	{(uint16_t)offsetof(Dustmaid, sfx), 1},
+	{(uint16_t)offsetof(Dustmaid, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Dustmaid, xml), 0},
+	{(uint16_t)offsetof(Dustmaid, player), 0},
+	{(uint16_t)offsetof(Dustmaid, parent), 1},
+	{(uint16_t)offsetof(Dustmaid, player_pt), 0},
+	{(uint16_t)offsetof(Dustmaid, pt), 0},
+};
 const As3Class Dustmaid_class = {
 	"Dustmaid", &FlxSprite_class, NULL,
 	.gvt = &Dustmaid_gvt,
+	.gcRefs = Dustmaid_gcRefs,
+	.gcRefCount = 34,
 };
 
 Dustmaid *Dustmaid_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Dustmaid_inited)
 		Dustmaid_static_init();
-	Dustmaid *self = as3_alloc_obj(sizeof *self);
+	Dustmaid *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dustmaid_class;
 	self->x = NAN;
 	self->y = NAN;

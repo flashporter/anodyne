@@ -11,14 +11,27 @@ static const GameVT FlxEmitter_gvt = {
 	.FlxBasic_kill = (void *)FlxEmitter_kill,
 	.FlxGroup_add = (void *)FlxGroup_add,
 };
+static const As3GcRef FlxEmitter_gcRefs[] = {
+	{(uint16_t)offsetof(FlxEmitter, cameras), 0},
+	{(uint16_t)offsetof(FlxEmitter, members), 0},
+	{(uint16_t)offsetof(FlxEmitter, draw_root), 0},
+	{(uint16_t)offsetof(FlxEmitter, _sortIndex), 0},
+	{(uint16_t)offsetof(FlxEmitter, minParticleSpeed), 0},
+	{(uint16_t)offsetof(FlxEmitter, maxParticleSpeed), 0},
+	{(uint16_t)offsetof(FlxEmitter, particleDrag), 0},
+	{(uint16_t)offsetof(FlxEmitter, particleClass), 0},
+	{(uint16_t)offsetof(FlxEmitter, _point), 0},
+};
 const As3Class FlxEmitter_class = {
 	"FlxEmitter", &FlxGroup_class, NULL,
 	.gvt = &FlxEmitter_gvt,
+	.gcRefs = FlxEmitter_gcRefs,
+	.gcRefCount = 9,
 };
 
 FlxEmitter *FlxEmitter_new(Number X, Number Y, Number Size)
 {
-	FlxEmitter *self = as3_alloc_obj(sizeof *self);
+	FlxEmitter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxEmitter_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

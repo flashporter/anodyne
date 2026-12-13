@@ -35,16 +35,56 @@ static const GameVT Terminal_Gate_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Terminal_Gate_gcRefs[] = {
+	{(uint16_t)offsetof(Terminal_Gate, cameras), 0},
+	{(uint16_t)offsetof(Terminal_Gate, velocity), 0},
+	{(uint16_t)offsetof(Terminal_Gate, acceleration), 0},
+	{(uint16_t)offsetof(Terminal_Gate, drag), 0},
+	{(uint16_t)offsetof(Terminal_Gate, maxVelocity), 0},
+	{(uint16_t)offsetof(Terminal_Gate, scrollFactor), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _point), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _rect), 0},
+	{(uint16_t)offsetof(Terminal_Gate, last), 0},
+	{(uint16_t)offsetof(Terminal_Gate, path), 0},
+	{(uint16_t)offsetof(Terminal_Gate, origin), 0},
+	{(uint16_t)offsetof(Terminal_Gate, offset), 0},
+	{(uint16_t)offsetof(Terminal_Gate, scale), 0},
+	{(uint16_t)offsetof(Terminal_Gate, blend), 0},
+	{(uint16_t)offsetof(Terminal_Gate, framePixels), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _animations), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _curAnim), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _callback), 1},
+	{(uint16_t)offsetof(Terminal_Gate, _pixels), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _flashPoint), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _flashRect), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _flashRect2), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _flashPointZero), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _colorTransform), 0},
+	{(uint16_t)offsetof(Terminal_Gate, _matrix), 0},
+	{(uint16_t)offsetof(Terminal_Gate, parabola_thing), 0},
+	{(uint16_t)offsetof(Terminal_Gate, my_shadow), 0},
+	{(uint16_t)offsetof(Terminal_Gate, sfx), 1},
+	{(uint16_t)offsetof(Terminal_Gate, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Terminal_Gate, xml), 0},
+	{(uint16_t)offsetof(Terminal_Gate, p), 0},
+	{(uint16_t)offsetof(Terminal_Gate, parent), 1},
+	{(uint16_t)offsetof(Terminal_Gate, gate_bedroom), 0},
+	{(uint16_t)offsetof(Terminal_Gate, gate_redcave), 0},
+	{(uint16_t)offsetof(Terminal_Gate, gate_crowd), 0},
+	{(uint16_t)offsetof(Terminal_Gate, button), 0},
+};
 const As3Class Terminal_Gate_class = {
 	"Terminal_Gate", &FlxSprite_class, NULL,
 	.gvt = &Terminal_Gate_gvt,
+	.gcRefs = Terminal_Gate_gcRefs,
+	.gcRefCount = 36,
 };
 
 Terminal_Gate *Terminal_Gate_new(As3Xml *_xml, Player *_p, Any _parent, bool is_cutscene)
 {
 	if (!Terminal_Gate_inited)
 		Terminal_Gate_static_init();
-	Terminal_Gate *self = as3_alloc_obj(sizeof *self);
+	Terminal_Gate *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Terminal_Gate_class;
 	self->x = NAN;
 	self->y = NAN;

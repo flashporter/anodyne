@@ -20,13 +20,35 @@ uint32_t FlxWeapon_FIRE_AT_TARGET = 3;
 uint32_t FlxWeapon_FIRE_FROM_ANGLE = 4;
 uint32_t FlxWeapon_FIRE_FROM_PARENT_ANGLE = 5;
 
+static const As3GcRef FlxWeapon_gcRefs[] = {
+	{(uint16_t)offsetof(FlxWeapon, name), 0},
+	{(uint16_t)offsetof(FlxWeapon, group), 0},
+	{(uint16_t)offsetof(FlxWeapon, bounds), 0},
+	{(uint16_t)offsetof(FlxWeapon, parent), 1},
+	{(uint16_t)offsetof(FlxWeapon, parentXVariable), 0},
+	{(uint16_t)offsetof(FlxWeapon, parentYVariable), 0},
+	{(uint16_t)offsetof(FlxWeapon, positionOffset), 0},
+	{(uint16_t)offsetof(FlxWeapon, velocity), 0},
+	{(uint16_t)offsetof(FlxWeapon, rndFactorPosition), 0},
+	{(uint16_t)offsetof(FlxWeapon, currentBullet), 0},
+	{(uint16_t)offsetof(FlxWeapon, onPreFireCallback), 1},
+	{(uint16_t)offsetof(FlxWeapon, onFireCallback), 1},
+	{(uint16_t)offsetof(FlxWeapon, onPostFireCallback), 1},
+	{(uint16_t)offsetof(FlxWeapon, onPreFireSound), 0},
+	{(uint16_t)offsetof(FlxWeapon, onFireSound), 0},
+	{(uint16_t)offsetof(FlxWeapon, onPostFireSound), 0},
+	{(uint16_t)offsetof(FlxWeapon, magazineSwapCallback), 1},
+	{(uint16_t)offsetof(FlxWeapon, magazineSwapSound), 0},
+};
 const As3Class FlxWeapon_class = {
 	"FlxWeapon", NULL, NULL,
+	.gcRefs = FlxWeapon_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxWeapon *FlxWeapon_new(const char *name, Any parentRef, const char *xVariable, const char *yVariable)
 {
-	FlxWeapon *self = as3_alloc_obj(sizeof *self);
+	FlxWeapon *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxWeapon_class;
 	self->lastFired = 0;
 	self->nextFire = 0;

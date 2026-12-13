@@ -34,11 +34,13 @@ Bitmap *Common_Sprites_static_map;
 
 const As3Class Common_Sprites_class = {
 	"Common_Sprites", NULL, (void *(*)(void))Common_Sprites_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Common_Sprites *Common_Sprites_new(void)
 {
-	Common_Sprites *self = as3_alloc_obj(sizeof *self);
+	Common_Sprites *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Common_Sprites_class;
 	Common_Sprites_ctor(self);
 	return self;

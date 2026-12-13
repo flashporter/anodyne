@@ -19,16 +19,53 @@ static const GameVT Huge_Fucking_Stag_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Huge_Fucking_Stag_gcRefs[] = {
+	{(uint16_t)offsetof(Huge_Fucking_Stag, cameras), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, velocity), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, acceleration), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, drag), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, maxVelocity), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, scrollFactor), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _point), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _rect), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, last), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, path), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, origin), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, offset), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, scale), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, blend), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, framePixels), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _animations), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _curAnim), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _callback), 1},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _pixels), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _flashPoint), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _flashRect), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _flashRect2), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _flashPointZero), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _colorTransform), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, _matrix), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, parabola_thing), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, my_shadow), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, sfx), 1},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, xml), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, player), 0},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, parent), 1},
+	{(uint16_t)offsetof(Huge_Fucking_Stag, tl), 0},
+};
 const As3Class Huge_Fucking_Stag_class = {
 	"Huge_Fucking_Stag", &AnoSprite_class, NULL,
 	.gvt = &Huge_Fucking_Stag_gvt,
+	.gcRefs = Huge_Fucking_Stag_gcRefs,
+	.gcRefCount = 33,
 };
 
 Huge_Fucking_Stag *Huge_Fucking_Stag_new(As3List *a)
 {
 	if (!Huge_Fucking_Stag_inited)
 		Huge_Fucking_Stag_static_init();
-	Huge_Fucking_Stag *self = as3_alloc_obj(sizeof *self);
+	Huge_Fucking_Stag *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Huge_Fucking_Stag_class;
 	self->x = NAN;
 	self->y = NAN;

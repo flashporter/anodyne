@@ -29,16 +29,56 @@ static const GameVT KeyBlock_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef KeyBlock_gcRefs[] = {
+	{(uint16_t)offsetof(KeyBlock, cameras), 0},
+	{(uint16_t)offsetof(KeyBlock, velocity), 0},
+	{(uint16_t)offsetof(KeyBlock, acceleration), 0},
+	{(uint16_t)offsetof(KeyBlock, drag), 0},
+	{(uint16_t)offsetof(KeyBlock, maxVelocity), 0},
+	{(uint16_t)offsetof(KeyBlock, scrollFactor), 0},
+	{(uint16_t)offsetof(KeyBlock, _point), 0},
+	{(uint16_t)offsetof(KeyBlock, _rect), 0},
+	{(uint16_t)offsetof(KeyBlock, last), 0},
+	{(uint16_t)offsetof(KeyBlock, path), 0},
+	{(uint16_t)offsetof(KeyBlock, origin), 0},
+	{(uint16_t)offsetof(KeyBlock, offset), 0},
+	{(uint16_t)offsetof(KeyBlock, scale), 0},
+	{(uint16_t)offsetof(KeyBlock, blend), 0},
+	{(uint16_t)offsetof(KeyBlock, framePixels), 0},
+	{(uint16_t)offsetof(KeyBlock, _animations), 0},
+	{(uint16_t)offsetof(KeyBlock, _curAnim), 0},
+	{(uint16_t)offsetof(KeyBlock, _callback), 1},
+	{(uint16_t)offsetof(KeyBlock, _pixels), 0},
+	{(uint16_t)offsetof(KeyBlock, _flashPoint), 0},
+	{(uint16_t)offsetof(KeyBlock, _flashRect), 0},
+	{(uint16_t)offsetof(KeyBlock, _flashRect2), 0},
+	{(uint16_t)offsetof(KeyBlock, _flashPointZero), 0},
+	{(uint16_t)offsetof(KeyBlock, _colorTransform), 0},
+	{(uint16_t)offsetof(KeyBlock, _matrix), 0},
+	{(uint16_t)offsetof(KeyBlock, parabola_thing), 0},
+	{(uint16_t)offsetof(KeyBlock, my_shadow), 0},
+	{(uint16_t)offsetof(KeyBlock, sfx), 1},
+	{(uint16_t)offsetof(KeyBlock, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(KeyBlock, type), 0},
+	{(uint16_t)offsetof(KeyBlock, xml), 0},
+	{(uint16_t)offsetof(KeyBlock, sentinel), 0},
+	{(uint16_t)offsetof(KeyBlock, active_region), 0},
+	{(uint16_t)offsetof(KeyBlock, player), 0},
+	{(uint16_t)offsetof(KeyBlock, key_sprite), 0},
+	{(uint16_t)offsetof(KeyBlock, explosion), 0},
+};
 const As3Class KeyBlock_class = {
 	"KeyBlock", &FlxSprite_class, NULL,
 	.gvt = &KeyBlock_gvt,
+	.gcRefs = KeyBlock_gcRefs,
+	.gcRefCount = 36,
 };
 
 KeyBlock *KeyBlock_new(int32_t _x, int32_t _y, int32_t _frame, Player *_player, As3Xml *_xml)
 {
 	if (!KeyBlock_inited)
 		KeyBlock_static_init();
-	KeyBlock *self = as3_alloc_obj(sizeof *self);
+	KeyBlock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &KeyBlock_class;
 	self->x = NAN;
 	self->y = NAN;

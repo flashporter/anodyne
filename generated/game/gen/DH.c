@@ -167,13 +167,15 @@ const char *DH_LANG_it = "it";
 
 const As3Class DH_class = {
 	"DH", NULL, (void *(*)(void))DH_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 DH *DH_new(void)
 {
 	if (!DH_inited)
 		DH_static_init();
-	DH *self = as3_alloc_obj(sizeof *self);
+	DH *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DH_class;
 	DH_ctor(self);
 	return self;

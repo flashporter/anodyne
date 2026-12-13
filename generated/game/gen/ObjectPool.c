@@ -1,13 +1,19 @@
 /* org/flixel/system/ObjectPool.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef ObjectPool_gcRefs[] = {
+	{(uint16_t)offsetof(ObjectPool, _objects), 0},
+	{(uint16_t)offsetof(ObjectPool, _objectClass), 0},
+};
 const As3Class ObjectPool_class = {
 	"ObjectPool", NULL, NULL,
+	.gcRefs = ObjectPool_gcRefs,
+	.gcRefCount = 2,
 };
 
 ObjectPool *ObjectPool_new(const void *ObjectClass)
 {
-	ObjectPool *self = as3_alloc_obj(sizeof *self);
+	ObjectPool *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ObjectPool_class;
 	ObjectPool_ctor(self, ObjectClass);
 	return self;

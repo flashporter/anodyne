@@ -21,16 +21,53 @@ static const GameVT Mover_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Mover_gcRefs[] = {
+	{(uint16_t)offsetof(Mover, cameras), 0},
+	{(uint16_t)offsetof(Mover, velocity), 0},
+	{(uint16_t)offsetof(Mover, acceleration), 0},
+	{(uint16_t)offsetof(Mover, drag), 0},
+	{(uint16_t)offsetof(Mover, maxVelocity), 0},
+	{(uint16_t)offsetof(Mover, scrollFactor), 0},
+	{(uint16_t)offsetof(Mover, _point), 0},
+	{(uint16_t)offsetof(Mover, _rect), 0},
+	{(uint16_t)offsetof(Mover, last), 0},
+	{(uint16_t)offsetof(Mover, path), 0},
+	{(uint16_t)offsetof(Mover, origin), 0},
+	{(uint16_t)offsetof(Mover, offset), 0},
+	{(uint16_t)offsetof(Mover, scale), 0},
+	{(uint16_t)offsetof(Mover, blend), 0},
+	{(uint16_t)offsetof(Mover, framePixels), 0},
+	{(uint16_t)offsetof(Mover, _animations), 0},
+	{(uint16_t)offsetof(Mover, _curAnim), 0},
+	{(uint16_t)offsetof(Mover, _callback), 1},
+	{(uint16_t)offsetof(Mover, _pixels), 0},
+	{(uint16_t)offsetof(Mover, _flashPoint), 0},
+	{(uint16_t)offsetof(Mover, _flashRect), 0},
+	{(uint16_t)offsetof(Mover, _flashRect2), 0},
+	{(uint16_t)offsetof(Mover, _flashPointZero), 0},
+	{(uint16_t)offsetof(Mover, _colorTransform), 0},
+	{(uint16_t)offsetof(Mover, _matrix), 0},
+	{(uint16_t)offsetof(Mover, parabola_thing), 0},
+	{(uint16_t)offsetof(Mover, my_shadow), 0},
+	{(uint16_t)offsetof(Mover, sfx), 1},
+	{(uint16_t)offsetof(Mover, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Mover, target), 0},
+	{(uint16_t)offsetof(Mover, xml), 0},
+	{(uint16_t)offsetof(Mover, player), 0},
+	{(uint16_t)offsetof(Mover, parent), 1},
+};
 const As3Class Mover_class = {
 	"Mover", &FlxSprite_class, NULL,
 	.gvt = &Mover_gvt,
+	.gcRefs = Mover_gcRefs,
+	.gcRefCount = 33,
 };
 
 Mover *Mover_new(int32_t _x, int32_t _y, FlxSprite *_target, Number _move_timer, As3Xml *_xml, Player *_p, Any _parent)
 {
 	if (!Mover_inited)
 		Mover_static_init();
-	Mover *self = as3_alloc_obj(sizeof *self);
+	Mover *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Mover_class;
 	self->x = NAN;
 	self->y = NAN;

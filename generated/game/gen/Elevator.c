@@ -33,16 +33,59 @@ static const GameVT Elevator_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Elevator_gcRefs[] = {
+	{(uint16_t)offsetof(Elevator, cameras), 0},
+	{(uint16_t)offsetof(Elevator, velocity), 0},
+	{(uint16_t)offsetof(Elevator, acceleration), 0},
+	{(uint16_t)offsetof(Elevator, drag), 0},
+	{(uint16_t)offsetof(Elevator, maxVelocity), 0},
+	{(uint16_t)offsetof(Elevator, scrollFactor), 0},
+	{(uint16_t)offsetof(Elevator, _point), 0},
+	{(uint16_t)offsetof(Elevator, _rect), 0},
+	{(uint16_t)offsetof(Elevator, last), 0},
+	{(uint16_t)offsetof(Elevator, path), 0},
+	{(uint16_t)offsetof(Elevator, origin), 0},
+	{(uint16_t)offsetof(Elevator, offset), 0},
+	{(uint16_t)offsetof(Elevator, scale), 0},
+	{(uint16_t)offsetof(Elevator, blend), 0},
+	{(uint16_t)offsetof(Elevator, framePixels), 0},
+	{(uint16_t)offsetof(Elevator, _animations), 0},
+	{(uint16_t)offsetof(Elevator, _curAnim), 0},
+	{(uint16_t)offsetof(Elevator, _callback), 1},
+	{(uint16_t)offsetof(Elevator, _pixels), 0},
+	{(uint16_t)offsetof(Elevator, _flashPoint), 0},
+	{(uint16_t)offsetof(Elevator, _flashRect), 0},
+	{(uint16_t)offsetof(Elevator, _flashRect2), 0},
+	{(uint16_t)offsetof(Elevator, _flashPointZero), 0},
+	{(uint16_t)offsetof(Elevator, _colorTransform), 0},
+	{(uint16_t)offsetof(Elevator, _matrix), 0},
+	{(uint16_t)offsetof(Elevator, parabola_thing), 0},
+	{(uint16_t)offsetof(Elevator, my_shadow), 0},
+	{(uint16_t)offsetof(Elevator, sfx), 1},
+	{(uint16_t)offsetof(Elevator, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Elevator, xml), 0},
+	{(uint16_t)offsetof(Elevator, player), 0},
+	{(uint16_t)offsetof(Elevator, parent), 1},
+	{(uint16_t)offsetof(Elevator, locations), 0},
+	{(uint16_t)offsetof(Elevator, open_sensor), 0},
+	{(uint16_t)offsetof(Elevator, menu_sensor), 0},
+	{(uint16_t)offsetof(Elevator, text), 0},
+	{(uint16_t)offsetof(Elevator, menu), 0},
+	{(uint16_t)offsetof(Elevator, selector), 0},
+	{(uint16_t)offsetof(Elevator, choices), 0},
+};
 const As3Class Elevator_class = {
 	"Elevator", &FlxSprite_class, NULL,
 	.gvt = &Elevator_gvt,
+	.gcRefs = Elevator_gcRefs,
+	.gcRefCount = 39,
 };
 
 Elevator *Elevator_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Elevator_inited)
 		Elevator_static_init();
-	Elevator *self = as3_alloc_obj(sizeof *self);
+	Elevator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Elevator_class;
 	self->x = NAN;
 	self->y = NAN;

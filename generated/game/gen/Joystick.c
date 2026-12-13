@@ -25,13 +25,22 @@ static Any Joystick_fn2_thunk(void *_penv, int argc, const Any *argv);
 static void Joystick_fn3(Joystick_main_env *_penv, Event *e);
 static Any Joystick_fn3_thunk(void *_penv, int argc, const Any *argv);
 
+static const As3GcRef Joystick_gcRefs[] = {
+	{(uint16_t)offsetof(Joystick, capable), 0},
+	{(uint16_t)offsetof(Joystick, inputStatus), 0},
+	{(uint16_t)offsetof(Joystick, callerObject), 1},
+	{(uint16_t)offsetof(Joystick, extensionPath), 0},
+	{(uint16_t)offsetof(Joystick, process), 0},
+};
 const As3Class Joystick_class = {
 	"Joystick", NULL, NULL,
+	.gcRefs = Joystick_gcRefs,
+	.gcRefCount = 5,
 };
 
 Joystick *Joystick_new(Any mainWindowObject, const char *joystickExtensionPath)
 {
-	Joystick *self = as3_alloc_obj(sizeof *self);
+	Joystick *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Joystick_class;
 	self->total = NAN;
 	AS3_STORE_WB_ANY(self->callerObject, ANY_NULL);

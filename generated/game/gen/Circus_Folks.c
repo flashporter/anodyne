@@ -53,16 +53,60 @@ static const GameVT Circus_Folks_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Circus_Folks_gcRefs[] = {
+	{(uint16_t)offsetof(Circus_Folks, cameras), 0},
+	{(uint16_t)offsetof(Circus_Folks, velocity), 0},
+	{(uint16_t)offsetof(Circus_Folks, acceleration), 0},
+	{(uint16_t)offsetof(Circus_Folks, drag), 0},
+	{(uint16_t)offsetof(Circus_Folks, maxVelocity), 0},
+	{(uint16_t)offsetof(Circus_Folks, scrollFactor), 0},
+	{(uint16_t)offsetof(Circus_Folks, _point), 0},
+	{(uint16_t)offsetof(Circus_Folks, _rect), 0},
+	{(uint16_t)offsetof(Circus_Folks, last), 0},
+	{(uint16_t)offsetof(Circus_Folks, path), 0},
+	{(uint16_t)offsetof(Circus_Folks, origin), 0},
+	{(uint16_t)offsetof(Circus_Folks, offset), 0},
+	{(uint16_t)offsetof(Circus_Folks, scale), 0},
+	{(uint16_t)offsetof(Circus_Folks, blend), 0},
+	{(uint16_t)offsetof(Circus_Folks, framePixels), 0},
+	{(uint16_t)offsetof(Circus_Folks, _animations), 0},
+	{(uint16_t)offsetof(Circus_Folks, _curAnim), 0},
+	{(uint16_t)offsetof(Circus_Folks, _callback), 1},
+	{(uint16_t)offsetof(Circus_Folks, _pixels), 0},
+	{(uint16_t)offsetof(Circus_Folks, _flashPoint), 0},
+	{(uint16_t)offsetof(Circus_Folks, _flashRect), 0},
+	{(uint16_t)offsetof(Circus_Folks, _flashRect2), 0},
+	{(uint16_t)offsetof(Circus_Folks, _flashPointZero), 0},
+	{(uint16_t)offsetof(Circus_Folks, _colorTransform), 0},
+	{(uint16_t)offsetof(Circus_Folks, _matrix), 0},
+	{(uint16_t)offsetof(Circus_Folks, parabola_thing), 0},
+	{(uint16_t)offsetof(Circus_Folks, my_shadow), 0},
+	{(uint16_t)offsetof(Circus_Folks, sfx), 1},
+	{(uint16_t)offsetof(Circus_Folks, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Circus_Folks, xml), 0},
+	{(uint16_t)offsetof(Circus_Folks, player), 0},
+	{(uint16_t)offsetof(Circus_Folks, parent), 1},
+	{(uint16_t)offsetof(Circus_Folks, tl), 0},
+	{(uint16_t)offsetof(Circus_Folks, ARTHUR_INIT_PT), 0},
+	{(uint16_t)offsetof(Circus_Folks, dust_pillow), 0},
+	{(uint16_t)offsetof(Circus_Folks, light), 0},
+	{(uint16_t)offsetof(Circus_Folks, JAVIERA_INIT_PT), 0},
+	{(uint16_t)offsetof(Circus_Folks, javiera), 0},
+	{(uint16_t)offsetof(Circus_Folks, arthur), 0},
+	{(uint16_t)offsetof(Circus_Folks, shockwaves), 0},
+};
 const As3Class Circus_Folks_class = {
 	"Circus_Folks", &FlxSprite_class, NULL,
 	.gvt = &Circus_Folks_gvt,
+	.gcRefs = Circus_Folks_gcRefs,
+	.gcRefCount = 40,
 };
 
 Circus_Folks *Circus_Folks_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Circus_Folks_inited)
 		Circus_Folks_static_init();
-	Circus_Folks *self = as3_alloc_obj(sizeof *self);
+	Circus_Folks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Circus_Folks_class;
 	self->x = NAN;
 	self->y = NAN;

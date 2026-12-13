@@ -74,13 +74,15 @@ As3List *CSV_Data_maps_with_bg2;
 
 const As3Class CSV_Data_class = {
 	"CSV_Data", NULL, (void *(*)(void))CSV_Data_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 CSV_Data *CSV_Data_new(void)
 {
 	if (!CSV_Data_inited)
 		CSV_Data_static_init();
-	CSV_Data *self = as3_alloc_obj(sizeof *self);
+	CSV_Data *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSV_Data_class;
 	CSV_Data_ctor(self);
 	return self;

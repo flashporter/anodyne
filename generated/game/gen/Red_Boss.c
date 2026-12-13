@@ -33,16 +33,68 @@ static const GameVT Red_Boss_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Red_Boss_gcRefs[] = {
+	{(uint16_t)offsetof(Red_Boss, cameras), 0},
+	{(uint16_t)offsetof(Red_Boss, velocity), 0},
+	{(uint16_t)offsetof(Red_Boss, acceleration), 0},
+	{(uint16_t)offsetof(Red_Boss, drag), 0},
+	{(uint16_t)offsetof(Red_Boss, maxVelocity), 0},
+	{(uint16_t)offsetof(Red_Boss, scrollFactor), 0},
+	{(uint16_t)offsetof(Red_Boss, _point), 0},
+	{(uint16_t)offsetof(Red_Boss, _rect), 0},
+	{(uint16_t)offsetof(Red_Boss, last), 0},
+	{(uint16_t)offsetof(Red_Boss, path), 0},
+	{(uint16_t)offsetof(Red_Boss, origin), 0},
+	{(uint16_t)offsetof(Red_Boss, offset), 0},
+	{(uint16_t)offsetof(Red_Boss, scale), 0},
+	{(uint16_t)offsetof(Red_Boss, blend), 0},
+	{(uint16_t)offsetof(Red_Boss, framePixels), 0},
+	{(uint16_t)offsetof(Red_Boss, _animations), 0},
+	{(uint16_t)offsetof(Red_Boss, _curAnim), 0},
+	{(uint16_t)offsetof(Red_Boss, _callback), 1},
+	{(uint16_t)offsetof(Red_Boss, _pixels), 0},
+	{(uint16_t)offsetof(Red_Boss, _flashPoint), 0},
+	{(uint16_t)offsetof(Red_Boss, _flashRect), 0},
+	{(uint16_t)offsetof(Red_Boss, _flashRect2), 0},
+	{(uint16_t)offsetof(Red_Boss, _flashPointZero), 0},
+	{(uint16_t)offsetof(Red_Boss, _colorTransform), 0},
+	{(uint16_t)offsetof(Red_Boss, _matrix), 0},
+	{(uint16_t)offsetof(Red_Boss, parabola_thing), 0},
+	{(uint16_t)offsetof(Red_Boss, my_shadow), 0},
+	{(uint16_t)offsetof(Red_Boss, sfx), 1},
+	{(uint16_t)offsetof(Red_Boss, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Red_Boss, player), 0},
+	{(uint16_t)offsetof(Red_Boss, parent), 0},
+	{(uint16_t)offsetof(Red_Boss, xml), 0},
+	{(uint16_t)offsetof(Red_Boss, ripple), 0},
+	{(uint16_t)offsetof(Red_Boss, small_wave), 0},
+	{(uint16_t)offsetof(Red_Boss, big_wave), 0},
+	{(uint16_t)offsetof(Red_Boss, group_l_splash), 0},
+	{(uint16_t)offsetof(Red_Boss, group_l_splash_shadows), 0},
+	{(uint16_t)offsetof(Red_Boss, l_splash_start_tile_coords), 0},
+	{(uint16_t)offsetof(Red_Boss, l_splash_coeffs), 0},
+	{(uint16_t)offsetof(Red_Boss, l_splash_periods), 0},
+	{(uint16_t)offsetof(Red_Boss, l_splash_timers), 0},
+	{(uint16_t)offsetof(Red_Boss, tentacles), 0},
+	{(uint16_t)offsetof(Red_Boss, tentacle_warnings), 0},
+	{(uint16_t)offsetof(Red_Boss, tentacle_thrust_timers), 0},
+	{(uint16_t)offsetof(Red_Boss, pt_rm_tl), 0},
+	{(uint16_t)offsetof(Red_Boss, bullet_pool), 0},
+	{(uint16_t)offsetof(Red_Boss, bullet_shadows), 0},
+	{(uint16_t)offsetof(Red_Boss, tl), 0},
+};
 const As3Class Red_Boss_class = {
 	"Red_Boss", &FlxSprite_class, NULL,
 	.gvt = &Red_Boss_gvt,
+	.gcRefs = Red_Boss_gcRefs,
+	.gcRefCount = 48,
 };
 
 Red_Boss *Red_Boss_new(As3Xml *_xml, PlayState *_parent, Player *_player)
 {
 	if (!Red_Boss_inited)
 		Red_Boss_static_init();
-	Red_Boss *self = as3_alloc_obj(sizeof *self);
+	Red_Boss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Red_Boss_class;
 	self->x = NAN;
 	self->y = NAN;

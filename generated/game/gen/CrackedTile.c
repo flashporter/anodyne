@@ -19,16 +19,53 @@ static const GameVT CrackedTile_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef CrackedTile_gcRefs[] = {
+	{(uint16_t)offsetof(CrackedTile, cameras), 0},
+	{(uint16_t)offsetof(CrackedTile, velocity), 0},
+	{(uint16_t)offsetof(CrackedTile, acceleration), 0},
+	{(uint16_t)offsetof(CrackedTile, drag), 0},
+	{(uint16_t)offsetof(CrackedTile, maxVelocity), 0},
+	{(uint16_t)offsetof(CrackedTile, scrollFactor), 0},
+	{(uint16_t)offsetof(CrackedTile, _point), 0},
+	{(uint16_t)offsetof(CrackedTile, _rect), 0},
+	{(uint16_t)offsetof(CrackedTile, last), 0},
+	{(uint16_t)offsetof(CrackedTile, path), 0},
+	{(uint16_t)offsetof(CrackedTile, origin), 0},
+	{(uint16_t)offsetof(CrackedTile, offset), 0},
+	{(uint16_t)offsetof(CrackedTile, scale), 0},
+	{(uint16_t)offsetof(CrackedTile, blend), 0},
+	{(uint16_t)offsetof(CrackedTile, framePixels), 0},
+	{(uint16_t)offsetof(CrackedTile, _animations), 0},
+	{(uint16_t)offsetof(CrackedTile, _curAnim), 0},
+	{(uint16_t)offsetof(CrackedTile, _callback), 1},
+	{(uint16_t)offsetof(CrackedTile, _pixels), 0},
+	{(uint16_t)offsetof(CrackedTile, _flashPoint), 0},
+	{(uint16_t)offsetof(CrackedTile, _flashRect), 0},
+	{(uint16_t)offsetof(CrackedTile, _flashRect2), 0},
+	{(uint16_t)offsetof(CrackedTile, _flashPointZero), 0},
+	{(uint16_t)offsetof(CrackedTile, _colorTransform), 0},
+	{(uint16_t)offsetof(CrackedTile, _matrix), 0},
+	{(uint16_t)offsetof(CrackedTile, parabola_thing), 0},
+	{(uint16_t)offsetof(CrackedTile, my_shadow), 0},
+	{(uint16_t)offsetof(CrackedTile, sfx), 1},
+	{(uint16_t)offsetof(CrackedTile, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(CrackedTile, xml), 0},
+	{(uint16_t)offsetof(CrackedTile, hole), 0},
+	{(uint16_t)offsetof(CrackedTile, type), 0},
+	{(uint16_t)offsetof(CrackedTile, player), 0},
+};
 const As3Class CrackedTile_class = {
 	"CrackedTile", &FlxSprite_class, NULL,
 	.gvt = &CrackedTile_gvt,
+	.gcRefs = CrackedTile_gcRefs,
+	.gcRefCount = 33,
 };
 
 CrackedTile *CrackedTile_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player)
 {
 	if (!CrackedTile_inited)
 		CrackedTile_static_init();
-	CrackedTile *self = as3_alloc_obj(sizeof *self);
+	CrackedTile *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CrackedTile_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -105,16 +105,63 @@ static const GameVT Trade_NPC_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Trade_NPC_gcRefs[] = {
+	{(uint16_t)offsetof(Trade_NPC, cameras), 0},
+	{(uint16_t)offsetof(Trade_NPC, velocity), 0},
+	{(uint16_t)offsetof(Trade_NPC, acceleration), 0},
+	{(uint16_t)offsetof(Trade_NPC, drag), 0},
+	{(uint16_t)offsetof(Trade_NPC, maxVelocity), 0},
+	{(uint16_t)offsetof(Trade_NPC, scrollFactor), 0},
+	{(uint16_t)offsetof(Trade_NPC, _point), 0},
+	{(uint16_t)offsetof(Trade_NPC, _rect), 0},
+	{(uint16_t)offsetof(Trade_NPC, last), 0},
+	{(uint16_t)offsetof(Trade_NPC, path), 0},
+	{(uint16_t)offsetof(Trade_NPC, origin), 0},
+	{(uint16_t)offsetof(Trade_NPC, offset), 0},
+	{(uint16_t)offsetof(Trade_NPC, scale), 0},
+	{(uint16_t)offsetof(Trade_NPC, blend), 0},
+	{(uint16_t)offsetof(Trade_NPC, framePixels), 0},
+	{(uint16_t)offsetof(Trade_NPC, _animations), 0},
+	{(uint16_t)offsetof(Trade_NPC, _curAnim), 0},
+	{(uint16_t)offsetof(Trade_NPC, _callback), 1},
+	{(uint16_t)offsetof(Trade_NPC, _pixels), 0},
+	{(uint16_t)offsetof(Trade_NPC, _flashPoint), 0},
+	{(uint16_t)offsetof(Trade_NPC, _flashRect), 0},
+	{(uint16_t)offsetof(Trade_NPC, _flashRect2), 0},
+	{(uint16_t)offsetof(Trade_NPC, _flashPointZero), 0},
+	{(uint16_t)offsetof(Trade_NPC, _colorTransform), 0},
+	{(uint16_t)offsetof(Trade_NPC, _matrix), 0},
+	{(uint16_t)offsetof(Trade_NPC, parabola_thing), 0},
+	{(uint16_t)offsetof(Trade_NPC, my_shadow), 0},
+	{(uint16_t)offsetof(Trade_NPC, sfx), 1},
+	{(uint16_t)offsetof(Trade_NPC, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Trade_NPC, xml), 0},
+	{(uint16_t)offsetof(Trade_NPC, player), 0},
+	{(uint16_t)offsetof(Trade_NPC, parent), 1},
+	{(uint16_t)offsetof(Trade_NPC, tl), 0},
+	{(uint16_t)offsetof(Trade_NPC, active_region), 0},
+	{(uint16_t)offsetof(Trade_NPC, do_update), 1},
+	{(uint16_t)offsetof(Trade_NPC, monster_box), 0},
+	{(uint16_t)offsetof(Trade_NPC, monster_box_ar), 0},
+	{(uint16_t)offsetof(Trade_NPC, other_cat), 0},
+	{(uint16_t)offsetof(Trade_NPC, dusts), 0},
+	{(uint16_t)offsetof(Trade_NPC, items), 0},
+	{(uint16_t)offsetof(Trade_NPC, card), 0},
+	{(uint16_t)offsetof(Trade_NPC, midpoint), 0},
+	{(uint16_t)offsetof(Trade_NPC, shop_array), 0},
+};
 const As3Class Trade_NPC_class = {
 	"Trade_NPC", &AnoSprite_class, NULL,
 	.gvt = &Trade_NPC_gvt,
+	.gcRefs = Trade_NPC_gcRefs,
+	.gcRefCount = 43,
 };
 
 Trade_NPC *Trade_NPC_new(As3List *args)
 {
 	if (!Trade_NPC_inited)
 		Trade_NPC_static_init();
-	Trade_NPC *self = as3_alloc_obj(sizeof *self);
+	Trade_NPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Trade_NPC_class;
 	self->x = NAN;
 	self->y = NAN;

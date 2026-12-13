@@ -25,16 +25,61 @@ static const GameVT Foot_Overlay_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Foot_Overlay_gcRefs[] = {
+	{(uint16_t)offsetof(Foot_Overlay, cameras), 0},
+	{(uint16_t)offsetof(Foot_Overlay, velocity), 0},
+	{(uint16_t)offsetof(Foot_Overlay, acceleration), 0},
+	{(uint16_t)offsetof(Foot_Overlay, drag), 0},
+	{(uint16_t)offsetof(Foot_Overlay, maxVelocity), 0},
+	{(uint16_t)offsetof(Foot_Overlay, scrollFactor), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _point), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _rect), 0},
+	{(uint16_t)offsetof(Foot_Overlay, last), 0},
+	{(uint16_t)offsetof(Foot_Overlay, path), 0},
+	{(uint16_t)offsetof(Foot_Overlay, origin), 0},
+	{(uint16_t)offsetof(Foot_Overlay, offset), 0},
+	{(uint16_t)offsetof(Foot_Overlay, scale), 0},
+	{(uint16_t)offsetof(Foot_Overlay, blend), 0},
+	{(uint16_t)offsetof(Foot_Overlay, framePixels), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _animations), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _curAnim), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _callback), 1},
+	{(uint16_t)offsetof(Foot_Overlay, _pixels), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _flashPoint), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _flashRect), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _flashRect2), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _flashPointZero), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _colorTransform), 0},
+	{(uint16_t)offsetof(Foot_Overlay, _matrix), 0},
+	{(uint16_t)offsetof(Foot_Overlay, parabola_thing), 0},
+	{(uint16_t)offsetof(Foot_Overlay, my_shadow), 0},
+	{(uint16_t)offsetof(Foot_Overlay, sfx), 1},
+	{(uint16_t)offsetof(Foot_Overlay, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Foot_Overlay, debug_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, fields_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, apartment_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, redcave_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, redsea_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, circus_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, windmill_tiles), 0},
+	{(uint16_t)offsetof(Foot_Overlay, working_maps), 0},
+	{(uint16_t)offsetof(Foot_Overlay, player), 0},
+	{(uint16_t)offsetof(Foot_Overlay, map), 0},
+	{(uint16_t)offsetof(Foot_Overlay, map_name), 0},
+	{(uint16_t)offsetof(Foot_Overlay, player_midpoint), 0},
+};
 const As3Class Foot_Overlay_class = {
 	"Foot_Overlay", &FlxSprite_class, NULL,
 	.gvt = &Foot_Overlay_gvt,
+	.gcRefs = Foot_Overlay_gcRefs,
+	.gcRefCount = 41,
 };
 
 Foot_Overlay *Foot_Overlay_new(Player *_player)
 {
 	if (!Foot_Overlay_inited)
 		Foot_Overlay_static_init();
-	Foot_Overlay *self = as3_alloc_obj(sizeof *self);
+	Foot_Overlay *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Foot_Overlay_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -12,14 +12,21 @@ static const GameVT ExtensionContext_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ExtensionContext_gcRefs[] = {
+	{(uint16_t)offsetof(ExtensionContext, _listeners), 1},
+	{(uint16_t)offsetof(ExtensionContext, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ExtensionContext, actionScriptData), 1},
+};
 const As3Class ExtensionContext_class = {
 	"ExtensionContext", &EventDispatcher_class, (void *(*)(void))ExtensionContext_new,
 	.gvt = &ExtensionContext_gvt,
+	.gcRefs = ExtensionContext_gcRefs,
+	.gcRefCount = 3,
 };
 
 ExtensionContext *ExtensionContext_new(void)
 {
-	ExtensionContext *self = as3_alloc_obj(sizeof *self);
+	ExtensionContext *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExtensionContext_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	ExtensionContext_fields((ExtensionContext *)self);

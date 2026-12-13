@@ -19,14 +19,51 @@ static const GameVT RoamState_gvt = {
 	.FlxGroup_add = (void *)FlxGroup_add,
 	.FlxState_create = (void *)RoamState_create,
 };
+static const As3GcRef RoamState_gcRefs[] = {
+	{(uint16_t)offsetof(RoamState, cameras), 0},
+	{(uint16_t)offsetof(RoamState, members), 0},
+	{(uint16_t)offsetof(RoamState, draw_root), 0},
+	{(uint16_t)offsetof(RoamState, _sortIndex), 0},
+	{(uint16_t)offsetof(RoamState, keywatch), 0},
+	{(uint16_t)offsetof(RoamState, stateful_mapXML), 0},
+	{(uint16_t)offsetof(RoamState, stateless_mapXML), 0},
+	{(uint16_t)offsetof(RoamState, map), 0},
+	{(uint16_t)offsetof(RoamState, map_bg_2), 0},
+	{(uint16_t)offsetof(RoamState, map_fg), 0},
+	{(uint16_t)offsetof(RoamState, curMapBuf), 0},
+	{(uint16_t)offsetof(RoamState, player), 0},
+	{(uint16_t)offsetof(RoamState, player_group), 0},
+	{(uint16_t)offsetof(RoamState, entities), 0},
+	{(uint16_t)offsetof(RoamState, anim_tiles_group), 0},
+	{(uint16_t)offsetof(RoamState, statelesses), 0},
+	{(uint16_t)offsetof(RoamState, sortables), 0},
+	{(uint16_t)offsetof(RoamState, bg_sprites), 0},
+	{(uint16_t)offsetof(RoamState, fg_sprites), 0},
+	{(uint16_t)offsetof(RoamState, pause_state), 0},
+	{(uint16_t)offsetof(RoamState, death_fadein), 0},
+	{(uint16_t)offsetof(RoamState, death_text), 0},
+	{(uint16_t)offsetof(RoamState, cutscene), 0},
+	{(uint16_t)offsetof(RoamState, dialogue_state), 0},
+	{(uint16_t)offsetof(RoamState, header_group), 0},
+	{(uint16_t)offsetof(RoamState, header), 0},
+	{(uint16_t)offsetof(RoamState, number_of_keys_text), 0},
+	{(uint16_t)offsetof(RoamState, autosave_icon), 0},
+	{(uint16_t)offsetof(RoamState, darkness), 0},
+	{(uint16_t)offsetof(RoamState, downsample_fade), 0},
+	{(uint16_t)offsetof(RoamState, upsample_fade), 0},
+	{(uint16_t)offsetof(RoamState, black_overlay), 0},
+	{(uint16_t)offsetof(RoamState, noScrollPt), 0},
+};
 const As3Class RoamState_class = {
 	"RoamState", &FlxState_class, (void *(*)(void))RoamState_new,
 	.gvt = &RoamState_gvt,
+	.gcRefs = RoamState_gcRefs,
+	.gcRefCount = 33,
 };
 
 RoamState *RoamState_new(void)
 {
-	RoamState *self = as3_alloc_obj(sizeof *self);
+	RoamState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RoamState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

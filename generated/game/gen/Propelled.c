@@ -45,16 +45,55 @@ static const GameVT Propelled_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Propelled_gcRefs[] = {
+	{(uint16_t)offsetof(Propelled, cameras), 0},
+	{(uint16_t)offsetof(Propelled, velocity), 0},
+	{(uint16_t)offsetof(Propelled, acceleration), 0},
+	{(uint16_t)offsetof(Propelled, drag), 0},
+	{(uint16_t)offsetof(Propelled, maxVelocity), 0},
+	{(uint16_t)offsetof(Propelled, scrollFactor), 0},
+	{(uint16_t)offsetof(Propelled, _point), 0},
+	{(uint16_t)offsetof(Propelled, _rect), 0},
+	{(uint16_t)offsetof(Propelled, last), 0},
+	{(uint16_t)offsetof(Propelled, path), 0},
+	{(uint16_t)offsetof(Propelled, origin), 0},
+	{(uint16_t)offsetof(Propelled, offset), 0},
+	{(uint16_t)offsetof(Propelled, scale), 0},
+	{(uint16_t)offsetof(Propelled, blend), 0},
+	{(uint16_t)offsetof(Propelled, framePixels), 0},
+	{(uint16_t)offsetof(Propelled, _animations), 0},
+	{(uint16_t)offsetof(Propelled, _curAnim), 0},
+	{(uint16_t)offsetof(Propelled, _callback), 1},
+	{(uint16_t)offsetof(Propelled, _pixels), 0},
+	{(uint16_t)offsetof(Propelled, _flashPoint), 0},
+	{(uint16_t)offsetof(Propelled, _flashRect), 0},
+	{(uint16_t)offsetof(Propelled, _flashRect2), 0},
+	{(uint16_t)offsetof(Propelled, _flashPointZero), 0},
+	{(uint16_t)offsetof(Propelled, _colorTransform), 0},
+	{(uint16_t)offsetof(Propelled, _matrix), 0},
+	{(uint16_t)offsetof(Propelled, parabola_thing), 0},
+	{(uint16_t)offsetof(Propelled, my_shadow), 0},
+	{(uint16_t)offsetof(Propelled, sfx), 1},
+	{(uint16_t)offsetof(Propelled, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Propelled, xml), 0},
+	{(uint16_t)offsetof(Propelled, player), 0},
+	{(uint16_t)offsetof(Propelled, parent), 1},
+	{(uint16_t)offsetof(Propelled, active_region), 0},
+	{(uint16_t)offsetof(Propelled, init_pt), 0},
+	{(uint16_t)offsetof(Propelled, dust_poof), 0},
+};
 const As3Class Propelled_class = {
 	"Propelled", &FlxSprite_class, NULL,
 	.gvt = &Propelled_gvt,
+	.gcRefs = Propelled_gcRefs,
+	.gcRefCount = 35,
 };
 
 Propelled *Propelled_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Propelled_inited)
 		Propelled_static_init();
-	Propelled *self = as3_alloc_obj(sizeof *self);
+	Propelled *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Propelled_class;
 	self->x = NAN;
 	self->y = NAN;

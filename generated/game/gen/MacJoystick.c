@@ -1,13 +1,19 @@
 /* ca/wegetsignal/nativeextensions/MacJoystick.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef MacJoystick_gcRefs[] = {
+	{(uint16_t)offsetof(MacJoystick, axes), 0},
+	{(uint16_t)offsetof(MacJoystick, buttons), 0},
+};
 const As3Class MacJoystick_class = {
 	"MacJoystick", NULL, NULL,
+	.gcRefs = MacJoystick_gcRefs,
+	.gcRefCount = 2,
 };
 
 MacJoystick *MacJoystick_new(int32_t id, int32_t numAxes, int32_t numButtons)
 {
-	MacJoystick *self = as3_alloc_obj(sizeof *self);
+	MacJoystick *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MacJoystick_class;
 	self->id = (-1);
 	MacJoystick_ctor(self, id, numAxes, numButtons);

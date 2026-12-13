@@ -7,11 +7,13 @@ const char *AudioPlaybackMode_VOICE = "voice";
 
 const As3Class AudioPlaybackMode_class = {
 	"AudioPlaybackMode", NULL, (void *(*)(void))AudioPlaybackMode_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 AudioPlaybackMode *AudioPlaybackMode_new(void)
 {
-	AudioPlaybackMode *self = as3_alloc_obj(sizeof *self);
+	AudioPlaybackMode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AudioPlaybackMode_class;
 	AudioPlaybackMode_fields((AudioPlaybackMode *)self);
 	AudioPlaybackMode_ctor(self);

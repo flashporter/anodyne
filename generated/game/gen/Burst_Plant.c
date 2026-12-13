@@ -25,16 +25,53 @@ static const GameVT Burst_Plant_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Burst_Plant_gcRefs[] = {
+	{(uint16_t)offsetof(Burst_Plant, cameras), 0},
+	{(uint16_t)offsetof(Burst_Plant, velocity), 0},
+	{(uint16_t)offsetof(Burst_Plant, acceleration), 0},
+	{(uint16_t)offsetof(Burst_Plant, drag), 0},
+	{(uint16_t)offsetof(Burst_Plant, maxVelocity), 0},
+	{(uint16_t)offsetof(Burst_Plant, scrollFactor), 0},
+	{(uint16_t)offsetof(Burst_Plant, _point), 0},
+	{(uint16_t)offsetof(Burst_Plant, _rect), 0},
+	{(uint16_t)offsetof(Burst_Plant, last), 0},
+	{(uint16_t)offsetof(Burst_Plant, path), 0},
+	{(uint16_t)offsetof(Burst_Plant, origin), 0},
+	{(uint16_t)offsetof(Burst_Plant, offset), 0},
+	{(uint16_t)offsetof(Burst_Plant, scale), 0},
+	{(uint16_t)offsetof(Burst_Plant, blend), 0},
+	{(uint16_t)offsetof(Burst_Plant, framePixels), 0},
+	{(uint16_t)offsetof(Burst_Plant, _animations), 0},
+	{(uint16_t)offsetof(Burst_Plant, _curAnim), 0},
+	{(uint16_t)offsetof(Burst_Plant, _callback), 1},
+	{(uint16_t)offsetof(Burst_Plant, _pixels), 0},
+	{(uint16_t)offsetof(Burst_Plant, _flashPoint), 0},
+	{(uint16_t)offsetof(Burst_Plant, _flashRect), 0},
+	{(uint16_t)offsetof(Burst_Plant, _flashRect2), 0},
+	{(uint16_t)offsetof(Burst_Plant, _flashPointZero), 0},
+	{(uint16_t)offsetof(Burst_Plant, _colorTransform), 0},
+	{(uint16_t)offsetof(Burst_Plant, _matrix), 0},
+	{(uint16_t)offsetof(Burst_Plant, parabola_thing), 0},
+	{(uint16_t)offsetof(Burst_Plant, my_shadow), 0},
+	{(uint16_t)offsetof(Burst_Plant, sfx), 1},
+	{(uint16_t)offsetof(Burst_Plant, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Burst_Plant, xml), 0},
+	{(uint16_t)offsetof(Burst_Plant, player), 0},
+	{(uint16_t)offsetof(Burst_Plant, parent), 1},
+	{(uint16_t)offsetof(Burst_Plant, bullets), 0},
+};
 const As3Class Burst_Plant_class = {
 	"Burst_Plant", &FlxSprite_class, NULL,
 	.gvt = &Burst_Plant_gvt,
+	.gcRefs = Burst_Plant_gcRefs,
+	.gcRefCount = 33,
 };
 
 Burst_Plant *Burst_Plant_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Burst_Plant_inited)
 		Burst_Plant_static_init();
-	Burst_Plant *self = as3_alloc_obj(sizeof *self);
+	Burst_Plant *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Burst_Plant_class;
 	self->x = NAN;
 	self->y = NAN;

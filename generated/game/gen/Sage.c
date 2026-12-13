@@ -53,16 +53,58 @@ static const GameVT Sage_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Sage_gcRefs[] = {
+	{(uint16_t)offsetof(Sage, cameras), 0},
+	{(uint16_t)offsetof(Sage, velocity), 0},
+	{(uint16_t)offsetof(Sage, acceleration), 0},
+	{(uint16_t)offsetof(Sage, drag), 0},
+	{(uint16_t)offsetof(Sage, maxVelocity), 0},
+	{(uint16_t)offsetof(Sage, scrollFactor), 0},
+	{(uint16_t)offsetof(Sage, _point), 0},
+	{(uint16_t)offsetof(Sage, _rect), 0},
+	{(uint16_t)offsetof(Sage, last), 0},
+	{(uint16_t)offsetof(Sage, path), 0},
+	{(uint16_t)offsetof(Sage, origin), 0},
+	{(uint16_t)offsetof(Sage, offset), 0},
+	{(uint16_t)offsetof(Sage, scale), 0},
+	{(uint16_t)offsetof(Sage, blend), 0},
+	{(uint16_t)offsetof(Sage, framePixels), 0},
+	{(uint16_t)offsetof(Sage, _animations), 0},
+	{(uint16_t)offsetof(Sage, _curAnim), 0},
+	{(uint16_t)offsetof(Sage, _callback), 1},
+	{(uint16_t)offsetof(Sage, _pixels), 0},
+	{(uint16_t)offsetof(Sage, _flashPoint), 0},
+	{(uint16_t)offsetof(Sage, _flashRect), 0},
+	{(uint16_t)offsetof(Sage, _flashRect2), 0},
+	{(uint16_t)offsetof(Sage, _flashPointZero), 0},
+	{(uint16_t)offsetof(Sage, _colorTransform), 0},
+	{(uint16_t)offsetof(Sage, _matrix), 0},
+	{(uint16_t)offsetof(Sage, parabola_thing), 0},
+	{(uint16_t)offsetof(Sage, my_shadow), 0},
+	{(uint16_t)offsetof(Sage, sfx), 1},
+	{(uint16_t)offsetof(Sage, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Sage, player), 0},
+	{(uint16_t)offsetof(Sage, parent), 1},
+	{(uint16_t)offsetof(Sage, xml), 0},
+	{(uint16_t)offsetof(Sage, logic), 1},
+	{(uint16_t)offsetof(Sage, briar_ref), 0},
+	{(uint16_t)offsetof(Sage, whitelayer), 0},
+	{(uint16_t)offsetof(Sage, active_region), 0},
+	{(uint16_t)offsetof(Sage, tl), 0},
+	{(uint16_t)offsetof(Sage, blank), 1},
+};
 const As3Class Sage_class = {
 	"Sage", &FlxSprite_class, NULL,
 	.gvt = &Sage_gvt,
+	.gcRefs = Sage_gcRefs,
+	.gcRefCount = 38,
 };
 
 Sage *Sage_new(Player *_player, Any _parent, As3Xml *_xml)
 {
 	if (!Sage_inited)
 		Sage_static_init();
-	Sage *self = as3_alloc_obj(sizeof *self);
+	Sage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sage_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -21,16 +21,52 @@ static const GameVT Silverfish_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Silverfish_gcRefs[] = {
+	{(uint16_t)offsetof(Silverfish, cameras), 0},
+	{(uint16_t)offsetof(Silverfish, velocity), 0},
+	{(uint16_t)offsetof(Silverfish, acceleration), 0},
+	{(uint16_t)offsetof(Silverfish, drag), 0},
+	{(uint16_t)offsetof(Silverfish, maxVelocity), 0},
+	{(uint16_t)offsetof(Silverfish, scrollFactor), 0},
+	{(uint16_t)offsetof(Silverfish, _point), 0},
+	{(uint16_t)offsetof(Silverfish, _rect), 0},
+	{(uint16_t)offsetof(Silverfish, last), 0},
+	{(uint16_t)offsetof(Silverfish, path), 0},
+	{(uint16_t)offsetof(Silverfish, origin), 0},
+	{(uint16_t)offsetof(Silverfish, offset), 0},
+	{(uint16_t)offsetof(Silverfish, scale), 0},
+	{(uint16_t)offsetof(Silverfish, blend), 0},
+	{(uint16_t)offsetof(Silverfish, framePixels), 0},
+	{(uint16_t)offsetof(Silverfish, _animations), 0},
+	{(uint16_t)offsetof(Silverfish, _curAnim), 0},
+	{(uint16_t)offsetof(Silverfish, _callback), 1},
+	{(uint16_t)offsetof(Silverfish, _pixels), 0},
+	{(uint16_t)offsetof(Silverfish, _flashPoint), 0},
+	{(uint16_t)offsetof(Silverfish, _flashRect), 0},
+	{(uint16_t)offsetof(Silverfish, _flashRect2), 0},
+	{(uint16_t)offsetof(Silverfish, _flashPointZero), 0},
+	{(uint16_t)offsetof(Silverfish, _colorTransform), 0},
+	{(uint16_t)offsetof(Silverfish, _matrix), 0},
+	{(uint16_t)offsetof(Silverfish, parabola_thing), 0},
+	{(uint16_t)offsetof(Silverfish, my_shadow), 0},
+	{(uint16_t)offsetof(Silverfish, sfx), 1},
+	{(uint16_t)offsetof(Silverfish, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Silverfish, xml), 0},
+	{(uint16_t)offsetof(Silverfish, player), 0},
+	{(uint16_t)offsetof(Silverfish, parent), 1},
+};
 const As3Class Silverfish_class = {
 	"Silverfish", &FlxSprite_class, NULL,
 	.gvt = &Silverfish_gvt,
+	.gcRefs = Silverfish_gcRefs,
+	.gcRefCount = 32,
 };
 
 Silverfish *Silverfish_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Silverfish_inited)
 		Silverfish_static_init();
-	Silverfish *self = as3_alloc_obj(sizeof *self);
+	Silverfish *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Silverfish_class;
 	self->x = NAN;
 	self->y = NAN;

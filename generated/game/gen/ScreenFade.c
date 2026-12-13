@@ -7,13 +7,21 @@ int32_t ScreenFade_T_US = 2;
 int32_t ScreenFade_DONE = 0;
 int32_t ScreenFade_NOT_DONE = 1;
 
+static const As3GcRef ScreenFade_gcRefs[] = {
+	{(uint16_t)offsetof(ScreenFade, base), 0},
+	{(uint16_t)offsetof(ScreenFade, old), 0},
+	{(uint16_t)offsetof(ScreenFade, thing_to_draw), 0},
+	{(uint16_t)offsetof(ScreenFade, parent), 0},
+};
 const As3Class ScreenFade_class = {
 	"ScreenFade", NULL, NULL,
+	.gcRefs = ScreenFade_gcRefs,
+	.gcRefCount = 4,
 };
 
 ScreenFade *ScreenFade_new(int32_t width, int32_t height, FlxState *_parent, int32_t _type)
 {
-	ScreenFade *self = as3_alloc_obj(sizeof *self);
+	ScreenFade *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ScreenFade_class;
 	self->timer = NAN;
 	self->timer_max = NAN;

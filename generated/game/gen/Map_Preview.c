@@ -20,16 +20,50 @@ static const GameVT Map_Preview_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Map_Preview_gcRefs[] = {
+	{(uint16_t)offsetof(Map_Preview, cameras), 0},
+	{(uint16_t)offsetof(Map_Preview, velocity), 0},
+	{(uint16_t)offsetof(Map_Preview, acceleration), 0},
+	{(uint16_t)offsetof(Map_Preview, drag), 0},
+	{(uint16_t)offsetof(Map_Preview, maxVelocity), 0},
+	{(uint16_t)offsetof(Map_Preview, scrollFactor), 0},
+	{(uint16_t)offsetof(Map_Preview, _point), 0},
+	{(uint16_t)offsetof(Map_Preview, _rect), 0},
+	{(uint16_t)offsetof(Map_Preview, last), 0},
+	{(uint16_t)offsetof(Map_Preview, path), 0},
+	{(uint16_t)offsetof(Map_Preview, origin), 0},
+	{(uint16_t)offsetof(Map_Preview, offset), 0},
+	{(uint16_t)offsetof(Map_Preview, scale), 0},
+	{(uint16_t)offsetof(Map_Preview, blend), 0},
+	{(uint16_t)offsetof(Map_Preview, framePixels), 0},
+	{(uint16_t)offsetof(Map_Preview, _animations), 0},
+	{(uint16_t)offsetof(Map_Preview, _curAnim), 0},
+	{(uint16_t)offsetof(Map_Preview, _callback), 1},
+	{(uint16_t)offsetof(Map_Preview, _pixels), 0},
+	{(uint16_t)offsetof(Map_Preview, _flashPoint), 0},
+	{(uint16_t)offsetof(Map_Preview, _flashRect), 0},
+	{(uint16_t)offsetof(Map_Preview, _flashRect2), 0},
+	{(uint16_t)offsetof(Map_Preview, _flashPointZero), 0},
+	{(uint16_t)offsetof(Map_Preview, _colorTransform), 0},
+	{(uint16_t)offsetof(Map_Preview, _matrix), 0},
+	{(uint16_t)offsetof(Map_Preview, parabola_thing), 0},
+	{(uint16_t)offsetof(Map_Preview, my_shadow), 0},
+	{(uint16_t)offsetof(Map_Preview, sfx), 1},
+	{(uint16_t)offsetof(Map_Preview, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Map_Preview, erase_mask), 0},
+};
 const As3Class Map_Preview_class = {
 	"Map_Preview", &FlxSprite_class, (void *(*)(void))Map_Preview_new,
 	.gvt = &Map_Preview_gvt,
+	.gcRefs = Map_Preview_gcRefs,
+	.gcRefCount = 30,
 };
 
 Map_Preview *Map_Preview_new(void)
 {
 	if (!Map_Preview_inited)
 		Map_Preview_static_init();
-	Map_Preview *self = as3_alloc_obj(sizeof *self);
+	Map_Preview *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Map_Preview_class;
 	self->x = NAN;
 	self->y = NAN;

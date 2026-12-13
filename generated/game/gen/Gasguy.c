@@ -25,16 +25,53 @@ static const GameVT Gasguy_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Gasguy_gcRefs[] = {
+	{(uint16_t)offsetof(Gasguy, cameras), 0},
+	{(uint16_t)offsetof(Gasguy, velocity), 0},
+	{(uint16_t)offsetof(Gasguy, acceleration), 0},
+	{(uint16_t)offsetof(Gasguy, drag), 0},
+	{(uint16_t)offsetof(Gasguy, maxVelocity), 0},
+	{(uint16_t)offsetof(Gasguy, scrollFactor), 0},
+	{(uint16_t)offsetof(Gasguy, _point), 0},
+	{(uint16_t)offsetof(Gasguy, _rect), 0},
+	{(uint16_t)offsetof(Gasguy, last), 0},
+	{(uint16_t)offsetof(Gasguy, path), 0},
+	{(uint16_t)offsetof(Gasguy, origin), 0},
+	{(uint16_t)offsetof(Gasguy, offset), 0},
+	{(uint16_t)offsetof(Gasguy, scale), 0},
+	{(uint16_t)offsetof(Gasguy, blend), 0},
+	{(uint16_t)offsetof(Gasguy, framePixels), 0},
+	{(uint16_t)offsetof(Gasguy, _animations), 0},
+	{(uint16_t)offsetof(Gasguy, _curAnim), 0},
+	{(uint16_t)offsetof(Gasguy, _callback), 1},
+	{(uint16_t)offsetof(Gasguy, _pixels), 0},
+	{(uint16_t)offsetof(Gasguy, _flashPoint), 0},
+	{(uint16_t)offsetof(Gasguy, _flashRect), 0},
+	{(uint16_t)offsetof(Gasguy, _flashRect2), 0},
+	{(uint16_t)offsetof(Gasguy, _flashPointZero), 0},
+	{(uint16_t)offsetof(Gasguy, _colorTransform), 0},
+	{(uint16_t)offsetof(Gasguy, _matrix), 0},
+	{(uint16_t)offsetof(Gasguy, parabola_thing), 0},
+	{(uint16_t)offsetof(Gasguy, my_shadow), 0},
+	{(uint16_t)offsetof(Gasguy, sfx), 1},
+	{(uint16_t)offsetof(Gasguy, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Gasguy, xml), 0},
+	{(uint16_t)offsetof(Gasguy, player), 0},
+	{(uint16_t)offsetof(Gasguy, parent), 1},
+	{(uint16_t)offsetof(Gasguy, gas_group), 0},
+};
 const As3Class Gasguy_class = {
 	"Gasguy", &FlxSprite_class, NULL,
 	.gvt = &Gasguy_gvt,
+	.gcRefs = Gasguy_gcRefs,
+	.gcRefCount = 33,
 };
 
 Gasguy *Gasguy_new(As3Xml *_x, Player *_p, Any _pa)
 {
 	if (!Gasguy_inited)
 		Gasguy_static_init();
-	Gasguy *self = as3_alloc_obj(sizeof *self);
+	Gasguy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Gasguy_class;
 	self->x = NAN;
 	self->y = NAN;

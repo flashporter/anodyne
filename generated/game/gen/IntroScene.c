@@ -14,14 +14,25 @@ static const GameVT IntroScene_gvt = {
 	.FlxGroup_add = (void *)FlxGroup_add,
 	.FlxState_create = (void *)IntroScene_create,
 };
+static const As3GcRef IntroScene_gcRefs[] = {
+	{(uint16_t)offsetof(IntroScene, cameras), 0},
+	{(uint16_t)offsetof(IntroScene, members), 0},
+	{(uint16_t)offsetof(IntroScene, draw_root), 0},
+	{(uint16_t)offsetof(IntroScene, _sortIndex), 0},
+	{(uint16_t)offsetof(IntroScene, darkness), 0},
+	{(uint16_t)offsetof(IntroScene, dialogue_state), 0},
+	{(uint16_t)offsetof(IntroScene, c_sprite), 0},
+};
 const As3Class IntroScene_class = {
 	"IntroScene", &FlxState_class, (void *(*)(void))IntroScene_new,
 	.gvt = &IntroScene_gvt,
+	.gcRefs = IntroScene_gcRefs,
+	.gcRefCount = 7,
 };
 
 IntroScene *IntroScene_new(void)
 {
-	IntroScene *self = as3_alloc_obj(sizeof *self);
+	IntroScene *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IntroScene_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

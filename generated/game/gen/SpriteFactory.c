@@ -60,11 +60,13 @@ int32_t SpriteFactory_EVENT_TYPE_STATIC_OFF = 4;
 
 const As3Class SpriteFactory_class = {
 	"SpriteFactory", NULL, (void *(*)(void))SpriteFactory_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 SpriteFactory *SpriteFactory_new(void)
 {
-	SpriteFactory *self = as3_alloc_obj(sizeof *self);
+	SpriteFactory *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SpriteFactory_class;
 	SpriteFactory_ctor(self);
 	return self;

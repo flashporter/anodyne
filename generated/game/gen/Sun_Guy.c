@@ -29,16 +29,64 @@ static const GameVT Sun_Guy_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Sun_Guy_gcRefs[] = {
+	{(uint16_t)offsetof(Sun_Guy, cameras), 0},
+	{(uint16_t)offsetof(Sun_Guy, velocity), 0},
+	{(uint16_t)offsetof(Sun_Guy, acceleration), 0},
+	{(uint16_t)offsetof(Sun_Guy, drag), 0},
+	{(uint16_t)offsetof(Sun_Guy, maxVelocity), 0},
+	{(uint16_t)offsetof(Sun_Guy, scrollFactor), 0},
+	{(uint16_t)offsetof(Sun_Guy, _point), 0},
+	{(uint16_t)offsetof(Sun_Guy, _rect), 0},
+	{(uint16_t)offsetof(Sun_Guy, last), 0},
+	{(uint16_t)offsetof(Sun_Guy, path), 0},
+	{(uint16_t)offsetof(Sun_Guy, origin), 0},
+	{(uint16_t)offsetof(Sun_Guy, offset), 0},
+	{(uint16_t)offsetof(Sun_Guy, scale), 0},
+	{(uint16_t)offsetof(Sun_Guy, blend), 0},
+	{(uint16_t)offsetof(Sun_Guy, framePixels), 0},
+	{(uint16_t)offsetof(Sun_Guy, _animations), 0},
+	{(uint16_t)offsetof(Sun_Guy, _curAnim), 0},
+	{(uint16_t)offsetof(Sun_Guy, _callback), 1},
+	{(uint16_t)offsetof(Sun_Guy, _pixels), 0},
+	{(uint16_t)offsetof(Sun_Guy, _flashPoint), 0},
+	{(uint16_t)offsetof(Sun_Guy, _flashRect), 0},
+	{(uint16_t)offsetof(Sun_Guy, _flashRect2), 0},
+	{(uint16_t)offsetof(Sun_Guy, _flashPointZero), 0},
+	{(uint16_t)offsetof(Sun_Guy, _colorTransform), 0},
+	{(uint16_t)offsetof(Sun_Guy, _matrix), 0},
+	{(uint16_t)offsetof(Sun_Guy, parabola_thing), 0},
+	{(uint16_t)offsetof(Sun_Guy, my_shadow), 0},
+	{(uint16_t)offsetof(Sun_Guy, sfx), 1},
+	{(uint16_t)offsetof(Sun_Guy, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Sun_Guy, xml), 0},
+	{(uint16_t)offsetof(Sun_Guy, dusts), 0},
+	{(uint16_t)offsetof(Sun_Guy, light_cone_1), 0},
+	{(uint16_t)offsetof(Sun_Guy, light_cone_2), 0},
+	{(uint16_t)offsetof(Sun_Guy, white_overlay), 0},
+	{(uint16_t)offsetof(Sun_Guy, light_orb_1), 0},
+	{(uint16_t)offsetof(Sun_Guy, light_orb_2), 0},
+	{(uint16_t)offsetof(Sun_Guy, orb_illum_1), 0},
+	{(uint16_t)offsetof(Sun_Guy, orb_illum_2), 0},
+	{(uint16_t)offsetof(Sun_Guy, sun_guy_wave), 0},
+	{(uint16_t)offsetof(Sun_Guy, center_pt), 0},
+	{(uint16_t)offsetof(Sun_Guy, player), 0},
+	{(uint16_t)offsetof(Sun_Guy, darkness), 0},
+	{(uint16_t)offsetof(Sun_Guy, parent), 0},
+	{(uint16_t)offsetof(Sun_Guy, base_pt), 0},
+};
 const As3Class Sun_Guy_class = {
 	"Sun_Guy", &FlxSprite_class, NULL,
 	.gvt = &Sun_Guy_gvt,
+	.gcRefs = Sun_Guy_gcRefs,
+	.gcRefCount = 44,
 };
 
 Sun_Guy *Sun_Guy_new(int32_t _x, int32_t _y, FlxSprite *_darkness, PlayState *_parent, As3Xml *_xml, Player *_player)
 {
 	if (!Sun_Guy_inited)
 		Sun_Guy_static_init();
-	Sun_Guy *self = as3_alloc_obj(sizeof *self);
+	Sun_Guy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sun_Guy_class;
 	self->x = NAN;
 	self->y = NAN;

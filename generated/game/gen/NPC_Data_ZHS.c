@@ -73,13 +73,15 @@ Any NPC_Data_ZHS_misc_state = {.tag = ANY_T_NULL};
 
 const As3Class NPC_Data_ZHS_class = {
 	"NPC_Data_ZHS", NULL, (void *(*)(void))NPC_Data_ZHS_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 NPC_Data_ZHS *NPC_Data_ZHS_new(void)
 {
 	if (!NPC_Data_ZHS_inited)
 		NPC_Data_ZHS_static_init();
-	NPC_Data_ZHS *self = as3_alloc_obj(sizeof *self);
+	NPC_Data_ZHS *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NPC_Data_ZHS_class;
 	NPC_Data_ZHS_ctor(self);
 	return self;

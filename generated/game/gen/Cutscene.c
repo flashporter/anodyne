@@ -25,14 +25,37 @@ static const GameVT Cutscene_gvt = {
 	.FlxState_create = (void *)Cutscene_create,
 	.PushableFlxState_push = (void *)PushableFlxState_push,
 };
+static const As3GcRef Cutscene_gcRefs[] = {
+	{(uint16_t)offsetof(Cutscene, cameras), 0},
+	{(uint16_t)offsetof(Cutscene, members), 0},
+	{(uint16_t)offsetof(Cutscene, draw_root), 0},
+	{(uint16_t)offsetof(Cutscene, _sortIndex), 0},
+	{(uint16_t)offsetof(Cutscene, parent), 1},
+	{(uint16_t)offsetof(Cutscene, transition_in), 1},
+	{(uint16_t)offsetof(Cutscene, transition_out), 1},
+	{(uint16_t)offsetof(Cutscene, step_cutscene), 1},
+	{(uint16_t)offsetof(Cutscene, tran_in_args), 0},
+	{(uint16_t)offsetof(Cutscene, tran_out_args), 0},
+	{(uint16_t)offsetof(Cutscene, pushee), 0},
+	{(uint16_t)offsetof(Cutscene, entity_1), 0},
+	{(uint16_t)offsetof(Cutscene, entity_2), 0},
+	{(uint16_t)offsetof(Cutscene, entity_3), 0},
+	{(uint16_t)offsetof(Cutscene, _parent), 1},
+	{(uint16_t)offsetof(Cutscene, scene_1), 0},
+	{(uint16_t)offsetof(Cutscene, scene_2), 0},
+	{(uint16_t)offsetof(Cutscene, scene_3), 0},
+	{(uint16_t)offsetof(Cutscene, fade), 0},
+};
 const As3Class Cutscene_class = {
 	"Cutscene", &PushableFlxState_class, NULL,
 	.gvt = &Cutscene_gvt,
+	.gcRefs = Cutscene_gcRefs,
+	.gcRefCount = 19,
 };
 
 Cutscene *Cutscene_new(Any v_parent)
 {
-	Cutscene *self = as3_alloc_obj(sizeof *self);
+	Cutscene *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Cutscene_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

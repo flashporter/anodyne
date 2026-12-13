@@ -27,16 +27,57 @@ static const GameVT Suburb_Walker_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Suburb_Walker_gcRefs[] = {
+	{(uint16_t)offsetof(Suburb_Walker, cameras), 0},
+	{(uint16_t)offsetof(Suburb_Walker, velocity), 0},
+	{(uint16_t)offsetof(Suburb_Walker, acceleration), 0},
+	{(uint16_t)offsetof(Suburb_Walker, drag), 0},
+	{(uint16_t)offsetof(Suburb_Walker, maxVelocity), 0},
+	{(uint16_t)offsetof(Suburb_Walker, scrollFactor), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _point), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _rect), 0},
+	{(uint16_t)offsetof(Suburb_Walker, last), 0},
+	{(uint16_t)offsetof(Suburb_Walker, path), 0},
+	{(uint16_t)offsetof(Suburb_Walker, origin), 0},
+	{(uint16_t)offsetof(Suburb_Walker, offset), 0},
+	{(uint16_t)offsetof(Suburb_Walker, scale), 0},
+	{(uint16_t)offsetof(Suburb_Walker, blend), 0},
+	{(uint16_t)offsetof(Suburb_Walker, framePixels), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _animations), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _curAnim), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _callback), 1},
+	{(uint16_t)offsetof(Suburb_Walker, _pixels), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _flashPoint), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _flashRect), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _flashRect2), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _flashPointZero), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _colorTransform), 0},
+	{(uint16_t)offsetof(Suburb_Walker, _matrix), 0},
+	{(uint16_t)offsetof(Suburb_Walker, parabola_thing), 0},
+	{(uint16_t)offsetof(Suburb_Walker, my_shadow), 0},
+	{(uint16_t)offsetof(Suburb_Walker, sfx), 1},
+	{(uint16_t)offsetof(Suburb_Walker, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Suburb_Walker, xml), 0},
+	{(uint16_t)offsetof(Suburb_Walker, player), 0},
+	{(uint16_t)offsetof(Suburb_Walker, parent), 1},
+	{(uint16_t)offsetof(Suburb_Walker, tl), 0},
+	{(uint16_t)offsetof(Suburb_Walker, active_region), 0},
+	{(uint16_t)offsetof(Suburb_Walker, blood), 0},
+	{(uint16_t)offsetof(Suburb_Walker, dialogue_scene_name), 0},
+	{(uint16_t)offsetof(Suburb_Walker, ropes), 0},
+};
 const As3Class Suburb_Walker_class = {
 	"Suburb_Walker", &AnoSprite_class, NULL,
 	.gvt = &Suburb_Walker_gvt,
+	.gcRefs = Suburb_Walker_gcRefs,
+	.gcRefCount = 37,
 };
 
 Suburb_Walker *Suburb_Walker_new(As3List *args)
 {
 	if (!Suburb_Walker_inited)
 		Suburb_Walker_static_init();
-	Suburb_Walker *self = as3_alloc_obj(sizeof *self);
+	Suburb_Walker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Suburb_Walker_class;
 	self->x = NAN;
 	self->y = NAN;

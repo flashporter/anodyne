@@ -30,16 +30,55 @@ static const GameVT Shadow_Briar_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Shadow_Briar_gcRefs[] = {
+	{(uint16_t)offsetof(Shadow_Briar, cameras), 0},
+	{(uint16_t)offsetof(Shadow_Briar, velocity), 0},
+	{(uint16_t)offsetof(Shadow_Briar, acceleration), 0},
+	{(uint16_t)offsetof(Shadow_Briar, drag), 0},
+	{(uint16_t)offsetof(Shadow_Briar, maxVelocity), 0},
+	{(uint16_t)offsetof(Shadow_Briar, scrollFactor), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _point), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _rect), 0},
+	{(uint16_t)offsetof(Shadow_Briar, last), 0},
+	{(uint16_t)offsetof(Shadow_Briar, path), 0},
+	{(uint16_t)offsetof(Shadow_Briar, origin), 0},
+	{(uint16_t)offsetof(Shadow_Briar, offset), 0},
+	{(uint16_t)offsetof(Shadow_Briar, scale), 0},
+	{(uint16_t)offsetof(Shadow_Briar, blend), 0},
+	{(uint16_t)offsetof(Shadow_Briar, framePixels), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _animations), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _curAnim), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _callback), 1},
+	{(uint16_t)offsetof(Shadow_Briar, _pixels), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _flashPoint), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _flashRect), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _flashRect2), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _flashPointZero), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _colorTransform), 0},
+	{(uint16_t)offsetof(Shadow_Briar, _matrix), 0},
+	{(uint16_t)offsetof(Shadow_Briar, parabola_thing), 0},
+	{(uint16_t)offsetof(Shadow_Briar, my_shadow), 0},
+	{(uint16_t)offsetof(Shadow_Briar, sfx), 1},
+	{(uint16_t)offsetof(Shadow_Briar, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Shadow_Briar, xml), 0},
+	{(uint16_t)offsetof(Shadow_Briar, player), 0},
+	{(uint16_t)offsetof(Shadow_Briar, parent), 1},
+	{(uint16_t)offsetof(Shadow_Briar, tl), 0},
+	{(uint16_t)offsetof(Shadow_Briar, mitra), 0},
+	{(uint16_t)offsetof(Shadow_Briar, wheel), 0},
+};
 const As3Class Shadow_Briar_class = {
 	"Shadow_Briar", &AnoSprite_class, NULL,
 	.gvt = &Shadow_Briar_gvt,
+	.gcRefs = Shadow_Briar_gcRefs,
+	.gcRefCount = 35,
 };
 
 Shadow_Briar *Shadow_Briar_new(As3List *args)
 {
 	if (!Shadow_Briar_inited)
 		Shadow_Briar_static_init();
-	Shadow_Briar *self = as3_alloc_obj(sizeof *self);
+	Shadow_Briar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Shadow_Briar_class;
 	self->x = NAN;
 	self->y = NAN;

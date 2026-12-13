@@ -109,16 +109,78 @@ static const GameVT Briar_Boss_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Briar_Boss_gcRefs[] = {
+	{(uint16_t)offsetof(Briar_Boss, cameras), 0},
+	{(uint16_t)offsetof(Briar_Boss, velocity), 0},
+	{(uint16_t)offsetof(Briar_Boss, acceleration), 0},
+	{(uint16_t)offsetof(Briar_Boss, drag), 0},
+	{(uint16_t)offsetof(Briar_Boss, maxVelocity), 0},
+	{(uint16_t)offsetof(Briar_Boss, scrollFactor), 0},
+	{(uint16_t)offsetof(Briar_Boss, _point), 0},
+	{(uint16_t)offsetof(Briar_Boss, _rect), 0},
+	{(uint16_t)offsetof(Briar_Boss, last), 0},
+	{(uint16_t)offsetof(Briar_Boss, path), 0},
+	{(uint16_t)offsetof(Briar_Boss, origin), 0},
+	{(uint16_t)offsetof(Briar_Boss, offset), 0},
+	{(uint16_t)offsetof(Briar_Boss, scale), 0},
+	{(uint16_t)offsetof(Briar_Boss, blend), 0},
+	{(uint16_t)offsetof(Briar_Boss, framePixels), 0},
+	{(uint16_t)offsetof(Briar_Boss, _animations), 0},
+	{(uint16_t)offsetof(Briar_Boss, _curAnim), 0},
+	{(uint16_t)offsetof(Briar_Boss, _callback), 1},
+	{(uint16_t)offsetof(Briar_Boss, _pixels), 0},
+	{(uint16_t)offsetof(Briar_Boss, _flashPoint), 0},
+	{(uint16_t)offsetof(Briar_Boss, _flashRect), 0},
+	{(uint16_t)offsetof(Briar_Boss, _flashRect2), 0},
+	{(uint16_t)offsetof(Briar_Boss, _flashPointZero), 0},
+	{(uint16_t)offsetof(Briar_Boss, _colorTransform), 0},
+	{(uint16_t)offsetof(Briar_Boss, _matrix), 0},
+	{(uint16_t)offsetof(Briar_Boss, parabola_thing), 0},
+	{(uint16_t)offsetof(Briar_Boss, my_shadow), 0},
+	{(uint16_t)offsetof(Briar_Boss, sfx), 1},
+	{(uint16_t)offsetof(Briar_Boss, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Briar_Boss, xml), 0},
+	{(uint16_t)offsetof(Briar_Boss, player), 0},
+	{(uint16_t)offsetof(Briar_Boss, parent), 1},
+	{(uint16_t)offsetof(Briar_Boss, tl), 0},
+	{(uint16_t)offsetof(Briar_Boss, briar), 0},
+	{(uint16_t)offsetof(Briar_Boss, happy_thorn), 0},
+	{(uint16_t)offsetof(Briar_Boss, blue_thorn), 0},
+	{(uint16_t)offsetof(Briar_Boss, ice_crystal), 0},
+	{(uint16_t)offsetof(Briar_Boss, ice_exs), 0},
+	{(uint16_t)offsetof(Briar_Boss, body), 0},
+	{(uint16_t)offsetof(Briar_Boss, thorns), 0},
+	{(uint16_t)offsetof(Briar_Boss, bullet_thorns), 0},
+	{(uint16_t)offsetof(Briar_Boss, overhang), 0},
+	{(uint16_t)offsetof(Briar_Boss, core), 0},
+	{(uint16_t)offsetof(Briar_Boss, pre_thorn), 0},
+	{(uint16_t)offsetof(Briar_Boss, old), 0},
+	{(uint16_t)offsetof(Briar_Boss, thorn_ref), 0},
+	{(uint16_t)offsetof(Briar_Boss, atk_big_max_atks), 0},
+	{(uint16_t)offsetof(Briar_Boss, tm_atk_big), 0},
+	{(uint16_t)offsetof(Briar_Boss, atk_big_fps), 0},
+	{(uint16_t)offsetof(Briar_Boss, tm_shoot_bullets), 0},
+	{(uint16_t)offsetof(Briar_Boss, atk_blue_vels), 0},
+	{(uint16_t)offsetof(Briar_Boss, atk_blue_pt), 0},
+	{(uint16_t)offsetof(Briar_Boss, atk_blue_init_pt), 0},
+	{(uint16_t)offsetof(Briar_Boss, fire_eye), 0},
+	{(uint16_t)offsetof(Briar_Boss, fireballs), 0},
+	{(uint16_t)offsetof(Briar_Boss, dusts), 0},
+	{(uint16_t)offsetof(Briar_Boss, dust_explosions), 0},
+	{(uint16_t)offsetof(Briar_Boss, mists), 0},
+};
 const As3Class Briar_Boss_class = {
 	"Briar_Boss", &AnoSprite_class, NULL,
 	.gvt = &Briar_Boss_gvt,
+	.gcRefs = Briar_Boss_gcRefs,
+	.gcRefCount = 58,
 };
 
 Briar_Boss *Briar_Boss_new(As3List *args)
 {
 	if (!Briar_Boss_inited)
 		Briar_Boss_static_init();
-	Briar_Boss *self = as3_alloc_obj(sizeof *self);
+	Briar_Boss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Briar_Boss_class;
 	self->x = NAN;
 	self->y = NAN;

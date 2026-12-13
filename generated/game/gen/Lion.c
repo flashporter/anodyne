@@ -35,16 +35,58 @@ static const GameVT Lion_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Lion_gcRefs[] = {
+	{(uint16_t)offsetof(Lion, cameras), 0},
+	{(uint16_t)offsetof(Lion, velocity), 0},
+	{(uint16_t)offsetof(Lion, acceleration), 0},
+	{(uint16_t)offsetof(Lion, drag), 0},
+	{(uint16_t)offsetof(Lion, maxVelocity), 0},
+	{(uint16_t)offsetof(Lion, scrollFactor), 0},
+	{(uint16_t)offsetof(Lion, _point), 0},
+	{(uint16_t)offsetof(Lion, _rect), 0},
+	{(uint16_t)offsetof(Lion, last), 0},
+	{(uint16_t)offsetof(Lion, path), 0},
+	{(uint16_t)offsetof(Lion, origin), 0},
+	{(uint16_t)offsetof(Lion, offset), 0},
+	{(uint16_t)offsetof(Lion, scale), 0},
+	{(uint16_t)offsetof(Lion, blend), 0},
+	{(uint16_t)offsetof(Lion, framePixels), 0},
+	{(uint16_t)offsetof(Lion, _animations), 0},
+	{(uint16_t)offsetof(Lion, _curAnim), 0},
+	{(uint16_t)offsetof(Lion, _callback), 1},
+	{(uint16_t)offsetof(Lion, _pixels), 0},
+	{(uint16_t)offsetof(Lion, _flashPoint), 0},
+	{(uint16_t)offsetof(Lion, _flashRect), 0},
+	{(uint16_t)offsetof(Lion, _flashRect2), 0},
+	{(uint16_t)offsetof(Lion, _flashPointZero), 0},
+	{(uint16_t)offsetof(Lion, _colorTransform), 0},
+	{(uint16_t)offsetof(Lion, _matrix), 0},
+	{(uint16_t)offsetof(Lion, parabola_thing), 0},
+	{(uint16_t)offsetof(Lion, my_shadow), 0},
+	{(uint16_t)offsetof(Lion, sfx), 1},
+	{(uint16_t)offsetof(Lion, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Lion, xml), 0},
+	{(uint16_t)offsetof(Lion, player), 0},
+	{(uint16_t)offsetof(Lion, parent), 1},
+	{(uint16_t)offsetof(Lion, hori_hitbox), 0},
+	{(uint16_t)offsetof(Lion, vert_hitbox), 0},
+	{(uint16_t)offsetof(Lion, hitbox), 0},
+	{(uint16_t)offsetof(Lion, fireballs), 0},
+	{(uint16_t)offsetof(Lion, h_shadow), 0},
+	{(uint16_t)offsetof(Lion, v_shadow), 0},
+};
 const As3Class Lion_class = {
 	"Lion", &FlxSprite_class, NULL,
 	.gvt = &Lion_gvt,
+	.gcRefs = Lion_gcRefs,
+	.gcRefCount = 38,
 };
 
 Lion *Lion_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Lion_inited)
 		Lion_static_init();
-	Lion *self = as3_alloc_obj(sizeof *self);
+	Lion *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Lion_class;
 	self->x = NAN;
 	self->y = NAN;

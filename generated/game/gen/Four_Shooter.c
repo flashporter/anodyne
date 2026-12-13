@@ -20,16 +20,53 @@ static const GameVT Four_Shooter_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Four_Shooter_gcRefs[] = {
+	{(uint16_t)offsetof(Four_Shooter, cameras), 0},
+	{(uint16_t)offsetof(Four_Shooter, velocity), 0},
+	{(uint16_t)offsetof(Four_Shooter, acceleration), 0},
+	{(uint16_t)offsetof(Four_Shooter, drag), 0},
+	{(uint16_t)offsetof(Four_Shooter, maxVelocity), 0},
+	{(uint16_t)offsetof(Four_Shooter, scrollFactor), 0},
+	{(uint16_t)offsetof(Four_Shooter, _point), 0},
+	{(uint16_t)offsetof(Four_Shooter, _rect), 0},
+	{(uint16_t)offsetof(Four_Shooter, last), 0},
+	{(uint16_t)offsetof(Four_Shooter, path), 0},
+	{(uint16_t)offsetof(Four_Shooter, origin), 0},
+	{(uint16_t)offsetof(Four_Shooter, offset), 0},
+	{(uint16_t)offsetof(Four_Shooter, scale), 0},
+	{(uint16_t)offsetof(Four_Shooter, blend), 0},
+	{(uint16_t)offsetof(Four_Shooter, framePixels), 0},
+	{(uint16_t)offsetof(Four_Shooter, _animations), 0},
+	{(uint16_t)offsetof(Four_Shooter, _curAnim), 0},
+	{(uint16_t)offsetof(Four_Shooter, _callback), 1},
+	{(uint16_t)offsetof(Four_Shooter, _pixels), 0},
+	{(uint16_t)offsetof(Four_Shooter, _flashPoint), 0},
+	{(uint16_t)offsetof(Four_Shooter, _flashRect), 0},
+	{(uint16_t)offsetof(Four_Shooter, _flashRect2), 0},
+	{(uint16_t)offsetof(Four_Shooter, _flashPointZero), 0},
+	{(uint16_t)offsetof(Four_Shooter, _colorTransform), 0},
+	{(uint16_t)offsetof(Four_Shooter, _matrix), 0},
+	{(uint16_t)offsetof(Four_Shooter, parabola_thing), 0},
+	{(uint16_t)offsetof(Four_Shooter, my_shadow), 0},
+	{(uint16_t)offsetof(Four_Shooter, sfx), 1},
+	{(uint16_t)offsetof(Four_Shooter, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Four_Shooter, xml), 0},
+	{(uint16_t)offsetof(Four_Shooter, bullets), 0},
+	{(uint16_t)offsetof(Four_Shooter, parent), 0},
+	{(uint16_t)offsetof(Four_Shooter, player), 0},
+};
 const As3Class Four_Shooter_class = {
 	"Four_Shooter", &FlxSprite_class, NULL,
 	.gvt = &Four_Shooter_gvt,
+	.gcRefs = Four_Shooter_gcRefs,
+	.gcRefCount = 33,
 };
 
 Four_Shooter *Four_Shooter_new(As3Xml *_xml, PlayState *_parent, Player *_player)
 {
 	if (!Four_Shooter_inited)
 		Four_Shooter_static_init();
-	Four_Shooter *self = as3_alloc_obj(sizeof *self);
+	Four_Shooter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Four_Shooter_class;
 	self->x = NAN;
 	self->y = NAN;

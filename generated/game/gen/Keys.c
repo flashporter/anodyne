@@ -64,16 +64,49 @@ static const GameVT Keys_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Keys_gcRefs[] = {
+	{(uint16_t)offsetof(Keys, cameras), 0},
+	{(uint16_t)offsetof(Keys, velocity), 0},
+	{(uint16_t)offsetof(Keys, acceleration), 0},
+	{(uint16_t)offsetof(Keys, drag), 0},
+	{(uint16_t)offsetof(Keys, maxVelocity), 0},
+	{(uint16_t)offsetof(Keys, scrollFactor), 0},
+	{(uint16_t)offsetof(Keys, _point), 0},
+	{(uint16_t)offsetof(Keys, _rect), 0},
+	{(uint16_t)offsetof(Keys, last), 0},
+	{(uint16_t)offsetof(Keys, path), 0},
+	{(uint16_t)offsetof(Keys, origin), 0},
+	{(uint16_t)offsetof(Keys, offset), 0},
+	{(uint16_t)offsetof(Keys, scale), 0},
+	{(uint16_t)offsetof(Keys, blend), 0},
+	{(uint16_t)offsetof(Keys, framePixels), 0},
+	{(uint16_t)offsetof(Keys, _animations), 0},
+	{(uint16_t)offsetof(Keys, _curAnim), 0},
+	{(uint16_t)offsetof(Keys, _callback), 1},
+	{(uint16_t)offsetof(Keys, _pixels), 0},
+	{(uint16_t)offsetof(Keys, _flashPoint), 0},
+	{(uint16_t)offsetof(Keys, _flashRect), 0},
+	{(uint16_t)offsetof(Keys, _flashRect2), 0},
+	{(uint16_t)offsetof(Keys, _flashPointZero), 0},
+	{(uint16_t)offsetof(Keys, _colorTransform), 0},
+	{(uint16_t)offsetof(Keys, _matrix), 0},
+	{(uint16_t)offsetof(Keys, parabola_thing), 0},
+	{(uint16_t)offsetof(Keys, my_shadow), 0},
+	{(uint16_t)offsetof(Keys, sfx), 1},
+	{(uint16_t)offsetof(Keys, HURT_SOUND_NAME), 0},
+};
 const As3Class Keys_class = {
 	"Keys", &FlxSprite_class, (void *(*)(void))Keys_new,
 	.gvt = &Keys_gvt,
+	.gcRefs = Keys_gcRefs,
+	.gcRefCount = 29,
 };
 
 Keys *Keys_new(void)
 {
 	if (!Keys_inited)
 		Keys_static_init();
-	Keys *self = as3_alloc_obj(sizeof *self);
+	Keys *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Keys_class;
 	self->x = NAN;
 	self->y = NAN;

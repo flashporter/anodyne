@@ -31,16 +31,66 @@ static const GameVT Sage_Boss_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Sage_Boss_gcRefs[] = {
+	{(uint16_t)offsetof(Sage_Boss, cameras), 0},
+	{(uint16_t)offsetof(Sage_Boss, velocity), 0},
+	{(uint16_t)offsetof(Sage_Boss, acceleration), 0},
+	{(uint16_t)offsetof(Sage_Boss, drag), 0},
+	{(uint16_t)offsetof(Sage_Boss, maxVelocity), 0},
+	{(uint16_t)offsetof(Sage_Boss, scrollFactor), 0},
+	{(uint16_t)offsetof(Sage_Boss, _point), 0},
+	{(uint16_t)offsetof(Sage_Boss, _rect), 0},
+	{(uint16_t)offsetof(Sage_Boss, last), 0},
+	{(uint16_t)offsetof(Sage_Boss, path), 0},
+	{(uint16_t)offsetof(Sage_Boss, origin), 0},
+	{(uint16_t)offsetof(Sage_Boss, offset), 0},
+	{(uint16_t)offsetof(Sage_Boss, scale), 0},
+	{(uint16_t)offsetof(Sage_Boss, blend), 0},
+	{(uint16_t)offsetof(Sage_Boss, framePixels), 0},
+	{(uint16_t)offsetof(Sage_Boss, _animations), 0},
+	{(uint16_t)offsetof(Sage_Boss, _curAnim), 0},
+	{(uint16_t)offsetof(Sage_Boss, _callback), 1},
+	{(uint16_t)offsetof(Sage_Boss, _pixels), 0},
+	{(uint16_t)offsetof(Sage_Boss, _flashPoint), 0},
+	{(uint16_t)offsetof(Sage_Boss, _flashRect), 0},
+	{(uint16_t)offsetof(Sage_Boss, _flashRect2), 0},
+	{(uint16_t)offsetof(Sage_Boss, _flashPointZero), 0},
+	{(uint16_t)offsetof(Sage_Boss, _colorTransform), 0},
+	{(uint16_t)offsetof(Sage_Boss, _matrix), 0},
+	{(uint16_t)offsetof(Sage_Boss, parabola_thing), 0},
+	{(uint16_t)offsetof(Sage_Boss, my_shadow), 0},
+	{(uint16_t)offsetof(Sage_Boss, sfx), 1},
+	{(uint16_t)offsetof(Sage_Boss, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Sage_Boss, xml), 0},
+	{(uint16_t)offsetof(Sage_Boss, player), 0},
+	{(uint16_t)offsetof(Sage_Boss, parent), 1},
+	{(uint16_t)offsetof(Sage_Boss, tl), 0},
+	{(uint16_t)offsetof(Sage_Boss, s_bullets), 0},
+	{(uint16_t)offsetof(Sage_Boss, l_bullets), 0},
+	{(uint16_t)offsetof(Sage_Boss, dusts), 0},
+	{(uint16_t)offsetof(Sage_Boss, tm_s1), 0},
+	{(uint16_t)offsetof(Sage_Boss, s2_dash_vel), 0},
+	{(uint16_t)offsetof(Sage_Boss, s2_d1), 0},
+	{(uint16_t)offsetof(Sage_Boss, s2_d2), 0},
+	{(uint16_t)offsetof(Sage_Boss, s3_d1), 0},
+	{(uint16_t)offsetof(Sage_Boss, s3_d2), 0},
+	{(uint16_t)offsetof(Sage_Boss, s3_d3), 0},
+	{(uint16_t)offsetof(Sage_Boss, s3_d4), 0},
+	{(uint16_t)offsetof(Sage_Boss, s3_dash_vel), 0},
+	{(uint16_t)offsetof(Sage_Boss, s4_vel), 0},
+};
 const As3Class Sage_Boss_class = {
 	"Sage_Boss", &AnoSprite_class, NULL,
 	.gvt = &Sage_Boss_gvt,
+	.gcRefs = Sage_Boss_gcRefs,
+	.gcRefCount = 46,
 };
 
 Sage_Boss *Sage_Boss_new(As3List *args)
 {
 	if (!Sage_Boss_inited)
 		Sage_Boss_static_init();
-	Sage_Boss *self = as3_alloc_obj(sizeof *self);
+	Sage_Boss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sage_Boss_class;
 	self->x = NAN;
 	self->y = NAN;

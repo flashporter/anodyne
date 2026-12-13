@@ -34,16 +34,51 @@ static const GameVT HealthPickup_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef HealthPickup_gcRefs[] = {
+	{(uint16_t)offsetof(HealthPickup, cameras), 0},
+	{(uint16_t)offsetof(HealthPickup, velocity), 0},
+	{(uint16_t)offsetof(HealthPickup, acceleration), 0},
+	{(uint16_t)offsetof(HealthPickup, drag), 0},
+	{(uint16_t)offsetof(HealthPickup, maxVelocity), 0},
+	{(uint16_t)offsetof(HealthPickup, scrollFactor), 0},
+	{(uint16_t)offsetof(HealthPickup, _point), 0},
+	{(uint16_t)offsetof(HealthPickup, _rect), 0},
+	{(uint16_t)offsetof(HealthPickup, last), 0},
+	{(uint16_t)offsetof(HealthPickup, path), 0},
+	{(uint16_t)offsetof(HealthPickup, origin), 0},
+	{(uint16_t)offsetof(HealthPickup, offset), 0},
+	{(uint16_t)offsetof(HealthPickup, scale), 0},
+	{(uint16_t)offsetof(HealthPickup, blend), 0},
+	{(uint16_t)offsetof(HealthPickup, framePixels), 0},
+	{(uint16_t)offsetof(HealthPickup, _animations), 0},
+	{(uint16_t)offsetof(HealthPickup, _curAnim), 0},
+	{(uint16_t)offsetof(HealthPickup, _callback), 1},
+	{(uint16_t)offsetof(HealthPickup, _pixels), 0},
+	{(uint16_t)offsetof(HealthPickup, _flashPoint), 0},
+	{(uint16_t)offsetof(HealthPickup, _flashRect), 0},
+	{(uint16_t)offsetof(HealthPickup, _flashRect2), 0},
+	{(uint16_t)offsetof(HealthPickup, _flashPointZero), 0},
+	{(uint16_t)offsetof(HealthPickup, _colorTransform), 0},
+	{(uint16_t)offsetof(HealthPickup, _matrix), 0},
+	{(uint16_t)offsetof(HealthPickup, parabola_thing), 0},
+	{(uint16_t)offsetof(HealthPickup, my_shadow), 0},
+	{(uint16_t)offsetof(HealthPickup, sfx), 1},
+	{(uint16_t)offsetof(HealthPickup, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(HealthPickup, xml), 0},
+	{(uint16_t)offsetof(HealthPickup, parent), 1},
+};
 const As3Class HealthPickup_class = {
 	"HealthPickup", &FlxSprite_class, NULL,
 	.gvt = &HealthPickup_gvt,
+	.gcRefs = HealthPickup_gcRefs,
+	.gcRefCount = 31,
 };
 
 HealthPickup *HealthPickup_new(int32_t x, int32_t y, int32_t _pickup_type, Any _parent, As3Xml *_xml)
 {
 	if (!HealthPickup_inited)
 		HealthPickup_static_init();
-	HealthPickup *self = as3_alloc_obj(sizeof *self);
+	HealthPickup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HealthPickup_class;
 	self->x = NAN;
 	self->y = NAN;

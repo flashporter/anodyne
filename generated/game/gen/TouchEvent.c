@@ -13,14 +13,22 @@ const char *TouchEvent_TOUCH_TAP = "touchTap";
 static const GameVT TouchEvent_gvt = {
 	.Event_clone = (void *)TouchEvent_clone,
 };
+static const As3GcRef TouchEvent_gcRefs[] = {
+	{(uint16_t)offsetof(TouchEvent, type), 0},
+	{(uint16_t)offsetof(TouchEvent, target), 1},
+	{(uint16_t)offsetof(TouchEvent, currentTarget), 1},
+	{(uint16_t)offsetof(TouchEvent, relatedObject), 1},
+};
 const As3Class TouchEvent_class = {
 	"TouchEvent", &Event_class, NULL,
 	.gvt = &TouchEvent_gvt,
+	.gcRefs = TouchEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 TouchEvent *TouchEvent_new(const char *type, bool bubbles, bool cancelable, int32_t touchPointID, bool isPrimaryTouchPoint, Number localX, Number localY, Number sizeX, Number sizeY, Number pressure, Any relatedObject, bool ctrlKey, bool altKey, bool shiftKey)
 {
-	TouchEvent *self = as3_alloc_obj(sizeof *self);
+	TouchEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TouchEvent_class;
 	Event_fields((Event *)self);
 	TouchEvent_fields((TouchEvent *)self);

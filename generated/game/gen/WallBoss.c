@@ -56,16 +56,69 @@ static const GameVT WallBoss_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef WallBoss_gcRefs[] = {
+	{(uint16_t)offsetof(WallBoss, cameras), 0},
+	{(uint16_t)offsetof(WallBoss, velocity), 0},
+	{(uint16_t)offsetof(WallBoss, acceleration), 0},
+	{(uint16_t)offsetof(WallBoss, drag), 0},
+	{(uint16_t)offsetof(WallBoss, maxVelocity), 0},
+	{(uint16_t)offsetof(WallBoss, scrollFactor), 0},
+	{(uint16_t)offsetof(WallBoss, _point), 0},
+	{(uint16_t)offsetof(WallBoss, _rect), 0},
+	{(uint16_t)offsetof(WallBoss, last), 0},
+	{(uint16_t)offsetof(WallBoss, path), 0},
+	{(uint16_t)offsetof(WallBoss, origin), 0},
+	{(uint16_t)offsetof(WallBoss, offset), 0},
+	{(uint16_t)offsetof(WallBoss, scale), 0},
+	{(uint16_t)offsetof(WallBoss, blend), 0},
+	{(uint16_t)offsetof(WallBoss, framePixels), 0},
+	{(uint16_t)offsetof(WallBoss, _animations), 0},
+	{(uint16_t)offsetof(WallBoss, _curAnim), 0},
+	{(uint16_t)offsetof(WallBoss, _callback), 1},
+	{(uint16_t)offsetof(WallBoss, _pixels), 0},
+	{(uint16_t)offsetof(WallBoss, _flashPoint), 0},
+	{(uint16_t)offsetof(WallBoss, _flashRect), 0},
+	{(uint16_t)offsetof(WallBoss, _flashRect2), 0},
+	{(uint16_t)offsetof(WallBoss, _flashPointZero), 0},
+	{(uint16_t)offsetof(WallBoss, _colorTransform), 0},
+	{(uint16_t)offsetof(WallBoss, _matrix), 0},
+	{(uint16_t)offsetof(WallBoss, parabola_thing), 0},
+	{(uint16_t)offsetof(WallBoss, my_shadow), 0},
+	{(uint16_t)offsetof(WallBoss, sfx), 1},
+	{(uint16_t)offsetof(WallBoss, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(WallBoss, tl), 0},
+	{(uint16_t)offsetof(WallBoss, xml), 0},
+	{(uint16_t)offsetof(WallBoss, player), 0},
+	{(uint16_t)offsetof(WallBoss, parent), 1},
+	{(uint16_t)offsetof(WallBoss, wall), 0},
+	{(uint16_t)offsetof(WallBoss, death_explosions), 0},
+	{(uint16_t)offsetof(WallBoss, face), 0},
+	{(uint16_t)offsetof(WallBoss, face_bullets), 0},
+	{(uint16_t)offsetof(WallBoss, nr_bullets), 0},
+	{(uint16_t)offsetof(WallBoss, lhand), 0},
+	{(uint16_t)offsetof(WallBoss, rhand), 0},
+	{(uint16_t)offsetof(WallBoss, lhand_init_pt), 0},
+	{(uint16_t)offsetof(WallBoss, rhand_init_pt), 0},
+	{(uint16_t)offsetof(WallBoss, lhand_poof), 0},
+	{(uint16_t)offsetof(WallBoss, rhand_poof), 0},
+	{(uint16_t)offsetof(WallBoss, max_nr_pushes), 0},
+	{(uint16_t)offsetof(WallBoss, push_y_vel), 0},
+	{(uint16_t)offsetof(WallBoss, p_double_push), 0},
+	{(uint16_t)offsetof(WallBoss, max_nr_falls), 0},
+	{(uint16_t)offsetof(WallBoss, h_laser), 0},
+};
 const As3Class WallBoss_class = {
 	"WallBoss", &FlxSprite_class, NULL,
 	.gvt = &WallBoss_gvt,
+	.gcRefs = WallBoss_gcRefs,
+	.gcRefCount = 49,
 };
 
 WallBoss *WallBoss_new(As3Xml *_x, Player *_p, Any _s)
 {
 	if (!WallBoss_inited)
 		WallBoss_static_init();
-	WallBoss *self = as3_alloc_obj(sizeof *self);
+	WallBoss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WallBoss_class;
 	self->x = NAN;
 	self->y = NAN;

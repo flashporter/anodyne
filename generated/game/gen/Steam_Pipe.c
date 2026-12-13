@@ -25,16 +25,56 @@ static const GameVT Steam_Pipe_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Steam_Pipe_gcRefs[] = {
+	{(uint16_t)offsetof(Steam_Pipe, cameras), 0},
+	{(uint16_t)offsetof(Steam_Pipe, velocity), 0},
+	{(uint16_t)offsetof(Steam_Pipe, acceleration), 0},
+	{(uint16_t)offsetof(Steam_Pipe, drag), 0},
+	{(uint16_t)offsetof(Steam_Pipe, maxVelocity), 0},
+	{(uint16_t)offsetof(Steam_Pipe, scrollFactor), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _point), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _rect), 0},
+	{(uint16_t)offsetof(Steam_Pipe, last), 0},
+	{(uint16_t)offsetof(Steam_Pipe, path), 0},
+	{(uint16_t)offsetof(Steam_Pipe, origin), 0},
+	{(uint16_t)offsetof(Steam_Pipe, offset), 0},
+	{(uint16_t)offsetof(Steam_Pipe, scale), 0},
+	{(uint16_t)offsetof(Steam_Pipe, blend), 0},
+	{(uint16_t)offsetof(Steam_Pipe, framePixels), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _animations), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _curAnim), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _callback), 1},
+	{(uint16_t)offsetof(Steam_Pipe, _pixels), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _flashPoint), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _flashRect), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _flashRect2), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _flashPointZero), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _colorTransform), 0},
+	{(uint16_t)offsetof(Steam_Pipe, _matrix), 0},
+	{(uint16_t)offsetof(Steam_Pipe, parabola_thing), 0},
+	{(uint16_t)offsetof(Steam_Pipe, my_shadow), 0},
+	{(uint16_t)offsetof(Steam_Pipe, sfx), 1},
+	{(uint16_t)offsetof(Steam_Pipe, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Steam_Pipe, xml), 0},
+	{(uint16_t)offsetof(Steam_Pipe, player), 0},
+	{(uint16_t)offsetof(Steam_Pipe, parent), 1},
+	{(uint16_t)offsetof(Steam_Pipe, eject_pt), 0},
+	{(uint16_t)offsetof(Steam_Pipe, steam_clouds), 0},
+	{(uint16_t)offsetof(Steam_Pipe, timers), 0},
+	{(uint16_t)offsetof(Steam_Pipe, active_region), 0},
+};
 const As3Class Steam_Pipe_class = {
 	"Steam_Pipe", &FlxSprite_class, NULL,
 	.gvt = &Steam_Pipe_gvt,
+	.gcRefs = Steam_Pipe_gcRefs,
+	.gcRefCount = 36,
 };
 
 Steam_Pipe *Steam_Pipe_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Steam_Pipe_inited)
 		Steam_Pipe_static_init();
-	Steam_Pipe *self = as3_alloc_obj(sizeof *self);
+	Steam_Pipe *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Steam_Pipe_class;
 	self->x = NAN;
 	self->y = NAN;

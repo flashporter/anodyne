@@ -44,16 +44,55 @@ static const GameVT Slime_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Slime_gcRefs[] = {
+	{(uint16_t)offsetof(Slime, cameras), 0},
+	{(uint16_t)offsetof(Slime, velocity), 0},
+	{(uint16_t)offsetof(Slime, acceleration), 0},
+	{(uint16_t)offsetof(Slime, drag), 0},
+	{(uint16_t)offsetof(Slime, maxVelocity), 0},
+	{(uint16_t)offsetof(Slime, scrollFactor), 0},
+	{(uint16_t)offsetof(Slime, _point), 0},
+	{(uint16_t)offsetof(Slime, _rect), 0},
+	{(uint16_t)offsetof(Slime, last), 0},
+	{(uint16_t)offsetof(Slime, path), 0},
+	{(uint16_t)offsetof(Slime, origin), 0},
+	{(uint16_t)offsetof(Slime, offset), 0},
+	{(uint16_t)offsetof(Slime, scale), 0},
+	{(uint16_t)offsetof(Slime, blend), 0},
+	{(uint16_t)offsetof(Slime, framePixels), 0},
+	{(uint16_t)offsetof(Slime, _animations), 0},
+	{(uint16_t)offsetof(Slime, _curAnim), 0},
+	{(uint16_t)offsetof(Slime, _callback), 1},
+	{(uint16_t)offsetof(Slime, _pixels), 0},
+	{(uint16_t)offsetof(Slime, _flashPoint), 0},
+	{(uint16_t)offsetof(Slime, _flashRect), 0},
+	{(uint16_t)offsetof(Slime, _flashRect2), 0},
+	{(uint16_t)offsetof(Slime, _flashPointZero), 0},
+	{(uint16_t)offsetof(Slime, _colorTransform), 0},
+	{(uint16_t)offsetof(Slime, _matrix), 0},
+	{(uint16_t)offsetof(Slime, parabola_thing), 0},
+	{(uint16_t)offsetof(Slime, my_shadow), 0},
+	{(uint16_t)offsetof(Slime, sfx), 1},
+	{(uint16_t)offsetof(Slime, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Slime, slime_hit_sound), 0},
+	{(uint16_t)offsetof(Slime, xml), 0},
+	{(uint16_t)offsetof(Slime, player), 0},
+	{(uint16_t)offsetof(Slime, parent), 1},
+	{(uint16_t)offsetof(Slime, goo_group), 0},
+	{(uint16_t)offsetof(Slime, goo_bullets), 0},
+};
 const As3Class Slime_class = {
 	"Slime", &FlxSprite_class, NULL,
 	.gvt = &Slime_gvt,
+	.gcRefs = Slime_gcRefs,
+	.gcRefCount = 35,
 };
 
 Slime *Slime_new(int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As3Xml *_xml, Player *_p, Any _parent)
 {
 	if (!Slime_inited)
 		Slime_static_init();
-	Slime *self = as3_alloc_obj(sizeof *self);
+	Slime *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Slime_class;
 	self->x = NAN;
 	self->y = NAN;

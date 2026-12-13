@@ -301,16 +301,58 @@ static const GameVT PauseState_gvt = {
 	.FlxState_create = (void *)PauseState_create,
 	.PushableFlxState_push = (void *)PushableFlxState_push,
 };
+static const As3GcRef PauseState_gcRefs[] = {
+	{(uint16_t)offsetof(PauseState, cameras), 0},
+	{(uint16_t)offsetof(PauseState, members), 0},
+	{(uint16_t)offsetof(PauseState, draw_root), 0},
+	{(uint16_t)offsetof(PauseState, _sortIndex), 0},
+	{(uint16_t)offsetof(PauseState, parent), 1},
+	{(uint16_t)offsetof(PauseState, no_scroll_point), 0},
+	{(uint16_t)offsetof(PauseState, text_1), 0},
+	{(uint16_t)offsetof(PauseState, text_2), 0},
+	{(uint16_t)offsetof(PauseState, text_3), 0},
+	{(uint16_t)offsetof(PauseState, base_group), 0},
+	{(uint16_t)offsetof(PauseState, base_menu), 0},
+	{(uint16_t)offsetof(PauseState, text_categories), 0},
+	{(uint16_t)offsetof(PauseState, text_info), 0},
+	{(uint16_t)offsetof(PauseState, menu_select_inactive), 0},
+	{(uint16_t)offsetof(PauseState, menu_select_active), 0},
+	{(uint16_t)offsetof(PauseState, selectors), 0},
+	{(uint16_t)offsetof(PauseState, minimap), 0},
+	{(uint16_t)offsetof(PauseState, legend_entrance), 0},
+	{(uint16_t)offsetof(PauseState, legend_cur), 0},
+	{(uint16_t)offsetof(PauseState, legend_entrance_b), 0},
+	{(uint16_t)offsetof(PauseState, legend_cur_b), 0},
+	{(uint16_t)offsetof(PauseState, equip_overlay), 0},
+	{(uint16_t)offsetof(PauseState, equip_boxes), 0},
+	{(uint16_t)offsetof(PauseState, equip_icon), 0},
+	{(uint16_t)offsetof(PauseState, key_icons), 0},
+	{(uint16_t)offsetof(PauseState, trade_item), 0},
+	{(uint16_t)offsetof(PauseState, jump_shoes), 0},
+	{(uint16_t)offsetof(PauseState, cards), 0},
+	{(uint16_t)offsetof(PauseState, volume_bar), 0},
+	{(uint16_t)offsetof(PauseState, volume_bar_overlay), 0},
+	{(uint16_t)offsetof(PauseState, volume_bar_bg), 0},
+	{(uint16_t)offsetof(PauseState, controls_state), 0},
+	{(uint16_t)offsetof(PauseState, window_config), 0},
+	{(uint16_t)offsetof(PauseState, window_words), 0},
+	{(uint16_t)offsetof(PauseState, trophies), 0},
+	{(uint16_t)offsetof(PauseState, playtime_text), 0},
+	{(uint16_t)offsetof(PauseState, entered_lang), 0},
+	{(uint16_t)offsetof(PauseState, secretz_wordz), 0},
+};
 const As3Class PauseState_class = {
 	"PauseState", &PushableFlxState_class, (void *(*)(void))PauseState_new,
 	.gvt = &PauseState_gvt,
+	.gcRefs = PauseState_gcRefs,
+	.gcRefCount = 38,
 };
 
 PauseState *PauseState_new(void)
 {
 	if (!PauseState_inited)
 		PauseState_static_init();
-	PauseState *self = as3_alloc_obj(sizeof *self);
+	PauseState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PauseState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
@@ -390,9 +432,9 @@ FlxBasic *PauseState_add(PauseState *self, FlxBasic *Object)
 	}
 	if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_HAVE_A_SECRET))) {
 		/* text_categories.text = "Map\n\nItems\n\nCards\n\nSave\n\nConfig\n\n???"; */
-		FlxBitmapFont_set_text(self->text_categories, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("map", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("items", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("cards", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("save", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("config", 0)), "\n\n???"));
+		FlxBitmapFont_set_text(self->text_categories, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("map", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("items", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("cards", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("save", 0)), "\n\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("config", 0)), "\n\n?\??"));
 		if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-			FlxBitmapFont_set_text(self->text_categories, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("map", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("items", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("cards", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("save", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("config", 0)), "\n???"));
+			FlxBitmapFont_set_text(self->text_categories, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("map", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("items", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("cards", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("save", 0)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("config", 0)), "\n?\??"));
 		}
 	}
 	if (self->trophies != NULL) {
@@ -2455,9 +2497,9 @@ void PauseState_set_pausemenu_labels(PauseState *self)
 	}
 	if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_HAVE_A_SECRET))) {
 		if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
-			an_string = AS3_CAT(an_string, "\n???");
+			an_string = AS3_CAT(an_string, "\n?\??");
 		} else {
-			an_string = AS3_CAT(an_string, "\n\n???");
+			an_string = AS3_CAT(an_string, "\n\n?\??");
 		}
 	}
 	if (self->text_categories != NULL) {

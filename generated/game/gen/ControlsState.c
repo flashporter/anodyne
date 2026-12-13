@@ -14,14 +14,28 @@ static const GameVT ControlsState_gvt = {
 	.FlxState_create = (void *)ControlsState_create,
 	.PushableFlxState_push = (void *)PushableFlxState_push,
 };
+static const As3GcRef ControlsState_gcRefs[] = {
+	{(uint16_t)offsetof(ControlsState, cameras), 0},
+	{(uint16_t)offsetof(ControlsState, members), 0},
+	{(uint16_t)offsetof(ControlsState, draw_root), 0},
+	{(uint16_t)offsetof(ControlsState, _sortIndex), 0},
+	{(uint16_t)offsetof(ControlsState, parent), 1},
+	{(uint16_t)offsetof(ControlsState, bg), 0},
+	{(uint16_t)offsetof(ControlsState, instruction), 0},
+	{(uint16_t)offsetof(ControlsState, controls), 0},
+	{(uint16_t)offsetof(ControlsState, input), 0},
+	{(uint16_t)offsetof(ControlsState, filler), 0},
+};
 const As3Class ControlsState_class = {
 	"ControlsState", &PushableFlxState_class, (void *(*)(void))ControlsState_new,
 	.gvt = &ControlsState_gvt,
+	.gcRefs = ControlsState_gcRefs,
+	.gcRefCount = 10,
 };
 
 ControlsState *ControlsState_new(void)
 {
-	ControlsState *self = as3_alloc_obj(sizeof *self);
+	ControlsState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ControlsState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);
@@ -135,7 +149,7 @@ void ControlsState_update(ControlsState *self)
 	if (self->is_blank_world) {
 		_t1 = AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 3)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_UP)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 4)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_DOWN)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 5)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_LEFT)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 6)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_RIGHT))), FlxBitmapFont_setText((FlxBitmapFont *)self->controls, _t1, true, 0, 0, "center", true);
 	} else {
-		jump = "???";
+		jump = "?\??";
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP))) {
 			jump = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 7));
 		}
@@ -216,7 +230,7 @@ void ControlsState_update(ControlsState *self)
 		}
 		break;
 	case 7:
-		jump_2 = "???";
+		jump_2 = "?\??";
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP))) {
 			jump_2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 7));
 		}

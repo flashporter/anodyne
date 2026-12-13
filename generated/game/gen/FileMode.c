@@ -8,11 +8,13 @@ const char *FileMode_UPDATE = "update";
 
 const As3Class FileMode_class = {
 	"FileMode", NULL, (void *(*)(void))FileMode_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FileMode *FileMode_new(void)
 {
-	FileMode *self = as3_alloc_obj(sizeof *self);
+	FileMode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FileMode_class;
 	FileMode_fields((FileMode *)self);
 	FileMode_ctor(self);

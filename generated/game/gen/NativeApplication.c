@@ -14,14 +14,26 @@ static const GameVT NativeApplication_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NativeApplication_gcRefs[] = {
+	{(uint16_t)offsetof(NativeApplication, _listeners), 1},
+	{(uint16_t)offsetof(NativeApplication, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NativeApplication, applicationID), 0},
+	{(uint16_t)offsetof(NativeApplication, applicationDescriptor), 0},
+	{(uint16_t)offsetof(NativeApplication, activeWindow), 1},
+	{(uint16_t)offsetof(NativeApplication, systemIdleMode), 0},
+	{(uint16_t)offsetof(NativeApplication, runtimeVersion), 0},
+	{(uint16_t)offsetof(NativeApplication, publisherID), 0},
+};
 const As3Class NativeApplication_class = {
 	"NativeApplication", &EventDispatcher_class, (void *(*)(void))NativeApplication_new,
 	.gvt = &NativeApplication_gvt,
+	.gcRefs = NativeApplication_gcRefs,
+	.gcRefCount = 8,
 };
 
 NativeApplication *NativeApplication_new(void)
 {
-	NativeApplication *self = as3_alloc_obj(sizeof *self);
+	NativeApplication *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NativeApplication_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	NativeApplication_fields((NativeApplication *)self);

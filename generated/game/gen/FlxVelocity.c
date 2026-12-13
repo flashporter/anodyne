@@ -3,11 +3,13 @@
 
 const As3Class FlxVelocity_class = {
 	"FlxVelocity", NULL, (void *(*)(void))FlxVelocity_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlxVelocity *FlxVelocity_new(void)
 {
-	FlxVelocity *self = as3_alloc_obj(sizeof *self);
+	FlxVelocity *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxVelocity_class;
 	FlxVelocity_ctor(self);
 	return self;

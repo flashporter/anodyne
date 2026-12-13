@@ -19,16 +19,52 @@ static const GameVT Pillar_Switch_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Pillar_Switch_gcRefs[] = {
+	{(uint16_t)offsetof(Pillar_Switch, cameras), 0},
+	{(uint16_t)offsetof(Pillar_Switch, velocity), 0},
+	{(uint16_t)offsetof(Pillar_Switch, acceleration), 0},
+	{(uint16_t)offsetof(Pillar_Switch, drag), 0},
+	{(uint16_t)offsetof(Pillar_Switch, maxVelocity), 0},
+	{(uint16_t)offsetof(Pillar_Switch, scrollFactor), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _point), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _rect), 0},
+	{(uint16_t)offsetof(Pillar_Switch, last), 0},
+	{(uint16_t)offsetof(Pillar_Switch, path), 0},
+	{(uint16_t)offsetof(Pillar_Switch, origin), 0},
+	{(uint16_t)offsetof(Pillar_Switch, offset), 0},
+	{(uint16_t)offsetof(Pillar_Switch, scale), 0},
+	{(uint16_t)offsetof(Pillar_Switch, blend), 0},
+	{(uint16_t)offsetof(Pillar_Switch, framePixels), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _animations), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _curAnim), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _callback), 1},
+	{(uint16_t)offsetof(Pillar_Switch, _pixels), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _flashPoint), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _flashRect), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _flashRect2), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _flashPointZero), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _colorTransform), 0},
+	{(uint16_t)offsetof(Pillar_Switch, _matrix), 0},
+	{(uint16_t)offsetof(Pillar_Switch, parabola_thing), 0},
+	{(uint16_t)offsetof(Pillar_Switch, my_shadow), 0},
+	{(uint16_t)offsetof(Pillar_Switch, sfx), 1},
+	{(uint16_t)offsetof(Pillar_Switch, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Pillar_Switch, xml), 0},
+	{(uint16_t)offsetof(Pillar_Switch, player), 0},
+	{(uint16_t)offsetof(Pillar_Switch, parent), 1},
+};
 const As3Class Pillar_Switch_class = {
 	"Pillar_Switch", &FlxSprite_class, NULL,
 	.gvt = &Pillar_Switch_gvt,
+	.gcRefs = Pillar_Switch_gcRefs,
+	.gcRefCount = 32,
 };
 
 Pillar_Switch *Pillar_Switch_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Pillar_Switch_inited)
 		Pillar_Switch_static_init();
-	Pillar_Switch *self = as3_alloc_obj(sizeof *self);
+	Pillar_Switch *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Pillar_Switch_class;
 	self->x = NAN;
 	self->y = NAN;

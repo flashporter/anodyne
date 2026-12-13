@@ -33,16 +33,55 @@ static const GameVT Dog_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Dog_gcRefs[] = {
+	{(uint16_t)offsetof(Dog, cameras), 0},
+	{(uint16_t)offsetof(Dog, velocity), 0},
+	{(uint16_t)offsetof(Dog, acceleration), 0},
+	{(uint16_t)offsetof(Dog, drag), 0},
+	{(uint16_t)offsetof(Dog, maxVelocity), 0},
+	{(uint16_t)offsetof(Dog, scrollFactor), 0},
+	{(uint16_t)offsetof(Dog, _point), 0},
+	{(uint16_t)offsetof(Dog, _rect), 0},
+	{(uint16_t)offsetof(Dog, last), 0},
+	{(uint16_t)offsetof(Dog, path), 0},
+	{(uint16_t)offsetof(Dog, origin), 0},
+	{(uint16_t)offsetof(Dog, offset), 0},
+	{(uint16_t)offsetof(Dog, scale), 0},
+	{(uint16_t)offsetof(Dog, blend), 0},
+	{(uint16_t)offsetof(Dog, framePixels), 0},
+	{(uint16_t)offsetof(Dog, _animations), 0},
+	{(uint16_t)offsetof(Dog, _curAnim), 0},
+	{(uint16_t)offsetof(Dog, _callback), 1},
+	{(uint16_t)offsetof(Dog, _pixels), 0},
+	{(uint16_t)offsetof(Dog, _flashPoint), 0},
+	{(uint16_t)offsetof(Dog, _flashRect), 0},
+	{(uint16_t)offsetof(Dog, _flashRect2), 0},
+	{(uint16_t)offsetof(Dog, _flashPointZero), 0},
+	{(uint16_t)offsetof(Dog, _colorTransform), 0},
+	{(uint16_t)offsetof(Dog, _matrix), 0},
+	{(uint16_t)offsetof(Dog, parabola_thing), 0},
+	{(uint16_t)offsetof(Dog, my_shadow), 0},
+	{(uint16_t)offsetof(Dog, sfx), 1},
+	{(uint16_t)offsetof(Dog, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Dog, xml), 0},
+	{(uint16_t)offsetof(Dog, player), 0},
+	{(uint16_t)offsetof(Dog, parent), 1},
+	{(uint16_t)offsetof(Dog, attack_pts), 0},
+	{(uint16_t)offsetof(Dog, attack_speeds), 0},
+	{(uint16_t)offsetof(Dog, active_region), 0},
+};
 const As3Class Dog_class = {
 	"Dog", &FlxSprite_class, NULL,
 	.gvt = &Dog_gvt,
+	.gcRefs = Dog_gcRefs,
+	.gcRefCount = 35,
 };
 
 Dog *Dog_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Dog_inited)
 		Dog_static_init();
-	Dog *self = as3_alloc_obj(sizeof *self);
+	Dog *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dog_class;
 	self->x = NAN;
 	self->y = NAN;

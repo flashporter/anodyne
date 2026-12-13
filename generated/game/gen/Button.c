@@ -34,16 +34,52 @@ static const GameVT Button_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Button_gcRefs[] = {
+	{(uint16_t)offsetof(Button, cameras), 0},
+	{(uint16_t)offsetof(Button, velocity), 0},
+	{(uint16_t)offsetof(Button, acceleration), 0},
+	{(uint16_t)offsetof(Button, drag), 0},
+	{(uint16_t)offsetof(Button, maxVelocity), 0},
+	{(uint16_t)offsetof(Button, scrollFactor), 0},
+	{(uint16_t)offsetof(Button, _point), 0},
+	{(uint16_t)offsetof(Button, _rect), 0},
+	{(uint16_t)offsetof(Button, last), 0},
+	{(uint16_t)offsetof(Button, path), 0},
+	{(uint16_t)offsetof(Button, origin), 0},
+	{(uint16_t)offsetof(Button, offset), 0},
+	{(uint16_t)offsetof(Button, scale), 0},
+	{(uint16_t)offsetof(Button, blend), 0},
+	{(uint16_t)offsetof(Button, framePixels), 0},
+	{(uint16_t)offsetof(Button, _animations), 0},
+	{(uint16_t)offsetof(Button, _curAnim), 0},
+	{(uint16_t)offsetof(Button, _callback), 1},
+	{(uint16_t)offsetof(Button, _pixels), 0},
+	{(uint16_t)offsetof(Button, _flashPoint), 0},
+	{(uint16_t)offsetof(Button, _flashRect), 0},
+	{(uint16_t)offsetof(Button, _flashRect2), 0},
+	{(uint16_t)offsetof(Button, _flashPointZero), 0},
+	{(uint16_t)offsetof(Button, _colorTransform), 0},
+	{(uint16_t)offsetof(Button, _matrix), 0},
+	{(uint16_t)offsetof(Button, parabola_thing), 0},
+	{(uint16_t)offsetof(Button, my_shadow), 0},
+	{(uint16_t)offsetof(Button, sfx), 1},
+	{(uint16_t)offsetof(Button, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Button, xml), 0},
+	{(uint16_t)offsetof(Button, parent), 1},
+	{(uint16_t)offsetof(Button, overlappable_cids), 0},
+};
 const As3Class Button_class = {
 	"Button", &FlxSprite_class, NULL,
 	.gvt = &Button_gvt,
+	.gcRefs = Button_gcRefs,
+	.gcRefCount = 32,
 };
 
 Button *Button_new(int32_t x, int32_t y, As3Xml *_xml, Any _parent)
 {
 	if (!Button_inited)
 		Button_static_init();
-	Button *self = as3_alloc_obj(sizeof *self);
+	Button *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Button_class;
 	self->x = NAN;
 	self->y = NAN;

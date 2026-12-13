@@ -19,16 +19,54 @@ static const GameVT SinglePushBlock_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef SinglePushBlock_gcRefs[] = {
+	{(uint16_t)offsetof(SinglePushBlock, cameras), 0},
+	{(uint16_t)offsetof(SinglePushBlock, velocity), 0},
+	{(uint16_t)offsetof(SinglePushBlock, acceleration), 0},
+	{(uint16_t)offsetof(SinglePushBlock, drag), 0},
+	{(uint16_t)offsetof(SinglePushBlock, maxVelocity), 0},
+	{(uint16_t)offsetof(SinglePushBlock, scrollFactor), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _point), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _rect), 0},
+	{(uint16_t)offsetof(SinglePushBlock, last), 0},
+	{(uint16_t)offsetof(SinglePushBlock, path), 0},
+	{(uint16_t)offsetof(SinglePushBlock, origin), 0},
+	{(uint16_t)offsetof(SinglePushBlock, offset), 0},
+	{(uint16_t)offsetof(SinglePushBlock, scale), 0},
+	{(uint16_t)offsetof(SinglePushBlock, blend), 0},
+	{(uint16_t)offsetof(SinglePushBlock, framePixels), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _animations), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _curAnim), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _callback), 1},
+	{(uint16_t)offsetof(SinglePushBlock, _pixels), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _flashPoint), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _flashRect), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _flashRect2), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _flashPointZero), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _colorTransform), 0},
+	{(uint16_t)offsetof(SinglePushBlock, _matrix), 0},
+	{(uint16_t)offsetof(SinglePushBlock, parabola_thing), 0},
+	{(uint16_t)offsetof(SinglePushBlock, my_shadow), 0},
+	{(uint16_t)offsetof(SinglePushBlock, sfx), 1},
+	{(uint16_t)offsetof(SinglePushBlock, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(SinglePushBlock, type), 0},
+	{(uint16_t)offsetof(SinglePushBlock, xml), 0},
+	{(uint16_t)offsetof(SinglePushBlock, sentinel), 0},
+	{(uint16_t)offsetof(SinglePushBlock, initial_coords), 0},
+	{(uint16_t)offsetof(SinglePushBlock, player), 0},
+};
 const As3Class SinglePushBlock_class = {
 	"SinglePushBlock", &FlxSprite_class, NULL,
 	.gvt = &SinglePushBlock_gvt,
+	.gcRefs = SinglePushBlock_gcRefs,
+	.gcRefCount = 34,
 };
 
 SinglePushBlock *SinglePushBlock_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_p)
 {
 	if (!SinglePushBlock_inited)
 		SinglePushBlock_static_init();
-	SinglePushBlock *self = as3_alloc_obj(sizeof *self);
+	SinglePushBlock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SinglePushBlock_class;
 	self->x = NAN;
 	self->y = NAN;

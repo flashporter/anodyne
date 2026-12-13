@@ -19,16 +19,51 @@ static const GameVT Follower_Bro_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Follower_Bro_gcRefs[] = {
+	{(uint16_t)offsetof(Follower_Bro, cameras), 0},
+	{(uint16_t)offsetof(Follower_Bro, velocity), 0},
+	{(uint16_t)offsetof(Follower_Bro, acceleration), 0},
+	{(uint16_t)offsetof(Follower_Bro, drag), 0},
+	{(uint16_t)offsetof(Follower_Bro, maxVelocity), 0},
+	{(uint16_t)offsetof(Follower_Bro, scrollFactor), 0},
+	{(uint16_t)offsetof(Follower_Bro, _point), 0},
+	{(uint16_t)offsetof(Follower_Bro, _rect), 0},
+	{(uint16_t)offsetof(Follower_Bro, last), 0},
+	{(uint16_t)offsetof(Follower_Bro, path), 0},
+	{(uint16_t)offsetof(Follower_Bro, origin), 0},
+	{(uint16_t)offsetof(Follower_Bro, offset), 0},
+	{(uint16_t)offsetof(Follower_Bro, scale), 0},
+	{(uint16_t)offsetof(Follower_Bro, blend), 0},
+	{(uint16_t)offsetof(Follower_Bro, framePixels), 0},
+	{(uint16_t)offsetof(Follower_Bro, _animations), 0},
+	{(uint16_t)offsetof(Follower_Bro, _curAnim), 0},
+	{(uint16_t)offsetof(Follower_Bro, _callback), 1},
+	{(uint16_t)offsetof(Follower_Bro, _pixels), 0},
+	{(uint16_t)offsetof(Follower_Bro, _flashPoint), 0},
+	{(uint16_t)offsetof(Follower_Bro, _flashRect), 0},
+	{(uint16_t)offsetof(Follower_Bro, _flashRect2), 0},
+	{(uint16_t)offsetof(Follower_Bro, _flashPointZero), 0},
+	{(uint16_t)offsetof(Follower_Bro, _colorTransform), 0},
+	{(uint16_t)offsetof(Follower_Bro, _matrix), 0},
+	{(uint16_t)offsetof(Follower_Bro, parabola_thing), 0},
+	{(uint16_t)offsetof(Follower_Bro, my_shadow), 0},
+	{(uint16_t)offsetof(Follower_Bro, sfx), 1},
+	{(uint16_t)offsetof(Follower_Bro, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Follower_Bro, player_ref), 0},
+	{(uint16_t)offsetof(Follower_Bro, xml), 0},
+};
 const As3Class Follower_Bro_class = {
 	"Follower_Bro", &FlxSprite_class, NULL,
 	.gvt = &Follower_Bro_gvt,
+	.gcRefs = Follower_Bro_gcRefs,
+	.gcRefCount = 31,
 };
 
 Follower_Bro *Follower_Bro_new(As3Xml *_xml, Player *p)
 {
 	if (!Follower_Bro_inited)
 		Follower_Bro_static_init();
-	Follower_Bro *self = as3_alloc_obj(sizeof *self);
+	Follower_Bro *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Follower_Bro_class;
 	self->x = NAN;
 	self->y = NAN;

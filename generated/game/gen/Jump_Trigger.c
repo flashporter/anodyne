@@ -24,16 +24,53 @@ static const GameVT Jump_Trigger_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Jump_Trigger_gcRefs[] = {
+	{(uint16_t)offsetof(Jump_Trigger, cameras), 0},
+	{(uint16_t)offsetof(Jump_Trigger, velocity), 0},
+	{(uint16_t)offsetof(Jump_Trigger, acceleration), 0},
+	{(uint16_t)offsetof(Jump_Trigger, drag), 0},
+	{(uint16_t)offsetof(Jump_Trigger, maxVelocity), 0},
+	{(uint16_t)offsetof(Jump_Trigger, scrollFactor), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _point), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _rect), 0},
+	{(uint16_t)offsetof(Jump_Trigger, last), 0},
+	{(uint16_t)offsetof(Jump_Trigger, path), 0},
+	{(uint16_t)offsetof(Jump_Trigger, origin), 0},
+	{(uint16_t)offsetof(Jump_Trigger, offset), 0},
+	{(uint16_t)offsetof(Jump_Trigger, scale), 0},
+	{(uint16_t)offsetof(Jump_Trigger, blend), 0},
+	{(uint16_t)offsetof(Jump_Trigger, framePixels), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _animations), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _curAnim), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _callback), 1},
+	{(uint16_t)offsetof(Jump_Trigger, _pixels), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _flashPoint), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _flashRect), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _flashRect2), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _flashPointZero), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _colorTransform), 0},
+	{(uint16_t)offsetof(Jump_Trigger, _matrix), 0},
+	{(uint16_t)offsetof(Jump_Trigger, parabola_thing), 0},
+	{(uint16_t)offsetof(Jump_Trigger, my_shadow), 0},
+	{(uint16_t)offsetof(Jump_Trigger, sfx), 1},
+	{(uint16_t)offsetof(Jump_Trigger, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Jump_Trigger, xml), 0},
+	{(uint16_t)offsetof(Jump_Trigger, player), 0},
+	{(uint16_t)offsetof(Jump_Trigger, parent), 1},
+	{(uint16_t)offsetof(Jump_Trigger, active_region), 0},
+};
 const As3Class Jump_Trigger_class = {
 	"Jump_Trigger", &FlxSprite_class, NULL,
 	.gvt = &Jump_Trigger_gvt,
+	.gcRefs = Jump_Trigger_gcRefs,
+	.gcRefCount = 33,
 };
 
 Jump_Trigger *Jump_Trigger_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Jump_Trigger_inited)
 		Jump_Trigger_static_init();
-	Jump_Trigger *self = as3_alloc_obj(sizeof *self);
+	Jump_Trigger *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Jump_Trigger_class;
 	self->x = NAN;
 	self->y = NAN;

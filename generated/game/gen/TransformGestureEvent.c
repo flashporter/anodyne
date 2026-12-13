@@ -10,14 +10,22 @@ const char *TransformGestureEvent_GESTURE_DIRECTIONAL_TAP = "gestureDirectionalT
 static const GameVT TransformGestureEvent_gvt = {
 	.Event_clone = (void *)TransformGestureEvent_clone,
 };
+static const As3GcRef TransformGestureEvent_gcRefs[] = {
+	{(uint16_t)offsetof(TransformGestureEvent, type), 0},
+	{(uint16_t)offsetof(TransformGestureEvent, target), 1},
+	{(uint16_t)offsetof(TransformGestureEvent, currentTarget), 1},
+	{(uint16_t)offsetof(TransformGestureEvent, phase), 0},
+};
 const As3Class TransformGestureEvent_class = {
 	"TransformGestureEvent", &Event_class, NULL,
 	.gvt = &TransformGestureEvent_gvt,
+	.gcRefs = TransformGestureEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 TransformGestureEvent *TransformGestureEvent_new(const char *type, bool bubbles, bool cancelable, const char *phase, Number localX, Number localY, Number scaleX, Number scaleY, Number rotation, Number offsetX, Number offsetY)
 {
-	TransformGestureEvent *self = as3_alloc_obj(sizeof *self);
+	TransformGestureEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TransformGestureEvent_class;
 	Event_fields((Event *)self);
 	TransformGestureEvent_fields((TransformGestureEvent *)self);

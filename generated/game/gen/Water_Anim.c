@@ -28,16 +28,58 @@ static const GameVT Water_Anim_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Water_Anim_gcRefs[] = {
+	{(uint16_t)offsetof(Water_Anim, cameras), 0},
+	{(uint16_t)offsetof(Water_Anim, velocity), 0},
+	{(uint16_t)offsetof(Water_Anim, acceleration), 0},
+	{(uint16_t)offsetof(Water_Anim, drag), 0},
+	{(uint16_t)offsetof(Water_Anim, maxVelocity), 0},
+	{(uint16_t)offsetof(Water_Anim, scrollFactor), 0},
+	{(uint16_t)offsetof(Water_Anim, _point), 0},
+	{(uint16_t)offsetof(Water_Anim, _rect), 0},
+	{(uint16_t)offsetof(Water_Anim, last), 0},
+	{(uint16_t)offsetof(Water_Anim, path), 0},
+	{(uint16_t)offsetof(Water_Anim, origin), 0},
+	{(uint16_t)offsetof(Water_Anim, offset), 0},
+	{(uint16_t)offsetof(Water_Anim, scale), 0},
+	{(uint16_t)offsetof(Water_Anim, blend), 0},
+	{(uint16_t)offsetof(Water_Anim, framePixels), 0},
+	{(uint16_t)offsetof(Water_Anim, _animations), 0},
+	{(uint16_t)offsetof(Water_Anim, _curAnim), 0},
+	{(uint16_t)offsetof(Water_Anim, _callback), 1},
+	{(uint16_t)offsetof(Water_Anim, _pixels), 0},
+	{(uint16_t)offsetof(Water_Anim, _flashPoint), 0},
+	{(uint16_t)offsetof(Water_Anim, _flashRect), 0},
+	{(uint16_t)offsetof(Water_Anim, _flashRect2), 0},
+	{(uint16_t)offsetof(Water_Anim, _flashPointZero), 0},
+	{(uint16_t)offsetof(Water_Anim, _colorTransform), 0},
+	{(uint16_t)offsetof(Water_Anim, _matrix), 0},
+	{(uint16_t)offsetof(Water_Anim, parabola_thing), 0},
+	{(uint16_t)offsetof(Water_Anim, my_shadow), 0},
+	{(uint16_t)offsetof(Water_Anim, sfx), 1},
+	{(uint16_t)offsetof(Water_Anim, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Water_Anim, xml), 0},
+	{(uint16_t)offsetof(Water_Anim, player), 0},
+	{(uint16_t)offsetof(Water_Anim, parent), 1},
+	{(uint16_t)offsetof(Water_Anim, tl), 0},
+	{(uint16_t)offsetof(Water_Anim, target_tiles), 0},
+	{(uint16_t)offsetof(Water_Anim, target_tile_types), 0},
+	{(uint16_t)offsetof(Water_Anim, map_ref), 0},
+	{(uint16_t)offsetof(Water_Anim, map_name), 0},
+	{(uint16_t)offsetof(Water_Anim, anim_tiles), 0},
+};
 const As3Class Water_Anim_class = {
 	"Water_Anim", &AnoSprite_class, NULL,
 	.gvt = &Water_Anim_gvt,
+	.gcRefs = Water_Anim_gcRefs,
+	.gcRefCount = 38,
 };
 
 Water_Anim *Water_Anim_new(As3List *args)
 {
 	if (!Water_Anim_inited)
 		Water_Anim_static_init();
-	Water_Anim *self = as3_alloc_obj(sizeof *self);
+	Water_Anim *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Water_Anim_class;
 	self->x = NAN;
 	self->y = NAN;

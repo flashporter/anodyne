@@ -39,14 +39,63 @@ static const GameVT TitleState_gvt = {
 	.FlxGroup_add = (void *)FlxGroup_add,
 	.FlxState_create = (void *)TitleState_create,
 };
+static const As3GcRef TitleState_gcRefs[] = {
+	{(uint16_t)offsetof(TitleState, cameras), 0},
+	{(uint16_t)offsetof(TitleState, members), 0},
+	{(uint16_t)offsetof(TitleState, draw_root), 0},
+	{(uint16_t)offsetof(TitleState, _sortIndex), 0},
+	{(uint16_t)offsetof(TitleState, BACK_TEXT_MOBILE), 0},
+	{(uint16_t)offsetof(TitleState, bg), 0},
+	{(uint16_t)offsetof(TitleState, text), 0},
+	{(uint16_t)offsetof(TitleState, filler), 0},
+	{(uint16_t)offsetof(TitleState, version), 0},
+	{(uint16_t)offsetof(TitleState, version_text), 0},
+	{(uint16_t)offsetof(TitleState, ad_text), 0},
+	{(uint16_t)offsetof(TitleState, mac_text), 0},
+	{(uint16_t)offsetof(TitleState, DEBUGTEXT), 0},
+	{(uint16_t)offsetof(TitleState, selector), 0},
+	{(uint16_t)offsetof(TitleState, keywatch), 0},
+	{(uint16_t)offsetof(TitleState, black_overlay), 0},
+	{(uint16_t)offsetof(TitleState, scrolly_background), 0},
+	{(uint16_t)offsetof(TitleState, scrolly_background2), 0},
+	{(uint16_t)offsetof(TitleState, nexus_image), 0},
+	{(uint16_t)offsetof(TitleState, dark_blend), 0},
+	{(uint16_t)offsetof(TitleState, glow_blend), 0},
+	{(uint16_t)offsetof(TitleState, wordmark), 0},
+	{(uint16_t)offsetof(TitleState, wordmark_white), 0},
+	{(uint16_t)offsetof(TitleState, press_enter_sprite), 0},
+	{(uint16_t)offsetof(TitleState, door_glow), 0},
+	{(uint16_t)offsetof(TitleState, door_spin_1), 0},
+	{(uint16_t)offsetof(TitleState, door_spin_2), 0},
+	{(uint16_t)offsetof(TitleState, downsample_fade), 0},
+	{(uint16_t)offsetof(TitleState, btn), 0},
+	{(uint16_t)offsetof(TitleState, health_bar), 0},
+	{(uint16_t)offsetof(TitleState, status_text), 0},
+	{(uint16_t)offsetof(TitleState, t_briar), 0},
+	{(uint16_t)offsetof(TitleState, t_young), 0},
+	{(uint16_t)offsetof(TitleState, other_fade), 0},
+	{(uint16_t)offsetof(TitleState, name_fade), 0},
+	{(uint16_t)offsetof(TitleState, name_buffer), 0},
+	{(uint16_t)offsetof(TitleState, name), 0},
+	{(uint16_t)offsetof(TitleState, name_array), 0},
+	{(uint16_t)offsetof(TitleState, name_array_nrs), 0},
+	{(uint16_t)offsetof(TitleState, name_array_visibilities), 0},
+	{(uint16_t)offsetof(TitleState, controls_state), 0},
+	{(uint16_t)offsetof(TitleState, rect_fade), 0},
+	{(uint16_t)offsetof(TitleState, window_config), 0},
+	{(uint16_t)offsetof(TitleState, window_words), 0},
+	{(uint16_t)offsetof(TitleState, mobile_message), 0},
+};
 const As3Class TitleState_class = {
 	"TitleState", &FlxState_class, (void *(*)(void))TitleState_new,
 	.gvt = &TitleState_gvt,
+	.gcRefs = TitleState_gcRefs,
+	.gcRefCount = 45,
 };
 
 TitleState *TitleState_new(void)
 {
-	TitleState *self = as3_alloc_obj(sizeof *self);
+	TitleState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TitleState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

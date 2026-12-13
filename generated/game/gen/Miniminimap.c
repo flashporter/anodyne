@@ -22,16 +22,53 @@ static const GameVT Miniminimap_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Miniminimap_gcRefs[] = {
+	{(uint16_t)offsetof(Miniminimap, cameras), 0},
+	{(uint16_t)offsetof(Miniminimap, velocity), 0},
+	{(uint16_t)offsetof(Miniminimap, acceleration), 0},
+	{(uint16_t)offsetof(Miniminimap, drag), 0},
+	{(uint16_t)offsetof(Miniminimap, maxVelocity), 0},
+	{(uint16_t)offsetof(Miniminimap, scrollFactor), 0},
+	{(uint16_t)offsetof(Miniminimap, _point), 0},
+	{(uint16_t)offsetof(Miniminimap, _rect), 0},
+	{(uint16_t)offsetof(Miniminimap, last), 0},
+	{(uint16_t)offsetof(Miniminimap, path), 0},
+	{(uint16_t)offsetof(Miniminimap, origin), 0},
+	{(uint16_t)offsetof(Miniminimap, offset), 0},
+	{(uint16_t)offsetof(Miniminimap, scale), 0},
+	{(uint16_t)offsetof(Miniminimap, blend), 0},
+	{(uint16_t)offsetof(Miniminimap, framePixels), 0},
+	{(uint16_t)offsetof(Miniminimap, _animations), 0},
+	{(uint16_t)offsetof(Miniminimap, _curAnim), 0},
+	{(uint16_t)offsetof(Miniminimap, _callback), 1},
+	{(uint16_t)offsetof(Miniminimap, _pixels), 0},
+	{(uint16_t)offsetof(Miniminimap, _flashPoint), 0},
+	{(uint16_t)offsetof(Miniminimap, _flashRect), 0},
+	{(uint16_t)offsetof(Miniminimap, _flashRect2), 0},
+	{(uint16_t)offsetof(Miniminimap, _flashPointZero), 0},
+	{(uint16_t)offsetof(Miniminimap, _colorTransform), 0},
+	{(uint16_t)offsetof(Miniminimap, _matrix), 0},
+	{(uint16_t)offsetof(Miniminimap, parabola_thing), 0},
+	{(uint16_t)offsetof(Miniminimap, my_shadow), 0},
+	{(uint16_t)offsetof(Miniminimap, sfx), 1},
+	{(uint16_t)offsetof(Miniminimap, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Miniminimap, buffer), 0},
+	{(uint16_t)offsetof(Miniminimap, minimap), 0},
+	{(uint16_t)offsetof(Miniminimap, bm), 0},
+	{(uint16_t)offsetof(Miniminimap, t), 0},
+};
 const As3Class Miniminimap_class = {
 	"Miniminimap", &FlxSprite_class, (void *(*)(void))Miniminimap_new,
 	.gvt = &Miniminimap_gvt,
+	.gcRefs = Miniminimap_gcRefs,
+	.gcRefCount = 33,
 };
 
 Miniminimap *Miniminimap_new(void)
 {
 	if (!Miniminimap_inited)
 		Miniminimap_static_init();
-	Miniminimap *self = as3_alloc_obj(sizeof *self);
+	Miniminimap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Miniminimap_class;
 	self->x = NAN;
 	self->y = NAN;

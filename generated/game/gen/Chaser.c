@@ -21,16 +21,54 @@ static const GameVT Chaser_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Chaser_gcRefs[] = {
+	{(uint16_t)offsetof(Chaser, cameras), 0},
+	{(uint16_t)offsetof(Chaser, velocity), 0},
+	{(uint16_t)offsetof(Chaser, acceleration), 0},
+	{(uint16_t)offsetof(Chaser, drag), 0},
+	{(uint16_t)offsetof(Chaser, maxVelocity), 0},
+	{(uint16_t)offsetof(Chaser, scrollFactor), 0},
+	{(uint16_t)offsetof(Chaser, _point), 0},
+	{(uint16_t)offsetof(Chaser, _rect), 0},
+	{(uint16_t)offsetof(Chaser, last), 0},
+	{(uint16_t)offsetof(Chaser, path), 0},
+	{(uint16_t)offsetof(Chaser, origin), 0},
+	{(uint16_t)offsetof(Chaser, offset), 0},
+	{(uint16_t)offsetof(Chaser, scale), 0},
+	{(uint16_t)offsetof(Chaser, blend), 0},
+	{(uint16_t)offsetof(Chaser, framePixels), 0},
+	{(uint16_t)offsetof(Chaser, _animations), 0},
+	{(uint16_t)offsetof(Chaser, _curAnim), 0},
+	{(uint16_t)offsetof(Chaser, _callback), 1},
+	{(uint16_t)offsetof(Chaser, _pixels), 0},
+	{(uint16_t)offsetof(Chaser, _flashPoint), 0},
+	{(uint16_t)offsetof(Chaser, _flashRect), 0},
+	{(uint16_t)offsetof(Chaser, _flashRect2), 0},
+	{(uint16_t)offsetof(Chaser, _flashPointZero), 0},
+	{(uint16_t)offsetof(Chaser, _colorTransform), 0},
+	{(uint16_t)offsetof(Chaser, _matrix), 0},
+	{(uint16_t)offsetof(Chaser, parabola_thing), 0},
+	{(uint16_t)offsetof(Chaser, my_shadow), 0},
+	{(uint16_t)offsetof(Chaser, sfx), 1},
+	{(uint16_t)offsetof(Chaser, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Chaser, xml), 0},
+	{(uint16_t)offsetof(Chaser, player), 0},
+	{(uint16_t)offsetof(Chaser, parent), 1},
+	{(uint16_t)offsetof(Chaser, tl), 0},
+	{(uint16_t)offsetof(Chaser, lookahead), 0},
+};
 const As3Class Chaser_class = {
 	"Chaser", &FlxSprite_class, NULL,
 	.gvt = &Chaser_gvt,
+	.gcRefs = Chaser_gcRefs,
+	.gcRefCount = 34,
 };
 
 Chaser *Chaser_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Chaser_inited)
 		Chaser_static_init();
-	Chaser *self = as3_alloc_obj(sizeof *self);
+	Chaser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Chaser_class;
 	self->x = NAN;
 	self->y = NAN;

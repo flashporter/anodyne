@@ -131,16 +131,60 @@ static const GameVT NPC_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef NPC_gcRefs[] = {
+	{(uint16_t)offsetof(NPC, cameras), 0},
+	{(uint16_t)offsetof(NPC, velocity), 0},
+	{(uint16_t)offsetof(NPC, acceleration), 0},
+	{(uint16_t)offsetof(NPC, drag), 0},
+	{(uint16_t)offsetof(NPC, maxVelocity), 0},
+	{(uint16_t)offsetof(NPC, scrollFactor), 0},
+	{(uint16_t)offsetof(NPC, _point), 0},
+	{(uint16_t)offsetof(NPC, _rect), 0},
+	{(uint16_t)offsetof(NPC, last), 0},
+	{(uint16_t)offsetof(NPC, path), 0},
+	{(uint16_t)offsetof(NPC, origin), 0},
+	{(uint16_t)offsetof(NPC, offset), 0},
+	{(uint16_t)offsetof(NPC, scale), 0},
+	{(uint16_t)offsetof(NPC, blend), 0},
+	{(uint16_t)offsetof(NPC, framePixels), 0},
+	{(uint16_t)offsetof(NPC, _animations), 0},
+	{(uint16_t)offsetof(NPC, _curAnim), 0},
+	{(uint16_t)offsetof(NPC, _callback), 1},
+	{(uint16_t)offsetof(NPC, _pixels), 0},
+	{(uint16_t)offsetof(NPC, _flashPoint), 0},
+	{(uint16_t)offsetof(NPC, _flashRect), 0},
+	{(uint16_t)offsetof(NPC, _flashRect2), 0},
+	{(uint16_t)offsetof(NPC, _flashPointZero), 0},
+	{(uint16_t)offsetof(NPC, _colorTransform), 0},
+	{(uint16_t)offsetof(NPC, _matrix), 0},
+	{(uint16_t)offsetof(NPC, parabola_thing), 0},
+	{(uint16_t)offsetof(NPC, my_shadow), 0},
+	{(uint16_t)offsetof(NPC, sfx), 1},
+	{(uint16_t)offsetof(NPC, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(NPC, xml), 0},
+	{(uint16_t)offsetof(NPC, parent), 1},
+	{(uint16_t)offsetof(NPC, player), 0},
+	{(uint16_t)offsetof(NPC, active_region), 1},
+	{(uint16_t)offsetof(NPC, get_dialogue), 1},
+	{(uint16_t)offsetof(NPC, sparkles), 0},
+	{(uint16_t)offsetof(NPC, generic_update), 1},
+	{(uint16_t)offsetof(NPC, windmill_blades), 0},
+	{(uint16_t)offsetof(NPC, windmill_shell), 0},
+	{(uint16_t)offsetof(NPC, lonk_bush), 0},
+	{(uint16_t)offsetof(NPC, fields_easter_scene), 0},
+};
 const As3Class NPC_class = {
 	"NPC", &FlxSprite_class, NULL,
 	.gvt = &NPC_gvt,
+	.gcRefs = NPC_gcRefs,
+	.gcRefCount = 40,
 };
 
 NPC *NPC_new(As3Xml *_xml, Any _parent, Player *_player)
 {
 	if (!NPC_inited)
 		NPC_static_init();
-	NPC *self = as3_alloc_obj(sizeof *self);
+	NPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NPC_class;
 	self->x = NAN;
 	self->y = NAN;

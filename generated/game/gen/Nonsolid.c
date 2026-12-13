@@ -23,16 +23,49 @@ static const GameVT Nonsolid_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Nonsolid_gcRefs[] = {
+	{(uint16_t)offsetof(Nonsolid, cameras), 0},
+	{(uint16_t)offsetof(Nonsolid, velocity), 0},
+	{(uint16_t)offsetof(Nonsolid, acceleration), 0},
+	{(uint16_t)offsetof(Nonsolid, drag), 0},
+	{(uint16_t)offsetof(Nonsolid, maxVelocity), 0},
+	{(uint16_t)offsetof(Nonsolid, scrollFactor), 0},
+	{(uint16_t)offsetof(Nonsolid, _point), 0},
+	{(uint16_t)offsetof(Nonsolid, _rect), 0},
+	{(uint16_t)offsetof(Nonsolid, last), 0},
+	{(uint16_t)offsetof(Nonsolid, path), 0},
+	{(uint16_t)offsetof(Nonsolid, origin), 0},
+	{(uint16_t)offsetof(Nonsolid, offset), 0},
+	{(uint16_t)offsetof(Nonsolid, scale), 0},
+	{(uint16_t)offsetof(Nonsolid, blend), 0},
+	{(uint16_t)offsetof(Nonsolid, framePixels), 0},
+	{(uint16_t)offsetof(Nonsolid, _animations), 0},
+	{(uint16_t)offsetof(Nonsolid, _curAnim), 0},
+	{(uint16_t)offsetof(Nonsolid, _callback), 1},
+	{(uint16_t)offsetof(Nonsolid, _pixels), 0},
+	{(uint16_t)offsetof(Nonsolid, _flashPoint), 0},
+	{(uint16_t)offsetof(Nonsolid, _flashRect), 0},
+	{(uint16_t)offsetof(Nonsolid, _flashRect2), 0},
+	{(uint16_t)offsetof(Nonsolid, _flashPointZero), 0},
+	{(uint16_t)offsetof(Nonsolid, _colorTransform), 0},
+	{(uint16_t)offsetof(Nonsolid, _matrix), 0},
+	{(uint16_t)offsetof(Nonsolid, parabola_thing), 0},
+	{(uint16_t)offsetof(Nonsolid, my_shadow), 0},
+	{(uint16_t)offsetof(Nonsolid, sfx), 1},
+	{(uint16_t)offsetof(Nonsolid, HURT_SOUND_NAME), 0},
+};
 const As3Class Nonsolid_class = {
 	"Nonsolid", &FlxSprite_class, NULL,
 	.gvt = &Nonsolid_gvt,
+	.gcRefs = Nonsolid_gcRefs,
+	.gcRefCount = 29,
 };
 
 Nonsolid *Nonsolid_new(As3Xml *_xml)
 {
 	if (!Nonsolid_inited)
 		Nonsolid_static_init();
-	Nonsolid *self = as3_alloc_obj(sizeof *self);
+	Nonsolid *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Nonsolid_class;
 	self->x = NAN;
 	self->y = NAN;

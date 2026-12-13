@@ -10,11 +10,13 @@ int32_t SteamConstants_RESPONSE_OnGameOverlayActivated = 3;
 
 const As3Class SteamConstants_class = {
 	"SteamConstants", NULL, (void *(*)(void))SteamConstants_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 SteamConstants *SteamConstants_new(void)
 {
-	SteamConstants *self = as3_alloc_obj(sizeof *self);
+	SteamConstants *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SteamConstants_class;
 	SteamConstants_ctor(self);
 	return self;

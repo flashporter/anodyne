@@ -33,16 +33,54 @@ static const GameVT Annoyer_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Annoyer_gcRefs[] = {
+	{(uint16_t)offsetof(Annoyer, cameras), 0},
+	{(uint16_t)offsetof(Annoyer, velocity), 0},
+	{(uint16_t)offsetof(Annoyer, acceleration), 0},
+	{(uint16_t)offsetof(Annoyer, drag), 0},
+	{(uint16_t)offsetof(Annoyer, maxVelocity), 0},
+	{(uint16_t)offsetof(Annoyer, scrollFactor), 0},
+	{(uint16_t)offsetof(Annoyer, _point), 0},
+	{(uint16_t)offsetof(Annoyer, _rect), 0},
+	{(uint16_t)offsetof(Annoyer, last), 0},
+	{(uint16_t)offsetof(Annoyer, path), 0},
+	{(uint16_t)offsetof(Annoyer, origin), 0},
+	{(uint16_t)offsetof(Annoyer, offset), 0},
+	{(uint16_t)offsetof(Annoyer, scale), 0},
+	{(uint16_t)offsetof(Annoyer, blend), 0},
+	{(uint16_t)offsetof(Annoyer, framePixels), 0},
+	{(uint16_t)offsetof(Annoyer, _animations), 0},
+	{(uint16_t)offsetof(Annoyer, _curAnim), 0},
+	{(uint16_t)offsetof(Annoyer, _callback), 1},
+	{(uint16_t)offsetof(Annoyer, _pixels), 0},
+	{(uint16_t)offsetof(Annoyer, _flashPoint), 0},
+	{(uint16_t)offsetof(Annoyer, _flashRect), 0},
+	{(uint16_t)offsetof(Annoyer, _flashRect2), 0},
+	{(uint16_t)offsetof(Annoyer, _flashPointZero), 0},
+	{(uint16_t)offsetof(Annoyer, _colorTransform), 0},
+	{(uint16_t)offsetof(Annoyer, _matrix), 0},
+	{(uint16_t)offsetof(Annoyer, parabola_thing), 0},
+	{(uint16_t)offsetof(Annoyer, my_shadow), 0},
+	{(uint16_t)offsetof(Annoyer, sfx), 1},
+	{(uint16_t)offsetof(Annoyer, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Annoyer, xml), 0},
+	{(uint16_t)offsetof(Annoyer, target), 0},
+	{(uint16_t)offsetof(Annoyer, swoop_to_point), 0},
+	{(uint16_t)offsetof(Annoyer, parent), 1},
+	{(uint16_t)offsetof(Annoyer, fireballs), 0},
+};
 const As3Class Annoyer_class = {
 	"Annoyer", &FlxSprite_class, NULL,
 	.gvt = &Annoyer_gvt,
+	.gcRefs = Annoyer_gcRefs,
+	.gcRefCount = 34,
 };
 
 Annoyer *Annoyer_new(int32_t x, int32_t y, As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Annoyer_inited)
 		Annoyer_static_init();
-	Annoyer *self = as3_alloc_obj(sizeof *self);
+	Annoyer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Annoyer_class;
 	self->x = NAN;
 	self->y = NAN;

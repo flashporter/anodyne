@@ -23,16 +23,53 @@ static const GameVT Space_Face_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Space_Face_gcRefs[] = {
+	{(uint16_t)offsetof(Space_Face, cameras), 0},
+	{(uint16_t)offsetof(Space_Face, velocity), 0},
+	{(uint16_t)offsetof(Space_Face, acceleration), 0},
+	{(uint16_t)offsetof(Space_Face, drag), 0},
+	{(uint16_t)offsetof(Space_Face, maxVelocity), 0},
+	{(uint16_t)offsetof(Space_Face, scrollFactor), 0},
+	{(uint16_t)offsetof(Space_Face, _point), 0},
+	{(uint16_t)offsetof(Space_Face, _rect), 0},
+	{(uint16_t)offsetof(Space_Face, last), 0},
+	{(uint16_t)offsetof(Space_Face, path), 0},
+	{(uint16_t)offsetof(Space_Face, origin), 0},
+	{(uint16_t)offsetof(Space_Face, offset), 0},
+	{(uint16_t)offsetof(Space_Face, scale), 0},
+	{(uint16_t)offsetof(Space_Face, blend), 0},
+	{(uint16_t)offsetof(Space_Face, framePixels), 0},
+	{(uint16_t)offsetof(Space_Face, _animations), 0},
+	{(uint16_t)offsetof(Space_Face, _curAnim), 0},
+	{(uint16_t)offsetof(Space_Face, _callback), 1},
+	{(uint16_t)offsetof(Space_Face, _pixels), 0},
+	{(uint16_t)offsetof(Space_Face, _flashPoint), 0},
+	{(uint16_t)offsetof(Space_Face, _flashRect), 0},
+	{(uint16_t)offsetof(Space_Face, _flashRect2), 0},
+	{(uint16_t)offsetof(Space_Face, _flashPointZero), 0},
+	{(uint16_t)offsetof(Space_Face, _colorTransform), 0},
+	{(uint16_t)offsetof(Space_Face, _matrix), 0},
+	{(uint16_t)offsetof(Space_Face, parabola_thing), 0},
+	{(uint16_t)offsetof(Space_Face, my_shadow), 0},
+	{(uint16_t)offsetof(Space_Face, sfx), 1},
+	{(uint16_t)offsetof(Space_Face, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Space_Face, xml), 0},
+	{(uint16_t)offsetof(Space_Face, player), 0},
+	{(uint16_t)offsetof(Space_Face, parent), 1},
+	{(uint16_t)offsetof(Space_Face, tl), 0},
+};
 const As3Class Space_Face_class = {
 	"Space_Face", &AnoSprite_class, NULL,
 	.gvt = &Space_Face_gvt,
+	.gcRefs = Space_Face_gcRefs,
+	.gcRefCount = 33,
 };
 
 Space_Face *Space_Face_new(As3List *args)
 {
 	if (!Space_Face_inited)
 		Space_Face_static_init();
-	Space_Face *self = as3_alloc_obj(sizeof *self);
+	Space_Face *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Space_Face_class;
 	self->x = NAN;
 	self->y = NAN;

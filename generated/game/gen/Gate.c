@@ -33,16 +33,53 @@ static const GameVT Gate_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Gate_gcRefs[] = {
+	{(uint16_t)offsetof(Gate, cameras), 0},
+	{(uint16_t)offsetof(Gate, velocity), 0},
+	{(uint16_t)offsetof(Gate, acceleration), 0},
+	{(uint16_t)offsetof(Gate, drag), 0},
+	{(uint16_t)offsetof(Gate, maxVelocity), 0},
+	{(uint16_t)offsetof(Gate, scrollFactor), 0},
+	{(uint16_t)offsetof(Gate, _point), 0},
+	{(uint16_t)offsetof(Gate, _rect), 0},
+	{(uint16_t)offsetof(Gate, last), 0},
+	{(uint16_t)offsetof(Gate, path), 0},
+	{(uint16_t)offsetof(Gate, origin), 0},
+	{(uint16_t)offsetof(Gate, offset), 0},
+	{(uint16_t)offsetof(Gate, scale), 0},
+	{(uint16_t)offsetof(Gate, blend), 0},
+	{(uint16_t)offsetof(Gate, framePixels), 0},
+	{(uint16_t)offsetof(Gate, _animations), 0},
+	{(uint16_t)offsetof(Gate, _curAnim), 0},
+	{(uint16_t)offsetof(Gate, _callback), 1},
+	{(uint16_t)offsetof(Gate, _pixels), 0},
+	{(uint16_t)offsetof(Gate, _flashPoint), 0},
+	{(uint16_t)offsetof(Gate, _flashRect), 0},
+	{(uint16_t)offsetof(Gate, _flashRect2), 0},
+	{(uint16_t)offsetof(Gate, _flashPointZero), 0},
+	{(uint16_t)offsetof(Gate, _colorTransform), 0},
+	{(uint16_t)offsetof(Gate, _matrix), 0},
+	{(uint16_t)offsetof(Gate, parabola_thing), 0},
+	{(uint16_t)offsetof(Gate, my_shadow), 0},
+	{(uint16_t)offsetof(Gate, sfx), 1},
+	{(uint16_t)offsetof(Gate, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Gate, xml), 0},
+	{(uint16_t)offsetof(Gate, type), 0},
+	{(uint16_t)offsetof(Gate, player), 0},
+	{(uint16_t)offsetof(Gate, grid_coords), 0},
+};
 const As3Class Gate_class = {
 	"Gate", &FlxSprite_class, NULL,
 	.gvt = &Gate_gvt,
+	.gcRefs = Gate_gcRefs,
+	.gcRefCount = 33,
 };
 
 Gate *Gate_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player)
 {
 	if (!Gate_inited)
 		Gate_static_init();
-	Gate *self = as3_alloc_obj(sizeof *self);
+	Gate *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Gate_class;
 	self->x = NAN;
 	self->y = NAN;

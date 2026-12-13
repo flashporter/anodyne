@@ -19,16 +19,53 @@ static const GameVT Dash_Pad_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Dash_Pad_gcRefs[] = {
+	{(uint16_t)offsetof(Dash_Pad, cameras), 0},
+	{(uint16_t)offsetof(Dash_Pad, velocity), 0},
+	{(uint16_t)offsetof(Dash_Pad, acceleration), 0},
+	{(uint16_t)offsetof(Dash_Pad, drag), 0},
+	{(uint16_t)offsetof(Dash_Pad, maxVelocity), 0},
+	{(uint16_t)offsetof(Dash_Pad, scrollFactor), 0},
+	{(uint16_t)offsetof(Dash_Pad, _point), 0},
+	{(uint16_t)offsetof(Dash_Pad, _rect), 0},
+	{(uint16_t)offsetof(Dash_Pad, last), 0},
+	{(uint16_t)offsetof(Dash_Pad, path), 0},
+	{(uint16_t)offsetof(Dash_Pad, origin), 0},
+	{(uint16_t)offsetof(Dash_Pad, offset), 0},
+	{(uint16_t)offsetof(Dash_Pad, scale), 0},
+	{(uint16_t)offsetof(Dash_Pad, blend), 0},
+	{(uint16_t)offsetof(Dash_Pad, framePixels), 0},
+	{(uint16_t)offsetof(Dash_Pad, _animations), 0},
+	{(uint16_t)offsetof(Dash_Pad, _curAnim), 0},
+	{(uint16_t)offsetof(Dash_Pad, _callback), 1},
+	{(uint16_t)offsetof(Dash_Pad, _pixels), 0},
+	{(uint16_t)offsetof(Dash_Pad, _flashPoint), 0},
+	{(uint16_t)offsetof(Dash_Pad, _flashRect), 0},
+	{(uint16_t)offsetof(Dash_Pad, _flashRect2), 0},
+	{(uint16_t)offsetof(Dash_Pad, _flashPointZero), 0},
+	{(uint16_t)offsetof(Dash_Pad, _colorTransform), 0},
+	{(uint16_t)offsetof(Dash_Pad, _matrix), 0},
+	{(uint16_t)offsetof(Dash_Pad, parabola_thing), 0},
+	{(uint16_t)offsetof(Dash_Pad, my_shadow), 0},
+	{(uint16_t)offsetof(Dash_Pad, sfx), 1},
+	{(uint16_t)offsetof(Dash_Pad, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Dash_Pad, xml), 0},
+	{(uint16_t)offsetof(Dash_Pad, parent), 1},
+	{(uint16_t)offsetof(Dash_Pad, player), 0},
+	{(uint16_t)offsetof(Dash_Pad, player_tracker), 0},
+};
 const As3Class Dash_Pad_class = {
 	"Dash_Pad", &FlxSprite_class, NULL,
 	.gvt = &Dash_Pad_gvt,
+	.gcRefs = Dash_Pad_gcRefs,
+	.gcRefCount = 33,
 };
 
 Dash_Pad *Dash_Pad_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Dash_Pad_inited)
 		Dash_Pad_static_init();
-	Dash_Pad *self = as3_alloc_obj(sizeof *self);
+	Dash_Pad *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dash_Pad_class;
 	self->x = NAN;
 	self->y = NAN;

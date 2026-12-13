@@ -5,14 +5,19 @@ static const GameVT ShaderFilter_gvt = {
 	.BitmapFilter_clone = (void *)ShaderFilter_clone,
 	.BitmapFilter_applyTo = (void *)ShaderFilter_applyTo,
 };
+static const As3GcRef ShaderFilter_gcRefs[] = {
+	{(uint16_t)offsetof(ShaderFilter, shader), 0},
+};
 const As3Class ShaderFilter_class = {
 	"ShaderFilter", &BitmapFilter_class, NULL,
 	.gvt = &ShaderFilter_gvt,
+	.gcRefs = ShaderFilter_gcRefs,
+	.gcRefCount = 1,
 };
 
 ShaderFilter *ShaderFilter_new(Shader *shader)
 {
-	ShaderFilter *self = as3_alloc_obj(sizeof *self);
+	ShaderFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ShaderFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	ShaderFilter_fields((ShaderFilter *)self);

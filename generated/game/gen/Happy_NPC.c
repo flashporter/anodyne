@@ -27,16 +27,54 @@ static const GameVT Happy_NPC_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Happy_NPC_gcRefs[] = {
+	{(uint16_t)offsetof(Happy_NPC, cameras), 0},
+	{(uint16_t)offsetof(Happy_NPC, velocity), 0},
+	{(uint16_t)offsetof(Happy_NPC, acceleration), 0},
+	{(uint16_t)offsetof(Happy_NPC, drag), 0},
+	{(uint16_t)offsetof(Happy_NPC, maxVelocity), 0},
+	{(uint16_t)offsetof(Happy_NPC, scrollFactor), 0},
+	{(uint16_t)offsetof(Happy_NPC, _point), 0},
+	{(uint16_t)offsetof(Happy_NPC, _rect), 0},
+	{(uint16_t)offsetof(Happy_NPC, last), 0},
+	{(uint16_t)offsetof(Happy_NPC, path), 0},
+	{(uint16_t)offsetof(Happy_NPC, origin), 0},
+	{(uint16_t)offsetof(Happy_NPC, offset), 0},
+	{(uint16_t)offsetof(Happy_NPC, scale), 0},
+	{(uint16_t)offsetof(Happy_NPC, blend), 0},
+	{(uint16_t)offsetof(Happy_NPC, framePixels), 0},
+	{(uint16_t)offsetof(Happy_NPC, _animations), 0},
+	{(uint16_t)offsetof(Happy_NPC, _curAnim), 0},
+	{(uint16_t)offsetof(Happy_NPC, _callback), 1},
+	{(uint16_t)offsetof(Happy_NPC, _pixels), 0},
+	{(uint16_t)offsetof(Happy_NPC, _flashPoint), 0},
+	{(uint16_t)offsetof(Happy_NPC, _flashRect), 0},
+	{(uint16_t)offsetof(Happy_NPC, _flashRect2), 0},
+	{(uint16_t)offsetof(Happy_NPC, _flashPointZero), 0},
+	{(uint16_t)offsetof(Happy_NPC, _colorTransform), 0},
+	{(uint16_t)offsetof(Happy_NPC, _matrix), 0},
+	{(uint16_t)offsetof(Happy_NPC, parabola_thing), 0},
+	{(uint16_t)offsetof(Happy_NPC, my_shadow), 0},
+	{(uint16_t)offsetof(Happy_NPC, sfx), 1},
+	{(uint16_t)offsetof(Happy_NPC, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Happy_NPC, xml), 0},
+	{(uint16_t)offsetof(Happy_NPC, player), 0},
+	{(uint16_t)offsetof(Happy_NPC, parent), 1},
+	{(uint16_t)offsetof(Happy_NPC, tl), 0},
+	{(uint16_t)offsetof(Happy_NPC, active_region), 0},
+};
 const As3Class Happy_NPC_class = {
 	"Happy_NPC", &AnoSprite_class, NULL,
 	.gvt = &Happy_NPC_gvt,
+	.gcRefs = Happy_NPC_gcRefs,
+	.gcRefCount = 34,
 };
 
 Happy_NPC *Happy_NPC_new(As3List *a)
 {
 	if (!Happy_NPC_inited)
 		Happy_NPC_static_init();
-	Happy_NPC *self = as3_alloc_obj(sizeof *self);
+	Happy_NPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Happy_NPC_class;
 	self->x = NAN;
 	self->y = NAN;

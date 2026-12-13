@@ -21,16 +21,53 @@ static const GameVT Suburb_Killer_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Suburb_Killer_gcRefs[] = {
+	{(uint16_t)offsetof(Suburb_Killer, cameras), 0},
+	{(uint16_t)offsetof(Suburb_Killer, velocity), 0},
+	{(uint16_t)offsetof(Suburb_Killer, acceleration), 0},
+	{(uint16_t)offsetof(Suburb_Killer, drag), 0},
+	{(uint16_t)offsetof(Suburb_Killer, maxVelocity), 0},
+	{(uint16_t)offsetof(Suburb_Killer, scrollFactor), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _point), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _rect), 0},
+	{(uint16_t)offsetof(Suburb_Killer, last), 0},
+	{(uint16_t)offsetof(Suburb_Killer, path), 0},
+	{(uint16_t)offsetof(Suburb_Killer, origin), 0},
+	{(uint16_t)offsetof(Suburb_Killer, offset), 0},
+	{(uint16_t)offsetof(Suburb_Killer, scale), 0},
+	{(uint16_t)offsetof(Suburb_Killer, blend), 0},
+	{(uint16_t)offsetof(Suburb_Killer, framePixels), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _animations), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _curAnim), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _callback), 1},
+	{(uint16_t)offsetof(Suburb_Killer, _pixels), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _flashPoint), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _flashRect), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _flashRect2), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _flashPointZero), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _colorTransform), 0},
+	{(uint16_t)offsetof(Suburb_Killer, _matrix), 0},
+	{(uint16_t)offsetof(Suburb_Killer, parabola_thing), 0},
+	{(uint16_t)offsetof(Suburb_Killer, my_shadow), 0},
+	{(uint16_t)offsetof(Suburb_Killer, sfx), 1},
+	{(uint16_t)offsetof(Suburb_Killer, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Suburb_Killer, xml), 0},
+	{(uint16_t)offsetof(Suburb_Killer, player), 0},
+	{(uint16_t)offsetof(Suburb_Killer, parent), 1},
+	{(uint16_t)offsetof(Suburb_Killer, tl), 0},
+};
 const As3Class Suburb_Killer_class = {
 	"Suburb_Killer", &AnoSprite_class, NULL,
 	.gvt = &Suburb_Killer_gvt,
+	.gcRefs = Suburb_Killer_gcRefs,
+	.gcRefCount = 33,
 };
 
 Suburb_Killer *Suburb_Killer_new(As3List *args)
 {
 	if (!Suburb_Killer_inited)
 		Suburb_Killer_static_init();
-	Suburb_Killer *self = as3_alloc_obj(sizeof *self);
+	Suburb_Killer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Suburb_Killer_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -13,14 +13,23 @@ static const GameVT PushableFlxState_gvt = {
 	.FlxState_create = (void *)PushableFlxState_create,
 	.PushableFlxState_push = (void *)PushableFlxState_push,
 };
+static const As3GcRef PushableFlxState_gcRefs[] = {
+	{(uint16_t)offsetof(PushableFlxState, cameras), 0},
+	{(uint16_t)offsetof(PushableFlxState, members), 0},
+	{(uint16_t)offsetof(PushableFlxState, draw_root), 0},
+	{(uint16_t)offsetof(PushableFlxState, _sortIndex), 0},
+	{(uint16_t)offsetof(PushableFlxState, parent), 1},
+};
 const As3Class PushableFlxState_class = {
 	"PushableFlxState", &FlxState_class, (void *(*)(void))PushableFlxState_new,
 	.gvt = &PushableFlxState_gvt,
+	.gcRefs = PushableFlxState_gcRefs,
+	.gcRefCount = 5,
 };
 
 PushableFlxState *PushableFlxState_new(void)
 {
-	PushableFlxState *self = as3_alloc_obj(sizeof *self);
+	PushableFlxState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PushableFlxState_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

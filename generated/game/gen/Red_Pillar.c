@@ -25,16 +25,54 @@ static const GameVT Red_Pillar_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Red_Pillar_gcRefs[] = {
+	{(uint16_t)offsetof(Red_Pillar, cameras), 0},
+	{(uint16_t)offsetof(Red_Pillar, velocity), 0},
+	{(uint16_t)offsetof(Red_Pillar, acceleration), 0},
+	{(uint16_t)offsetof(Red_Pillar, drag), 0},
+	{(uint16_t)offsetof(Red_Pillar, maxVelocity), 0},
+	{(uint16_t)offsetof(Red_Pillar, scrollFactor), 0},
+	{(uint16_t)offsetof(Red_Pillar, _point), 0},
+	{(uint16_t)offsetof(Red_Pillar, _rect), 0},
+	{(uint16_t)offsetof(Red_Pillar, last), 0},
+	{(uint16_t)offsetof(Red_Pillar, path), 0},
+	{(uint16_t)offsetof(Red_Pillar, origin), 0},
+	{(uint16_t)offsetof(Red_Pillar, offset), 0},
+	{(uint16_t)offsetof(Red_Pillar, scale), 0},
+	{(uint16_t)offsetof(Red_Pillar, blend), 0},
+	{(uint16_t)offsetof(Red_Pillar, framePixels), 0},
+	{(uint16_t)offsetof(Red_Pillar, _animations), 0},
+	{(uint16_t)offsetof(Red_Pillar, _curAnim), 0},
+	{(uint16_t)offsetof(Red_Pillar, _callback), 1},
+	{(uint16_t)offsetof(Red_Pillar, _pixels), 0},
+	{(uint16_t)offsetof(Red_Pillar, _flashPoint), 0},
+	{(uint16_t)offsetof(Red_Pillar, _flashRect), 0},
+	{(uint16_t)offsetof(Red_Pillar, _flashRect2), 0},
+	{(uint16_t)offsetof(Red_Pillar, _flashPointZero), 0},
+	{(uint16_t)offsetof(Red_Pillar, _colorTransform), 0},
+	{(uint16_t)offsetof(Red_Pillar, _matrix), 0},
+	{(uint16_t)offsetof(Red_Pillar, parabola_thing), 0},
+	{(uint16_t)offsetof(Red_Pillar, my_shadow), 0},
+	{(uint16_t)offsetof(Red_Pillar, sfx), 1},
+	{(uint16_t)offsetof(Red_Pillar, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Red_Pillar, xml), 0},
+	{(uint16_t)offsetof(Red_Pillar, player), 0},
+	{(uint16_t)offsetof(Red_Pillar, parent), 1},
+	{(uint16_t)offsetof(Red_Pillar, active_region), 0},
+	{(uint16_t)offsetof(Red_Pillar, ripple), 0},
+};
 const As3Class Red_Pillar_class = {
 	"Red_Pillar", &FlxSprite_class, NULL,
 	.gvt = &Red_Pillar_gvt,
+	.gcRefs = Red_Pillar_gcRefs,
+	.gcRefCount = 34,
 };
 
 Red_Pillar *Red_Pillar_new(As3Xml *_xml, Player *_p, Any _parent)
 {
 	if (!Red_Pillar_inited)
 		Red_Pillar_static_init();
-	Red_Pillar *self = as3_alloc_obj(sizeof *self);
+	Red_Pillar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Red_Pillar_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -27,16 +27,53 @@ static const GameVT Frog_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Frog_gcRefs[] = {
+	{(uint16_t)offsetof(Frog, cameras), 0},
+	{(uint16_t)offsetof(Frog, velocity), 0},
+	{(uint16_t)offsetof(Frog, acceleration), 0},
+	{(uint16_t)offsetof(Frog, drag), 0},
+	{(uint16_t)offsetof(Frog, maxVelocity), 0},
+	{(uint16_t)offsetof(Frog, scrollFactor), 0},
+	{(uint16_t)offsetof(Frog, _point), 0},
+	{(uint16_t)offsetof(Frog, _rect), 0},
+	{(uint16_t)offsetof(Frog, last), 0},
+	{(uint16_t)offsetof(Frog, path), 0},
+	{(uint16_t)offsetof(Frog, origin), 0},
+	{(uint16_t)offsetof(Frog, offset), 0},
+	{(uint16_t)offsetof(Frog, scale), 0},
+	{(uint16_t)offsetof(Frog, blend), 0},
+	{(uint16_t)offsetof(Frog, framePixels), 0},
+	{(uint16_t)offsetof(Frog, _animations), 0},
+	{(uint16_t)offsetof(Frog, _curAnim), 0},
+	{(uint16_t)offsetof(Frog, _callback), 1},
+	{(uint16_t)offsetof(Frog, _pixels), 0},
+	{(uint16_t)offsetof(Frog, _flashPoint), 0},
+	{(uint16_t)offsetof(Frog, _flashRect), 0},
+	{(uint16_t)offsetof(Frog, _flashRect2), 0},
+	{(uint16_t)offsetof(Frog, _flashPointZero), 0},
+	{(uint16_t)offsetof(Frog, _colorTransform), 0},
+	{(uint16_t)offsetof(Frog, _matrix), 0},
+	{(uint16_t)offsetof(Frog, parabola_thing), 0},
+	{(uint16_t)offsetof(Frog, my_shadow), 0},
+	{(uint16_t)offsetof(Frog, sfx), 1},
+	{(uint16_t)offsetof(Frog, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Frog, xml), 0},
+	{(uint16_t)offsetof(Frog, player), 0},
+	{(uint16_t)offsetof(Frog, parent), 1},
+	{(uint16_t)offsetof(Frog, y_bullets), 0},
+};
 const As3Class Frog_class = {
 	"Frog", &FlxSprite_class, NULL,
 	.gvt = &Frog_gvt,
+	.gcRefs = Frog_gcRefs,
+	.gcRefCount = 33,
 };
 
 Frog *Frog_new(As3Xml *_xml, Player *_player, Any _parent)
 {
 	if (!Frog_inited)
 		Frog_static_init();
-	Frog *self = as3_alloc_obj(sizeof *self);
+	Frog *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Frog_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -19,16 +19,52 @@ static const GameVT Red_Walker_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Red_Walker_gcRefs[] = {
+	{(uint16_t)offsetof(Red_Walker, cameras), 0},
+	{(uint16_t)offsetof(Red_Walker, velocity), 0},
+	{(uint16_t)offsetof(Red_Walker, acceleration), 0},
+	{(uint16_t)offsetof(Red_Walker, drag), 0},
+	{(uint16_t)offsetof(Red_Walker, maxVelocity), 0},
+	{(uint16_t)offsetof(Red_Walker, scrollFactor), 0},
+	{(uint16_t)offsetof(Red_Walker, _point), 0},
+	{(uint16_t)offsetof(Red_Walker, _rect), 0},
+	{(uint16_t)offsetof(Red_Walker, last), 0},
+	{(uint16_t)offsetof(Red_Walker, path), 0},
+	{(uint16_t)offsetof(Red_Walker, origin), 0},
+	{(uint16_t)offsetof(Red_Walker, offset), 0},
+	{(uint16_t)offsetof(Red_Walker, scale), 0},
+	{(uint16_t)offsetof(Red_Walker, blend), 0},
+	{(uint16_t)offsetof(Red_Walker, framePixels), 0},
+	{(uint16_t)offsetof(Red_Walker, _animations), 0},
+	{(uint16_t)offsetof(Red_Walker, _curAnim), 0},
+	{(uint16_t)offsetof(Red_Walker, _callback), 1},
+	{(uint16_t)offsetof(Red_Walker, _pixels), 0},
+	{(uint16_t)offsetof(Red_Walker, _flashPoint), 0},
+	{(uint16_t)offsetof(Red_Walker, _flashRect), 0},
+	{(uint16_t)offsetof(Red_Walker, _flashRect2), 0},
+	{(uint16_t)offsetof(Red_Walker, _flashPointZero), 0},
+	{(uint16_t)offsetof(Red_Walker, _colorTransform), 0},
+	{(uint16_t)offsetof(Red_Walker, _matrix), 0},
+	{(uint16_t)offsetof(Red_Walker, parabola_thing), 0},
+	{(uint16_t)offsetof(Red_Walker, my_shadow), 0},
+	{(uint16_t)offsetof(Red_Walker, sfx), 1},
+	{(uint16_t)offsetof(Red_Walker, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Red_Walker, xml), 0},
+	{(uint16_t)offsetof(Red_Walker, tl), 0},
+	{(uint16_t)offsetof(Red_Walker, player), 0},
+};
 const As3Class Red_Walker_class = {
 	"Red_Walker", &FlxSprite_class, NULL,
 	.gvt = &Red_Walker_gvt,
+	.gcRefs = Red_Walker_gcRefs,
+	.gcRefCount = 32,
 };
 
 Red_Walker *Red_Walker_new(As3Xml *_xml, Player *_player)
 {
 	if (!Red_Walker_inited)
 		Red_Walker_static_init();
-	Red_Walker *self = as3_alloc_obj(sizeof *self);
+	Red_Walker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Red_Walker_class;
 	self->x = NAN;
 	self->y = NAN;

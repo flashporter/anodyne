@@ -19,14 +19,24 @@ static const GameVT HealthBar_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxGroup_add = (void *)FlxGroup_add,
 };
+static const As3GcRef HealthBar_gcRefs[] = {
+	{(uint16_t)offsetof(HealthBar, cameras), 0},
+	{(uint16_t)offsetof(HealthBar, members), 0},
+	{(uint16_t)offsetof(HealthBar, draw_root), 0},
+	{(uint16_t)offsetof(HealthBar, _sortIndex), 0},
+	{(uint16_t)offsetof(HealthBar, health_boxes), 0},
+	{(uint16_t)offsetof(HealthBar, NO_SCROLL), 0},
+};
 const As3Class HealthBar_class = {
 	"HealthBar", &FlxGroup_class, NULL,
 	.gvt = &HealthBar_gvt,
+	.gcRefs = HealthBar_gcRefs,
+	.gcRefCount = 6,
 };
 
 HealthBar *HealthBar_new(int32_t _x, int32_t _y, int32_t _max_health)
 {
-	HealthBar *self = as3_alloc_obj(sizeof *self);
+	HealthBar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HealthBar_class;
 	self->length = NAN;
 	AS3_STORE_FIELD(FlxSprite *, self, self->draw_root, NULL);

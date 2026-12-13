@@ -3,11 +3,13 @@
 
 const As3Class FlxGridOverlay_class = {
 	"FlxGridOverlay", NULL, (void *(*)(void))FlxGridOverlay_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlxGridOverlay *FlxGridOverlay_new(void)
 {
-	FlxGridOverlay *self = as3_alloc_obj(sizeof *self);
+	FlxGridOverlay *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGridOverlay_class;
 	FlxGridOverlay_ctor(self);
 	return self;

@@ -9,11 +9,13 @@ bool Multitouch_mapTouchToMouse = true;
 
 const As3Class Multitouch_class = {
 	"Multitouch", NULL, (void *(*)(void))Multitouch_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Multitouch *Multitouch_new(void)
 {
-	Multitouch *self = as3_alloc_obj(sizeof *self);
+	Multitouch *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Multitouch_class;
 	Multitouch_fields((Multitouch *)self);
 	Multitouch_ctor(self);

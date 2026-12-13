@@ -20,16 +20,52 @@ static const GameVT Wall_Laser_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Wall_Laser_gcRefs[] = {
+	{(uint16_t)offsetof(Wall_Laser, cameras), 0},
+	{(uint16_t)offsetof(Wall_Laser, velocity), 0},
+	{(uint16_t)offsetof(Wall_Laser, acceleration), 0},
+	{(uint16_t)offsetof(Wall_Laser, drag), 0},
+	{(uint16_t)offsetof(Wall_Laser, maxVelocity), 0},
+	{(uint16_t)offsetof(Wall_Laser, scrollFactor), 0},
+	{(uint16_t)offsetof(Wall_Laser, _point), 0},
+	{(uint16_t)offsetof(Wall_Laser, _rect), 0},
+	{(uint16_t)offsetof(Wall_Laser, last), 0},
+	{(uint16_t)offsetof(Wall_Laser, path), 0},
+	{(uint16_t)offsetof(Wall_Laser, origin), 0},
+	{(uint16_t)offsetof(Wall_Laser, offset), 0},
+	{(uint16_t)offsetof(Wall_Laser, scale), 0},
+	{(uint16_t)offsetof(Wall_Laser, blend), 0},
+	{(uint16_t)offsetof(Wall_Laser, framePixels), 0},
+	{(uint16_t)offsetof(Wall_Laser, _animations), 0},
+	{(uint16_t)offsetof(Wall_Laser, _curAnim), 0},
+	{(uint16_t)offsetof(Wall_Laser, _callback), 1},
+	{(uint16_t)offsetof(Wall_Laser, _pixels), 0},
+	{(uint16_t)offsetof(Wall_Laser, _flashPoint), 0},
+	{(uint16_t)offsetof(Wall_Laser, _flashRect), 0},
+	{(uint16_t)offsetof(Wall_Laser, _flashRect2), 0},
+	{(uint16_t)offsetof(Wall_Laser, _flashPointZero), 0},
+	{(uint16_t)offsetof(Wall_Laser, _colorTransform), 0},
+	{(uint16_t)offsetof(Wall_Laser, _matrix), 0},
+	{(uint16_t)offsetof(Wall_Laser, parabola_thing), 0},
+	{(uint16_t)offsetof(Wall_Laser, my_shadow), 0},
+	{(uint16_t)offsetof(Wall_Laser, sfx), 1},
+	{(uint16_t)offsetof(Wall_Laser, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Wall_Laser, type), 0},
+	{(uint16_t)offsetof(Wall_Laser, laser), 0},
+	{(uint16_t)offsetof(Wall_Laser, soundObj), 0},
+};
 const As3Class Wall_Laser_class = {
 	"Wall_Laser", &FlxSprite_class, NULL,
 	.gvt = &Wall_Laser_gvt,
+	.gcRefs = Wall_Laser_gcRefs,
+	.gcRefCount = 32,
 };
 
 Wall_Laser *Wall_Laser_new(int32_t _x, int32_t _y, const char *_type, int32_t _local_id)
 {
 	if (!Wall_Laser_inited)
 		Wall_Laser_static_init();
-	Wall_Laser *self = as3_alloc_obj(sizeof *self);
+	Wall_Laser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Wall_Laser_class;
 	self->x = NAN;
 	self->y = NAN;

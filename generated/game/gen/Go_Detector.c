@@ -24,16 +24,59 @@ static const GameVT Go_Detector_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Go_Detector_gcRefs[] = {
+	{(uint16_t)offsetof(Go_Detector, cameras), 0},
+	{(uint16_t)offsetof(Go_Detector, velocity), 0},
+	{(uint16_t)offsetof(Go_Detector, acceleration), 0},
+	{(uint16_t)offsetof(Go_Detector, drag), 0},
+	{(uint16_t)offsetof(Go_Detector, maxVelocity), 0},
+	{(uint16_t)offsetof(Go_Detector, scrollFactor), 0},
+	{(uint16_t)offsetof(Go_Detector, _point), 0},
+	{(uint16_t)offsetof(Go_Detector, _rect), 0},
+	{(uint16_t)offsetof(Go_Detector, last), 0},
+	{(uint16_t)offsetof(Go_Detector, path), 0},
+	{(uint16_t)offsetof(Go_Detector, origin), 0},
+	{(uint16_t)offsetof(Go_Detector, offset), 0},
+	{(uint16_t)offsetof(Go_Detector, scale), 0},
+	{(uint16_t)offsetof(Go_Detector, blend), 0},
+	{(uint16_t)offsetof(Go_Detector, framePixels), 0},
+	{(uint16_t)offsetof(Go_Detector, _animations), 0},
+	{(uint16_t)offsetof(Go_Detector, _curAnim), 0},
+	{(uint16_t)offsetof(Go_Detector, _callback), 1},
+	{(uint16_t)offsetof(Go_Detector, _pixels), 0},
+	{(uint16_t)offsetof(Go_Detector, _flashPoint), 0},
+	{(uint16_t)offsetof(Go_Detector, _flashRect), 0},
+	{(uint16_t)offsetof(Go_Detector, _flashRect2), 0},
+	{(uint16_t)offsetof(Go_Detector, _flashPointZero), 0},
+	{(uint16_t)offsetof(Go_Detector, _colorTransform), 0},
+	{(uint16_t)offsetof(Go_Detector, _matrix), 0},
+	{(uint16_t)offsetof(Go_Detector, parabola_thing), 0},
+	{(uint16_t)offsetof(Go_Detector, my_shadow), 0},
+	{(uint16_t)offsetof(Go_Detector, sfx), 1},
+	{(uint16_t)offsetof(Go_Detector, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Go_Detector, xml), 0},
+	{(uint16_t)offsetof(Go_Detector, player), 0},
+	{(uint16_t)offsetof(Go_Detector, parent), 1},
+	{(uint16_t)offsetof(Go_Detector, tl), 0},
+	{(uint16_t)offsetof(Go_Detector, map), 0},
+	{(uint16_t)offsetof(Go_Detector, door), 0},
+	{(uint16_t)offsetof(Go_Detector, RED_PT), 0},
+	{(uint16_t)offsetof(Go_Detector, BLUE_PT), 0},
+	{(uint16_t)offsetof(Go_Detector, GREEN_PT), 0},
+	{(uint16_t)offsetof(Go_Detector, YELLOW_PT), 0},
+};
 const As3Class Go_Detector_class = {
 	"Go_Detector", &AnoSprite_class, NULL,
 	.gvt = &Go_Detector_gvt,
+	.gcRefs = Go_Detector_gcRefs,
+	.gcRefCount = 39,
 };
 
 Go_Detector *Go_Detector_new(As3List *args)
 {
 	if (!Go_Detector_inited)
 		Go_Detector_static_init();
-	Go_Detector *self = as3_alloc_obj(sizeof *self);
+	Go_Detector *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Go_Detector_class;
 	self->x = NAN;
 	self->y = NAN;

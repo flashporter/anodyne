@@ -87,16 +87,50 @@ static const GameVT EventScripts_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef EventScripts_gcRefs[] = {
+	{(uint16_t)offsetof(EventScripts, cameras), 0},
+	{(uint16_t)offsetof(EventScripts, velocity), 0},
+	{(uint16_t)offsetof(EventScripts, acceleration), 0},
+	{(uint16_t)offsetof(EventScripts, drag), 0},
+	{(uint16_t)offsetof(EventScripts, maxVelocity), 0},
+	{(uint16_t)offsetof(EventScripts, scrollFactor), 0},
+	{(uint16_t)offsetof(EventScripts, _point), 0},
+	{(uint16_t)offsetof(EventScripts, _rect), 0},
+	{(uint16_t)offsetof(EventScripts, last), 0},
+	{(uint16_t)offsetof(EventScripts, path), 0},
+	{(uint16_t)offsetof(EventScripts, origin), 0},
+	{(uint16_t)offsetof(EventScripts, offset), 0},
+	{(uint16_t)offsetof(EventScripts, scale), 0},
+	{(uint16_t)offsetof(EventScripts, blend), 0},
+	{(uint16_t)offsetof(EventScripts, framePixels), 0},
+	{(uint16_t)offsetof(EventScripts, _animations), 0},
+	{(uint16_t)offsetof(EventScripts, _curAnim), 0},
+	{(uint16_t)offsetof(EventScripts, _callback), 1},
+	{(uint16_t)offsetof(EventScripts, _pixels), 0},
+	{(uint16_t)offsetof(EventScripts, _flashPoint), 0},
+	{(uint16_t)offsetof(EventScripts, _flashRect), 0},
+	{(uint16_t)offsetof(EventScripts, _flashRect2), 0},
+	{(uint16_t)offsetof(EventScripts, _flashPointZero), 0},
+	{(uint16_t)offsetof(EventScripts, _colorTransform), 0},
+	{(uint16_t)offsetof(EventScripts, _matrix), 0},
+	{(uint16_t)offsetof(EventScripts, parabola_thing), 0},
+	{(uint16_t)offsetof(EventScripts, my_shadow), 0},
+	{(uint16_t)offsetof(EventScripts, sfx), 1},
+	{(uint16_t)offsetof(EventScripts, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(EventScripts, xml), 0},
+};
 const As3Class EventScripts_class = {
 	"EventScripts", &FlxSprite_class, (void *(*)(void))EventScripts_new,
 	.gvt = &EventScripts_gvt,
+	.gcRefs = EventScripts_gcRefs,
+	.gcRefCount = 30,
 };
 
 EventScripts *EventScripts_new(void)
 {
 	if (!EventScripts_inited)
 		EventScripts_static_init();
-	EventScripts *self = as3_alloc_obj(sizeof *self);
+	EventScripts *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EventScripts_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -60,11 +60,13 @@ int32_t CLASS_ID_MITRA = 310;
 
 const As3Class CLASS_ID_class = {
 	"CLASS_ID", NULL, (void *(*)(void))CLASS_ID_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 CLASS_ID *CLASS_ID_new(void)
 {
-	CLASS_ID *self = as3_alloc_obj(sizeof *self);
+	CLASS_ID *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CLASS_ID_class;
 	CLASS_ID_ctor(self);
 	return self;

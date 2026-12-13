@@ -21,16 +21,38 @@ static const GameVT FlxSound_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_onScreen = (void *)FlxObject_onScreen,
 };
+static const As3GcRef FlxSound_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSound, cameras), 0},
+	{(uint16_t)offsetof(FlxSound, velocity), 0},
+	{(uint16_t)offsetof(FlxSound, acceleration), 0},
+	{(uint16_t)offsetof(FlxSound, drag), 0},
+	{(uint16_t)offsetof(FlxSound, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxSound, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxSound, _point), 0},
+	{(uint16_t)offsetof(FlxSound, _rect), 0},
+	{(uint16_t)offsetof(FlxSound, last), 0},
+	{(uint16_t)offsetof(FlxSound, path), 0},
+	{(uint16_t)offsetof(FlxSound, name), 0},
+	{(uint16_t)offsetof(FlxSound, artist), 0},
+	{(uint16_t)offsetof(FlxSound, _sound), 0},
+	{(uint16_t)offsetof(FlxSound, _in), 0},
+	{(uint16_t)offsetof(FlxSound, _channel), 0},
+	{(uint16_t)offsetof(FlxSound, _transform), 0},
+	{(uint16_t)offsetof(FlxSound, _core), 0},
+	{(uint16_t)offsetof(FlxSound, _point2), 0},
+};
 const As3Class FlxSound_class = {
 	"FlxSound", &FlxObject_class, (void *(*)(void))FlxSound_new,
 	.gvt = &FlxSound_gvt,
+	.gcRefs = FlxSound_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxSound *FlxSound_new(void)
 {
 	if (!FlxSound_inited)
 		FlxSound_static_init();
-	FlxSound *self = as3_alloc_obj(sizeof *self);
+	FlxSound *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSound_class;
 	self->x = NAN;
 	self->y = NAN;

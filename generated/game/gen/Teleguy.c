@@ -19,16 +19,53 @@ static const GameVT Teleguy_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Teleguy_gcRefs[] = {
+	{(uint16_t)offsetof(Teleguy, cameras), 0},
+	{(uint16_t)offsetof(Teleguy, velocity), 0},
+	{(uint16_t)offsetof(Teleguy, acceleration), 0},
+	{(uint16_t)offsetof(Teleguy, drag), 0},
+	{(uint16_t)offsetof(Teleguy, maxVelocity), 0},
+	{(uint16_t)offsetof(Teleguy, scrollFactor), 0},
+	{(uint16_t)offsetof(Teleguy, _point), 0},
+	{(uint16_t)offsetof(Teleguy, _rect), 0},
+	{(uint16_t)offsetof(Teleguy, last), 0},
+	{(uint16_t)offsetof(Teleguy, path), 0},
+	{(uint16_t)offsetof(Teleguy, origin), 0},
+	{(uint16_t)offsetof(Teleguy, offset), 0},
+	{(uint16_t)offsetof(Teleguy, scale), 0},
+	{(uint16_t)offsetof(Teleguy, blend), 0},
+	{(uint16_t)offsetof(Teleguy, framePixels), 0},
+	{(uint16_t)offsetof(Teleguy, _animations), 0},
+	{(uint16_t)offsetof(Teleguy, _curAnim), 0},
+	{(uint16_t)offsetof(Teleguy, _callback), 1},
+	{(uint16_t)offsetof(Teleguy, _pixels), 0},
+	{(uint16_t)offsetof(Teleguy, _flashPoint), 0},
+	{(uint16_t)offsetof(Teleguy, _flashRect), 0},
+	{(uint16_t)offsetof(Teleguy, _flashRect2), 0},
+	{(uint16_t)offsetof(Teleguy, _flashPointZero), 0},
+	{(uint16_t)offsetof(Teleguy, _colorTransform), 0},
+	{(uint16_t)offsetof(Teleguy, _matrix), 0},
+	{(uint16_t)offsetof(Teleguy, parabola_thing), 0},
+	{(uint16_t)offsetof(Teleguy, my_shadow), 0},
+	{(uint16_t)offsetof(Teleguy, sfx), 1},
+	{(uint16_t)offsetof(Teleguy, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Teleguy, xml), 0},
+	{(uint16_t)offsetof(Teleguy, player), 0},
+	{(uint16_t)offsetof(Teleguy, parent), 1},
+	{(uint16_t)offsetof(Teleguy, atk_pt), 0},
+};
 const As3Class Teleguy_class = {
 	"Teleguy", &FlxSprite_class, NULL,
 	.gvt = &Teleguy_gvt,
+	.gcRefs = Teleguy_gcRefs,
+	.gcRefCount = 33,
 };
 
 Teleguy *Teleguy_new(As3Xml *_x, Player *_p, Any _pa)
 {
 	if (!Teleguy_inited)
 		Teleguy_static_init();
-	Teleguy *self = as3_alloc_obj(sizeof *self);
+	Teleguy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Teleguy_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -20,16 +20,53 @@ static const GameVT Solid_Sprite_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Solid_Sprite_gcRefs[] = {
+	{(uint16_t)offsetof(Solid_Sprite, cameras), 0},
+	{(uint16_t)offsetof(Solid_Sprite, velocity), 0},
+	{(uint16_t)offsetof(Solid_Sprite, acceleration), 0},
+	{(uint16_t)offsetof(Solid_Sprite, drag), 0},
+	{(uint16_t)offsetof(Solid_Sprite, maxVelocity), 0},
+	{(uint16_t)offsetof(Solid_Sprite, scrollFactor), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _point), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _rect), 0},
+	{(uint16_t)offsetof(Solid_Sprite, last), 0},
+	{(uint16_t)offsetof(Solid_Sprite, path), 0},
+	{(uint16_t)offsetof(Solid_Sprite, origin), 0},
+	{(uint16_t)offsetof(Solid_Sprite, offset), 0},
+	{(uint16_t)offsetof(Solid_Sprite, scale), 0},
+	{(uint16_t)offsetof(Solid_Sprite, blend), 0},
+	{(uint16_t)offsetof(Solid_Sprite, framePixels), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _animations), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _curAnim), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _callback), 1},
+	{(uint16_t)offsetof(Solid_Sprite, _pixels), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _flashPoint), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _flashRect), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _flashRect2), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _flashPointZero), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _colorTransform), 0},
+	{(uint16_t)offsetof(Solid_Sprite, _matrix), 0},
+	{(uint16_t)offsetof(Solid_Sprite, parabola_thing), 0},
+	{(uint16_t)offsetof(Solid_Sprite, my_shadow), 0},
+	{(uint16_t)offsetof(Solid_Sprite, sfx), 1},
+	{(uint16_t)offsetof(Solid_Sprite, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Solid_Sprite, xml), 0},
+	{(uint16_t)offsetof(Solid_Sprite, type_str), 0},
+	{(uint16_t)offsetof(Solid_Sprite, player), 0},
+	{(uint16_t)offsetof(Solid_Sprite, active_region), 0},
+};
 const As3Class Solid_Sprite_class = {
 	"Solid_Sprite", &FlxSprite_class, NULL,
 	.gvt = &Solid_Sprite_gvt,
+	.gcRefs = Solid_Sprite_gcRefs,
+	.gcRefCount = 33,
 };
 
 Solid_Sprite *Solid_Sprite_new(As3Xml *_xml, bool is_cutscene, Player *_player)
 {
 	if (!Solid_Sprite_inited)
 		Solid_Sprite_static_init();
-	Solid_Sprite *self = as3_alloc_obj(sizeof *self);
+	Solid_Sprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Solid_Sprite_class;
 	self->x = NAN;
 	self->y = NAN;

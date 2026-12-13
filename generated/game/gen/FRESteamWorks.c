@@ -12,14 +12,21 @@ static const GameVT FRESteamWorks_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FRESteamWorks_gcRefs[] = {
+	{(uint16_t)offsetof(FRESteamWorks, _listeners), 1},
+	{(uint16_t)offsetof(FRESteamWorks, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FRESteamWorks, _ExtensionContext), 0},
+};
 const As3Class FRESteamWorks_class = {
 	"FRESteamWorks", &EventDispatcher_class, NULL,
 	.gvt = &FRESteamWorks_gvt,
+	.gcRefs = FRESteamWorks_gcRefs,
+	.gcRefCount = 3,
 };
 
 FRESteamWorks *FRESteamWorks_new(void *target)
 {
-	FRESteamWorks *self = as3_alloc_obj(sizeof *self);
+	FRESteamWorks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FRESteamWorks_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->isReady = false;

@@ -113,11 +113,13 @@ FlxSave *Save__load;
 
 const As3Class Save_class = {
 	"Save", NULL, (void *(*)(void))Save_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Save *Save_new(void)
 {
-	Save *self = as3_alloc_obj(sizeof *self);
+	Save *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Save_class;
 	Save_ctor(self);
 	return self;

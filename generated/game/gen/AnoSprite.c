@@ -18,16 +18,53 @@ static const GameVT AnoSprite_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef AnoSprite_gcRefs[] = {
+	{(uint16_t)offsetof(AnoSprite, cameras), 0},
+	{(uint16_t)offsetof(AnoSprite, velocity), 0},
+	{(uint16_t)offsetof(AnoSprite, acceleration), 0},
+	{(uint16_t)offsetof(AnoSprite, drag), 0},
+	{(uint16_t)offsetof(AnoSprite, maxVelocity), 0},
+	{(uint16_t)offsetof(AnoSprite, scrollFactor), 0},
+	{(uint16_t)offsetof(AnoSprite, _point), 0},
+	{(uint16_t)offsetof(AnoSprite, _rect), 0},
+	{(uint16_t)offsetof(AnoSprite, last), 0},
+	{(uint16_t)offsetof(AnoSprite, path), 0},
+	{(uint16_t)offsetof(AnoSprite, origin), 0},
+	{(uint16_t)offsetof(AnoSprite, offset), 0},
+	{(uint16_t)offsetof(AnoSprite, scale), 0},
+	{(uint16_t)offsetof(AnoSprite, blend), 0},
+	{(uint16_t)offsetof(AnoSprite, framePixels), 0},
+	{(uint16_t)offsetof(AnoSprite, _animations), 0},
+	{(uint16_t)offsetof(AnoSprite, _curAnim), 0},
+	{(uint16_t)offsetof(AnoSprite, _callback), 1},
+	{(uint16_t)offsetof(AnoSprite, _pixels), 0},
+	{(uint16_t)offsetof(AnoSprite, _flashPoint), 0},
+	{(uint16_t)offsetof(AnoSprite, _flashRect), 0},
+	{(uint16_t)offsetof(AnoSprite, _flashRect2), 0},
+	{(uint16_t)offsetof(AnoSprite, _flashPointZero), 0},
+	{(uint16_t)offsetof(AnoSprite, _colorTransform), 0},
+	{(uint16_t)offsetof(AnoSprite, _matrix), 0},
+	{(uint16_t)offsetof(AnoSprite, parabola_thing), 0},
+	{(uint16_t)offsetof(AnoSprite, my_shadow), 0},
+	{(uint16_t)offsetof(AnoSprite, sfx), 1},
+	{(uint16_t)offsetof(AnoSprite, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(AnoSprite, xml), 0},
+	{(uint16_t)offsetof(AnoSprite, player), 0},
+	{(uint16_t)offsetof(AnoSprite, parent), 1},
+	{(uint16_t)offsetof(AnoSprite, tl), 0},
+};
 const As3Class AnoSprite_class = {
 	"AnoSprite", &FlxSprite_class, NULL,
 	.gvt = &AnoSprite_gvt,
+	.gcRefs = AnoSprite_gcRefs,
+	.gcRefCount = 33,
 };
 
 AnoSprite *AnoSprite_new(As3List *args)
 {
 	if (!AnoSprite_inited)
 		AnoSprite_static_init();
-	AnoSprite *self = as3_alloc_obj(sizeof *self);
+	AnoSprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AnoSprite_class;
 	self->x = NAN;
 	self->y = NAN;

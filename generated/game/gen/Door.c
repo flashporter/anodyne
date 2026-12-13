@@ -183,16 +183,56 @@ static const GameVT Door_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Door_gcRefs[] = {
+	{(uint16_t)offsetof(Door, cameras), 0},
+	{(uint16_t)offsetof(Door, velocity), 0},
+	{(uint16_t)offsetof(Door, acceleration), 0},
+	{(uint16_t)offsetof(Door, drag), 0},
+	{(uint16_t)offsetof(Door, maxVelocity), 0},
+	{(uint16_t)offsetof(Door, scrollFactor), 0},
+	{(uint16_t)offsetof(Door, _point), 0},
+	{(uint16_t)offsetof(Door, _rect), 0},
+	{(uint16_t)offsetof(Door, last), 0},
+	{(uint16_t)offsetof(Door, path), 0},
+	{(uint16_t)offsetof(Door, origin), 0},
+	{(uint16_t)offsetof(Door, offset), 0},
+	{(uint16_t)offsetof(Door, scale), 0},
+	{(uint16_t)offsetof(Door, blend), 0},
+	{(uint16_t)offsetof(Door, framePixels), 0},
+	{(uint16_t)offsetof(Door, _animations), 0},
+	{(uint16_t)offsetof(Door, _curAnim), 0},
+	{(uint16_t)offsetof(Door, _callback), 1},
+	{(uint16_t)offsetof(Door, _pixels), 0},
+	{(uint16_t)offsetof(Door, _flashPoint), 0},
+	{(uint16_t)offsetof(Door, _flashRect), 0},
+	{(uint16_t)offsetof(Door, _flashRect2), 0},
+	{(uint16_t)offsetof(Door, _flashPointZero), 0},
+	{(uint16_t)offsetof(Door, _colorTransform), 0},
+	{(uint16_t)offsetof(Door, _matrix), 0},
+	{(uint16_t)offsetof(Door, parabola_thing), 0},
+	{(uint16_t)offsetof(Door, my_shadow), 0},
+	{(uint16_t)offsetof(Door, sfx), 1},
+	{(uint16_t)offsetof(Door, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Door, mapName), 0},
+	{(uint16_t)offsetof(Door, xml), 0},
+	{(uint16_t)offsetof(Door, parent), 1},
+	{(uint16_t)offsetof(Door, nexus_gem), 0},
+	{(uint16_t)offsetof(Door, preview), 0},
+	{(uint16_t)offsetof(Door, preview_fade), 0},
+	{(uint16_t)offsetof(Door, undim_region), 0},
+};
 const As3Class Door_class = {
 	"Door", &FlxSprite_class, NULL,
 	.gvt = &Door_gvt,
+	.gcRefs = Door_gcRefs,
+	.gcRefCount = 36,
 };
 
 Door *Door_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
 	if (!Door_inited)
 		Door_static_init();
-	Door *self = as3_alloc_obj(sizeof *self);
+	Door *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Door_class;
 	self->x = NAN;
 	self->y = NAN;

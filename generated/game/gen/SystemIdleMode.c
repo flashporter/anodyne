@@ -6,11 +6,13 @@ const char *SystemIdleMode_NORMAL = "normal";
 
 const As3Class SystemIdleMode_class = {
 	"SystemIdleMode", NULL, (void *(*)(void))SystemIdleMode_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 SystemIdleMode *SystemIdleMode_new(void)
 {
-	SystemIdleMode *self = as3_alloc_obj(sizeof *self);
+	SystemIdleMode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SystemIdleMode_class;
 	SystemIdleMode_fields((SystemIdleMode *)self);
 	SystemIdleMode_ctor(self);

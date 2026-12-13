@@ -21,16 +21,56 @@ static const GameVT Slasher_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Slasher_gcRefs[] = {
+	{(uint16_t)offsetof(Slasher, cameras), 0},
+	{(uint16_t)offsetof(Slasher, velocity), 0},
+	{(uint16_t)offsetof(Slasher, acceleration), 0},
+	{(uint16_t)offsetof(Slasher, drag), 0},
+	{(uint16_t)offsetof(Slasher, maxVelocity), 0},
+	{(uint16_t)offsetof(Slasher, scrollFactor), 0},
+	{(uint16_t)offsetof(Slasher, _point), 0},
+	{(uint16_t)offsetof(Slasher, _rect), 0},
+	{(uint16_t)offsetof(Slasher, last), 0},
+	{(uint16_t)offsetof(Slasher, path), 0},
+	{(uint16_t)offsetof(Slasher, origin), 0},
+	{(uint16_t)offsetof(Slasher, offset), 0},
+	{(uint16_t)offsetof(Slasher, scale), 0},
+	{(uint16_t)offsetof(Slasher, blend), 0},
+	{(uint16_t)offsetof(Slasher, framePixels), 0},
+	{(uint16_t)offsetof(Slasher, _animations), 0},
+	{(uint16_t)offsetof(Slasher, _curAnim), 0},
+	{(uint16_t)offsetof(Slasher, _callback), 1},
+	{(uint16_t)offsetof(Slasher, _pixels), 0},
+	{(uint16_t)offsetof(Slasher, _flashPoint), 0},
+	{(uint16_t)offsetof(Slasher, _flashRect), 0},
+	{(uint16_t)offsetof(Slasher, _flashRect2), 0},
+	{(uint16_t)offsetof(Slasher, _flashPointZero), 0},
+	{(uint16_t)offsetof(Slasher, _colorTransform), 0},
+	{(uint16_t)offsetof(Slasher, _matrix), 0},
+	{(uint16_t)offsetof(Slasher, parabola_thing), 0},
+	{(uint16_t)offsetof(Slasher, my_shadow), 0},
+	{(uint16_t)offsetof(Slasher, sfx), 1},
+	{(uint16_t)offsetof(Slasher, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Slasher, harmful_wide_atk_frames), 0},
+	{(uint16_t)offsetof(Slasher, harmful_long_atk_frames), 0},
+	{(uint16_t)offsetof(Slasher, xml), 0},
+	{(uint16_t)offsetof(Slasher, long_sprite), 0},
+	{(uint16_t)offsetof(Slasher, wide_sprite), 0},
+	{(uint16_t)offsetof(Slasher, player), 0},
+	{(uint16_t)offsetof(Slasher, parent), 0},
+};
 const As3Class Slasher_class = {
 	"Slasher", &FlxSprite_class, NULL,
 	.gvt = &Slasher_gvt,
+	.gcRefs = Slasher_gcRefs,
+	.gcRefCount = 36,
 };
 
 Slasher *Slasher_new(As3Xml *_xml, PlayState *_parent, Player *_player)
 {
 	if (!Slasher_inited)
 		Slasher_static_init();
-	Slasher *self = as3_alloc_obj(sizeof *self);
+	Slasher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Slasher_class;
 	self->x = NAN;
 	self->y = NAN;

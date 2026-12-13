@@ -39,16 +39,53 @@ static const GameVT FlxBitmapFont_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef FlxBitmapFont_gcRefs[] = {
+	{(uint16_t)offsetof(FlxBitmapFont, cameras), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, velocity), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, acceleration), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, drag), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _point), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _rect), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, last), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, path), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, origin), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, offset), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, scale), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, blend), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, framePixels), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _animations), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _curAnim), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _callback), 1},
+	{(uint16_t)offsetof(FlxBitmapFont, _pixels), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _flashRect), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _colorTransform), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _matrix), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, parabola_thing), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, my_shadow), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, sfx), 1},
+	{(uint16_t)offsetof(FlxBitmapFont, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, align), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, _text), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, fontSet), 0},
+	{(uint16_t)offsetof(FlxBitmapFont, grabData), 0},
+};
 const As3Class FlxBitmapFont_class = {
 	"FlxBitmapFont", &FlxSprite_class, NULL,
 	.gvt = &FlxBitmapFont_gvt,
+	.gcRefs = FlxBitmapFont_gcRefs,
+	.gcRefCount = 33,
 };
 
 FlxBitmapFont *FlxBitmapFont_new(const void *font, uint32_t characterWidth, uint32_t characterHeight, const char *chars, uint32_t charsPerRow, uint32_t xSpacing, uint32_t ySpacing, uint32_t xOffset, uint32_t yOffset)
 {
 	if (!FlxBitmapFont_inited)
 		FlxBitmapFont_static_init();
-	FlxBitmapFont *self = as3_alloc_obj(sizeof *self);
+	FlxBitmapFont *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxBitmapFont_class;
 	self->x = NAN;
 	self->y = NAN;

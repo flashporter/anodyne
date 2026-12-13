@@ -32,16 +32,54 @@ static const GameVT Shieldy_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Shieldy_gcRefs[] = {
+	{(uint16_t)offsetof(Shieldy, cameras), 0},
+	{(uint16_t)offsetof(Shieldy, velocity), 0},
+	{(uint16_t)offsetof(Shieldy, acceleration), 0},
+	{(uint16_t)offsetof(Shieldy, drag), 0},
+	{(uint16_t)offsetof(Shieldy, maxVelocity), 0},
+	{(uint16_t)offsetof(Shieldy, scrollFactor), 0},
+	{(uint16_t)offsetof(Shieldy, _point), 0},
+	{(uint16_t)offsetof(Shieldy, _rect), 0},
+	{(uint16_t)offsetof(Shieldy, last), 0},
+	{(uint16_t)offsetof(Shieldy, path), 0},
+	{(uint16_t)offsetof(Shieldy, origin), 0},
+	{(uint16_t)offsetof(Shieldy, offset), 0},
+	{(uint16_t)offsetof(Shieldy, scale), 0},
+	{(uint16_t)offsetof(Shieldy, blend), 0},
+	{(uint16_t)offsetof(Shieldy, framePixels), 0},
+	{(uint16_t)offsetof(Shieldy, _animations), 0},
+	{(uint16_t)offsetof(Shieldy, _curAnim), 0},
+	{(uint16_t)offsetof(Shieldy, _callback), 1},
+	{(uint16_t)offsetof(Shieldy, _pixels), 0},
+	{(uint16_t)offsetof(Shieldy, _flashPoint), 0},
+	{(uint16_t)offsetof(Shieldy, _flashRect), 0},
+	{(uint16_t)offsetof(Shieldy, _flashRect2), 0},
+	{(uint16_t)offsetof(Shieldy, _flashPointZero), 0},
+	{(uint16_t)offsetof(Shieldy, _colorTransform), 0},
+	{(uint16_t)offsetof(Shieldy, _matrix), 0},
+	{(uint16_t)offsetof(Shieldy, parabola_thing), 0},
+	{(uint16_t)offsetof(Shieldy, my_shadow), 0},
+	{(uint16_t)offsetof(Shieldy, sfx), 1},
+	{(uint16_t)offsetof(Shieldy, HURT_SOUND_NAME), 0},
+	{(uint16_t)offsetof(Shieldy, xml), 0},
+	{(uint16_t)offsetof(Shieldy, parent), 0},
+	{(uint16_t)offsetof(Shieldy, ul_pt), 0},
+	{(uint16_t)offsetof(Shieldy, dr_pt), 0},
+	{(uint16_t)offsetof(Shieldy, player), 0},
+};
 const As3Class Shieldy_class = {
 	"Shieldy", &FlxSprite_class, NULL,
 	.gvt = &Shieldy_gvt,
+	.gcRefs = Shieldy_gcRefs,
+	.gcRefCount = 34,
 };
 
 Shieldy *Shieldy_new(int32_t x, int32_t y, As3Xml *_xml, PlayState *_parent)
 {
 	if (!Shieldy_inited)
 		Shieldy_static_init();
-	Shieldy *self = as3_alloc_obj(sizeof *self);
+	Shieldy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Shieldy_class;
 	self->x = NAN;
 	self->y = NAN;
