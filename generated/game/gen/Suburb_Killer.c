@@ -106,11 +106,11 @@ Suburb_Killer *Suburb_Killer_new(As3List *args)
 void Suburb_Killer_ctor(Suburb_Killer *self, As3List *args)
 {
 	int32_t off = 0;
-	Number _t1;
+	FlxPoint *_t1;
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	FlxSprite_loadGraphic((FlxSprite *)self, Suburb_Killer_embed_suburb_killer, true, false, 16, 16, false);
 	off = AS3_INT((Math_random() * 6));
-	_t1 = ((Number)off * 9), off = AS3_INT(_t1), _t1;
+	off = AS3_INT(((Number)off * 9));
 	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(((int64_t)off + 0))), 1, true);
 	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(((int64_t)off + 2))), 1, true);
 	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(((int64_t)off + 4))), 1, true);
@@ -121,7 +121,7 @@ void Suburb_Killer_ctor(Suburb_Killer *self, As3List *args)
 	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(((int64_t)off + 6)), any_num(((int64_t)off + 7))), 4, true);
 	FlxSprite_play((FlxSprite *)self, "idle_d", false);
 	self->width = (self->height = 6);
-	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 5);
+	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 5);
 	self->x += 5;
 	self->y += 5;
 }

@@ -124,6 +124,8 @@ void Space_Face_ctor(Space_Face *self, As3List *args)
 
 void Space_Face_update(Space_Face *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	if (!self->did_init) {
 		self->did_init = true;
@@ -133,7 +135,7 @@ void Space_Face_update(Space_Face *self)
 	if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_time_cond(any_obj(self), "t_dash", "tm_dash")) {
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self), any_obj(self->player), any_obj(self->velocity), 55);
 		/* dash vel */
-		AS3_NN(FlxPoint *, self->drag)->x = (AS3_NN(FlxPoint *, self->drag)->y = (15 + (10 * Math_random())));
+		_t1 = self->drag, AS3_NN(FlxPoint *, _t1)->x = ((_t2 = self->drag, AS3_NN(FlxPoint *, _t2)->y = (15 + (10 * Math_random()))));
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
 }

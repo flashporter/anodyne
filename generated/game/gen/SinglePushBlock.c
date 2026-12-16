@@ -156,6 +156,7 @@ void SinglePushBlock_update(SinglePushBlock *self)
 {
 	int _s1;
 	int32_t _t2;
+	FlxPoint *_t3;
 	AS3_SELF(self);
 	if (FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL))) {
 		if (V_FlxObject_overlaps(self->player, (FlxBasic *)self->sentinel, false, NULL)) {
@@ -203,7 +204,7 @@ void SinglePushBlock_update(SinglePushBlock *self)
 		} else if (((self->y - self->initial_coords->y)) < (-16)) {
 			self->y = (self->initial_coords->y - 16);
 		}
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	}
 	if (!self->startedMoving) {
 		self->timeToPush = 0.3;

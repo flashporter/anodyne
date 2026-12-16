@@ -286,14 +286,17 @@ void Propelled_update(Propelled *self)
 
 void Propelled_turn_on(Propelled *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	if (!self->is_active) {
 		/* dont make a noise with the already-activated platforms */
 		/* when entering map */
 		if (any_is_null(self->parent)) {
-			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_dx11, &Propelled_class, dyn_get_site(&_dx10, &Propelled_class, dyn_get_site(&_dx9, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
-			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_dx13, &Propelled_class, dyn_get_site(&_dx12, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
-			As3_traceOn ? as3_trace(any_to_str(dyn_callv_site(&_dx16, &Propelled_class, dyn_get_site(&_dx15, &Propelled_class, dyn_get_site(&_dx14, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "members"), "indexOf", 1, (Any[]){any_obj(self)}))) : (void)0;
+			_t1 = any_to_str(dyn_callv_site(&_dx11, &Propelled_class, dyn_get_site(&_dx10, &Propelled_class, dyn_get_site(&_dx9, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "sortables"), "members"), "indexOf", 1, (Any[]){any_obj(self)})), (As3_traceOn ? as3_trace(_t1) : (void)0);
+			_t2 = any_to_str(dyn_callv_site(&_dx13, &Propelled_class, dyn_get_site(&_dx12, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "members"), "indexOf", 1, (Any[]){any_obj(self)})), (As3_traceOn ? as3_trace(_t2) : (void)0);
+			_t3 = any_to_str(dyn_callv_site(&_dx16, &Propelled_class, dyn_get_site(&_dx15, &Propelled_class, dyn_get_site(&_dx14, &Propelled_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "members"), "indexOf", 1, (Any[]){any_obj(self)})), (As3_traceOn ? as3_trace(_t3) : (void)0);
 			self->exists = false;
 		}
 		if (!any_eq(dyn_get_site(&_dx17, &Propelled_class, self->parent, "state"), dyn_get_site(&_dx18, &Propelled_class, self->parent, "S_TRANSITION"))) {
@@ -350,6 +353,7 @@ void Propelled_set_frame(Propelled *self, bool stepped_on)
 /* etc */
 void Propelled_reset_moving_props(Propelled *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	self->is_propelling = false;
 	self->is_active = false;
@@ -369,7 +373,7 @@ void Propelled_reset_moving_props(Propelled *self)
 	}
 	self->showed_dust_poof = false;
 	AS3_NN(FlxSprite *, self->dust_poof)->visible = false;
-	AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	self->is_first_movement = !self->is_first_movement;
 }
 
@@ -377,21 +381,29 @@ void Propelled_set_velocity(Propelled *self)
 {
 	int _s1;
 	uint32_t _t2;
+	Player *_t3;
+	Number _t4;
+	Player *_t5;
+	Number _t6;
+	Player *_t7;
+	Number _t8;
+	Player *_t9;
+	Number _t10;
 	AS3_SELF(self);
 	_t2 = FlxSprite_get_facing((FlxSprite *)self);
 	_s1 = (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
 	switch (_s1) {
 	case 0:
-		AS3_NN(Player *, self->player)->additional_y_vel = AS3_INT((AS3_NN(FlxPoint *, self->velocity)->y = (-(Number)self->Propel_Speed)));
+		_t3 = self->player, (_t4 = AS3_NN(FlxPoint *, self->velocity)->y = (-(Number)self->Propel_Speed), AS3_NN(Player *, _t3)->additional_y_vel = AS3_INT(_t4), _t4);
 		break;
 	case 1:
-		AS3_NN(Player *, self->player)->additional_y_vel = AS3_INT((AS3_NN(FlxPoint *, self->velocity)->y = self->Propel_Speed));
+		_t5 = self->player, (_t6 = AS3_NN(FlxPoint *, self->velocity)->y = self->Propel_Speed, AS3_NN(Player *, _t5)->additional_y_vel = AS3_INT(_t6), _t6);
 		break;
 	case 2:
-		AS3_NN(Player *, self->player)->additional_x_vel = AS3_INT((AS3_NN(FlxPoint *, self->velocity)->x = self->Propel_Speed));
+		_t7 = self->player, (_t8 = AS3_NN(FlxPoint *, self->velocity)->x = self->Propel_Speed, AS3_NN(Player *, _t7)->additional_x_vel = AS3_INT(_t8), _t8);
 		break;
 	case 3:
-		AS3_NN(Player *, self->player)->additional_x_vel = AS3_INT((AS3_NN(FlxPoint *, self->velocity)->x = (-(Number)self->Propel_Speed)));
+		_t9 = self->player, (_t10 = AS3_NN(FlxPoint *, self->velocity)->x = (-(Number)self->Propel_Speed), AS3_NN(Player *, _t9)->additional_x_vel = AS3_INT(_t10), _t10);
 		break;
 		;
 	}

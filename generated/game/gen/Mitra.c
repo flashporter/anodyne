@@ -297,6 +297,7 @@ void Mitra_update(Mitra *self)
 
 void Mitra_go_logic(Mitra *self)
 {
+	FlxSprite *_t1;
 	AS3_SELF(self);
 	if (self->GO_STATE == self->GO_STATE_BEFORE) {
 		if (((self->ctr == 0) && (AS3_NN(Player *, self->player)->x < (self->tl->x + ((Number)7 * 16)))) && (AS3_NN(Player *, self->player)->y < (self->tl->y + ((Number)7 * 16)))) {
@@ -490,7 +491,7 @@ void Mitra_go_logic(Mitra *self)
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self->sage), any_obj(self->player), "idle");
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self), any_obj(self->player), "idle");
 		self->immovable = true;
-		AS3_NN(FlxSprite *, self->sage)->immovable = (AS3_NN(FlxSprite *, self->bike)->immovable = true);
+		_t1 = self->sage, AS3_NN(FlxSprite *, _t1)->immovable = (AS3_NN(FlxSprite *, self->bike)->immovable = true);
 		FlxG_collide((FlxBasic *)self->sage, (FlxBasic *)self->player, any_obj(NULL));
 		FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 		FlxG_collide((FlxBasic *)self->bike, (FlxBasic *)self->player, any_obj(NULL));
@@ -517,6 +518,7 @@ void Mitra_go_logic(Mitra *self)
 
 void Mitra_cliff_logic(Mitra *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	if (self->state_counter == 0) {
 		if ((AS3_NN(Player *, self->player)->y > (self->tl->y + 50)) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_LADDER)) {
@@ -558,7 +560,7 @@ void Mitra_cliff_logic(Mitra *self)
 			self->state_counter = 6;
 			FlxSprite_loadGraphic((FlxSprite *)self, Mitra_mitra_sprite, true, false, 16, 16, false);
 			FlxSprite_play((FlxSprite *)self, "idle_u", false);
-			AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 0);
+			_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 0);
 		}
 	} else if (self->state_counter == 3) {
 		if (!((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing())) {
@@ -663,6 +665,7 @@ void Mitra_idle_fields_init(Mitra *self)
 void Mitra_overworld_logic(Mitra *self)
 {
 	int32_t dx = 0;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	Mitra_overworld_logic_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
@@ -719,7 +722,7 @@ void Mitra_overworld_logic(Mitra *self)
 			self->width = (self->height = 10);
 			AS3_NN(FlxPoint *, self->offset)->x = 3;
 			AS3_NN(FlxPoint *, self->offset)->y = 3;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			FlxSprite_play((FlxSprite *)self, "idle_r", false);
 			/* Bike stuff */
 			AS3_NN(FlxSprite *, self->bike)->visible = true;

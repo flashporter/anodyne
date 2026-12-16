@@ -137,6 +137,7 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 	Any _t3;
 	Any _t4;
 	Number _t5;
+	FlxPoint *_t6;
 	self->cid = CLASS_ID_DOG;
 	AS3_STORE_FIELD(As3List *, self, self->attack_pts, (_t1 = any_point(Point_alloc(0, 0)), _t2 = any_point(Point_alloc(0, 0)), _t3 = any_point(Point_alloc(0, 0)), _t4 = any_point(Point_alloc(0, 0)), LIST(_t1, _t2, _t3, _t4, any_point(Point_alloc(0, 0)))));
 	AS3_STORE_FIELD(As3List *, self, self->attack_speeds, LIST(any_num(1.1), any_num(1.4), any_num(1.4), any_num(1.6), any_num(1.7)));
@@ -148,7 +149,7 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 	/* DOG ANIMATIONS*/
 	FlxSprite_loadGraphic((FlxSprite *)self, Dog_dog_sprite, true, false, 16, 16, false);
 	self->width = (self->height = 12);
-	AS3_NN(FlxPoint *, self->offset)->y = (AS3_NN(FlxPoint *, self->offset)->x = 2);
+	_t6 = self->offset, AS3_NN(FlxPoint *, _t6)->y = (AS3_NN(FlxPoint *, self->offset)->x = 2);
 	AS3_NN(FlxPoint *, self->drag)->x = 20;
 	V_FlxSprite_addAnimation(self, "stop_d", LIST(any_num(0)), 0, true);
 	/* walk_l is walk_r reflected */
@@ -191,11 +192,18 @@ void Dog_update(Dog *self)
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
-	Number _t3;
-	Number _t4;
-	Number _t5;
-	Any _t6;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
+	Any _t5;
+	Number _t6;
 	Any _t7;
+	Number _t8;
+	Any _t9;
+	Number _t10;
+	Any _t11;
+	FlxPoint *_t12;
+	Any _t13;
+	FlxPoint *_t14;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx2, &Dog_class, self->parent, "state"), dyn_get_site(&_dx3, &Dog_class, self->parent, "S_TRANSITION"))) {
@@ -219,7 +227,7 @@ void Dog_update(Dog *self)
 		g = AS3_ITEM_TO(Gate *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Gate_class);
 		if (g != NULL) {
 			if (V_FlxObject_overlaps(g, (FlxBasic *)self, false, NULL)) {
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			}
 		}
 	}
@@ -262,7 +270,7 @@ void Dog_update(Dog *self)
 		}
 		if (V_FlxObject_overlaps(self->active_region, (FlxBasic *)self->player, false, NULL)) {
 			self->state = self->s_alert;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			FlxSprite_play((FlxSprite *)self, "alert", false);
 			FlxSprite_play_sfx((FlxSprite *)self, "bark", false);
 			self->timer = 0;
@@ -275,16 +283,16 @@ void Dog_update(Dog *self)
 			self->timer = 0;
 			AS3_NN(FlxPoint *, self->velocity)->y = 30;
 			/* Set up points for dog to dash to */
-			dyn_set_site(&_dx4, &Dog_class, List_get(self->attack_pts, 0), "x", any_num((_t3 = (AS3_NN(Player *, self->player)->x - 50), (_t3 + (12 * Math_random())))));
+			_t5 = List_get(self->attack_pts, 0), dyn_set_site(&_dx4, &Dog_class, _t5, "x", any_num((_t6 = (AS3_NN(Player *, self->player)->x - 50), (_t6 + (12 * Math_random())))));
 			/* LEFT */
 			dyn_set_site(&_dx5, &Dog_class, List_get(self->attack_pts, 0), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
-			dyn_set_site(&_dx6, &Dog_class, List_get(self->attack_pts, 1), "x", any_num((_t4 = (AS3_NN(Player *, self->player)->x + 30), (_t4 + (12 * Math_random())))));
+			_t7 = List_get(self->attack_pts, 1), dyn_set_site(&_dx6, &Dog_class, _t7, "x", any_num((_t8 = (AS3_NN(Player *, self->player)->x + 30), (_t8 + (12 * Math_random())))));
 			dyn_set_site(&_dx7, &Dog_class, List_get(self->attack_pts, 1), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
 			/* right */
-			dyn_set_site(&_dx8, &Dog_class, List_get(self->attack_pts, 2), "x", any_num((_t5 = (AS3_NN(Player *, self->player)->x - 50), (_t5 + (12 * Math_random())))));
+			_t9 = List_get(self->attack_pts, 2), dyn_set_site(&_dx8, &Dog_class, _t9, "x", any_num((_t10 = (AS3_NN(Player *, self->player)->x - 50), (_t10 + (12 * Math_random())))));
 			dyn_set_site(&_dx9, &Dog_class, List_get(self->attack_pts, 2), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
 			/* DOWN */
-			_t6 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t6, List_get(self->attack_pts, 0), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, 0)))));
+			_t11 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t11, List_get(self->attack_pts, 0), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, 0)))));
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
 				FlxSprite_play((FlxSprite *)self, "attack_r", false);
 			} else {
@@ -296,7 +304,7 @@ void Dog_update(Dog *self)
 		p_done = 0;
 		self->timer += FlxG_elapsed;
 		if (self->timer > self->attack_timer_max) {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t12 = self->velocity, AS3_NN(FlxPoint *, _t12)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			self->timer = 0;
 			p_done = 2;
 			self->s_attack_phase++;
@@ -317,7 +325,7 @@ void Dog_update(Dog *self)
 			}
 			/* change the velocity if the dog doesn't need to stop */
 			if (self->s_attack_phase < 5) {
-				_t7 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t7, List_get(self->attack_pts, self->s_attack_phase), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, self->s_attack_phase)))));
+				_t13 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t13, List_get(self->attack_pts, self->s_attack_phase), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, self->s_attack_phase)))));
 			}
 			/* Set the correct attacking anim*/
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
@@ -328,7 +336,7 @@ void Dog_update(Dog *self)
 			/* State change */
 			if ((self->type == self->T_NORMAL) && (self->s_attack_phase > 2)) {
 				self->state = self->s_pace;
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t14 = self->velocity, AS3_NN(FlxPoint *, _t14)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 				FlxSprite_play((FlxSprite *)self, "walk_r", false);
 				self->s_attack_phase = 0;
 			} else if (self->s_attack_phase > 4) {

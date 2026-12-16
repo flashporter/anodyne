@@ -1127,6 +1127,11 @@ void TileData_set_tile_properties(FlxTilemap *curMapBuf)
 
 void TileData_conveyer(FlxTile *tile, Any o)
 {
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
 	if (!(dyn_bool_site(&_dx3, &TileData_class, o, "has_tile_callbacks"))) {
 		return;
 	}
@@ -1264,7 +1269,7 @@ void TileData_conveyer(FlxTile *tile, Any o)
 			dyn_set_site(&_dx54, &TileData_class, o, "ON_CONVEYER", any_bool(true));
 			/* Set this to true. It gets reset at the end of the dust's update call. */
 			if (as3_streq(Registry_CURRENT_MAP_NAME, "CIRCUS")) {
-				dyn_set_site(&_dx58, &TileData_class, dyn_get_site(&_dx57, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx56, &TileData_class, dyn_get_site(&_dx55, &TileData_class, o, "velocity"), "y", any_num(0)));
+				_t1 = dyn_get_site(&_dx55, &TileData_class, o, "velocity"), dyn_set_site(&_dx58, &TileData_class, _t1, "x", dyn_set_site(&_dx57, &TileData_class, dyn_get_site(&_dx56, &TileData_class, o, "velocity"), "y", any_num(0)));
 				/* rdlu */
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 111:
@@ -1282,7 +1287,7 @@ void TileData_conveyer(FlxTile *tile, Any o)
 					;
 				}
 			} else if (as3_streq(Registry_CURRENT_MAP_NAME, "HOTEL")) {
-				dyn_set_site(&_dx70, &TileData_class, dyn_get_site(&_dx69, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx68, &TileData_class, dyn_get_site(&_dx67, &TileData_class, o, "velocity"), "y", any_num(0)));
+				_t2 = dyn_get_site(&_dx67, &TileData_class, o, "velocity"), dyn_set_site(&_dx70, &TileData_class, _t2, "x", dyn_set_site(&_dx69, &TileData_class, dyn_get_site(&_dx68, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 180:
 					dyn_set_site(&_dx72, &TileData_class, dyn_get_site(&_dx71, &TileData_class, o, "velocity"), "x", any_num(10));
@@ -1299,7 +1304,7 @@ void TileData_conveyer(FlxTile *tile, Any o)
 					;
 				}
 			} else if (as3_streq(Registry_CURRENT_MAP_NAME, "FOREST")) {
-				dyn_set_site(&_dx82, &TileData_class, dyn_get_site(&_dx81, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx80, &TileData_class, dyn_get_site(&_dx79, &TileData_class, o, "velocity"), "y", any_num(0)));
+				_t3 = dyn_get_site(&_dx79, &TileData_class, o, "velocity"), dyn_set_site(&_dx82, &TileData_class, _t3, "x", dyn_set_site(&_dx81, &TileData_class, dyn_get_site(&_dx80, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 134:
 					dyn_set_site(&_dx84, &TileData_class, dyn_get_site(&_dx83, &TileData_class, o, "velocity"), "x", any_num(10));
@@ -1316,7 +1321,7 @@ void TileData_conveyer(FlxTile *tile, Any o)
 					;
 				}
 			} else if (as3_streq(Registry_CURRENT_MAP_NAME, "FIELDS")) {
-				dyn_set_site(&_dx94, &TileData_class, dyn_get_site(&_dx93, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx92, &TileData_class, dyn_get_site(&_dx91, &TileData_class, o, "velocity"), "y", any_num(0)));
+				_t4 = dyn_get_site(&_dx91, &TileData_class, o, "velocity"), dyn_set_site(&_dx94, &TileData_class, _t4, "x", dyn_set_site(&_dx93, &TileData_class, dyn_get_site(&_dx92, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 270:
 					dyn_set_site(&_dx96, &TileData_class, dyn_get_site(&_dx95, &TileData_class, o, "velocity"), "x", any_num(10));
@@ -1333,7 +1338,7 @@ void TileData_conveyer(FlxTile *tile, Any o)
 					;
 				}
 			} else {
-				dyn_set_site(&_dx106, &TileData_class, dyn_get_site(&_dx105, &TileData_class, o, "velocity"), "x", dyn_set_site(&_dx104, &TileData_class, dyn_get_site(&_dx103, &TileData_class, o, "velocity"), "y", any_num(0)));
+				_t5 = dyn_get_site(&_dx103, &TileData_class, o, "velocity"), dyn_set_site(&_dx106, &TileData_class, _t5, "x", dyn_set_site(&_dx105, &TileData_class, dyn_get_site(&_dx104, &TileData_class, o, "velocity"), "y", any_num(0)));
 				switch (AS3_NN(FlxTile *, tile)->index_) {
 				case 16:
 					dyn_set_site(&_dx108, &TileData_class, dyn_get_site(&_dx107, &TileData_class, o, "velocity"), "y", any_num(0));

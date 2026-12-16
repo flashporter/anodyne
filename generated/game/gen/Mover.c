@@ -135,12 +135,14 @@ void Mover_update(Mover *self)
 	Number dy = NAN;
 	Number norm = NAN;
 	On_Off_Laser *l = NULL;
-	Number _t1;
-	int32_t _t2;
-	Number _t3;
-	Number _t4;
-	uint32_t _i5;
-	As3List *_l5;
+	FlxPoint *_t1;
+	Number _t2;
+	int32_t _t3;
+	FlxPoint *_t4;
+	Number _t5;
+	Number _t6;
+	uint32_t _i7;
+	As3List *_l7;
 	AS3_SELF(self);
 	if (self->alive) {
 		if (self->move_timer > 0) {
@@ -155,8 +157,8 @@ void Mover_update(Mover *self)
 			dx = (AS3_NN(FlxSprite *, self->target)->x - self->x);
 			dy = (AS3_NN(FlxSprite *, self->target)->y - self->y);
 			norm = Math_min(3, ((Number)100 / (Math_sqrt(((dx * dx) + (dy * dy))))));
-			AS3_NN(FlxPoint *, self->velocity)->x = (_t1 = (dx * norm), (_t1 + ((_t2 = (-5), (_t2 + (5 * Math_random()))))));
-			AS3_NN(FlxPoint *, self->velocity)->y = (_t3 = (dy * norm), (_t3 + ((_t4 = ((Number)(-5) * 5), (_t4 * Math_random())))));
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (_t2 = (dx * norm), (_t2 + ((_t3 = (-5), (_t3 + (5 * Math_random()))))));
+			_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->y = (_t5 = (dy * norm), (_t5 + ((_t6 = ((Number)(-5) * 5), (_t6 * Math_random())))));
 		}
 	}
 	if (!self->visible) {
@@ -175,10 +177,10 @@ void Mover_update(Mover *self)
 		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && (((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame))) {
 			self->visible = false;
 		}
-		for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
-			if (!list_has_item(_l5, _i5))
+		for (_l7 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers)), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
+			if (!list_has_item(_l7, _i7))
 				continue;
-			l = AS3_ITEM_TO(On_Off_Laser *, List_get(_l5, _i5), List_getObj(_l5, _i5), &On_Off_Laser_class);
+			l = AS3_ITEM_TO(On_Off_Laser *, List_get(_l7, _i7), List_getObj(_l7, _i7), &On_Off_Laser_class);
 			if (l == NULL) {
 				continue;
 			}

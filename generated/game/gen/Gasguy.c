@@ -121,6 +121,8 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 	int32_t i = 0;
 	FlxSprite *gas = NULL;
 	Number _t1;
+	FlxSprite *_t2;
+	FlxPoint *_t3;
 	AS3_STORE_FIELD(FlxGroup *, self, self->gas_group, FlxGroup_new(3));
 	self->cid = CLASS_ID_GASGUY;
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _x);
@@ -137,7 +139,7 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 		gas = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)gas, Gasguy_gas_guy_cloud_sprite, true, false, 24, 24, false);
 		V_FlxSprite_addAnimation(gas, "gas_move", LIST(any_num(0), any_num(1)), 3, true);
-		AS3_NN(FlxSprite *, gas)->width = (AS3_NN(FlxSprite *, gas)->height = 16);
+		_t2 = gas, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, gas)->height = 16);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->offset)->x = 4;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->offset)->y = 4;
 		FlxSprite_centerOffsets((FlxSprite *)gas, true);
@@ -150,7 +152,7 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas))), any_obj(gas));
 	}
 	dyn_callv_site(&_dx2, &Gasguy_class, dyn_get_site(&_dx1, &Gasguy_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->gas_group)});
-	AS3_NN(FlxPoint *, self->drag)->x = (AS3_NN(FlxPoint *, self->drag)->y = 30);
+	_t3 = self->drag, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->drag)->y = 30);
 	self->has_tile_callbacks = false;
 	self->health = 3;
 	self->state = self->s_normal;

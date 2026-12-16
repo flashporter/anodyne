@@ -126,6 +126,7 @@ Dash_Trap *Dash_Trap_new(As3Xml *_x, Player *_p, Any _pa)
 void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 {
 	Number _t1;
+	FlxSprite *_t2;
 	AS3_STORE_FIELD(Point *, self, self->idle_pt, Point_alloc(0, 0));
 	AS3_STORE_FIELD(FlxSprite *, self, self->h_sight, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->v_sight, FlxSprite_new(0, 0, NULL));
@@ -167,7 +168,7 @@ void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 	self->idle_pt->y = (self->y + Registry_HEADER_HEIGHT);
 	dyn_callv_site(&_dx2, &Dash_Trap_class, dyn_get_site(&_dx1, &Dash_Trap_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->h_sight)});
 	dyn_callv_site(&_dx4, &Dash_Trap_class, dyn_get_site(&_dx3, &Dash_Trap_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->v_sight)});
-	AS3_NN(FlxSprite *, self->h_sight)->visible = (AS3_NN(FlxSprite *, self->v_sight)->visible = false);
+	_t2 = self->h_sight, AS3_NN(FlxSprite *, _t2)->visible = (AS3_NN(FlxSprite *, self->v_sight)->visible = false);
 	FlxSprite_add_sfx((FlxSprite *)self, "dash", any_obj(AS3_NN(SoundData *, Registry_sound_data)->slasher_atk));
 	FlxSprite_add_sfx((FlxSprite *)self, "hit", any_obj(AS3_NN(SoundData *, Registry_sound_data)->shieldy_ineffective));
 }
@@ -190,12 +191,16 @@ void Dash_Trap_update(Dash_Trap *self)
 	Switch_Pillar *sp = NULL;
 	int _s1;
 	int32_t _t2;
-	uint32_t _i3;
-	As3List *_l3;
+	FlxPoint *_t3;
 	uint32_t _i4;
 	As3List *_l4;
 	uint32_t _i5;
 	As3List *_l5;
+	uint32_t _i6;
+	As3List *_l6;
+	Point *_t7;
+	Point *_t8;
+	FlxPoint *_t9;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx6, &Dash_Trap_class, self->parent, "state"), dyn_get_site(&_dx7, &Dash_Trap_class, self->parent, "S_TRANSITION"))) {
@@ -224,7 +229,7 @@ void Dash_Trap_update(Dash_Trap *self)
 			}
 			/* EventScripts.prevent_leaving_map(parent, this); */
 		} else {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			return;
 		}
 	}
@@ -268,10 +273,10 @@ void Dash_Trap_update(Dash_Trap *self)
 			self->state = self->s_retracting;
 			FlxSprite_play_sfx((FlxSprite *)self, "hit", false);
 		}
-		for (_l3 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps)), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
-			if (!list_has_item(_l3, _i3))
+		for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+			if (!list_has_item(_l4, _i4))
 				continue;
-			dashtrap = AS3_ITEM_TO(Dash_Trap *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Dash_Trap_class);
+			dashtrap = AS3_ITEM_TO(Dash_Trap *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Dash_Trap_class);
 			if (dashtrap == NULL) {
 				continue;
 			}
@@ -280,10 +285,10 @@ void Dash_Trap_update(Dash_Trap *self)
 				FlxSprite_play_sfx((FlxSprite *)self, "hit", false);
 			}
 		}
-		for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
-			if (!list_has_item(_l4, _i4))
+		for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+			if (!list_has_item(_l5, _i5))
 				continue;
-			dust = AS3_ITEM_TO(Dust *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Dust_class);
+			dust = AS3_ITEM_TO(Dust *, List_get(_l5, _i5), List_getObj(_l5, _i5), &Dust_class);
 			if (dust == NULL) {
 				continue;
 			}
@@ -292,10 +297,10 @@ void Dash_Trap_update(Dash_Trap *self)
 				self->state = self->s_retracting;
 			}
 		}
-		for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
-			if (!list_has_item(_l5, _i5))
+		for (_l6 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+			if (!list_has_item(_l6, _i6))
 				continue;
-			sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l5, _i5), List_getObj(_l5, _i5), &Switch_Pillar_class);
+			sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l6, _i6), List_getObj(_l6, _i6), &Switch_Pillar_class);
 			if (sp == NULL) {
 				continue;
 			}
@@ -319,7 +324,7 @@ void Dash_Trap_update(Dash_Trap *self)
 			FlxSprite_play((FlxSprite *)self, "idle", false);
 			self->x = self->idle_pt->x;
 			self->y = self->idle_pt->y;
-			self->retract_vel->x = (self->retract_vel->y = (AS3_NN(FlxPoint *, self->velocity)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0)));
+			_t7 = self->retract_vel, _t7->x = ((_t8 = self->retract_vel, _t8->y = ((_t9 = self->velocity, AS3_NN(FlxPoint *, _t9)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0)))));
 		}
 		if ((AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR) && V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL)) {
 			Player_touchDamage((Player *)self->player, 1, " ");

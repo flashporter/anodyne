@@ -108,6 +108,8 @@ void Four_Shooter_ctor(Four_Shooter *self, As3Xml *_xml, PlayState *_parent, Pla
 	int32_t i = 0;
 	FlxSprite *bullet = NULL;
 	Number _t1;
+	FlxSprite *_t2;
+	FlxPoint *_t3;
 	self->cid = CLASS_ID_FOUR_SHOOTER;
 	self->timer = self->timer_max;
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
@@ -122,8 +124,8 @@ void Four_Shooter_ctor(Four_Shooter *self, As3Xml *_xml, PlayState *_parent, Pla
 		FlxSprite_play((FlxSprite *)bullet, "move", false);
 		AS3_NN(FlxSprite *, bullet)->has_tile_callbacks = false;
 		V_FlxGroup_add(self->bullets, (FlxBasic *)bullet);
-		AS3_NN(FlxSprite *, bullet)->width = (AS3_NN(FlxSprite *, bullet)->height = 4);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->offset)->y = 2);
+		_t2 = bullet, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, bullet)->height = 4);
+		_t3 = AS3_NN(FlxSprite *, bullet)->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->offset)->y = 2);
 	}
 	self->immovable = true;
 	FlxGroup_setAll((FlxGroup *)self->bullets, "alive", any_bool(false), true);
@@ -165,13 +167,14 @@ void Four_Shooter_update(Four_Shooter *self)
 
 void Four_Shooter_reset_bullet(Four_Shooter *self, FlxSprite *b, Any m)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	if (!(AS3_NN(FlxSprite *, b)->alive)) {
 		return;
 	}
 	AS3_NN(FlxSprite *, b)->alive = false;
 	FlxSprite_play_sfx((FlxSprite *)self, "pop", false);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, b)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y = 0);
 	FlxSprite_play((FlxSprite *)b, "explode", false);
 }
 

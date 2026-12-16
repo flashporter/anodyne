@@ -36,14 +36,16 @@ void FlxVelocity_moveTowardsObject(FlxSprite *source, FlxSprite *dest, int32_t s
 {
 	Number a = NAN;
 	int32_t d = 0;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = FlxVelocity_angleBetween(source, dest, false);
 	if (maxTime > 0) {
 		d = FlxVelocity_distanceBetween(source, dest);
 		/* We know how many pixels we need to move, but how fast? */
 		speed = AS3_INT(((Number)d / (((Number)maxTime / 1000))));
 	}
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->x = (cos(a) * speed);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->y = (sin(a) * speed);
+	_t1 = AS3_NN(FlxSprite *, source)->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(a) * speed);
+	_t2 = AS3_NN(FlxSprite *, source)->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(a) * speed);
 }
 
 /**
@@ -60,11 +62,13 @@ void FlxVelocity_moveTowardsObject(FlxSprite *source, FlxSprite *dest, int32_t s
 void FlxVelocity_accelerateTowardsObject(FlxSprite *source, FlxSprite *dest, int32_t speed, uint32_t xSpeedMax, uint32_t ySpeedMax)
 {
 	Number a = NAN;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = FlxVelocity_angleBetween(source, dest, false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->y = 0;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->acceleration)->x = AS3_INT((cos(a) * speed));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->acceleration)->y = AS3_INT((sin(a) * speed));
+	_t1 = AS3_NN(FlxSprite *, source)->acceleration, AS3_NN(FlxPoint *, _t1)->x = AS3_INT((cos(a) * speed));
+	_t2 = AS3_NN(FlxSprite *, source)->acceleration, AS3_NN(FlxPoint *, _t2)->y = AS3_INT((sin(a) * speed));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->maxVelocity)->x = (Number)(xSpeedMax);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->maxVelocity)->y = (Number)(ySpeedMax);
 }
@@ -83,14 +87,16 @@ void FlxVelocity_moveTowardsMouse(FlxSprite *source, int32_t speed, int32_t maxT
 {
 	Number a = NAN;
 	int32_t d = 0;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = FlxVelocity_angleBetweenMouse(source, false);
 	if (maxTime > 0) {
 		d = FlxVelocity_distanceToMouse(source);
 		/* We know how many pixels we need to move, but how fast? */
 		speed = AS3_INT(((Number)d / (((Number)maxTime / 1000))));
 	}
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->x = (cos(a) * speed);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->y = (sin(a) * speed);
+	_t1 = AS3_NN(FlxSprite *, source)->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(a) * speed);
+	_t2 = AS3_NN(FlxSprite *, source)->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(a) * speed);
 }
 
 /**
@@ -106,11 +112,13 @@ void FlxVelocity_moveTowardsMouse(FlxSprite *source, int32_t speed, int32_t maxT
 void FlxVelocity_accelerateTowardsMouse(FlxSprite *source, int32_t speed, uint32_t xSpeedMax, uint32_t ySpeedMax)
 {
 	Number a = NAN;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = FlxVelocity_angleBetweenMouse(source, false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->y = 0;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->acceleration)->x = AS3_INT((cos(a) * speed));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->acceleration)->y = AS3_INT((sin(a) * speed));
+	_t1 = AS3_NN(FlxSprite *, source)->acceleration, AS3_NN(FlxPoint *, _t1)->x = AS3_INT((cos(a) * speed));
+	_t2 = AS3_NN(FlxSprite *, source)->acceleration, AS3_NN(FlxPoint *, _t2)->y = AS3_INT((sin(a) * speed));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->maxVelocity)->x = (Number)(xSpeedMax);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->maxVelocity)->y = (Number)(ySpeedMax);
 }
@@ -130,14 +138,16 @@ void FlxVelocity_moveTowardsPoint(FlxSprite *source, FlxPoint *target, int32_t s
 {
 	Number a = NAN;
 	int32_t d = 0;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = FlxVelocity_angleBetweenPoint(source, target, false);
 	if (maxTime > 0) {
 		d = FlxVelocity_distanceToPoint(source, target);
 		/* We know how many pixels we need to move, but how fast? */
 		speed = AS3_INT(((Number)d / (((Number)maxTime / 1000))));
 	}
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->x = (cos(a) * speed);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->y = (sin(a) * speed);
+	_t1 = AS3_NN(FlxSprite *, source)->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(a) * speed);
+	_t2 = AS3_NN(FlxSprite *, source)->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(a) * speed);
 }
 
 /**
@@ -154,11 +164,13 @@ void FlxVelocity_moveTowardsPoint(FlxSprite *source, FlxPoint *target, int32_t s
 void FlxVelocity_accelerateTowardsPoint(FlxSprite *source, FlxPoint *target, int32_t speed, uint32_t xSpeedMax, uint32_t ySpeedMax)
 {
 	Number a = NAN;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = FlxVelocity_angleBetweenPoint(source, target, false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->velocity)->y = 0;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->acceleration)->x = AS3_INT((cos(a) * speed));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->acceleration)->y = AS3_INT((sin(a) * speed));
+	_t1 = AS3_NN(FlxSprite *, source)->acceleration, AS3_NN(FlxPoint *, _t1)->x = AS3_INT((cos(a) * speed));
+	_t2 = AS3_NN(FlxSprite *, source)->acceleration, AS3_NN(FlxPoint *, _t2)->y = AS3_INT((sin(a) * speed));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->maxVelocity)->x = (Number)(xSpeedMax);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, source)->maxVelocity)->y = (Number)(ySpeedMax);
 }
@@ -273,10 +285,12 @@ FlxPoint *FlxVelocity_velocityFromAngle(int32_t angle, int32_t speed)
 {
 	Number a = NAN;
 	FlxPoint *result = NULL;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	a = ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_asRadians(angle));
 	result = FlxPoint_new(0, 0);
-	AS3_NN(FlxPoint *, result)->x = AS3_INT((cos(a) * speed));
-	AS3_NN(FlxPoint *, result)->y = AS3_INT((sin(a) * speed));
+	_t1 = result, AS3_NN(FlxPoint *, _t1)->x = AS3_INT((cos(a) * speed));
+	_t2 = result, AS3_NN(FlxPoint *, _t2)->y = AS3_INT((sin(a) * speed));
 	return result;
 	return NULL;
 }
@@ -293,6 +307,8 @@ FlxPoint *FlxVelocity_velocityFromFacing(FlxSprite *parent, int32_t speed)
 {
 	Number a = NAN;
 	FlxPoint *result = NULL;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	if (FlxSprite_get_facing(parent) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) {
 		a = ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_asRadians(180));
 	} else if (FlxSprite_get_facing(parent) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) {
@@ -303,8 +319,8 @@ FlxPoint *FlxVelocity_velocityFromFacing(FlxSprite *parent, int32_t speed)
 		a = ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_asRadians(90));
 	}
 	result = FlxPoint_new(0, 0);
-	AS3_NN(FlxPoint *, result)->x = AS3_INT((cos(a) * speed));
-	AS3_NN(FlxPoint *, result)->y = AS3_INT((sin(a) * speed));
+	_t1 = result, AS3_NN(FlxPoint *, _t1)->x = AS3_INT((cos(a) * speed));
+	_t2 = result, AS3_NN(FlxPoint *, _t2)->y = AS3_INT((sin(a) * speed));
 	return result;
 	return NULL;
 }

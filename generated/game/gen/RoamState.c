@@ -114,14 +114,18 @@ void RoamState_ctor(RoamState *self)
 void RoamState_create(RoamState *self)
 {
 	const char *csv = NULL;
-	const char *_t1;
+	const void *_t1;
 	const char *_t2;
 	const char *_t3;
+	Player *_t4;
+	const char *_t5;
+	const void *_t6;
+	FlxCamera *_t7;
 	AS3_SELF(self);
 	As3_traceOn ? as3_trace("Creating roamstate") : (void)0;
 	/* Add the keywatch */
 	if (Registry_keywatch == NULL) {
-		Registry_keywatch = Keys_new();
+		_t1 = &Registry_class, AS3_STORE_WB(Keys *, Registry_keywatch, Keys_new());
 	}
 	AS3_STORE_FIELD(Keys *, self, self->keywatch, Registry_keywatch);
 	(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)) = any_obj(self);
@@ -136,10 +140,10 @@ void RoamState_create(RoamState *self)
 	(TileData_inited ? (void)0 : TileData_static_init()), TileData_set_tile_properties(self->map);
 	RoamState_make_anim_tiles((RoamState *)self, self->map, self->anim_tiles_group);
 	V_FlxGroup_add(self, (FlxBasic *)self->map);
-	_t1 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 2)), FlxTilemap_loadMap((FlxTilemap *)self->map_bg_2, _t1, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
+	_t2 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 2)), FlxTilemap_loadMap((FlxTilemap *)self->map_bg_2, _t2, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_NN(FlxTilemap *, self->map_bg_2)->y += Registry_HEADER_HEIGHT;
 	(TileData_inited ? (void)0 : TileData_static_init()), TileData_set_tile_properties(self->map_bg_2);
-	_t2 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 3)), FlxTilemap_loadMap((FlxTilemap *)self->map_fg, _t2, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
+	_t3 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 3)), FlxTilemap_loadMap((FlxTilemap *)self->map_fg, _t3, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_NN(FlxTilemap *, self->map_fg)->y += Registry_HEADER_HEIGHT;
 	/* Make darkness */
 	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, FlxSprite_new(0, Registry_HEADER_HEIGHT, NULL));
@@ -148,7 +152,7 @@ void RoamState_create(RoamState *self)
 	/* Find the entrance and make the player there. Done before */
 	/* sprite init because sprites use the player ref. */
 	AS3_STORE_FIELD(Player *, self, self->player, Player_new(0, 0, self->keywatch, self->darkness, any_obj(self)));
-	AS3_STORE_WB(Foot_Overlay *, AS3_NN(Player *, self->player)->foot_overlay, Foot_Overlay_new(self->player));
+	_t4 = self->player, AS3_STORE_FIELD(Foot_Overlay *, AS3_NN(Player *, _t4), AS3_NN(Player *, _t4)->foot_overlay, Foot_Overlay_new(self->player));
 	AS3_STORE_WB(FlxTilemap *, AS3_NN(Foot_Overlay *, AS3_NN(Player *, self->player)->foot_overlay)->map, self->map);
 	AS3_NN(Player *, self->player)->x = Registry_ENTRANCE_PLAYER_X;
 	AS3_NN(Player *, self->player)->y = Registry_ENTRANCE_PLAYER_Y;
@@ -174,7 +178,7 @@ void RoamState_create(RoamState *self)
 	/* Make the  header */
 	FlxSprite_loadGraphic((FlxSprite *)self->header, PlayState_Header, false, false, 160, 20, false);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->header)->scrollFactor, self->noScrollPt);
-	AS3_STORE_FIELD(FlxBitmapFont *, self, self->number_of_keys_text, (_t3 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t3, "left", 42, 7, NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->number_of_keys_text, (_t5 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t5, "left", 42, 7, NULL, "apple_white"))));
 	AS3_STORE_FIELD(FlxSprite *, self, self->autosave_icon, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_autosave_icon(self->autosave_icon, RoamState_autosave_icon_embed)));
 	V_FlxGroup_add(self->header_group, (FlxBasic *)self->autosave_icon);
 	V_FlxGroup_add(self->header_group, (FlxBasic *)self->header);
@@ -202,13 +206,13 @@ void RoamState_create(RoamState *self)
 	/* Add the death overlay objects. */
 	/* Play song. */
 	if (Registry_sound_data == NULL) {
-		Registry_sound_data = SoundData_new();
+		_t6 = &Registry_class, AS3_STORE_WB(SoundData *, Registry_sound_data, SoundData_new());
 	}
 	SoundData_start_song_from_title((SoundData *)Registry_sound_data, Registry_CURRENT_MAP_NAME);
 	/* Make the camera follow the player */
 	FlxCamera_follow((FlxCamera *)FlxG_camera, (FlxObject *)self->player, FlxCamera_STYLE_LOCKON);
 	FlxCamera_setBounds((FlxCamera *)FlxG_camera, 0, 0, AS3_NN(FlxTilemap *, self->map)->width, (AS3_NN(FlxTilemap *, self->map)->height + 20), true);
-	AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, FlxG_camera), AS3_NN(FlxCamera *, FlxG_camera)->deadzone, FlxRect_new(50, 80, (Number)(((int64_t)160 - 100)), (Number)(((int64_t)160 - 120))));
+	_t7 = FlxG_camera, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t7), AS3_NN(FlxCamera *, _t7)->deadzone, FlxRect_new(50, 80, (Number)(((int64_t)160 - 100)), (Number)(((int64_t)160 - 120))));
 }
 
 void RoamState_update(RoamState *self)
@@ -295,6 +299,7 @@ void RoamState_check_events(RoamState *self)
 void RoamState_state_normal(RoamState *self)
 {
 	FlxPoint *pt = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	/* Only pause or enter controls if we're not in the middle of a transition */
 	if ((self->pause_timer < 0) && ((AS3_NN(Keys *, self->keywatch)->JUST_PRESSED_PAUSE || Input_justPressed((Input *)FlxG_keys, "ESCAPE")))) {
@@ -332,7 +337,7 @@ void RoamState_state_normal(RoamState *self)
 		AS3_NN(Player *, self->player)->x = AS3_NN(FlxPoint *, pt)->x;
 		AS3_NN(Player *, self->player)->y = AS3_NN(FlxPoint *, pt)->y;
 		SoundData_stop_current_song((SoundData *)Registry_sound_data);
-		AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->velocity)->y = 0);
+		_t1 = AS3_NN(Player *, self->player)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->velocity)->y = 0);
 		FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->player, true);
 		V_FlxGroup_add(self, (FlxBasic *)self->player);
 		self->state = self->S_PLAYER_DIED;
@@ -342,6 +347,7 @@ void RoamState_state_normal(RoamState *self)
 void RoamState_state_exiting(RoamState *self)
 {
 	int32_t i = 0;
+	const void *_t1;
 	AS3_SELF(self);
 	/* Mark all sprites to be cleaned up, reset any events set,
 	 * reset grid state, determine beginning state of the transition */
@@ -389,7 +395,7 @@ void RoamState_state_exiting(RoamState *self)
 	/* Actually make the transition when the overlay is completely
 	 * opaque and the downsampling is done */
 	if (((FlxSprite_get_alpha(self->black_overlay) >= 0.99) && !(AS3_NN(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->current_song)->playing)) && Registry_EVENT_FADE_OVER) {
-		Registry_EVENT_FADE_OVER = (Registry_EVENT_FADE_BEGUN = false);
+		_t1 = &Registry_class, Registry_EVENT_FADE_OVER = (Registry_EVENT_FADE_BEGUN = false);
 		(DH_inited ? (void)0 : DH_static_init()), DH_reset_scenes_on_map_change();
 		Registry_CURRENT_MAP_NAME = Registry_NEXT_MAP_NAME;
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_set_is_playstate(Registry_CURRENT_MAP_NAME);
@@ -404,6 +410,7 @@ void RoamState_state_exiting(RoamState *self)
 
 void RoamState_state_just_entered_map(RoamState *self)
 {
+	const void *_t1;
 	AS3_SELF(self);
 	Registry_EVENT_FADE_BEGUN = true;
 	FlxSprite_set_alpha(self->black_overlay, (FlxSprite_get_alpha(self->black_overlay) - 0.02));
@@ -415,13 +422,14 @@ void RoamState_state_just_entered_map(RoamState *self)
 	if ((FlxSprite_get_alpha(self->black_overlay) <= 0) && Registry_EVENT_FADE_OVER) {
 		self->state = self->S_NORMAL;
 		AS3_NN(Player *, self->player)->dontMove = false;
-		Registry_EVENT_FADE_BEGUN = (Registry_EVENT_FADE_OVER = false);
+		_t1 = &Registry_class, Registry_EVENT_FADE_BEGUN = (Registry_EVENT_FADE_OVER = false);
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));
 }
 
 void RoamState_state_player_died(RoamState *self)
 {
+	SoundData *_t1;
 	AS3_SELF(self);
 	V_FlxBasic_update(Registry_keywatch);
 	(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->player), "x", 80, 0.5);
@@ -447,7 +455,7 @@ void RoamState_state_player_died(RoamState *self)
 		FlxSprite_set_alpha((FlxSprite *)self->death_text, (FlxSprite_get_alpha((FlxSprite *)self->death_text) - 0.02));
 		if (FlxSprite_get_alpha(self->black_overlay) == 1) {
 			FlxSound_stop((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver));
-			AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, Registry_sound_data), AS3_NN(SoundData *, Registry_sound_data)->GameOver, FlxSound_new());
+			_t1 = Registry_sound_data, AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, _t1), AS3_NN(SoundData *, _t1)->GameOver, FlxSound_new());
 			FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver), SoundData_GameOver_Song, false, 0, 0);
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx1, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx2, &RoamState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
@@ -521,6 +529,8 @@ void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t g
 	As3List *_l1;
 	int32_t _t2;
 	As3Xml *_t5;
+	Any _t6;
+	Any _t7;
 	AS3_SELF(self);
 	prev_len = (int32_t)(AS3_NN(As3List *, self->entities)->length);
 	for (_l1 = xml, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -533,8 +543,8 @@ void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t g
 				if ((int64_t)(AS3_NN(As3List *, self->entities)->length) != (int64_t)prev_len) {
 					while ((int64_t)prev_len < (int64_t)(AS3_NN(As3List *, self->entities)->length)) {
 						if (dyn_has_in(AS3_SCOPE_PUBLIC, List_get(self->entities, prev_len), any_str("gx"))) {
-							dyn_set_site(&_dx4, &RoamState_class, List_get(self->entities, prev_len), "gx", any_num(parseInt(Xml_attr(grid, "grid_x"))));
-							dyn_set_site(&_dx5, &RoamState_class, List_get(self->entities, prev_len), "gy", any_num(parseInt(Xml_attr(grid, "grid_y"))));
+							_t6 = List_get(self->entities, prev_len), dyn_set_site(&_dx4, &RoamState_class, _t6, "gx", any_num(parseInt(Xml_attr(grid, "grid_x"))));
+							_t7 = List_get(self->entities, prev_len), dyn_set_site(&_dx5, &RoamState_class, _t7, "gy", any_num(parseInt(Xml_attr(grid, "grid_y"))));
 						}
 						V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->entities, prev_len), List_getObj(self->entities, prev_len), &FlxBasic_class));
 						prev_len++;

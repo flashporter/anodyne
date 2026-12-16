@@ -146,8 +146,12 @@ Big_Door *Big_Door_new(As3Xml *_xml, Player *_player)
 void Big_Door_ctor(Big_Door *self, As3Xml *_xml, Player *_player)
 {
 	Number _t1;
-	As3List *_t2;
-	Number _t3;
+	FlxSprite *_t2;
+	FlxBitmapFont *_t3;
+	FlxBitmapFont *_t4;
+	FlxSprite *_t5;
+	As3List *_t6;
+	Number _t7;
 	self->cid = CLASS_ID_BIG_DOOR;
 	AS3_STORE_FIELD(FlxSprite *, self, self->center_sprite, FlxSprite_new(80, 80, NULL));
 	AS3_STORE_FIELD(FlxGroup *, self, self->locked_squares, FlxGroup_new(36));
@@ -161,17 +165,17 @@ void Big_Door_ctor(Big_Door *self, As3Xml *_xml, Player *_player)
 	self->immovable = true;
 	Big_Door_init_squares((Big_Door *)self);
 	FlxSprite_makeGraphic((FlxSprite *)self->center_sprite, 1, 1, 0xffffffffu, false, NULL);
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->center_sprite)->scrollFactor, FlxPoint_new(0, 0));
+	_t2 = self->center_sprite, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->scrollFactor, FlxPoint_new(0, 0));
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->score_text_1, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 0, 0, NULL, "black")));
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->score_text_2, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 0, 0, NULL, "black")));
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->score_text_2)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->score_text_1)->scrollFactor, FlxPoint_new(0, 0))));
+	_t3 = self->score_text_2, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t3), AS3_NN(FlxBitmapFont *, _t3)->scrollFactor, ((_t4 = self->score_text_1, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t4), AS3_NN(FlxBitmapFont *, _t4)->scrollFactor, FlxPoint_new(0, 0)))));
 	AS3_NN(FlxBitmapFont *, self->score_text_1)->y = 30;
 	AS3_NN(FlxBitmapFont *, self->score_text_2)->y = 50;
 	FlxSprite_makeGraphic((FlxSprite *)self->white_flash, 160, 160, 0xffffffffu, false, NULL);
 	FlxSprite_set_alpha(self->white_flash, 0);
 	AS3_NN(FlxSprite *, self->white_flash)->y += Registry_HEADER_HEIGHT;
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->white_flash)->scrollFactor, FlxPoint_new(0, 0));
-	if (any_to_bool((_t2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), _t3 = parseInt(Xml_attr(self->xml, "frame")), List_get(_t2, AS3_INT(_t3))))) {
+	_t5 = self->white_flash, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->scrollFactor, FlxPoint_new(0, 0));
+	if (any_to_bool((_t6 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), _t7 = parseInt(Xml_attr(self->xml, "frame")), List_get(_t6, AS3_INT(_t7))))) {
 		self->exists = false;
 	}
 }
@@ -191,16 +195,22 @@ void Big_Door_update(Big_Door *self)
 	const char *_t4;
 	As3List *_t5;
 	Number _t6;
-	uint32_t _i7;
-	As3List *_l7;
+	FlxBitmapFont *_t7;
 	int32_t _t8;
-	int32_t _t9;
+	FlxPoint *_t9;
 	uint32_t _i10;
 	As3List *_l10;
-	Any _t11;
-	Number _t12;
-	Any _t13;
-	Number _t14;
+	FlxPoint *_t11;
+	FlxPoint *_t12;
+	int32_t _t13;
+	int32_t _t14;
+	FlxSprite *_t15;
+	uint32_t _i16;
+	As3List *_l16;
+	Any _t17;
+	Number _t18;
+	Any _t19;
+	Number _t20;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
 	/* If the player overlaps the active region set off the event to open door. */
@@ -298,7 +308,7 @@ void Big_Door_update(Big_Door *self)
 	} else if (self->state == self->s_wait_to_not_overlap) {
 		if (!(V_FlxObject_overlaps(self->player, (FlxBasic *)self->active_region, false, NULL))) {
 			self->state = self->s_normal;
-			FlxSprite_set_alpha((FlxSprite *)self->score_text_1, (FlxSprite_set_alpha((FlxSprite *)self->score_text_2, 1), 1));
+			_t7 = self->score_text_1, FlxSprite_set_alpha((FlxSprite *)_t7, (_t8 = (FlxSprite_set_alpha((FlxSprite *)self->score_text_2, 1), 1)));
 			AS3_NN(FlxBitmapFont *, self->score_text_2)->x = (Number)(((int64_t)Registry_SCREEN_WIDTH_IN_PIXELS + 20));
 			AS3_NN(FlxBitmapFont *, self->score_text_1)->x = (-30);
 		}
@@ -310,7 +320,7 @@ void Big_Door_update(Big_Door *self)
 			for (i = 0; i < nr_squares; i++) {
 				square = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, i), List_getObj(AS3_NN(FlxGroup *, self->locked_squares)->members, i), &FlxSprite_class);
 				AS3_NN(FlxSprite *, square)->rotate_angle = (i * (((Number)360 / nr_squares)));
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->y = 1);
+				_t9 = AS3_NN(FlxSprite *, square)->scale, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->y = 1);
 				V_FlxSprite_set_color(square, 0xff000000u);
 			}
 			self->s_open_anim_ctr++;
@@ -351,14 +361,14 @@ void Big_Door_update(Big_Door *self)
 			FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) + 0.04));
 			if (FlxSprite_get_alpha(self->white_flash) > 0.99) {
 				self->s_open_anim_ctr++;
-				for (_l7 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
-					if (!list_has_item(_l7, _i7))
+				for (_l10 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+					if (!list_has_item(_l10, _i10))
 						continue;
-					square = AS3_ITEM_TO(FlxSprite *, List_get(_l7, _i7), List_getObj(_l7, _i7), &FlxSprite_class);
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, square)->scale)->x = (0.5 + (2 * Math_random())));
-					AS3_NN(FlxSprite *, square)->x += ((_t8 = (-80), (_t8 + (160 * Math_random()))));
-					AS3_NN(FlxSprite *, square)->y += ((_t9 = (-80), (_t9 + (160 * Math_random()))));
-					AS3_NN(FlxSprite *, square)->angularVelocity = (400 - (800 * Math_random()));
+					square = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
+					_t11 = AS3_NN(FlxSprite *, square)->scale, AS3_NN(FlxPoint *, _t11)->y = ((_t12 = AS3_NN(FlxSprite *, square)->scale, AS3_NN(FlxPoint *, _t12)->x = (0.5 + (2 * Math_random()))));
+					AS3_NN(FlxSprite *, square)->x += ((_t13 = (-80), (_t13 + (160 * Math_random()))));
+					AS3_NN(FlxSprite *, square)->y += ((_t14 = (-80), (_t14 + (160 * Math_random()))));
+					_t15 = square, AS3_NN(FlxSprite *, _t15)->angularVelocity = (400 - (800 * Math_random()));
 				}
 			}
 		} else if (self->s_open_anim_ctr == 5) {
@@ -372,10 +382,10 @@ void Big_Door_update(Big_Door *self)
 			ctr_ctr = 0;
 			nr_done = 0;
 			FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) - 0.1));
-			for (_l10 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
-				if (!list_has_item(_l10, _i10))
+			for (_l16 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i16 = 0; _l16 != NULL && _i16 < _l16->length; _i16++) {
+				if (!list_has_item(_l16, _i16))
 					continue;
-				square = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
+				square = AS3_ITEM_TO(FlxSprite *, List_get(_l16, _i16), List_getObj(_l16, _i16), &FlxSprite_class);
 				if (FlxSprite_get_alpha(square) == 0) {
 					nr_done++;
 					if ((int64_t)nr_done == (int64_t)(FlxGroup_get_maxSize(self->locked_squares))) {
@@ -387,10 +397,10 @@ void Big_Door_update(Big_Door *self)
 					}
 					continue;
 				}
-				if (_t11 = any_obj(square), _t12 = (AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->x + ((Number)self->width / 2)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t11, "x", _t12, 1))) {
+				if (_t17 = any_obj(square), _t18 = (AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->x + ((Number)self->width / 2)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t17, "x", _t18, 1))) {
 					ctr_ctr++;
 				}
-				if (_t13 = any_obj(square), _t14 = AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->y, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t13, "y", _t14, 1))) {
+				if (_t19 = any_obj(square), _t20 = AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->y, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t19, "y", _t20, 1))) {
 					ctr_ctr++;
 				}
 				if (ctr_ctr == 2) {
@@ -410,6 +420,7 @@ void Big_Door_init_squares(Big_Door *self)
 	int32_t i = 0;
 	FlxSprite *s = NULL;
 	Number _t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->locked_squares)); i++) {
 		s = (_t1 = (10 + (24 * (as3_mod(i, 6)))), FlxSprite_new(_t1, (20 + ((Number)24 * (AS3_INT(((Number)i / 6))))), NULL));
@@ -418,7 +429,7 @@ void Big_Door_init_squares(Big_Door *self)
 		} else {
 			FlxSprite_makeGraphic((FlxSprite *)s, 20, 20, 0xffffff00u, false, NULL);
 		}
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->scale)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->scale)->y = 2);
+		_t2 = AS3_NN(FlxSprite *, s)->scale, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->scale)->y = 2);
 		V_FlxGroup_add(self->locked_squares, (FlxBasic *)s);
 	}
 	FlxGroup_setAll((FlxGroup *)self->locked_squares, "scrollFactor", any_obj(FlxPoint_new(0, 0)), true);

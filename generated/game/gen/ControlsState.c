@@ -60,6 +60,12 @@ void ControlsState_ctor(ControlsState *self)
 void ControlsState_create(ControlsState *self)
 {
 	const char *_t1;
+	FlxBitmapFont *_t2;
+	FlxSprite *_t3;
+	FlxBitmapFont *_t4;
+	FlxBitmapFont *_t5;
+	int32_t _t6;
+	FlxBitmapFont *_t7;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 8, 16, NULL, "apple_white")));
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->instruction, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 22, 102, NULL, "apple_white")));
@@ -67,8 +73,8 @@ void ControlsState_create(ControlsState *self)
 	_t1 = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 0)), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_LEFT)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 1)), "\n", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_PAUSE)), "\n ", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 2))), FlxBitmapFont_setText((FlxBitmapFont *)self->instruction, _t1, true, 0, 0, "center", true);
 	AS3_NN(FlxBitmapFont *, self->instruction)->x = 25;
 	AS3_NN(FlxBitmapFont *, self->instruction)->y = 102;
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->instruction)->scrollFactor, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor, FlxPoint_new(0, 0));
+	_t2 = self->instruction, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t2), AS3_NN(FlxBitmapFont *, _t2)->scrollFactor, FlxPoint_new(0, 0));
+	_t3 = self->bg, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->scrollFactor, FlxPoint_new(0, 0));
 	AS3_NN(FlxSprite *, self->bg)->x = 16;
 	AS3_NN(FlxSprite *, self->bg)->y = 16;
 	FlxSprite_loadGraphic((FlxSprite *)self->bg, ControlsState_S_CONTROLS, false, false, 135, 125, false);
@@ -76,9 +82,9 @@ void ControlsState_create(ControlsState *self)
 	FlxBitmapFont_setText((FlxBitmapFont *)self->controls, self->filler, true, 0, 0, "center", true);
 	AS3_NN(FlxBitmapFont *, self->controls)->x = 18;
 	AS3_NN(FlxBitmapFont *, self->controls)->y = 16;
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->controls)->scrollFactor, FlxPoint_new(0, 0));
-	V_FlxSprite_set_color((FlxSprite *)self->instruction, (V_FlxSprite_set_color((FlxSprite *)self->controls, AS3_UINT(0xffffff)), AS3_UINT(0xffffff)));
-	AS3_NN(FlxBitmapFont *, self->instruction)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->controls)->drop_shadow = true);
+	_t4 = self->controls, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t4), AS3_NN(FlxBitmapFont *, _t4)->scrollFactor, FlxPoint_new(0, 0));
+	_t5 = self->instruction, V_FlxSprite_set_color((FlxSprite *)_t5, AS3_UINT((_t6 = (V_FlxSprite_set_color((FlxSprite *)self->controls, AS3_UINT(0xffffff)), 0xffffff))));
+	_t7 = self->instruction, AS3_NN(FlxBitmapFont *, _t7)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->controls)->drop_shadow = true);
 	V_EventDispatcher_addEventListener(FlxG_get_stage(), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)ControlsState_reportKeyDown), false, 0, false);
 	V_FlxGroup_add(self, (FlxBasic *)self->controls);
 	V_FlxGroup_add(self, (FlxBasic *)self->instruction);
@@ -100,6 +106,11 @@ void ControlsState_change_text(ControlsState *self)
 {
 	const char *_t1;
 	const char *_t2;
+	FlxBitmapFont *_t3;
+	FlxBitmapFont *_t4;
+	FlxBitmapFont *_t5;
+	int32_t _t6;
+	FlxBitmapFont *_t7;
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->controls, true);
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->instruction, true);
@@ -112,13 +123,13 @@ void ControlsState_change_text(ControlsState *self)
 	}
 	AS3_NN(FlxBitmapFont *, self->instruction)->x = 25;
 	AS3_NN(FlxBitmapFont *, self->instruction)->y = 102;
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->instruction)->scrollFactor, FlxPoint_new(0, 0));
+	_t3 = self->instruction, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t3), AS3_NN(FlxBitmapFont *, _t3)->scrollFactor, FlxPoint_new(0, 0));
 	FlxBitmapFont_setText((FlxBitmapFont *)self->controls, self->filler, true, 0, 0, "center", true);
 	AS3_NN(FlxBitmapFont *, self->controls)->x = 18;
 	AS3_NN(FlxBitmapFont *, self->controls)->y = 16;
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxBitmapFont *, self->controls)->scrollFactor, FlxPoint_new(0, 0));
-	V_FlxSprite_set_color((FlxSprite *)self->instruction, (V_FlxSprite_set_color((FlxSprite *)self->controls, AS3_UINT(0xffffff)), AS3_UINT(0xffffff)));
-	AS3_NN(FlxBitmapFont *, self->instruction)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->controls)->drop_shadow = true);
+	_t4 = self->controls, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t4), AS3_NN(FlxBitmapFont *, _t4)->scrollFactor, FlxPoint_new(0, 0));
+	_t5 = self->instruction, V_FlxSprite_set_color((FlxSprite *)_t5, AS3_UINT((_t6 = (V_FlxSprite_set_color((FlxSprite *)self->controls, AS3_UINT(0xffffff)), 0xffffff))));
+	_t7 = self->instruction, AS3_NN(FlxBitmapFont *, _t7)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->controls)->drop_shadow = true);
 	V_FlxGroup_add(self, (FlxBasic *)self->controls);
 	V_FlxGroup_add(self, (FlxBasic *)self->instruction);
 }
@@ -149,7 +160,7 @@ void ControlsState_update(ControlsState *self)
 	if (self->is_blank_world) {
 		_t1 = AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 3)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_UP)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 4)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_DOWN)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 5)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_LEFT)), "\n", ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 6)), ": ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_RIGHT))), FlxBitmapFont_setText((FlxBitmapFont *)self->controls, _t1, true, 0, 0, "center", true);
 	} else {
-		jump = "?\??";
+		jump = "?\?\?";
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP))) {
 			jump = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 7));
 		}
@@ -230,7 +241,7 @@ void ControlsState_update(ControlsState *self)
 		}
 		break;
 	case 7:
-		jump_2 = "?\??";
+		jump_2 = "?\?\?";
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP))) {
 			jump_2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("controls", 7));
 		}

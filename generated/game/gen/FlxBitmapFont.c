@@ -148,8 +148,6 @@ void FlxBitmapFont_ctor(FlxBitmapFont *self, const void *font, uint32_t characte
 	uint32_t _t4;
 	uint32_t _t5;
 	uint32_t _t6;
-	Number _t7;
-	Number _t8;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	/* Take a copy of the font for internal use */
 	AS3_STORE_FIELD(BitmapData *, self, self->fontSet, ((BitmapData *)any_to_obj(dyn_get_site(&_dx1, &FlxBitmapFont_class, (as3_newv(font, 0, NULL)), "bitmapData"))));
@@ -172,9 +170,9 @@ void FlxBitmapFont_ctor(FlxBitmapFont *self, const void *font, uint32_t characte
 		if (r == self->characterPerRow) {
 			r = 0;
 			currentX = self->offsetX;
-			_t7 = ((int64_t)currentY + ((int64_t)characterHeight + self->characterSpacingY)), currentY = AS3_UINT(_t7), _t7;
+			currentY = (uint32_t)(((int64_t)currentY + ((int64_t)characterHeight + self->characterSpacingY)));
 		} else {
-			_t8 = ((int64_t)currentX + ((int64_t)characterWidth + self->characterSpacingX)), currentX = AS3_UINT(_t8), _t8;
+			currentX = (uint32_t)(((int64_t)currentX + ((int64_t)characterWidth + self->characterSpacingX)));
 		}
 	}
 }
@@ -279,11 +277,8 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 	int32_t _t1;
 	int _s2;
 	const char *_t3;
-	Number _t4;
-	Number _t5;
-	int _s6;
-	const char *_t7;
-	Number _t8;
+	int _s4;
+	const char *_t5;
 	AS3_SELF(self);
 	cx = 0;
 	cy = 0;
@@ -308,7 +303,7 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 				break;
 			case 2:
 				cx = AS3_INT(((((Number)temp->width / 2)) - (((Number)((any_to_num(dyn_get_site(&_dx3, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX)))) / 2))));
-				_t4 = (cx + ((Number)self->customSpacingX / 2)), cx = AS3_INT(_t4), _t4;
+				cx = AS3_INT((cx + ((Number)self->customSpacingX / 2)));
 				break;
 				;
 			}
@@ -317,7 +312,7 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 				cx = 0;
 			}
 			FlxBitmapFont_pasteLine((FlxBitmapFont *)self, temp, any_coerce_str(List_get(lines, (int32_t)(i))), AS3_UINT(cx), AS3_UINT(cy), self->customSpacingX);
-			_t5 = ((int64_t)cy + ((int64_t)self->characterHeight + self->customSpacingY)), cy = AS3_INT(_t5), _t5;
+			cy = (int32_t)(uint32_t)(((int64_t)cy + ((int64_t)self->characterHeight + self->customSpacingY)));
 		}
 	} else {
 		if ((int64_t)self->fixedWidth > (int64_t)0) {
@@ -325,9 +320,9 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 		} else {
 			temp = BitmapData_new(AS3_INT(((Number)(as3_strlen(AS3_NN(const char *, self->_text))) * (((int64_t)self->characterWidth + self->customSpacingX)))), (int32_t)(self->characterHeight), true, AS3_UINT(0xf));
 		}
-		_t7 = self->align;
-		_s6 = as3_streq(_t7, FlxBitmapFont_ALIGN_LEFT) ? 0 : as3_streq(_t7, FlxBitmapFont_ALIGN_RIGHT) ? 1 : as3_streq(_t7, FlxBitmapFont_ALIGN_CENTER) ? 2 : -1;
-		switch (_s6) {
+		_t5 = self->align;
+		_s4 = as3_streq(_t5, FlxBitmapFont_ALIGN_LEFT) ? 0 : as3_streq(_t5, FlxBitmapFont_ALIGN_RIGHT) ? 1 : as3_streq(_t5, FlxBitmapFont_ALIGN_CENTER) ? 2 : -1;
+		switch (_s4) {
 		case 0:
 			cx = 0;
 			break;
@@ -336,7 +331,7 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 			break;
 		case 2:
 			cx = AS3_INT(((((Number)temp->width / 2)) - (((Number)(((Number)(as3_strlen(AS3_NN(const char *, self->_text))) * (((int64_t)self->characterWidth + self->customSpacingX)))) / 2))));
-			_t8 = (cx + ((Number)self->customSpacingX / 2)), cx = AS3_INT(_t8), _t8;
+			cx = AS3_INT((cx + ((Number)self->customSpacingX / 2)));
 			break;
 			;
 		}
@@ -412,24 +407,22 @@ BitmapData *FlxBitmapFont_getCharacterAsBitmapData(FlxBitmapFont *self, const ch
 void FlxBitmapFont_pasteLine(FlxBitmapFont *self, BitmapData *output, const char *line, uint32_t x, uint32_t y, uint32_t customSpacingX)
 {
 	uint32_t c = 0;
-	Number _t1;
-	As3List *_t2;
-	Number _t3;
-	const BitmapData *_t4;
-	As3List *_t5;
-	Number _t6;
-	Rectangle _t7;
-	Number _t8;
+	As3List *_t1;
+	Number _t2;
+	const BitmapData *_t3;
+	As3List *_t4;
+	Number _t5;
+	Rectangle _t6;
 	AS3_SELF(self);
 	for (c = 0; (int64_t)c < (int64_t)(as3_strlen(AS3_NN(const char *, line))); c++) {
 		/* If it's a space then there is no point copying, so leave a blank space */
 		if (as3_streq(as3_str_charAt(AS3_NN(const char *, line), (Number)(c)), " ")) {
-			_t1 = ((int64_t)x + ((int64_t)self->characterWidth + customSpacingX)), x = AS3_UINT(_t1), _t1;
+			x = (uint32_t)(((int64_t)x + ((int64_t)self->characterWidth + customSpacingX)));
 		} else {
 			/* If the character doesn't exist in the font then we don't want a blank space, we just want to skip it */
-			if (((void *)(_t2 = self->grabData, _t3 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_getObj(_t2, AS3_INT(_t3)))) != NULL) {
-				_t4 = (const BitmapData *)self->fontSet, _t7 = (*(Rectangle *)any_to_obj((_t5 = self->grabData, _t6 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_get(_t5, AS3_INT(_t6))))), BitmapData_copyPixels((BitmapData *)output, _t4, _t7, (*Point_alloc((Number)(x), (Number)(y))), false);
-				_t8 = ((int64_t)x + ((int64_t)self->characterWidth + customSpacingX)), x = AS3_UINT(_t8), _t8;
+			if (((void *)(_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_getObj(_t1, AS3_INT(_t2)))) != NULL) {
+				_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_get(_t4, AS3_INT(_t5))))), BitmapData_copyPixels((BitmapData *)output, _t3, _t6, (*Point_alloc((Number)(x), (Number)(y))), false);
+				x = (uint32_t)(((int64_t)x + ((int64_t)self->characterWidth + customSpacingX)));
 				if ((int64_t)x > (int64_t)output->width) {
 					break;
 				}
@@ -475,6 +468,7 @@ const char *FlxBitmapFont_removeUnsupportedCharacters(FlxBitmapFont *self, bool 
 	uint32_t c = 0;
 	As3List *_t1;
 	Number _t2;
+	const char *_t3;
 	AS3_SELF(self);
 	newString = "";
 	for (c = 0; (int64_t)c < (int64_t)(as3_strlen(AS3_NN(const char *, self->_text))); c++) {
@@ -482,7 +476,7 @@ const char *FlxBitmapFont_removeUnsupportedCharacters(FlxBitmapFont *self, bool 
 			newString = AS3_CAT(AS3_NN(const char *, newString), as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)));
 		} else if ((!as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\r") && !as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\n")) && !as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\t")) {
 			/* trace(_text); */
-			As3_traceOn ? as3_trace(AS3_CAT("Unsupported character: ", as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)))) : (void)0;
+			_t3 = AS3_CAT("Unsupported character: ", as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c))), (As3_traceOn ? as3_trace(_t3) : (void)0);
 		}
 	}
 	return newString;

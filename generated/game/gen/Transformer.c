@@ -148,6 +148,7 @@ void Transformer_update(Transformer *self)
 	int32_t hh = 0;
 	int _s1;
 	int32_t _t2;
+	FlxSprite *_t3;
 	AS3_SELF(self);
 	if (Registry_FUCK_IT_MODE_ON && Input_justPressed((Input *)FlxG_keys, "T")) {
 		As3_traceOn ? as3_trace("Transformer.as: GE_EVENTS: BEAT GAME IS NOW TRUE") : (void)0;
@@ -204,7 +205,7 @@ void Transformer_update(Transformer *self)
 	}
 	if (Registry_E_Transformer_Off) {
 		Registry_E_Transformer_Off = false;
-		AS3_NN(FlxSprite *, self->selector)->visible = (AS3_NN(FlxSprite *, self->selected)->visible = false);
+		_t3 = self->selector, AS3_NN(FlxSprite *, _t3)->visible = (AS3_NN(FlxSprite *, self->selected)->visible = false);
 		self->state = self->s_idle;
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
@@ -317,9 +318,10 @@ void Transformer_use_item(Transformer *self)
  */
 void Transformer_reset_next(Transformer *self)
 {
+	FlxSprite *_t1;
 	AS3_SELF(self);
 	self->state = self->s_idle;
-	AS3_NN(FlxSprite *, self->selected)->visible = (AS3_NN(FlxSprite *, self->selector)->visible = false);
+	_t1 = self->selected, AS3_NN(FlxSprite *, _t1)->visible = (AS3_NN(FlxSprite *, self->selector)->visible = false);
 	if (Registry_is_playstate) {
 		self->is_playstate = true;
 		self->g_off->x = ((Number)Registry_CURRENT_GRID_X * 160);

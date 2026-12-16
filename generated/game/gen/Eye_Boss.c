@@ -162,7 +162,12 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 	bool TEST_LAND = false;
 	Number _t1;
 	FlxSprite *_t2;
-	Number _t3;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
+	FlxSprite *_t7;
+	Number _t8;
 	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
 	AS3_STORE_FIELD(As3List *, self, self->tm_shoot, LIST(any_num(1), any_num(1), any_num(0.9), any_num(0.8), any_num(0.7), any_num(0.65)));
 	AS3_STORE_FIELD(FlxGroup *, self, self->grp_land_splashes, FlxGroup_new(18));
@@ -206,13 +211,13 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 		V_FlxSprite_addAnimation(b, "move_land", LIST(any_num(6), any_num(7)), 12, true);
 		V_FlxSprite_addAnimation(b, "pop_land", LIST(any_num(2), any_num(3), any_num(4), any_num(5)), 24, false);
 		FlxSprite_play((FlxSprite *)b, "move", false);
-		AS3_NN(FlxSprite *, b)->width = (AS3_NN(FlxSprite *, b)->height = 8);
+		_t2 = b, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, b)->height = 8);
 		FlxSprite_centerOffsets((FlxSprite *)b, true);
-		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		_t3 = b, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false;
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->visible = true;
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_big", false);
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->parabola_thing, Parabola_Thing_new(b, 45, 1.5, "offset", "y"));
+		_t4 = b, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t4), AS3_NN(FlxSprite *, _t4)->parabola_thing, Parabola_Thing_new(b, 45, 1.5, "offset", "y"));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 		V_FlxGroup_add(self->grp_water_bullets, (FlxBasic *)b);
 	}
@@ -226,10 +231,10 @@ void Eye_Boss_ctor(Eye_Boss *self, As3Xml *_xml, Player *_player, Any _parent)
 		V_FlxSprite_addAnimation(splash, "move", LIST(any_num(0), any_num(1)), 10, true);
 		V_FlxSprite_addAnimation(splash, "explode", LIST(any_num(2), any_num(3), any_num(3)), 12, false);
 		FlxSprite_play((FlxSprite *)splash, "move", false);
-		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, splash), AS3_NN(FlxSprite *, splash)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
+		_t5 = splash, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", true, 8)));
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, splash)->my_shadow), "get_big", false);
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, splash)->my_shadow)->exists = false;
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, splash), AS3_NN(FlxSprite *, splash)->parabola_thing, (_t2 = splash, _t3 = (1 + (0.4 * Math_random())), Parabola_Thing_new(_t2, 36, _t3, "offset", "y")));
+		_t6 = splash, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t6), AS3_NN(FlxSprite *, _t6)->parabola_thing, (_t7 = splash, _t8 = (1 + (0.4 * Math_random())), Parabola_Thing_new(_t7, 36, _t8, "offset", "y")));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, splash)->parabola_thing), "get_big");
 		V_FlxGroup_add(self->grp_land_splashes, (FlxBasic *)splash);
 	}
@@ -418,14 +423,27 @@ void Eye_Boss_do_land(Eye_Boss *self)
 	int32_t j = 0;
 	int32_t i = 0;
 	FlxSprite *splash = NULL;
-	int32_t _t1;
-	int32_t _t2;
-	uint32_t _i3;
-	As3List *_l3;
+	Point *_t1;
+	Point *_t2;
+	int32_t _t3;
 	int32_t _t4;
-	Number _t5;
+	FlxPoint *_t5;
 	uint32_t _i6;
 	As3List *_l6;
+	FlxSprite *_t7;
+	FlxSprite *_t8;
+	FlxPoint *_t9;
+	FlxSprite *_t10;
+	FlxSprite *_t11;
+	FlxPoint *_t12;
+	int32_t _t13;
+	FlxPoint *_t14;
+	Number _t15;
+	uint32_t _i16;
+	As3List *_l16;
+	FlxSprite *_t17;
+	FlxSprite *_t18;
+	FlxPoint *_t19;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->hitbox)->x = self->x;
 	AS3_NN(FlxSprite *, self->hitbox)->y = (self->y + ((self->height - AS3_NN(FlxSprite *, self->hitbox)->height)));
@@ -447,8 +465,8 @@ void Eye_Boss_do_land(Eye_Boss *self)
 			self->t_pace = 0;
 			r = Math_random();
 			if (r < 0.7) {
-				self->rel_coords->x = AS3_INT((3 * Math_random()));
-				self->rel_coords->y = AS3_INT((3 * Math_random()));
+				_t1 = self->rel_coords, _t1->x = AS3_INT((3 * Math_random()));
+				_t2 = self->rel_coords, _t2->y = AS3_INT((3 * Math_random()));
 			} else {
 			}
 		}
@@ -518,8 +536,8 @@ void Eye_Boss_do_land(Eye_Boss *self)
 			} else if (self->land_ctr == 1) {
 				self->t_blink += FlxG_elapsed;
 				if (self->t_blink > 0.3) {
-					self->x += ((_t1 = (-4), (_t1 + (8 * Math_random()))));
-					self->y += ((_t2 = (-4), (_t2 + (8 * Math_random()))));
+					self->x += ((_t3 = (-4), (_t3 + (8 * Math_random()))));
+					self->y += ((_t4 = (-4), (_t4 + (8 * Math_random()))));
 					(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
 					self->t_blink = 0;
 					self->ctr += 1;
@@ -549,16 +567,16 @@ void Eye_Boss_do_land(Eye_Boss *self)
 				(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_eyeboss, DH_scene_eyeboss_after_fight, "", (-1), false);
 				SoundData_stop_current_song((SoundData *)Registry_sound_data);
 				FlxG_flash(0xffffffffu, 1, any_obj(NULL), false);
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->sun_guy_death_l));
 			}
 		}
 	}
 	/* Update "bombs" */
-	for (_l3 = AS3_NN(FlxGroup *, self->grp_water_bullets)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
-		if (!list_has_item(_l3, _i3))
+	for (_l6 = AS3_NN(FlxGroup *, self->grp_water_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+		if (!list_has_item(_l6, _i6))
 			continue;
-		b = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
+		b = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 		if (AS3_NN(FlxSprite *, b)->exists) {
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->x = AS3_NN(FlxSprite *, b)->x;
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->y = AS3_NN(FlxSprite *, b)->y;
@@ -570,8 +588,8 @@ void Eye_Boss_do_land(Eye_Boss *self)
 				if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
 					Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
 					Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
-					AS3_NN(FlxSprite *, b)->exists = (AS3_NN(FlxSprite *, b)->alive = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false));
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y = 0);
+					_t7 = b, AS3_NN(FlxSprite *, _t7)->exists = ((_t8 = b, AS3_NN(FlxSprite *, _t8)->alive = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false)));
+					_t9 = AS3_NN(FlxSprite *, b)->velocity, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y = 0);
 					FlxSprite_play_sfx((FlxSprite *)self, "unpop", false);
 					/* Make little splash sprites and move them sort of randomly */
 					for (i = 0; i < 4; i++) {
@@ -583,9 +601,9 @@ void Eye_Boss_do_land(Eye_Boss *self)
 						FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, splash)->my_shadow), "get_small", false);
 						AS3_NN(FlxSprite *, splash)->x = AS3_NN(FlxSprite *, b)->x;
 						AS3_NN(FlxSprite *, splash)->y = AS3_NN(FlxSprite *, b)->y;
-						AS3_NN(FlxSprite *, splash)->alive = (AS3_NN(FlxSprite *, splash)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, splash)->my_shadow)->exists = true));
-						AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, splash)->velocity)->x = (_t4 = (-20), (_t4 + (40 * Math_random())));
-						AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, splash)->velocity)->y = Math_sqrt((_t5 = ((Number)20 * 20), (_t5 - Math_pow(AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, splash)->velocity)->x, 2))));
+						_t10 = splash, AS3_NN(FlxSprite *, _t10)->alive = ((_t11 = splash, AS3_NN(FlxSprite *, _t11)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, splash)->my_shadow)->exists = true)));
+						_t12 = AS3_NN(FlxSprite *, splash)->velocity, AS3_NN(FlxPoint *, _t12)->x = (_t13 = (-20), (_t13 + (40 * Math_random())));
+						_t14 = AS3_NN(FlxSprite *, splash)->velocity, AS3_NN(FlxPoint *, _t14)->y = Math_sqrt((_t15 = ((Number)20 * 20), (_t15 - Math_pow(AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, splash)->velocity)->x, 2))));
 						(Math_random() > 0.5) ? (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, splash)->velocity)->y *= (-1)) : 1;
 					}
 				}
@@ -593,10 +611,10 @@ void Eye_Boss_do_land(Eye_Boss *self)
 		}
 	}
 	/* Update slow-you-down-splashes - mostly boilerplate */
-	for (_l6 = AS3_NN(FlxGroup *, self->grp_land_splashes)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
-		if (!list_has_item(_l6, _i6))
+	for (_l16 = AS3_NN(FlxGroup *, self->grp_land_splashes)->members, _i16 = 0; _l16 != NULL && _i16 < _l16->length; _i16++) {
+		if (!list_has_item(_l16, _i16))
 			continue;
-		b = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
+		b = AS3_ITEM_TO(FlxSprite *, List_get(_l16, _i16), List_getObj(_l16, _i16), &FlxSprite_class);
 		if (AS3_NN(FlxSprite *, b)->exists) {
 			if (((AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y < 9) && !(AS3_NN(Player *, self->player)->invincible)) && V_FlxObject_overlaps(self->player, (FlxBasic *)b, false, NULL)) {
 				/* player.touchDamage(1); */
@@ -612,8 +630,8 @@ void Eye_Boss_do_land(Eye_Boss *self)
 				if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
 					Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
 					Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
-					AS3_NN(FlxSprite *, b)->alive = (AS3_NN(FlxSprite *, b)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false));
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y = 0);
+					_t17 = b, AS3_NN(FlxSprite *, _t17)->alive = ((_t18 = b, AS3_NN(FlxSprite *, _t18)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false)));
+					_t19 = AS3_NN(FlxSprite *, b)->velocity, AS3_NN(FlxPoint *, _t19)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y = 0);
 					FlxSprite_play_sfx((FlxSprite *)self, "pop", false);
 				}
 			}
@@ -634,9 +652,15 @@ void Eye_Boss_do_water(Eye_Boss *self)
 	FlxSprite *bullet = NULL;
 	int _s1;
 	int32_t _t2;
-	Number _t3;
-	uint32_t _i4;
-	As3List *_l4;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
+	Number _t5;
+	FlxPoint *_t6;
+	FlxPoint *_t7;
+	uint32_t _i8;
+	As3List *_l8;
+	FlxPoint *_t9;
+	FlxPoint *_t10;
 	AS3_SELF(self);
 	_t2 = self->state;
 	_s1 = (_t2 == self->s_water_intro) ? 0 : (_t2 == self->s_water_waiting) ? 1 : (_t2 == self->s_water_moving) ? 2 : (_t2 == self->s_water_leaving) ? 3 : -1;
@@ -677,7 +701,7 @@ void Eye_Boss_do_water(Eye_Boss *self)
 			FlxSprite_play((FlxSprite *)bullet, "move", false);
 			FlxSprite_play((FlxSprite *)self, "blink", false);
 			FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 50);
+			_t3 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 50);
 			AS3_NN(FlxSprite *, bullet)->x = self->x;
 			AS3_NN(FlxSprite *, bullet)->y = self->y;
 		}
@@ -692,8 +716,8 @@ void Eye_Boss_do_water(Eye_Boss *self)
 				self->state = self->s_water_moving;
 			}
 			FlxSprite_play((FlxSprite *)self, "closed", true);
-			AS3_NN(FlxPoint *, self->velocity)->x = Math_min(20, (_t3 = self->move_vel, (_t3 * Math_random())));
-			AS3_NN(FlxPoint *, self->velocity)->y = Math_sqrt(((self->move_vel * self->move_vel) - (AS3_NN(FlxPoint *, self->velocity)->x * AS3_NN(FlxPoint *, self->velocity)->x)));
+			_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->x = Math_min(20, (_t5 = self->move_vel, (_t5 * Math_random())));
+			_t6 = self->velocity, AS3_NN(FlxPoint *, _t6)->y = Math_sqrt(((self->move_vel * self->move_vel) - (AS3_NN(FlxPoint *, self->velocity)->x * AS3_NN(FlxPoint *, self->velocity)->x)));
 			(FlxSprite_get_facing((FlxSprite *)self->player) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? (AS3_NN(FlxPoint *, self->velocity)->y *= (-1)) : 1;
 			(FlxSprite_get_facing((FlxSprite *)self->player) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? (AS3_NN(FlxPoint *, self->velocity)->x *= (-1)) : 1;
 		}
@@ -711,7 +735,7 @@ void Eye_Boss_do_water(Eye_Boss *self)
 		self->t_move += FlxG_elapsed;
 		if (self->t_move > self->tm_move) {
 			self->t_move = 0;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = (((self->max_health - self->health)) * 15));
+			_t7 = self->velocity, AS3_NN(FlxPoint *, _t7)->x = (AS3_NN(FlxPoint *, self->velocity)->y = (((self->max_health - self->health)) * 15));
 			FlxSprite_play((FlxSprite *)self, "blink", false);
 			self->state = self->s_water_waiting;
 		}
@@ -744,10 +768,10 @@ void Eye_Boss_do_water(Eye_Boss *self)
 		break;
 		;
 	}
-	for (_l4 = AS3_NN(FlxGroup *, self->grp_water_bullets)->members, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
-		if (!list_has_item(_l4, _i4))
+	for (_l8 = AS3_NN(FlxGroup *, self->grp_water_bullets)->members, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
+		if (!list_has_item(_l8, _i8))
 			continue;
-		bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
+		bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l8, _i8), List_getObj(_l8, _i8), &FlxSprite_class);
 		if ((bullet == NULL) || !(AS3_NN(FlxSprite *, bullet)->alive)) {
 			continue;
 		}
@@ -755,13 +779,13 @@ void Eye_Boss_do_water(Eye_Boss *self)
 			Player_touchDamage((Player *)self->player, 1, " ");
 			FlxSprite_play((FlxSprite *)bullet, "pop", false);
 			AS3_NN(FlxSprite *, bullet)->alive = false;
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
+			_t9 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
 			FlxSprite_play_sfx((FlxSprite *)self, "poof", false);
 		}
 		if (AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->visible && V_FlxObject_overlaps(AS3_NN(Player *, self->player)->broom, (FlxBasic *)bullet, false, NULL)) {
 			FlxSprite_play((FlxSprite *)bullet, "pop", false);
 			AS3_NN(FlxSprite *, bullet)->alive = false;
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
+			_t10 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t10)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
 			FlxSprite_play_sfx((FlxSprite *)self, "poof", false);
 		}
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_bounce_in_box(bullet, AS3_INT((self->tl->x + ((Number)16 * 8))), AS3_INT(self->tl->x), AS3_INT((self->tl->y + ((Number)16 * 9))), AS3_INT(self->tl->y));
@@ -808,9 +832,11 @@ void Eye_Boss_get_hurt(Eye_Boss *self)
 void Eye_Boss_shoot_big_bullet(Eye_Boss *self)
 {
 	FlxSprite *b = NULL;
-	Any _t1;
-	Any _t2;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	Any _t3;
+	Any _t4;
+	Any _t5;
 	AS3_SELF(self);
 	b = AS3_AS((void *)FlxGroup_getFirstDead((FlxGroup *)self->grp_water_bullets), FlxSprite);
 	if (b == NULL) {
@@ -818,10 +844,10 @@ void Eye_Boss_shoot_big_bullet(Eye_Boss *self)
 	}
 	FlxSprite_play((FlxSprite *)b, "move_land", false);
 	FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_small", false);
-	AS3_NN(FlxSprite *, b)->alive = (AS3_NN(FlxSprite *, b)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = true));
+	_t1 = b, AS3_NN(FlxSprite *, _t1)->alive = ((_t2 = b, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = true)));
 	AS3_NN(FlxSprite *, b)->x = (self->x + self->width);
 	AS3_NN(FlxSprite *, b)->y = (self->y + 2);
-	_t1 = any_point(Point_alloc((self->x + self->width), (self->y + 4))), _t2 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), _t3 = any_obj(AS3_NN(FlxSprite *, b)->velocity), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t1, _t2, _t3, ((Number)((((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), any_obj(self))) - self->width)) / (AS3_NN(Parabola_Thing *, AS3_NN(FlxSprite *, b)->parabola_thing)->period))));
+	_t3 = any_point(Point_alloc((self->x + self->width), (self->y + 4))), _t4 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), _t5 = any_obj(AS3_NN(FlxSprite *, b)->velocity), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t3, _t4, _t5, ((Number)((((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), any_obj(self))) - self->width)) / (AS3_NN(Parabola_Thing *, AS3_NN(FlxSprite *, b)->parabola_thing)->period))));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->y += (5 * Math_random());
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x += (5 * Math_random());
 }

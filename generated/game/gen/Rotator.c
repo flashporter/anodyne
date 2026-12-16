@@ -110,6 +110,8 @@ Rotator *Rotator_new(As3Xml *_xml, Player *_player)
 void Rotator_ctor(Rotator *self, As3Xml *_xml, Player *_player)
 {
 	Number _t1;
+	FlxSprite *_t2;
+	FlxPoint *_t3;
 	self->cid = CLASS_ID_ROTATOR;
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
@@ -119,8 +121,8 @@ void Rotator_ctor(Rotator *self, As3Xml *_xml, Player *_player)
 	AS3_NN(FlxSprite *, self->sprite_ball)->rotate_angle = 0;
 	V_FlxSprite_addAnimation(self->sprite_ball, "ball_move", LIST(any_num(0), any_num(1)), 10, true);
 	FlxSprite_play((FlxSprite *)self->sprite_ball, "ball_move", false);
-	AS3_NN(FlxSprite *, self->sprite_ball)->width = (AS3_NN(FlxSprite *, self->sprite_ball)->height = 4);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sprite_ball)->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sprite_ball)->offset)->y = 2);
+	_t2 = self->sprite_ball, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, self->sprite_ball)->height = 4);
+	_t3 = AS3_NN(FlxSprite *, self->sprite_ball)->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sprite_ball)->offset)->y = 2);
 	AS3_NN(FlxSprite *, self->sprite_ball)->x += 2;
 	AS3_NN(FlxSprite *, self->sprite_ball)->y += 2;
 	FlxSprite_loadGraphic((FlxSprite *)self, Rotator_rotator_sprite, true, false, 16, 16, false);

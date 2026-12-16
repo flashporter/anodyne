@@ -102,6 +102,7 @@ void FlxPreloader_ctor(FlxPreloader *self)
 	Bitmap *volatile tmp = NULL;
 	TextFormat *volatile format = NULL;
 	TextField *volatile textField = NULL;
+	const void *_t2;
 	SUPER(MovieClip_ctor((MovieClip *)self));
 	self->minDisplayTime = 0.5;
 	MovieClip_stop((MovieClip *)self);
@@ -119,8 +120,8 @@ void FlxPreloader_ctor(FlxPreloader *self)
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 			Error *E = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)E;
-			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
-			FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
+			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), any_str(""));
+			_t2 = &FlxG_class, FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
 		}
 		else
 			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
@@ -204,6 +205,7 @@ void FlxPreloader_onEnterFrame(FlxPreloader *self, Event *event)
 void FlxPreloader_create(FlxPreloader *self)
 {
 	Bitmap *is_loading_thing = NULL;
+	Bitmap *_t1;
 	AS3_SELF(self);
 	self->_min = 0;
 	/* if(!FlxG.debug) */
@@ -222,7 +224,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(Bitmap *, self->_bmpBar)->y = (Number)(((int64_t)self->_height - 80));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_bmpBar);
 	is_loading_thing = AS3_ANY_TO(Bitmap *, Embed_object(FlxPreloader_Is_loading), &Bitmap_class);
-	AS3_NN(Bitmap *, is_loading_thing)->scaleX = (AS3_NN(Bitmap *, is_loading_thing)->scaleY = 0.5);
+	_t1 = is_loading_thing, AS3_NN(Bitmap *, _t1)->scaleX = (AS3_NN(Bitmap *, is_loading_thing)->scaleY = 0.5);
 	AS3_NN(Bitmap *, is_loading_thing)->x = 2;
 	AS3_NN(Bitmap *, is_loading_thing)->y = 80;
 	AS3_STORE_FIELD(Bitmap *, self, self->_overlay, Bitmap_new(BitmapData_new(160, 180, true, 0xff000000u), "auto", false));

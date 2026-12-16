@@ -54,8 +54,13 @@ void TouchEvent_ctor(TouchEvent *self, const char *type, bool bubbles, bool canc
 
 Event *TouchEvent_clone(TouchEvent *self)
 {
+	TouchEvent *e = NULL;
 	AS3_SELF(self);
-	return (Event *)TouchEvent_new(self->type, self->bubbles, self->cancelable, self->touchPointID, self->isPrimaryTouchPoint, self->localX, self->localY, self->sizeX, self->sizeY, self->pressure, self->relatedObject, self->ctrlKey, self->altKey, self->shiftKey);
+	/* the fields the constructor does not take, or they are lost when an event is dispatched again (audit DR4) */
+	e = TouchEvent_new(self->type, self->bubbles, self->cancelable, self->touchPointID, self->isPrimaryTouchPoint, self->localX, self->localY, self->sizeX, self->sizeY, self->pressure, self->relatedObject, self->ctrlKey, self->altKey, self->shiftKey);
+	AS3_NN(TouchEvent *, e)->stageX = self->stageX;
+	AS3_NN(TouchEvent *, e)->stageY = self->stageY;
+	return (Event *)e;
 	return NULL;
 }
 

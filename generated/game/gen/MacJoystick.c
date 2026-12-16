@@ -22,9 +22,11 @@ MacJoystick *MacJoystick_new(int32_t id, int32_t numAxes, int32_t numButtons)
 
 void MacJoystick_ctor(MacJoystick *self, int32_t id, int32_t numAxes, int32_t numButtons)
 {
+	MacJoystick *_t1;
+	MacJoystick *_t2;
 	self->id = id;
-	AS3_STORE_FIELD(As3List *, self, self->axes, Vector_make(List_filled(numAxes, any_num(0)), false));
-	AS3_STORE_FIELD(As3List *, self, self->buttons, Vector_make(List_filled(numButtons, any_bool(false)), false));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MacJoystick *, _t1), AS3_NN(MacJoystick *, _t1)->axes, Vector_make(List_filled(numAxes, any_num(0)), false));
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MacJoystick *, _t2), AS3_NN(MacJoystick *, _t2)->buttons, Vector_make(List_filled(numButtons, any_bool(false)), false));
 }
 
 /** Returns the value for axis at index between -1 and 1

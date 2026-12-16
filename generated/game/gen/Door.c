@@ -278,6 +278,8 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 {
 	As3List *doorPair = NULL;
 	const char *check_name = NULL;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	AS3_STORE_FIELD(FlxSprite *, self, self->preview, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->preview_fade, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxObject *, self, self->undim_region, FlxObject_new(0, 0, 0, 0));
@@ -321,9 +323,9 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 		FlxSprite_set_alpha(self->preview_fade, 0.5);
 		if (self->inactive) {
 			self->height = 32;
-			AS3_NN(FlxSprite *, self->preview)->visible = (AS3_NN(FlxSprite *, self->preview_fade)->visible = false);
+			_t1 = self->preview, AS3_NN(FlxSprite *, _t1)->visible = (AS3_NN(FlxSprite *, self->preview_fade)->visible = false);
 		} else {
-			AS3_NN(FlxSprite *, self->preview)->visible = (AS3_NN(FlxSprite *, self->preview_fade)->visible = true);
+			_t2 = self->preview, AS3_NN(FlxSprite *, _t2)->visible = (AS3_NN(FlxSprite *, self->preview_fade)->visible = true);
 		}
 		self->is_nexus_door = true;
 		dyn_callv_site(&_dx2, &Door_class, dyn_get_site(&_dx1, &Door_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->preview)});
@@ -491,13 +493,14 @@ void Door_update(Door *self)
 void Door_nexus_outro(Door *self)
 {
 	Player *p = NULL;
+	Player *_t1;
 	AS3_SELF(self);
 	dyn_set_site(&_dx41, &Door_class, dyn_get_site(&_dx40, &Door_class, self->parent, "player"), "actions_disabled", any_bool(true));
 	switch (self->nexus_ctr) {
 	case 0:
 		p = AS3_ANY_TO(Player *, dyn_get_site(&_dx42, &Door_class, self->parent, "player"), &Player_class);
 		FlxObject_set_solid((FlxObject *)p, false);
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(Player *, p), AS3_NN(Player *, p)->parabola_thing, Parabola_Thing_new(AS3_ANY_TO(FlxSprite *, dyn_get_site(&_dx43, &Door_class, self->parent, "player"), &FlxSprite_class), 16, 0.5, "offset", "y"));
+		_t1 = p, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(Player *, _t1), AS3_NN(Player *, _t1)->parabola_thing, Parabola_Thing_new(AS3_ANY_TO(FlxSprite *, dyn_get_site(&_dx43, &Door_class, self->parent, "player"), &FlxSprite_class), 16, 0.5, "offset", "y"));
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->visible = true;
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->x = (AS3_NN(Player *, p)->x + 2);
 		AS3_NN(FlxSprite *, AS3_NN(Player *, p)->my_shadow)->y = (AS3_NN(Player *, p)->y + 7);
@@ -555,14 +558,16 @@ bool Door_doorCallback(Door *self, Door *door, Player *player)
  */
 void Door_warp(Door *self, const char *a, const char *mid, const char *b, int32_t a_id, int32_t b_id)
 {
+	const void *_t1;
+	const void *_t2;
 	AS3_SELF(self);
 	if (as3_streq(self->mapName, a) && (self->index_ == a_id)) {
 		self->index_ = b_id;
-		Registry_CURRENT_MAP_NAME = (AS3_STORE_FIELD(const char *, self, self->mapName, mid));
+		_t1 = &Registry_class, AS3_STORE_WB(const char *, Registry_CURRENT_MAP_NAME, (AS3_STORE_FIELD(const char *, self, self->mapName, mid)));
 		self->yeah_no = true;
 	} else if (as3_streq(self->mapName, b) && (self->index_ == b_id)) {
 		self->index_ = a_id;
-		Registry_CURRENT_MAP_NAME = (AS3_STORE_FIELD(const char *, self, self->mapName, mid));
+		_t2 = &Registry_class, AS3_STORE_WB(const char *, Registry_CURRENT_MAP_NAME, (AS3_STORE_FIELD(const char *, self, self->mapName, mid)));
 		self->yeah_no = true;
 	}
 }
@@ -733,11 +738,12 @@ void Door_getNextParams(Door *self)
 
 void Door_change_stats(Door *self, int32_t amount, bool give_jump)
 {
+	Any _t1;
 	AS3_SELF(self);
 	amount = ((amount > 16) ? 16 : amount);
 	if (Registry_MAX_HEALTH < amount) {
 		dyn_callv_site(&_dx100, &Door_class, dyn_get_site(&_dx99, &Door_class, self->parent, "header_group"), "remove", 2, (Any[]){dyn_get_site(&_dx102, &Door_class, dyn_get_site(&_dx101, &Door_class, self->parent, "player"), "health_bar"), any_bool(true)});
-		dyn_set_site(&_dx104, &Door_class, dyn_get_site(&_dx103, &Door_class, self->parent, "player"), "health_bar", any_obj(HealthBar_new(155, 2, amount)));
+		_t1 = dyn_get_site(&_dx103, &Door_class, self->parent, "player"), dyn_set_site(&_dx104, &Door_class, _t1, "health_bar", any_obj(HealthBar_new(155, 2, amount)));
 		dyn_callv_site(&_dx106, &Door_class, dyn_get_site(&_dx105, &Door_class, self->parent, "header_group"), "add", 1, (Any[]){dyn_get_site(&_dx108, &Door_class, dyn_get_site(&_dx107, &Door_class, self->parent, "player"), "health_bar")});
 	}
 	if (give_jump) {
@@ -755,6 +761,7 @@ bool Door_is_active(Door *self, int32_t _index)
 {
 	int _s1;
 	int32_t _t2;
+	FlxSprite *_t3;
 	AS3_SELF(self);
 	_t2 = _index;
 	_s1 = (_t2 == Door_Door_Red_Cave_Left) ? 0 : (_t2 == Door_Door_Red_Cave_Right) ? 1 : (_t2 == Door_Door_Red_Cave_North) ? 2 : (_t2 == Door_Door_Nexus2Blank) ? 3 : (_t2 == Door_Door_CrowdBossFilm) ? 4 : -1;
@@ -778,7 +785,7 @@ bool Door_is_active(Door *self, int32_t _index)
 		/* For all of the NEXUS doors, if we're entering the pair from a non-nexus map,
 		 * then we flip the state to on. which makes the nexus door appear open (vs. closed) */
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "NEXUS")) {
-			AS3_NN(FlxSprite *, self->preview_fade)->exists = (AS3_NN(FlxSprite *, self->preview)->exists = false);
+			_t3 = self->preview_fade, AS3_NN(FlxSprite *, _t3)->exists = (AS3_NN(FlxSprite *, self->preview)->exists = false);
 			self->exists = false;
 		}
 	case 4:
@@ -822,6 +829,8 @@ void Door_igf_unlock(void)
 void Door_load_nexus_preview_graphics(Door *self, int32_t key)
 {
 	int32_t i = 0;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	AS3_SELF(self);
 	FlxSprite_loadGraphic((FlxSprite *)self->preview_fade, Door_Nexus_door_overlay_embed, true, false, 32, 32, false);
 	FlxSprite_set_alpha(self->preview_fade, 0);
@@ -836,8 +845,8 @@ void Door_load_nexus_preview_graphics(Door *self, int32_t key)
 		V_FlxSprite_addAnimation(self->preview, "stop", LIST(any_num(0)), 1, true);
 		FlxSprite_play((FlxSprite *)self->preview, "a", false);
 	}
-	AS3_NN(FlxSprite *, self->preview_fade)->x = (AS3_NN(FlxSprite *, self->preview)->x = self->x);
-	AS3_NN(FlxSprite *, self->preview_fade)->y = (AS3_NN(FlxSprite *, self->preview)->y = self->y);
+	_t1 = self->preview_fade, AS3_NN(FlxSprite *, _t1)->x = (AS3_NN(FlxSprite *, self->preview)->x = self->x);
+	_t2 = self->preview_fade, AS3_NN(FlxSprite *, _t2)->y = (AS3_NN(FlxSprite *, self->preview)->y = self->y);
 }
 
 bool Door_have_all_cards(Door *self, const char *map)

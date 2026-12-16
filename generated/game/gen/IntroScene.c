@@ -56,8 +56,9 @@ void IntroScene_ctor(IntroScene *self)
 
 void IntroScene_create(IntroScene *self)
 {
+	const void *_t1;
 	AS3_SELF(self);
-	Registry_keywatch = Keys_new();
+	_t1 = &Registry_class, AS3_STORE_WB(Keys *, Registry_keywatch, Keys_new());
 	V_FlxGroup_add(self, (FlxBasic *)Registry_keywatch);
 	AS3_NN(Keys *, Registry_keywatch)->visible = false;
 	FlxSprite_makeGraphic((FlxSprite *)self->darkness, 160, 180, 0xff000000u, false, NULL);
@@ -74,6 +75,7 @@ void IntroScene_create(IntroScene *self)
 
 void IntroScene_update(IntroScene *self)
 {
+	FlxBitmapFont *_t1;
 	AS3_SELF(self);
 	self->light_timer -= FlxG_elapsed;
 	if (!self->started_dialogue && (self->light_timer < 1)) {
@@ -97,7 +99,7 @@ void IntroScene_update(IntroScene *self)
 	if (AS3_NN(FlxBitmapFont *, self->c_sprite)->alive) {
 		if (self->t_csprite > 0.6) {
 			self->t_csprite = 0;
-			AS3_NN(FlxBitmapFont *, self->c_sprite)->alive = (AS3_NN(FlxBitmapFont *, self->c_sprite)->visible = false);
+			_t1 = self->c_sprite, AS3_NN(FlxBitmapFont *, _t1)->alive = (AS3_NN(FlxBitmapFont *, self->c_sprite)->visible = false);
 		}
 	} else {
 		if (self->t_csprite > 0.6) {

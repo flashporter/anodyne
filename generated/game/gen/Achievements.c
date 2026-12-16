@@ -99,7 +99,7 @@ int32_t Achievements_get_completion_rate(void)
 {
 	int32_t rate = 0;
 	int32_t i = 0;
-	Number _t1;
+	const void *_t1;
 	/* 36 Cards (+2) = 72 */
 	/* 10 health ups (+1) = 10 */
 	/* 4 broom upgrades (+4) = 16 */
@@ -116,7 +116,7 @@ int32_t Achievements_get_completion_rate(void)
 			}
 		}
 	}
-	_t1 = ((int64_t)rate + (((int64_t)Registry_MAX_HEALTH - 6))), rate = AS3_INT(_t1), _t1;
+	rate = (int32_t)(uint32_t)(((int64_t)rate + (((int64_t)Registry_MAX_HEALTH - 6))));
 	if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BROOM))) {
 		rate += 4;
 	}
@@ -137,7 +137,7 @@ int32_t Achievements_get_completion_rate(void)
 			rate += 4;
 		}
 	}
-	Achievements_DEBUG_TEXT = AS3_CAT(Achievements_DEBUG_TEXT, AS3_CAT(as3_num_toString(rate, 10), "\n"));
+	_t1 = &Achievements_class, AS3_STORE_WB(const char *, Achievements_DEBUG_TEXT, AS3_CAT(Achievements_DEBUG_TEXT, AS3_CAT(as3_num_toString(rate, 10), "\n")));
 	return rate;
 	return 0;
 }
@@ -168,11 +168,12 @@ Any Achievements_readFileFromCloud(const char *fileName)
 {
 	As3Bytes *dataIn = NULL;
 	Any dataOut = ANY_NULL;
+	As3Bytes *_t1;
 	As3StrOwn Achievements_DEBUG_TEXT_own = {0};
 	dataIn = As3Bytes_new();
 	dataOut = any_obj(Dict_new());
 	AS3_NN(As3Bytes *, dataIn)->position = 0;
-	As3Bytes_set_length(dataIn, AS3_UINT(FRESteamWorks_getFileSize((FRESteamWorks *)Achievements_Steamworks, fileName)));
+	_t1 = dataIn, As3Bytes_set_length(_t1, AS3_UINT(FRESteamWorks_getFileSize((FRESteamWorks *)Achievements_Steamworks, fileName)));
 	Achievements_DEBUG_TEXT = AS3_CAT_OWN(&Achievements_DEBUG_TEXT_own, Achievements_DEBUG_TEXT, as3_num_toString(AS3_NN(As3Bytes *, dataIn)->length, 10));
 	if (((int64_t)(AS3_NN(As3Bytes *, dataIn)->length) > (int64_t)0) && FRESteamWorks_fileRead((FRESteamWorks *)Achievements_Steamworks, fileName, dataIn)) {
 		return As3Bytes_readObject(dataIn);
@@ -242,17 +243,19 @@ void Achievements_unlock_all(void)
 
 void Achievements_unlock(int32_t id)
 {
-	int _s1;
-	int32_t _t2;
+	const char *_t1;
+	const char *_t2;
+	int _s3;
+	int32_t _t4;
 	if (!Achievements_IS_STEAM && (false == Intra_is_web)) {
 		return;
 	}
 	if (Achievements_IS_STEAM) {
-		As3_traceOn ? as3_trace(AS3_CAT("Achievement: ", " ", as3_num_str(id), " ", any_to_str(dyn_index_in(&Achievements_class, Achievements_achvname, any_num(id))))) : (void)0;
+		_t1 = as3_num_str(id), _t2 = any_to_str(dyn_index_in(&Achievements_class, Achievements_achvname, any_num(id))), (As3_traceOn ? as3_trace(AS3_CAT("Achievement: ", " ", _t1, " ", _t2)) : (void)0);
 		if ((Achievements_Steamworks != NULL) && AS3_NN(FRESteamWorks *, Achievements_Steamworks)->isReady) {
-			_t2 = id;
-			_s1 = (_t2 == Achievements_A_GET_BROOM) ? 0 : (_t2 == Achievements_A_GET_WINDMILL_CARD) ? 1 : (_t2 == Achievements_A_100_PERCENT_ANY_TIME) ? 2 : (_t2 == Achievements_A_100_PERCENT_SUB_3_HR) ? 3 : (_t2 == Achievements_A_GET_48_CARDS) ? 4 : -1;
-			switch (_s1) {
+			_t4 = id;
+			_s3 = (_t4 == Achievements_A_GET_BROOM) ? 0 : (_t4 == Achievements_A_GET_WINDMILL_CARD) ? 1 : (_t4 == Achievements_A_100_PERCENT_ANY_TIME) ? 2 : (_t4 == Achievements_A_100_PERCENT_SUB_3_HR) ? 3 : (_t4 == Achievements_A_GET_48_CARDS) ? 4 : -1;
+			switch (_s3) {
 			case 0:
 				/* ** */
 				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_achivement_state)), id, any_bool(true));

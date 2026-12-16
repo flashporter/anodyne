@@ -193,18 +193,19 @@ void PlayState_ctor(PlayState *self)
  */
 void PlayState_run_constructors(PlayState *self)
 {
-	const char *_t1;
+	const void *_t1;
 	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	if (self->ran_constructors) {
 		return;
 	}
 	As3_traceOn ? as3_trace("RUNNING CONSTRUCTORS") : (void)0;
 	if (Registry_keywatch == NULL) {
-		Registry_keywatch = Keys_new();
+		_t1 = &Registry_class, AS3_STORE_WB(Keys *, Registry_keywatch, Keys_new());
 	}
 	/* BACK_TEXT_MOBILE = EventScripts.init_bitmap_font("Press BACK again\nto exit.\nUnsaved progress\nwill be lost.", "center", 21, 22, null,"apple_white"); */
-	AS3_STORE_FIELD(FlxBitmapFont *, self, self->BACK_TEXT_MOBILE, (_t1 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 17)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "center", 21, 22, NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->BACK_TEXT_MOBILE, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("title", 17)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "center", 21, 22, NULL, "apple_white"))));
 	AS3_STORE_FIELD(ShaderFilter *, self, self->static_shaderFilter, ShaderFilter_new(self->static_shader));
 	AS3_STORE_FIELD(FlxPoint *, self, self->noScrollPt, FlxPoint_new(0, 0));
 	AS3_STORE_FIELD(FlxGroup *, self, self->player_group, FlxGroup_new(0));
@@ -236,7 +237,7 @@ void PlayState_run_constructors(PlayState *self)
 	AS3_STORE_FIELD(FlxTilemap *, self, self->prevMapBuf, FlxTilemap_new());
 	AS3_STORE_FIELD(FlxTilemap *, self, self->map_bg_2, FlxTilemap_new());
 	AS3_STORE_FIELD(FlxTilemap *, self, self->map_fg, FlxTilemap_new());
-	AS3_STORE_FIELD(FlxBitmapFont *, self, self->number_of_keys_text, (_t2 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", 37, 7, NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->number_of_keys_text, (_t3 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t3, "left", 37, 7, NULL, "apple_white"))));
 	AS3_STORE_FIELD(FlxSprite *, self, self->death_fadein, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->black_overlay, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->death_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Continue?", "center", 50, 60, NULL, "apple_white")));
@@ -260,6 +261,13 @@ void PlayState_run_constructors(PlayState *self)
 /* Called once per area. */
 void PlayState_init(PlayState *self)
 {
+	FlxPoint *_t1;
+	FlxBitmapFont *_t2;
+	const char *_t3;
+	Player *_t4;
+	const void *_t5;
+	Player *_t6;
+	const void *_t7;
 	AS3_SELF(self);
 	Registry_PLAYSTATE = self;
 	DialogueState_set_dialogue_box((DialogueState *)self->dialogue_state);
@@ -287,7 +295,7 @@ void PlayState_init(PlayState *self)
 	}
 	self->has_decor_overlay = false;
 	AS3_NN(FlxSprite *, self->dec_over)->exists = false;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, self->dec_over)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
 	/* overlay before the FG (for forest) */
 	PlayState_set_before_fg((PlayState *)self);
 	self->state = self->S_JUST_ENTERED_MAP;
@@ -298,7 +306,7 @@ void PlayState_init(PlayState *self)
 	self->has_bg = false;
 	self->fg_solid = false;
 	Registry_GFX_WAVE_EFFECT_ON = false;
-	FlxBitmapFont_set_text(self->number_of_keys_text, AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10)));
+	_t2 = self->number_of_keys_text, FlxBitmapFont_set_text(_t2, (_t3 = AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))));
 	/* Set some globals*/
 	(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)) = any_obj(self);
 	/* Flip some bools*/
@@ -335,8 +343,8 @@ void PlayState_init(PlayState *self)
 	As3_traceOn ? as3_trace(AS3_CAT("Instantiating player at (", " ", Registry_CURRENT_MAP_NAME, " ", as3_num_str(Registry_ENTRANCE_PLAYER_X), " ", as3_num_str(Registry_ENTRANCE_PLAYER_Y), " ", ")")) : (void)0;
 	AS3_NN(Player *, self->player)->x = Registry_ENTRANCE_PLAYER_X;
 	AS3_NN(Player *, self->player)->y = Registry_ENTRANCE_PLAYER_Y;
-	AS3_NN(Player *, self->player)->gridX = (Registry_CURRENT_GRID_X = AS3_INT(((Number)(AS3_NN(Player *, self->player)->x) / 160)));
-	AS3_NN(Player *, self->player)->gridY = (Registry_CURRENT_GRID_Y = AS3_INT(((Number)((AS3_NN(Player *, self->player)->y - Registry_HEADER_HEIGHT)) / 160)));
+	_t4 = self->player, AS3_NN(Player *, _t4)->gridX = ((_t5 = &Registry_class, Registry_CURRENT_GRID_X = AS3_INT(((Number)(AS3_NN(Player *, self->player)->x) / 160))));
+	_t6 = self->player, AS3_NN(Player *, _t6)->gridY = ((_t7 = &Registry_class, Registry_CURRENT_GRID_Y = AS3_INT(((Number)((AS3_NN(Player *, self->player)->y - Registry_HEADER_HEIGHT)) / 160))));
 	AS3_NN(Player *, self->player)->grid_entrance_x = AS3_INT(AS3_NN(Player *, self->player)->x);
 	AS3_NN(Player *, self->player)->grid_entrance_y = AS3_INT(AS3_NN(Player *, self->player)->y);
 	Player_reset_anodyne((Player *)self->player);
@@ -356,13 +364,14 @@ void PlayState_init(PlayState *self)
 void PlayState_create(PlayState *self)
 {
 	int32_t id = 0;
-	const char *_t1;
+	FlxPoint *_t1;
 	const char *_t2;
 	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	PlayState_run_constructors((PlayState *)self);
 	PlayState_init((PlayState *)self);
-	AS3_NN(FlxPoint *, self->noScrollPt)->x = (AS3_NN(FlxPoint *, self->noScrollPt)->y = 0);
+	_t1 = self->noScrollPt, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->noScrollPt)->y = 0);
 	/* Add watcher for keypresses */
 	AS3_STORE_FIELD(Keys *, self, self->keyWatch, Registry_keywatch);
 	/* New-s a CSV */
@@ -375,13 +384,13 @@ void PlayState_create(PlayState *self)
 	/* No reset needed */
 	(TileData_inited ? (void)0 : TileData_static_init()), TileData_setTileset(Registry_CURRENT_MAP_NAME);
 	/* getMap new-s a CSV Object */
-	_t1 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 1)), FlxTilemap_loadMap((FlxTilemap *)self->map, _t1, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
+	_t2 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 1)), FlxTilemap_loadMap((FlxTilemap *)self->map, _t2, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_STORE_FIELD(As3List *, self, self->mapData, FlxTilemap_getData((FlxTilemap *)self->map, false));
 	FlxTilemap_null_buffer((FlxTilemap *)self->map_bg_2, 0);
 	FlxTilemap_null_buffer((FlxTilemap *)self->map_fg, 0);
-	_t2 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 2)), FlxTilemap_loadMap((FlxTilemap *)self->map_bg_2, _t2, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
+	_t3 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 2)), FlxTilemap_loadMap((FlxTilemap *)self->map_bg_2, _t3, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_NN(FlxTilemap *, self->map_bg_2)->y = Registry_HEADER_HEIGHT;
-	_t3 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 3)), FlxTilemap_loadMap((FlxTilemap *)self->map_fg, _t3, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
+	_t4 = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(Registry_CURRENT_MAP_NAME, 3)), FlxTilemap_loadMap((FlxTilemap *)self->map_fg, _t4, TileData_Tiles, 16, 16, FlxTilemap_OFF, 0, 1, 1);
 	AS3_NN(FlxTilemap *, self->map_fg)->y = Registry_HEADER_HEIGHT;
 	(TileData_inited ? (void)0 : TileData_static_init()), TileData_set_tile_properties(self->map_bg_2);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "OVERWORLD")) {
@@ -529,6 +538,9 @@ void PlayState_init_add(PlayState *self)
 
 void PlayState_update(PlayState *self)
 {
+	FlxSprite *_t1;
+	Number _t2;
+	const void *_t3;
 	AS3_SELF(self);
 	AS3_NN(FlxBitmapFont *, self->number_of_keys_text)->x = 37;
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_isZH()) {
@@ -582,7 +594,7 @@ void PlayState_update(PlayState *self)
 				Registry_EVENT_CHANGE_DARKNESS_ALPHA = false;
 			}
 		}
-		FlxSprite_set_alpha(self->darkness, ((Number)(AS3_INT(Math_round((FlxSprite_get_alpha(self->darkness) * 100)))) / 100));
+		_t1 = self->darkness, FlxSprite_set_alpha(_t1, (_t2 = ((Number)(AS3_INT(Math_round((FlxSprite_get_alpha(self->darkness) * 100)))) / 100)));
 		/* ??? */
 	}
 	if (Registry_E_FADE_AND_SWITCH) {
@@ -647,7 +659,7 @@ void PlayState_update(PlayState *self)
 		if ((FlxSprite_get_alpha(self->black_overlay) <= 0) && Registry_EVENT_FADE_OVER) {
 			self->state = self->S_NORMAL;
 			AS3_NN(Player *, self->player)->dontMove = false;
-			Registry_EVENT_FADE_BEGUN = (Registry_EVENT_FADE_OVER = false);
+			_t3 = &Registry_class, Registry_EVENT_FADE_BEGUN = (Registry_EVENT_FADE_OVER = false);
 		}
 		SUPER(FlxGroup_update((FlxGroup *)self));
 		return;
@@ -754,6 +766,8 @@ void PlayState_doCollisions(PlayState *self)
 void PlayState_stateNormal(PlayState *self)
 {
 	FlxPoint *pt = NULL;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	PlayState_checkForTransition((PlayState *)self);
 	/* Only pause or enter controls if we're not in the middle of a transition */
@@ -784,11 +798,11 @@ void PlayState_stateNormal(PlayState *self)
 		AS3_NN(Player *, self->player)->alive = false;
 		/* player.unraftify_safely(); */
 		pt = FlxObject_getScreenXY((FlxObject *)self->player, NULL, NULL);
-		AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->scrollFactor)->y = 0);
+		_t1 = AS3_NN(Player *, self->player)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->scrollFactor)->y = 0);
 		AS3_NN(Player *, self->player)->x = AS3_NN(FlxPoint *, pt)->x;
 		AS3_NN(Player *, self->player)->y = AS3_NN(FlxPoint *, pt)->y;
 		SoundData_stop_current_song((SoundData *)Registry_sound_data);
-		AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->velocity)->y = 0);
+		_t2 = AS3_NN(Player *, self->player)->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->velocity)->y = 0);
 		AS3_NN(Player *, self->player)->framePixels_y_push = 0;
 		FlxGroup_remove((FlxGroup *)self, (FlxBasic *)self->player, true);
 		V_FlxGroup_add(self, (FlxBasic *)self->player);
@@ -1093,7 +1107,6 @@ void PlayState_loadStatelessSprites(PlayState *self)
 	As3List *_l1;
 	int32_t _t2;
 	As3Xml *_t5;
-	Number _t6;
 	AS3_SELF(self);
 	if (self->stateless_mapXML == NULL) {
 		return;
@@ -1118,7 +1131,7 @@ void PlayState_loadStatelessSprites(PlayState *self)
 		if (retval != (-1)) {
 			V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->statelesses, offset), List_getObj(self->statelesses, offset), &FlxBasic_class));
 			/* trace(statelesses[offset]); */
-			_t6 = ((int64_t)offset + (((int64_t)retval + 1))), offset = AS3_INT(_t6), _t6;
+			offset = (int32_t)(uint32_t)(((int64_t)offset + (((int64_t)retval + 1))));
 		}
 	}
 }
@@ -1376,7 +1389,12 @@ void PlayState_load_decoration_overlay_graphic(PlayState *self)
 {
 	int _s1;
 	const char *_t2;
-	Number _t3;
+	FlxPoint *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	Number _t6;
+	Number _t7;
+	FlxPoint *_t8;
 	AS3_SELF(self);
 	self->made_overlay = true;
 	_t2 = Registry_CURRENT_MAP_NAME;
@@ -1399,10 +1417,10 @@ void PlayState_load_decoration_overlay_graphic(PlayState *self)
 		}
 		/* dec_over.loadGraphic(Common_Sprites.static_map as Class, true, false, 160, 160); */
 		AS3_NN(FlxSprite *, self->dec_over)->y = 20;
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
+		_t3 = AS3_NN(FlxSprite *, self->dec_over)->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
 		FlxSprite_set_pixels(self->dec_over, AS3_NN(Bitmap *, Common_Sprites_static_map)->bitmapData);
-		AS3_NN(FlxSprite *, self->dec_over)->width = (AS3_NN(FlxSprite *, self->dec_over)->height = 160);
-		AS3_NN(FlxSprite *, self->dec_over)->frameHeight = AS3_UINT((_t3 = 160, AS3_NN(FlxSprite *, self->dec_over)->frameWidth = AS3_UINT(_t3), _t3));
+		_t4 = self->dec_over, AS3_NN(FlxSprite *, _t4)->width = (AS3_NN(FlxSprite *, self->dec_over)->height = 160);
+		_t5 = self->dec_over, (_t7 = (_t6 = 160, AS3_NN(FlxSprite *, self->dec_over)->frameWidth = AS3_UINT(_t6), _t6), AS3_NN(FlxSprite *, _t5)->frameHeight = AS3_UINT(_t7), _t7);
 		V_FlxSprite_addAnimation(self->dec_over, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 8, true);
 		FlxSprite_play((FlxSprite *)self->dec_over, "a", false);
 		AS3_NN(FlxSprite *, self->dec_over)->exists = true;
@@ -1412,7 +1430,7 @@ void PlayState_load_decoration_overlay_graphic(PlayState *self)
 		AS3_NN(FlxSprite *, self->dec_over)->y = 20;
 		FlxSprite_loadGraphic((FlxSprite *)self->dec_over, Common_Sprites_street_blend, true, false, 160, 160, false);
 		/* dec_over.exists = true; */
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
+		_t8 = AS3_NN(FlxSprite *, self->dec_over)->velocity, AS3_NN(FlxPoint *, _t8)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
 		break;
 		;
 	}
@@ -1441,6 +1459,14 @@ void PlayState_update_decoration_overlay(PlayState *self)
  */
 void PlayState_ugly_test_mode_functions(PlayState *self)
 {
+	Player *_t1;
+	Player *_t2;
+	Player *_t3;
+	Player *_t4;
+	Player *_t5;
+	Player *_t6;
+	Player *_t7;
+	Player *_t8;
 	AS3_SELF(self);
 	if (AS3_NN(Keyboard *, FlxG_keys)->D) {
 		if (Input_justPressed((Input *)FlxG_keys, "ONE")) {
@@ -1448,7 +1474,7 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_NEXT_MAP_NAME = "BEDROOM";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(false));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 6));
+			_t1 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t1), AS3_NN(Player *, _t1)->health_bar, HealthBar_new(155, 2, 6));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx4, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("BEDROOM")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx5, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("BEDROOM")), "y")));
@@ -1459,7 +1485,7 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx6, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("REDCAVE")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx7, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("REDCAVE")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 7));
+			_t2 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t2), AS3_NN(Player *, _t2)->health_bar, HealthBar_new(155, 2, 7));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 		} else if (Input_justPressed((Input *)FlxG_keys, "THREE")) {
 			self->SWITCH_MAPS = true;
@@ -1468,17 +1494,17 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx8, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CROWD")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx9, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CROWD")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 7));
+			_t3 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t3), AS3_NN(Player *, _t3)->health_bar, HealthBar_new(155, 2, 7));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 		} else if (Input_justPressed((Input *)FlxG_keys, "FOUR")) {
 			self->SWITCH_MAPS = true;
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
+			_t4 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t4), AS3_NN(Player *, _t4)->health_bar, HealthBar_new(155, 2, 9));
 			Registry_NEXT_MAP_NAME = "APARTMENT";
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_JUMP, any_bool(true));
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx10, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("APARTMENT")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx11, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("APARTMENT")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
+			_t5 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t5), AS3_NN(Player *, _t5)->health_bar, HealthBar_new(155, 2, 9));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 		} else if (Input_justPressed((Input *)FlxG_keys, "FIVE")) {
 			self->SWITCH_MAPS = true;
@@ -1487,7 +1513,7 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx12, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("HOTEL")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx13, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("HOTEL")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
+			_t6 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t6), AS3_NN(Player *, _t6)->health_bar, HealthBar_new(155, 2, 9));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 		} else if (Input_justPressed((Input *)FlxG_keys, "SIX")) {
 			self->SWITCH_MAPS = true;
@@ -1496,7 +1522,7 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx14, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CIRCUS")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx15, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("CIRCUS")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 9));
+			_t7 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t7), AS3_NN(Player *, _t7)->health_bar, HealthBar_new(155, 2, 9));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 		} else if (Input_justPressed((Input *)FlxG_keys, "SEVEN")) {
 			self->SWITCH_MAPS = true;
@@ -1506,7 +1532,7 @@ void PlayState_ugly_test_mode_functions(PlayState *self)
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx16, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("STREET")), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx17, &PlayState_class, dyn_index_in(&PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DUNGEON_ENTRANCES)), any_str("STREET")), "y")));
 			FlxGroup_remove((FlxGroup *)self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar, true);
-			AS3_STORE_WB(HealthBar *, AS3_NN(Player *, self->player)->health_bar, HealthBar_new(155, 2, 6));
+			_t8 = self->player, AS3_STORE_FIELD(HealthBar *, AS3_NN(Player *, _t8), AS3_NN(Player *, _t8)->health_bar, HealthBar_new(155, 2, 6));
 			V_FlxGroup_add(self->header_group, (FlxBasic *)AS3_NN(Player *, self->player)->health_bar);
 		} else if (Input_justPressed((Input *)FlxG_keys, "EIGHT")) {
 			self->SWITCH_MAPS = true;
@@ -1540,11 +1566,12 @@ void PlayState_reset_dialogue_state_on_finish(PlayState *self)
 
 void PlayState_set_bg(PlayState *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	self->has_bg = true;
 	AS3_NN(FlxSprite *, self->bg)->visible = true;
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor, self->noScrollPt);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->velocity)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, self->bg)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->velocity)->y = 0);
 	AS3_NN(FlxSprite *, self->bg)->x = 0;
 	AS3_NN(FlxSprite *, self->bg)->y = 0;
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BLANK")) {
@@ -1572,9 +1599,10 @@ void PlayState_set_bg(PlayState *self)
 
 void PlayState_set_before_fg(PlayState *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->before_fg_overlay)->visible = true;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->before_fg_overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->before_fg_overlay)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, self->before_fg_overlay)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->before_fg_overlay)->scrollFactor)->y = 0);
 	AS3_NN(FlxSprite *, self->before_fg_overlay)->y = 20;
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "FOREST")) {
 		FlxSprite_loadGraphic((FlxSprite *)self->before_fg_overlay, Common_Sprites_forest_blend, false, false, 160, 160, false);
@@ -1605,6 +1633,12 @@ void PlayState_stateCutscene(PlayState *self)
 
 void PlayState_state_player_died(PlayState *self)
 {
+	FlxPoint *_t1;
+	SoundData *_t2;
+	const void *_t3;
+	const char *_t4;
+	const char *_t5;
+	const char *_t6;
 	AS3_SELF(self);
 	V_FlxBasic_update(Registry_keywatch);
 	(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->player), "x", 80, 0.5);
@@ -1620,7 +1654,7 @@ void PlayState_state_player_died(PlayState *self)
 		FlxBitmapFont_setText((FlxBitmapFont *)self->death_text, AS3_CAT("Continue?\n", "Yes\nNo.."), true, 0, 0, "center", true);
 		if (self->arrow == NULL) {
 			AS3_STORE_FIELD(FlxSprite *, self, self->arrow, FlxSprite_new(0, 0, NULL));
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arrow)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arrow)->scrollFactor)->y = 0);
+			_t1 = AS3_NN(FlxSprite *, self->arrow)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arrow)->scrollFactor)->y = 0);
 			FlxSprite_loadGraphic((FlxSprite *)self->arrow, PauseState_arrows_sprite, true, false, 7, 7, false);
 			V_FlxSprite_addAnimation(self->arrow, "flash", LIST(any_num(2), any_num(3)), 8, true);
 			V_FlxGroup_add(self, (FlxBasic *)self->arrow);
@@ -1662,7 +1696,7 @@ void PlayState_state_player_died(PlayState *self)
 		if (FlxSprite_get_alpha(self->black_overlay) == 1) {
 			FlxSound_stop((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver));
 			AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, Registry_sound_data), AS3_NN(SoundData *, Registry_sound_data)->GameOver, NULL);
-			AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, Registry_sound_data), AS3_NN(SoundData *, Registry_sound_data)->GameOver, FlxSound_new());
+			_t2 = Registry_sound_data, AS3_STORE_FIELD(FlxSound *, AS3_NN(SoundData *, _t2), AS3_NN(SoundData *, _t2)->GameOver, FlxSound_new());
 			FlxSound_loadEmbedded((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->GameOver), SoundData_GameOver_Song, false, 0, 0);
 			Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(dyn_get_site(&_dx18, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")));
 			Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(dyn_get_site(&_dx19, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")));
@@ -1675,14 +1709,14 @@ void PlayState_state_player_died(PlayState *self)
 			Registry_CUR_HEALTH = Registry_MAX_HEALTH;
 			HealthBar_modify_health((HealthBar *)(AS3_NN(Player *, self->player)->health_bar), Registry_MAX_HEALTH);
 			if (self->arrow_state == 1) {
-				Registry_CURRENT_MAP_NAME = (Registry_NEXT_MAP_NAME = "DRAWER");
+				_t3 = &Registry_class, AS3_STORE_WB(const char *, Registry_CURRENT_MAP_NAME, (Registry_NEXT_MAP_NAME = "DRAWER"));
 				Registry_ENTRANCE_PLAYER_X = 368;
 				Registry_ENTRANCE_PLAYER_Y = (int32_t)(uint32_t)(((int64_t)224 + 20));
 				AS3_NN(Player *, self->player)->start_in_slump = true;
 				self->in_death_room = true;
 			} else {
 				Registry_NEXT_MAP_NAME = any_coerce_str(dyn_get_site(&_dx21, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area"));
-				As3_traceOn ? as3_trace(AS3_CAT("(death) Loading checkpoint: ", " ", any_to_str(dyn_get_site(&_dx22, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), " ", any_to_str(dyn_get_site(&_dx23, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), " ", any_to_str(dyn_get_site(&_dx24, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")))) : (void)0;
+				_t4 = any_to_str(dyn_get_site(&_dx22, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), _t5 = any_to_str(dyn_get_site(&_dx23, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), _t6 = any_to_str(dyn_get_site(&_dx24, &PlayState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")), (As3_traceOn ? as3_trace(AS3_CAT("(death) Loading checkpoint: ", " ", _t4, " ", _t5, " ", _t6)) : (void)0);
 			}
 			AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->header)->scrollFactor, self->noScrollPt);
 			self->SWITCH_MAPS = true;
@@ -1699,6 +1733,7 @@ void PlayState_state_player_died(PlayState *self)
  * */
 void PlayState_transition_out(PlayState *self)
 {
+	const void *_t1;
 	AS3_SELF(self);
 	/* Mark all sprites to be cleaned up, reset any events set,
 	 * reset grid state, determine beginning state of the transition */
@@ -1761,7 +1796,7 @@ void PlayState_transition_out(PlayState *self)
 	 * opaque and the downsampling is done */
 	if (((FlxSprite_get_alpha(self->black_overlay) >= 0.99) && ((PlayState_dont_change_songs || !(AS3_NN(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->current_song)->playing)))) && Registry_EVENT_FADE_OVER) {
 		(DH_inited ? (void)0 : DH_static_init()), DH_reset_scenes_on_map_change();
-		Registry_EVENT_FADE_OVER = (Registry_EVENT_FADE_BEGUN = false);
+		_t1 = &Registry_class, Registry_EVENT_FADE_OVER = (Registry_EVENT_FADE_BEGUN = false);
 		Registry_CURRENT_MAP_NAME = Registry_NEXT_MAP_NAME;
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_set_is_playstate(Registry_CURRENT_MAP_NAME);
 		PlayState_deleteOtherObjects((PlayState *)self);
@@ -2161,11 +2196,11 @@ void PlayState_static_init(void)
 	if (PlayState_inited)
 		return;
 	PlayState_inited = true;
-	Any _t3;
-	Any _t4;
-	Any _t5;
-	Any _t6;
-	Any _t7;
+	Any _t8;
+	Any _t9;
+	Any _t10;
+	Any _t11;
+	Any _t12;
 	PlayState_shades = List_new();
 	PlayState_lookup = List_new();
 	PlayState_lookup1 = List_new();
@@ -2178,5 +2213,5 @@ void PlayState_static_init(void)
 	PlayState_glitch_max = Point_alloc(32, 32);
 	PlayState_glitch_r = Rectangle_alloc(0, 0, 0, 0);
 	PlayState_glitch_dest = Point_alloc(0, 0);
-	PlayState_glitch_data = (_t3 = any_obj(List_newLength(PlayState_glitch_iters)), _t4 = any_obj(List_newLength(PlayState_glitch_iters)), _t5 = any_obj(List_newLength(PlayState_glitch_iters)), _t6 = any_obj(List_newLength(PlayState_glitch_iters)), _t7 = any_obj(List_newLength(PlayState_glitch_iters)), LIST(_t3, _t4, _t5, _t6, _t7, any_obj(List_newLength(PlayState_glitch_iters))));
+	PlayState_glitch_data = (_t8 = any_obj(List_newLength(PlayState_glitch_iters)), _t9 = any_obj(List_newLength(PlayState_glitch_iters)), _t10 = any_obj(List_newLength(PlayState_glitch_iters)), _t11 = any_obj(List_newLength(PlayState_glitch_iters)), _t12 = any_obj(List_newLength(PlayState_glitch_iters)), LIST(_t8, _t9, _t10, _t11, _t12, any_obj(List_newLength(PlayState_glitch_iters))));
 }

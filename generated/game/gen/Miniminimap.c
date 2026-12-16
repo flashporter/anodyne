@@ -102,10 +102,11 @@ Miniminimap *Miniminimap_new(void)
 
 void Miniminimap_ctor(Miniminimap *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self, 25, 20, AS3_UINT(0x00000000), false, NULL);
 	/* visible = false; */
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	self->x = 55;
 	self->y = 0;
 	AS3_STORE_FIELD(FlxSprite *, self, self->bm, FlxSprite_new(0, 0, Miniminimap_embed_miniminimap_tiles));
@@ -166,6 +167,9 @@ void Miniminimap_update_graphics_routine(Miniminimap *self, int32_t _x, int32_t 
 	int32_t i = 0;
 	int32_t _t1;
 	int32_t _t2;
+	Point *_t3;
+	Rectangle *_t4;
+	Point *_t5;
 	AS3_SELF(self);
 	w = (int32_t)(AS3_NN(FlxTilemap *, self->minimap)->widthInTiles);
 	h = (int32_t)(AS3_NN(FlxTilemap *, self->minimap)->heightInTiles);
@@ -184,10 +188,10 @@ void Miniminimap_update_graphics_routine(Miniminimap *self, int32_t _x, int32_t 
 			/* Make it blank */
 		}
 		dest_point->x = (5 * (as3_mod(i, 5)));
-		dest_point->y = ((Number)5 * (AS3_INT(((Number)i / 5))));
+		_t3 = dest_point, _t3->y = ((Number)5 * (AS3_INT(((Number)i / 5))));
 		/* Miniminimap tileset is 20x25 pixels. Indexed by same values as the other minimap */
 		source_rect->x = ((as3_mod(tt, 4)) * 5);
-		source_rect->y = ((Number)(AS3_INT(((Number)tt / 4))) * 5);
+		_t4 = source_rect, _t4->y = ((Number)(AS3_INT(((Number)tt / 4))) * 5);
 		BitmapData_copyPixels((BitmapData *)(FlxSprite_get_pixels((FlxSprite *)self)), (const BitmapData *)FlxSprite_get_pixels(self->bm), (*source_rect), (*dest_point), false);
 	}
 	source_rect->x = (Number)(((int64_t)5 + 1));
@@ -195,7 +199,7 @@ void Miniminimap_update_graphics_routine(Miniminimap *self, int32_t _x, int32_t 
 	source_rect->width = 3;
 	source_rect->height = 3;
 	dest_point->x = (((as3_mod(red_idx, 5)) * 5) + 1);
-	dest_point->y = (((Number)(AS3_INT(((Number)red_idx / 5))) * 5) + 1);
+	_t5 = dest_point, _t5->y = (((Number)(AS3_INT(((Number)red_idx / 5))) * 5) + 1);
 	BitmapData_copyPixels((BitmapData *)(FlxSprite_get_pixels((FlxSprite *)self)), (const BitmapData *)FlxSprite_get_pixels(self->bm), (*source_rect), (*dest_point), false);
 	V_FlxBasic_draw(self);
 }

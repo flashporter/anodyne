@@ -232,7 +232,7 @@ bool DH_start_dialogue(const char *name, const char *scene, const char *_area, i
 		if (any_eq(dyn_get_site(&_dx6, &DH_class, cur_scene_state, "pos"), any_num(((int64_t)(AS3_NN(As3List *, cur_scene_dialogue)->length) - 1)))) {
 			dyn_set_site(&_dx8, &DH_class, cur_scene_state, "pos", dyn_get_site(&_dx7, &DH_class, cur_scene_state, "loop"));
 		} else {
-			_t1 = any_to_num(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos")), dyn_set_site(&_dx9, &DH_class, cur_scene_state, "pos", any_add(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos"), any_num(1))), _t1;
+			_t1 = any_to_num(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos")), dyn_set_site(&_dx9, &DH_class, cur_scene_state, "pos", any_num(((+(any_to_num(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos")))) + 1))), _t1;
 		}
 	} else {
 		DH_most_recently_played_chunk_pos = pos;
@@ -342,8 +342,9 @@ int32_t DH_get_scene_length(const char *name, const char *scene, const char *_ar
 void DH_reset_scenes_on_map_change(void)
 {
 	Any scene = ANY_NULL;
+	Any _t1;
 	while ((int64_t)(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change)->length) > (int64_t)0) {
-		scene = List_pop(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change));
+		scene = ((_t1 = List_pop(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change))), any_is_null(_t1) ? ANY_NULL : _t1);
 		dyn_set_site(&_dx18, &DH_class, scene, "pos", any_num(0));
 	}
 }
@@ -401,6 +402,7 @@ void DH_init_dialogue_state(bool only_change_dialogue)
 	Any _t20;
 	Any _t21;
 	Any _t22;
+	const void *_t23;
 	Registry_DIALOGUE = any_obj(Dict_new());
 	varList = NULL;
 	if (as3_streq(DH_language_type, DH_LANG_ja)) {
@@ -460,7 +462,7 @@ void DH_init_dialogue_state(bool only_change_dialogue)
 		As3Bytes_writeObject(myBA, d);
 		AS3_NN(As3Bytes *, myBA)->position = 0;
 		/* dialogue state doesnt hold any "dialogue" just state */
-		Registry_DIALOGUE_STATE = As3Bytes_readObject(myBA);
+		_t23 = &Registry_class, AS3_STORE_WB_ANY(Registry_DIALOGUE_STATE, As3Bytes_readObject(myBA));
 		AS3_NN(As3Bytes *, myBA)->position = 0;
 		DH_RAW_DIALOGUE_STATE = As3Bytes_readObject(myBA);
 	}
@@ -536,6 +538,7 @@ void DH_patch_dialogue_state(void)
 	As3List *_l2;
 	uint32_t _i3;
 	As3List *_l3;
+	const char *_t4;
 	debug = false;
 	npc_ctr = 0;
 	area_ctr = 0;
@@ -592,7 +595,7 @@ void DH_patch_dialogue_state(void)
 		As3_traceOn ? as3_trace("And now for # of things we had to check...") : (void)0;
 	}
 	if (debug) {
-		As3_traceOn ? as3_trace(AS3_CAT("NPCs: ", as3_num_toString(npc_ctr, 10), " Areas: ", as3_num_toString(area_ctr, 10), " scenes: ", as3_num_toString(scene_ctr, 10))) : (void)0;
+		_t4 = AS3_CAT("NPCs: ", as3_num_toString(npc_ctr, 10), " Areas: ", as3_num_toString(area_ctr, 10), " scenes: ", as3_num_toString(scene_ctr, 10)), (As3_traceOn ? as3_trace(_t4) : (void)0);
 	}
 }
 
@@ -607,7 +610,7 @@ int32_t DH_increment_property(const char *name, const char *property)
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property)))) {
 		dyn_index_set_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property), any_num(1));
 	} else {
-		_t1 = any_to_num(dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property))), dyn_index_set_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property), any_add(dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property)), any_num(1))), _t1;
+		_t1 = any_to_num(dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property))), dyn_index_set_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property), any_num(((+(any_to_num(dyn_index_in(&DH_class, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(name)), any_str(property))))) + 1))), _t1;
 		return 1;
 	}
 	return 0;

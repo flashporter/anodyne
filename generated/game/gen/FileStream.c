@@ -93,100 +93,117 @@ Number FileStream_get_position(FileStream *self)
 
 void FileStream_set_position(FileStream *self, Number value)
 {
+	As3Bytes *_t1;
 	AS3_SELF(self);
 	if (self->bytes != NULL) {
-		AS3_NN(As3Bytes *, self->bytes)->position = AS3_UINT(value);
+		_t1 = self->bytes, AS3_NN(As3Bytes *, _t1)->position = AS3_UINT(value);
 	}
 }
 
 const char *FileStream_readUTFBytes(FileStream *self, uint32_t length)
 {
 	AS3_SELF(self);
-	return As3Bytes_readUTFBytes(self->bytes, length);
+	return As3Bytes_readUTFBytes(FileStream_stream((FileStream *)self, false), length);
 	return NULL;
 }
 
 const char *FileStream_readMultiByte(FileStream *self, uint32_t length, const char *charSet)
 {
 	AS3_SELF(self);
-	return As3Bytes_readUTFBytes(self->bytes, length);
+	return As3Bytes_readUTFBytes(FileStream_stream((FileStream *)self, false), length);
 	return NULL;
 }
 
 const char *FileStream_readUTF(FileStream *self)
 {
 	AS3_SELF(self);
-	return As3Bytes_readUTF(self->bytes);
+	return As3Bytes_readUTF(FileStream_stream((FileStream *)self, false));
 	return NULL;
 }
 
 int32_t FileStream_readByte(FileStream *self)
 {
 	AS3_SELF(self);
-	return As3Bytes_readByte(self->bytes);
+	return As3Bytes_readByte(FileStream_stream((FileStream *)self, false));
 	return 0;
 }
 
 uint32_t FileStream_readUnsignedByte(FileStream *self)
 {
 	AS3_SELF(self);
-	return As3Bytes_readUnsignedByte(self->bytes);
+	return As3Bytes_readUnsignedByte(FileStream_stream((FileStream *)self, false));
 	return 0;
 }
 
 int32_t FileStream_readInt(FileStream *self)
 {
 	AS3_SELF(self);
-	return As3Bytes_readInt(self->bytes);
+	return As3Bytes_readInt(FileStream_stream((FileStream *)self, false));
 	return 0;
 }
 
 void FileStream_readBytes(FileStream *self, As3Bytes *target, uint32_t offset, uint32_t length)
 {
 	AS3_SELF(self);
-	As3Bytes_readBytes(self->bytes, target, offset, length);
+	As3Bytes_readBytes(FileStream_stream((FileStream *)self, false), target, offset, length);
 }
 
 void FileStream_writeUTFBytes(FileStream *self, const char *value)
 {
 	AS3_SELF(self);
-	As3Bytes_writeUTFBytes(self->bytes, value);
+	As3Bytes_writeUTFBytes(FileStream_stream((FileStream *)self, true), value);
 }
 
 void FileStream_writeMultiByte(FileStream *self, const char *value, const char *charSet)
 {
 	AS3_SELF(self);
-	As3Bytes_writeUTFBytes(self->bytes, value);
+	As3Bytes_writeUTFBytes(FileStream_stream((FileStream *)self, true), value);
 }
 
 void FileStream_writeUTF(FileStream *self, const char *value)
 {
 	AS3_SELF(self);
-	As3Bytes_writeUTF(self->bytes, value);
+	As3Bytes_writeUTF(FileStream_stream((FileStream *)self, true), value);
 }
 
 void FileStream_writeByte(FileStream *self, int32_t value)
 {
 	AS3_SELF(self);
-	As3Bytes_writeByte(self->bytes, value);
+	As3Bytes_writeByte(FileStream_stream((FileStream *)self, true), value);
 }
 
 void FileStream_writeInt(FileStream *self, int32_t value)
 {
 	AS3_SELF(self);
-	As3Bytes_writeInt(self->bytes, value);
+	As3Bytes_writeInt(FileStream_stream((FileStream *)self, true), value);
 }
 
 void FileStream_writeBytes(FileStream *self, As3Bytes *source, uint32_t offset, uint32_t length)
 {
 	AS3_SELF(self);
-	As3Bytes_writeBytes(self->bytes, source, offset, length);
+	As3Bytes_writeBytes(FileStream_stream((FileStream *)self, true), source, offset, length);
 }
 
 void FileStream_truncate(FileStream *self)
 {
 	AS3_SELF(self);
+	if ((self->bytes == NULL) || as3_streq(self->mode, FileMode_READ)) {
+		as3_throw(any_obj(IllegalOperationError_new("Error #2037: Functions called in incorrect sequence, or earlier call was unsuccessful.", 2037)));
+	}
 	As3Bytes_set_length(self->bytes, AS3_NN(As3Bytes *, self->bytes)->position);
+}
+
+/* the bytes of an open stream: a read or write after close() (or before open) is AIR's IOError, not a #1009 on */
+/* the null ByteArray (audit NK5). So is a read of a stream opened with WRITE or APPEND and a write of one opened */
+/* with READ (AIR's reference, T_FileStreamMode; it gives the error's type, not its number) */
+As3Bytes *FileStream_stream(FileStream *self, bool forWrite)
+{
+	AS3_SELF(self);
+	if ((self->bytes == NULL) || ((forWrite ? as3_streq(self->mode, FileMode_READ) : (as3_streq(self->mode, FileMode_WRITE) || as3_streq(self->mode, FileMode_APPEND))))) {
+		as3_throw(any_obj(IOError_new("Error #2029: This URLStream object does not have a stream opened.", 2029)));
+	}
+	return self->bytes;
+	return NULL;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

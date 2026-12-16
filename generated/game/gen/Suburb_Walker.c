@@ -124,16 +124,17 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 	const char *first_anim = NULL;
 	int32_t r = 0;
 	FlxSprite *rope = NULL;
-	Number _t1;
+	FlxSprite *_t1;
 	Number _t2;
-	Number _t3;
+	FlxSprite *_t3;
+	Number _t4;
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	/* MARINA_ANIMS */
 	/* will add gender sprite later */
 	FlxSprite_loadGraphic((FlxSprite *)self, Suburb_Walker_embed_suburb_folk, true, false, 16, 16, false);
 	off = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	w = 9;
-	_t1 = ((Number)off * w), off = AS3_INT(_t1), _t1;
+	off = AS3_INT(((Number)off * w));
 	self->state = self->s_alive;
 	self->immovable = true;
 	self->tm_walk = (1.0 + Math_random());
@@ -148,8 +149,8 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 	V_FlxSprite_addAnimation(self->blood, "a", LIST(any_num(63), any_num(64), any_num(65), any_num(66)), 3, false);
 	AS3_NN(FlxSprite *, self->blood)->visible = false;
 	if (self->state == self->s_dead) {
-		AS3_NN(FlxSprite *, self->blood)->x = (_t2 = (self->x - 3), (_t2 + (6 * Math_random())));
-		AS3_NN(FlxSprite *, self->blood)->y = (_t3 = (self->y - 3), (_t3 + (6 * Math_random())));
+		_t1 = self->blood, AS3_NN(FlxSprite *, _t1)->x = (_t2 = (self->x - 3), (_t2 + (6 * Math_random())));
+		_t3 = self->blood, AS3_NN(FlxSprite *, _t3)->y = (_t4 = (self->y - 3), (_t4 + (6 * Math_random())));
 		FlxSprite_play((FlxSprite *)self->blood, "a", false);
 		AS3_NN(FlxSprite *, self->blood)->visible = true;
 	}
@@ -241,10 +242,14 @@ void Suburb_Walker_preUpdate(Suburb_Walker *self)
 
 void Suburb_Walker_update(Suburb_Walker *self)
 {
-	const char *_t1;
-	const char *_t2;
-	Number _t3;
-	Number _t4;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	const char *_t3;
+	const char *_t4;
+	FlxSprite *_t5;
+	Number _t6;
+	FlxSprite *_t7;
+	Number _t8;
 	AS3_SELF(self);
 	AS3_NN(FlxObject *, self->active_region)->x = (self->x - 3);
 	AS3_NN(FlxObject *, self->active_region)->y = (self->y - 3);
@@ -260,7 +265,7 @@ void Suburb_Walker_update(Suburb_Walker *self)
 			Registry_Event_Nr_Suburb_Killed++;
 			self->state = self->s_dead;
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->fall_in_hole));
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			Xml_setAttr(self->xml, "alive", "false");
 			List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 			return;
@@ -297,17 +302,17 @@ void Suburb_Walker_update(Suburb_Walker *self)
 			self->t_walk = (self->tm_walk + 1);
 		}
 	} else if (self->state == self->s_dead) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		if ((((int64_t)(FlxSprite_get_frame(self->blood)) == (int64_t)66) && V_FlxObject_overlaps(self->player, (FlxBasic *)self->active_region, false, NULL)) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-			_t1 = DH_name_suburb_walker, _t2 = self->dialogue_scene_name, ((DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(_t1, _t2, "", AS3_INT((Math_random() * self->dialogue_choices)), false));
+			_t3 = DH_name_suburb_walker, _t4 = self->dialogue_scene_name, ((DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(_t3, _t4, "", AS3_INT((Math_random() * self->dialogue_choices)), false));
 			Player_be_idle((Player *)self->player);
 		}
 		if (self->finished) {
 			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->player_hit_1));
 				FlxSprite_play((FlxSprite *)self, "dead", false);
-				AS3_NN(FlxSprite *, self->blood)->x = (_t3 = (self->x - 3), (_t3 + (6 * Math_random())));
-				AS3_NN(FlxSprite *, self->blood)->y = (_t4 = (self->y - 3), (_t4 + (6 * Math_random())));
+				_t5 = self->blood, AS3_NN(FlxSprite *, _t5)->x = (_t6 = (self->x - 3), (_t6 + (6 * Math_random())));
+				_t7 = self->blood, AS3_NN(FlxSprite *, _t7)->y = (_t8 = (self->y - 3), (_t8 + (6 * Math_random())));
 				FlxSprite_play((FlxSprite *)self->blood, "a", false);
 				AS3_NN(FlxSprite *, self->blood)->visible = true;
 			}
@@ -367,8 +372,9 @@ void Suburb_Walker_update_talker(Suburb_Walker *self)
 
 void Suburb_Walker_on_anim_change(Suburb_Walker *self, const char *name, int32_t frame, int32_t index_)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
-	AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	if (as3_streq(name, "walk_d")) {
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)));
 		AS3_NN(FlxPoint *, self->velocity)->y = self->walk_vel;

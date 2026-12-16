@@ -151,6 +151,12 @@ void EndingState_create(EndingState *self)
 	int32_t i = 0;
 	FlxSprite *s1 = NULL;
 	FlxSprite *s2 = NULL;
+	FlxPoint *_t1;
+	FlxBitmapFont *_t2;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	const void *_t6;
 	AS3_SELF(self);
 	/* debug */
 	/* ctr = 8; */
@@ -169,9 +175,9 @@ void EndingState_create(EndingState *self)
 	self->ctr++;
 	FlxBitmapFont_set_text(self->text2, AS3_CAT(as3_any_add_str(List_get(self->dialogue, self->ctr), self->filler)));
 	self->ctr++;
-	AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, self->text)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, self->text2)->velocity)->y = (-15));
+	_t1 = AS3_NN(FlxBitmapFont *, self->text)->velocity, AS3_NN(FlxPoint *, _t1)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, self->text2)->velocity)->y = (-15));
 	/* -15 is good */
-	AS3_NN(FlxBitmapFont *, self->text)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = true);
+	_t2 = self->text, AS3_NN(FlxBitmapFont *, _t2)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = true);
 	AS3_STORE_FIELD(FlxSprite *, self, self->dimoverlay, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->dimoverlay, 160, 180, 0xff000000u, false, NULL);
 	FlxSprite_set_alpha(self->dimoverlay, 0.2);
@@ -189,11 +195,11 @@ void EndingState_create(EndingState *self)
 	V_FlxGroup_add(self, (FlxBasic *)self->save_dialog_bg);
 	V_FlxGroup_add(self, (FlxBasic *)self->save_dialog_text);
 	V_FlxGroup_add(self, (FlxBasic *)self->save_dialog_selector);
-	AS3_NN(FlxSprite *, self->save_dialog_bg)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = false));
+	_t3 = self->save_dialog_bg, AS3_NN(FlxSprite *, _t3)->visible = ((_t4 = self->save_dialog_selector, AS3_NN(FlxSprite *, _t4)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = false)));
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->sprites_1)); i++) {
 		s1 = FlxSprite_new(0, 0, NULL);
 		s2 = FlxSprite_new(0, 0, NULL);
-		AS3_NN(FlxSprite *, s1)->exists = (AS3_NN(FlxSprite *, s2)->exists = false);
+		_t5 = s1, AS3_NN(FlxSprite *, _t5)->exists = (AS3_NN(FlxSprite *, s2)->exists = false);
 		V_FlxGroup_add(self->sprites_1, (FlxBasic *)s1);
 		V_FlxGroup_add(self->sprites_2, (FlxBasic *)s2);
 	}
@@ -207,7 +213,7 @@ void EndingState_create(EndingState *self)
 	/* make_sprites(ctr-1, text); */
 	/* make_sprites(ctr, text2); */
 	if (Registry_keywatch == NULL) {
-		Registry_keywatch = Keys_new();
+		_t6 = &Registry_class, AS3_STORE_WB(Keys *, Registry_keywatch, Keys_new());
 	}
 	V_FlxGroup_add(self, (FlxBasic *)Registry_keywatch);
 	SoundData_stop_current_song((SoundData *)Registry_sound_data);
@@ -217,6 +223,15 @@ void EndingState_create(EndingState *self)
 void EndingState_update(EndingState *self)
 {
 	int32_t i = 0;
+	FlxText *_t1;
+	const char *_t2;
+	FlxBitmapFont *_t3;
+	const char *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
+	FlxBitmapFont *_t7;
+	FlxSprite *_t8;
+	FlxBitmapFont *_t9;
 	AS3_SELF(self);
 	if ((AS3_NN(Keys *, Registry_keywatch)->ACTION_1 && (self->depth < 8)) && (self->ctr < 24)) {
 		self->depth++;
@@ -224,7 +239,7 @@ void EndingState_update(EndingState *self)
 		self->depth--;
 	}
 	self->timer += FlxG_elapsed;
-	FlxText_set_text(self->timer_text, as3_num_toFixed(self->timer, 2));
+	_t1 = self->timer_text, FlxText_set_text(_t1, (_t2 = as3_num_toFixed(self->timer, 2)));
 	if (self->state == self->S_DONE) {
 		if (self->ctr == 0) {
 			if (AS3_NN(Keys *, Registry_keywatch)->JP_DOWN) {
@@ -262,10 +277,10 @@ void EndingState_update(EndingState *self)
 			AS3_NN(FlxBitmapFont *, self->stop_text)->y = 0;
 			FlxSprite_set_alpha((FlxSprite *)self->stop_text, 1);
 			/* stop_text.text = filler + "Now you have\nthe ability\nto explore Young's\nworld with (almost) no\nlimitations, via \nthe swap.\n"; */
-			FlxBitmapFont_set_text(self->stop_text, AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("ending", 25))));
+			_t3 = self->stop_text, FlxBitmapFont_set_text(_t3, (_t4 = AS3_CAT(self->filler, ((DH_inited ? (void)0 : DH_static_init()), DH_lk("ending", 25)))));
 			self->state = self->S_DONE;
 			self->ctr = 0;
-			AS3_NN(FlxSprite *, self->save_dialog_bg)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = true));
+			_t5 = self->save_dialog_bg, AS3_NN(FlxSprite *, _t5)->visible = ((_t6 = self->save_dialog_selector, AS3_NN(FlxSprite *, _t6)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = true)));
 			return;
 		}
 	}
@@ -332,8 +347,8 @@ void EndingState_update(EndingState *self)
 	case 6:
 		V_FlxSprite_set_color((FlxSprite *)self->text, AS3_UINT(0x000000));
 		V_FlxSprite_set_color((FlxSprite *)self->text2, AS3_UINT(0x000000));
-		AS3_NN(FlxBitmapFont *, self->text)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = false);
-		AS3_NN(FlxSprite *, self->bg)->x = (AS3_NN(FlxSprite *, self->overlay)->x = 0);
+		_t7 = self->text, AS3_NN(FlxBitmapFont *, _t7)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = false);
+		_t8 = self->bg, AS3_NN(FlxSprite *, _t8)->x = (AS3_NN(FlxSprite *, self->overlay)->x = 0);
 		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
 			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_loadGraphic((FlxSprite *)self->overlay, EndingState_embed_screenies, true, false, 160, 160, false);
@@ -348,7 +363,7 @@ void EndingState_update(EndingState *self)
 	case 7:
 		V_FlxSprite_set_color((FlxSprite *)self->text, AS3_UINT(0xffffff));
 		V_FlxSprite_set_color((FlxSprite *)self->text2, AS3_UINT(0xffffff));
-		AS3_NN(FlxBitmapFont *, self->text)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = true);
+		_t9 = self->text, AS3_NN(FlxBitmapFont *, _t9)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = true);
 		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
 			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_loadGraphic((FlxSprite *)self->bg, EndingState_embed_screenies, true, false, 160, 160, false);
@@ -645,18 +660,20 @@ void EndingState_mk(EndingState *self, const void *graphic, int32_t w, int32_t h
 
 void EndingState_poopy_save_stuff(EndingState *self)
 {
-	const char *_t1;
+	FlxSprite *_t1;
+	const char *_t2;
+	FlxSprite *_t3;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_bg, Checkpoint_checkpoint_save_box_sprite, true, false, 80, 29, false);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->x = ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->width)) / 2);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->y = (20 + ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->height)) / 2));
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_bg)->scrollFactor, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, (_t1 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t1, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
+	_t1 = self->save_dialog_bg, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t1), AS3_NN(FlxSprite *, _t1)->scrollFactor, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
 	AS3_NN(FlxBitmapFont *, self->save_dialog_text)->drop_shadow = true;
 	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_selector, PauseState_arrows_sprite, true, false, 7, 7, false);
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scrollFactor, FlxPoint_new(0, 0));
+	_t3 = self->save_dialog_selector, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->scrollFactor, FlxPoint_new(0, 0));
 	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);
 	FlxSprite_play((FlxSprite *)self->save_dialog_selector, "flash", false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scale)->x = (-1);

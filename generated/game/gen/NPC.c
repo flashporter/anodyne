@@ -820,9 +820,10 @@ void NPC_gu_snowman(NPC *self)
 void NPC_gu_death_place(NPC *self)
 {
 	int32_t tl = 0;
+	Any _t1;
 	AS3_SELF(self);
 	tl = AS3_INT((((Number)Registry_CURRENT_GRID_Y * 160) + 20));
-	dyn_set_site(&_dx43, &NPC_class, dyn_get_site(&_dx42, &NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "darkness"), "alpha", any_num(Math_max(0.8, ((Number)((AS3_NN(Player *, self->player)->y - tl)) / 120.0))));
+	_t1 = dyn_get_site(&_dx42, &NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "darkness"), dyn_set_site(&_dx43, &NPC_class, _t1, "alpha", any_num(Math_max(0.8, ((Number)((AS3_NN(Player *, self->player)->y - tl)) / 120.0))));
 	if ((any_to_num(dyn_get_site(&_dx45, &NPC_class, dyn_get_site(&_dx44, &NPC_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "darkness"), "alpha")) > 0.95) && (((AS3_NN(Player *, self->player)->y - tl)) > 140)) {
 		Registry_E_DESTROY_PLAYSTATE = true;
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_cleanup_on_map_change();
@@ -839,6 +840,8 @@ void NPC_gu_easter(NPC *self)
 	const char *_t2;
 	int _s3;
 	const char *_t4;
+	FlxPoint *_t5;
+	FlxPoint *_t6;
 	AS3_SELF(self);
 	self->immovable = true;
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
@@ -868,8 +871,8 @@ void NPC_gu_easter(NPC *self)
 	case 0:
 		(PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_turn_on_effect(PlayState_GFX_DISCO);
 		FlxSprite_set_alpha((FlxSprite *)self, (0.6 + (0.4 * Math_random())));
-		AS3_NN(FlxPoint *, self->scale)->x = (0.8 + (0.4 * Math_random()));
-		AS3_NN(FlxPoint *, self->scale)->y = (0.8 + (0.4 * Math_random()));
+		_t5 = self->scale, AS3_NN(FlxPoint *, _t5)->x = (0.8 + (0.4 * Math_random()));
+		_t6 = self->scale, AS3_NN(FlxPoint *, _t6)->y = (0.8 + (0.4 * Math_random()));
 		break;
 	case 1:
 		break;
@@ -1341,13 +1344,15 @@ void NPC_big_key_update(NPC *self)
 	int32_t sub_ctr = 0;
 	uint32_t _i1;
 	As3List *_l1;
-	Number _t2;
+	FlxSprite *_t2;
 	Number _t3;
 	Number _t4;
-	Number _t5;
-	Any _t6;
-	int _s7;
-	const char *_t8;
+	FlxSprite *_t5;
+	Number _t6;
+	Number _t7;
+	Any _t8;
+	int _s9;
+	const char *_t10;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->my_shadow)->x = self->x;
 	AS3_NN(FlxSprite *, self->my_shadow)->y = self->y;
@@ -1363,8 +1368,8 @@ void NPC_big_key_update(NPC *self)
 			}
 			if (AS3_NN(FlxSprite *, sparkle)->finished) {
 				AS3_NN(FlxSprite *, sparkle)->visible = true;
-				AS3_NN(FlxSprite *, sparkle)->x = (_t2 = (self->x - 2), (_t2 + (_t3 = ((self->width + 4)), (_t3 * Math_random()))));
-				AS3_NN(FlxSprite *, sparkle)->y = ((_t4 = (self->y - 3), (_t4 + (_t5 = ((self->height + 6)), (_t5 * Math_random())))) - AS3_NN(FlxPoint *, self->offset)->y);
+				_t2 = sparkle, AS3_NN(FlxSprite *, _t2)->x = (_t3 = (self->x - 2), (_t3 + (_t4 = ((self->width + 4)), (_t4 * Math_random()))));
+				_t5 = sparkle, AS3_NN(FlxSprite *, _t5)->y = ((_t6 = (self->y - 3), (_t6 + (_t7 = ((self->height + 6)), (_t7 * Math_random())))) - AS3_NN(FlxPoint *, self->offset)->y);
 				FlxSprite_play((FlxSprite *)sparkle, "sparkle", false);
 				self->t = 0;
 				/* Sparkles  come out faster and faster nad fasters */
@@ -1394,14 +1399,14 @@ void NPC_big_key_update(NPC *self)
 				AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;
 				self->ctr++;
 				self->rotate_angle = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_angle(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y, self->x, self->y));
-				self->radius = (_t6 = any_point(Point_alloc((AS3_NN(Player *, self->player)->x + 5), (AS3_NN(Player *, self->player)->y + 5))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(_t6, any_obj(self))));
+				self->radius = (_t8 = any_point(Point_alloc((AS3_NN(Player *, self->player)->x + 5), (AS3_NN(Player *, self->player)->y + 5))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(_t8, any_obj(self))));
 				AS3_NN(FlxSprite *, self->my_shadow)->visible = true;
 				FlxSprite_set_frame(self->my_shadow, 0);
 				/* Chang einventory state */
 				Xml_setAttr(self->xml, "alive", "false");
-				_t8 = Registry_CURRENT_MAP_NAME;
-				_s7 = as3_streq(_t8, "BEDROOM") ? 0 : as3_streq(_t8, "REDCAVE") ? 1 : as3_streq(_t8, "CROWD") ? 2 : -1;
-				switch (_s7) {
+				_t10 = Registry_CURRENT_MAP_NAME;
+				_s9 = as3_streq(_t10, "BEDROOM") ? 0 : as3_streq(_t10, "REDCAVE") ? 1 : as3_streq(_t10, "CROWD") ? 2 : -1;
+				switch (_s9) {
 				case 0:
 					List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_GREEN_KEY, any_bool(true));
 					break;
@@ -1519,6 +1524,8 @@ void NPC_dialogue_rock(NPC *self)
 	const char *scene = NULL;
 	int _s1;
 	Number _t2;
+	const char *_t3;
+	const void *_t4;
 	AS3_SELF(self);
 	_t2 = parseInt(Xml_attr(self->xml, "frame"));
 	_s1 = (_t2 == 0) ? 0 : (_t2 == 1) ? 1 : (_t2 == 2) ? 2 : (_t2 == 3) ? 3 : (_t2 == 4) ? 4 : (_t2 == 5) ? 5 : -1;
@@ -1546,10 +1553,10 @@ void NPC_dialogue_rock(NPC *self)
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_rock, scene, "", (-1), false)) {
 		Player_be_idle((Player *)self->player);
 		(DH_inited ? (void)0 : DH_static_init()), DH_increment_property(DH_name_rock, "times_talked");
-		As3_traceOn ? as3_trace(AS3_CAT("rock", " ", as3_num_str(((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_rock, "times_talked"))))) : (void)0;
+		_t3 = as3_num_str(((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_rock, "times_talked"))), (As3_traceOn ? as3_trace(AS3_CAT("rock", " ", _t3)) : (void)0);
 		if (((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_rock, "times_talked")) < 2) {
 			/* Registry.cur_dialogue =  "There is writing scrawled on this rock:^\n" + Registry.cur_dialogue; */
-			Registry_cur_dialogue = AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("rock", 0)), "^\n", Registry_cur_dialogue);
+			_t4 = &Registry_class, AS3_STORE_WB(const char *, Registry_cur_dialogue, AS3_CAT(((DH_inited ? (void)0 : DH_static_init()), DH_lk("rock", 0)), "^\n", Registry_cur_dialogue));
 		}
 	}
 	/* Update */

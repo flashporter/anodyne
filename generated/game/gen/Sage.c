@@ -284,6 +284,7 @@ void Sage_update(Sage *self)
 void Sage_gof_logic(Sage *self)
 {
 	PlayState *p = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	if (AS3_NN(Player *, self->player)->y > (self->tl->y + 144)) {
 		AS3_NN(Player *, self->player)->y = (self->tl->y + 144);
@@ -335,7 +336,7 @@ void Sage_gof_logic(Sage *self)
 		}
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->briar_ref), any_obj(self->player))) < 7) {
 			FlxSprite_play((FlxSprite *)self->briar_ref, "idle_d", false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->briar_ref)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->briar_ref)->velocity)->x = 0);
+			_t1 = AS3_NN(FlxSprite *, self->briar_ref)->velocity, AS3_NN(FlxPoint *, _t1)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->briar_ref)->velocity)->x = 0);
 			self->state_counter = 4;
 		}
 		break;
@@ -815,6 +816,8 @@ void Sage_play_chunk_then_proceed(Sage *self, const char *scene)
  */
 void Sage_wait_then_approach_player(Sage *self, int32_t init_distance, int32_t stop_distance, const char *init_anim, const char *final_anim, const char *init_player_anim, int32_t speed, int32_t skip_to, const char *scene, const char *npc_name, Any npc_ref)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	if ((AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR) && (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), npc_ref)) < init_distance)) {
 		AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;
@@ -824,13 +827,13 @@ void Sage_wait_then_approach_player(Sage *self, int32_t init_distance, int32_t s
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->player), npc_ref)) < stop_distance) {
 			(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
 			dyn_callv_site(&_dx21, &Sage_class, npc_ref, "play", 1, (Any[]){any_str(final_anim)});
-			AS3_NN(FlxPoint *, self->velocity)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
 			self->state_counter++;
 		}
 		if ((DH_inited ? (void)0 : DH_static_init()), DH_scene_is_dirty(npc_name, scene, "")) {
 			(DH_inited ? (void)0 : DH_static_init()), DH_dont_need_recently_finished();
 			self->state_counter = skip_to;
-			AS3_NN(FlxPoint *, self->velocity)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
+			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
 			AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_GROUND;
 			return;
 		}

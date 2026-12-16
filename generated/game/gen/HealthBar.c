@@ -75,13 +75,15 @@ void HealthBar_ctor(HealthBar *self, int32_t _x, int32_t _y, int32_t _max_health
 void HealthBar_make_box(HealthBar *self, int32_t i)
 {
 	FlxSprite *health_box = NULL;
-	Number _t1;
-	int32_t _t2;
+	FlxSprite *_t1;
+	Number _t2;
+	FlxSprite *_t3;
+	int32_t _t4;
 	AS3_SELF(self);
 	i--;
 	health_box = FlxSprite_new(0, 0, NULL);
-	AS3_NN(FlxSprite *, health_box)->x = (_t1 = ((((int64_t)self->x - self->BOX_WIDTH) - (8 * ((7 - as3_mod(i, 8)))))), (_t1 - ((Number)7 * (AS3_INT(((Number)i / 8))))));
-	AS3_NN(FlxSprite *, health_box)->y = (_t2 = self->y, (_t2 + ((Number)(AS3_INT(((Number)i / 8))) * (((int64_t)self->BOX_HEIGHT + 1)))));
+	_t1 = health_box, AS3_NN(FlxSprite *, _t1)->x = (_t2 = ((((int64_t)self->x - self->BOX_WIDTH) - (8 * ((7 - as3_mod(i, 8)))))), (_t2 - ((Number)7 * (AS3_INT(((Number)i / 8))))));
+	_t3 = health_box, AS3_NN(FlxSprite *, _t3)->y = (_t4 = self->y, (_t4 + ((Number)(AS3_INT(((Number)i / 8))) * (((int64_t)self->BOX_HEIGHT + 1)))));
 	FlxSprite_loadGraphic((FlxSprite *)health_box, HealthBar_health_piece_sprite, true, false, AS3_UINT(self->BOX_WIDTH), AS3_UINT(self->BOX_HEIGHT), false);
 	FlxSprite_set_alpha(health_box, 1);
 	AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, health_box), AS3_NN(FlxSprite *, health_box)->scrollFactor, self->NO_SCROLL);

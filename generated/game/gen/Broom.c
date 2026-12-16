@@ -175,8 +175,12 @@ void Broom_draw(Broom *self)
 
 void Broom_update(Broom *self)
 {
-	int _s1;
-	uint32_t _t2;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	FlxPoint *_t4;
+	int _s5;
+	uint32_t _t6;
 	AS3_SELF(self);
 	if (!self->has_dust && (self->dust != NULL)) {
 		AS3_STORE_FIELD(Dust *, self, self->dust, NULL);
@@ -190,8 +194,8 @@ void Broom_update(Broom *self)
 		self->visible_timer += FlxG_elapsed;
 		/* needs to be long enough to ensure the broom makes a full anim */
 		if (self->visible_timer > 0.4) {
-			AS3_NN(FlxSprite *, self->long_attack_h)->visible = (AS3_NN(FlxSprite *, self->long_attack_v)->visible = (self->visible = false));
-			AS3_NN(FlxSprite *, self->wide_attack_h)->visible = (AS3_NN(FlxSprite *, self->wide_attack_v)->visible = false);
+			_t1 = self->long_attack_h, AS3_NN(FlxSprite *, _t1)->visible = ((_t2 = self->long_attack_v, AS3_NN(FlxSprite *, _t2)->visible = (self->visible = false)));
+			_t3 = self->wide_attack_h, AS3_NN(FlxSprite *, _t3)->visible = (AS3_NN(FlxSprite *, self->wide_attack_v)->visible = false);
 		}
 	} else {
 		self->visible_timer = 0;
@@ -212,7 +216,7 @@ void Broom_update(Broom *self)
 	AS3_NN(FlxSprite *, self->long_attack_h)->visible = false;
 	AS3_NN(FlxSprite *, self->wide_attack_v)->visible = false;
 	AS3_NN(FlxSprite *, self->long_attack_v)->visible = false;
-	AS3_NN(FlxPoint *, self->offset)->y = (AS3_NN(FlxPoint *, self->offset)->x = 0);
+	_t4 = self->offset, AS3_NN(FlxPoint *, _t4)->y = (AS3_NN(FlxPoint *, self->offset)->x = 0);
 	AS3_NN(FlxPoint *, self->offset)->y = (-(Number)(AS3_NN(Player *, self->root)->framePixels_y_push));
 	self->width = (self->height = 16);
 	if (!self->finished) {
@@ -393,9 +397,9 @@ void Broom_update(Broom *self)
 	} else {
 		self->just_played_extra_anim = false;
 	}
-	_t2 = FlxSprite_get_facing((FlxSprite *)self->root);
-	_s1 = (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 0 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 1 : 2;
-	switch (_s1) {
+	_t6 = FlxSprite_get_facing((FlxSprite *)self->root);
+	_s5 = (_t6 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 0 : (_t6 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 1 : 2;
+	switch (_s5) {
 	case 0:
 	case 1:
 		if (!self->is_behind_player) {

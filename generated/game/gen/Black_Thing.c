@@ -191,8 +191,12 @@ void Black_Thing_make_sin_table_180(Black_Thing *self)
 
 void Black_Thing_draw(Black_Thing *self)
 {
-	As3List *_t1;
-	int32_t _t2;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
+	As3List *_t4;
+	int32_t _t5;
+	FlxPoint *_t6;
 	AS3_SELF(self);
 	if (self->is_green) {
 		SUPER(FlxSprite_draw((FlxSprite *)self));
@@ -200,7 +204,7 @@ void Black_Thing_draw(Black_Thing *self)
 	}
 	FlxSprite_set_alpha((FlxSprite *)self, 0.25);
 	V_FlxSprite_set_color((FlxSprite *)self, AS3_UINT(0xff0000));
-	AS3_NN(FlxPoint *, self->scale)->x = (AS3_NN(FlxPoint *, self->scale)->y = self->scale1);
+	_t1 = self->scale, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scale)->y = self->scale1);
 	if (self->state1 == 0) {
 		self->scale1 += self->rate;
 		if (self->scale1 > self->mm1->y) {
@@ -215,7 +219,7 @@ void Black_Thing_draw(Black_Thing *self)
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 	FlxSprite_set_alpha((FlxSprite *)self, 0.5);
 	V_FlxSprite_set_color((FlxSprite *)self, AS3_UINT(0x00ff00));
-	AS3_NN(FlxPoint *, self->scale)->x = (AS3_NN(FlxPoint *, self->scale)->y = self->scale2);
+	_t2 = self->scale, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->scale)->y = self->scale2);
 	if (self->state2 == 0) {
 		self->scale2 += self->rate;
 		if (self->scale2 > self->mm2->y) {
@@ -230,17 +234,17 @@ void Black_Thing_draw(Black_Thing *self)
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 	FlxSprite_set_alpha((FlxSprite *)self, 0.7);
 	V_FlxSprite_set_color((FlxSprite *)self, AS3_UINT(0x0000ff));
-	AS3_NN(FlxPoint *, self->scale)->x = (AS3_NN(FlxPoint *, self->scale)->y = self->scale3);
+	_t3 = self->scale, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->scale)->y = self->scale3);
 	self->t3 += FlxG_elapsed;
 	if (self->t3 > self->t3_m) {
 		self->t3 = 0;
 	}
-	self->scale3 = ((any_to_num((_t1 = self->sin_table_180, _t2 = AS3_INT((180 * (((Number)self->t3 / self->t3_m)))), List_get(_t1, _t2))) * ((self->mm3->y - self->mm3->x))) + self->mm3->x);
+	self->scale3 = ((any_to_num((_t4 = self->sin_table_180, _t5 = AS3_INT((180 * (((Number)self->t3 / self->t3_m)))), List_get(_t4, _t5))) * ((self->mm3->y - self->mm3->x))) + self->mm3->x);
 	self->angle = Black_Thing_get_sin_table_180((Black_Thing *)self, self->t3, self->t3_m, (-90), 90);
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 	V_FlxSprite_set_color((FlxSprite *)self, AS3_UINT(0x000000));
 	self->angle = 0;
-	AS3_NN(FlxPoint *, self->scale)->x = (AS3_NN(FlxPoint *, self->scale)->y = 1);
+	_t6 = self->scale, AS3_NN(FlxPoint *, _t6)->x = (AS3_NN(FlxPoint *, self->scale)->y = 1);
 	FlxSprite_set_alpha((FlxSprite *)self, 0.3);
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 }

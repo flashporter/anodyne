@@ -156,6 +156,8 @@ void Happy_NPC_ctor(Happy_NPC *self, As3List *a)
 
 void Happy_NPC_update(Happy_NPC *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	if (self->type == 18) {
 		if (self->alive == false) {
@@ -187,7 +189,7 @@ void Happy_NPC_update(Happy_NPC *self)
 	FlxG_collide(AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Happy_NPC_class, self->parent, "curMapBuf"), &FlxBasic_class), (FlxBasic *)self, any_obj(NULL));
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 	if ((DH_inited ? (void)0 : DH_static_init()), DH_nc(self->player, self->active_region)) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_face_and_play(any_obj(self), any_obj(self->player), "idle");
 		if (self->type == Happy_NPC_T_HOT) {
 			(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_happy_npc, DH_scene_happy_npc_hot, "", (-1), false);
@@ -219,7 +221,7 @@ void Happy_NPC_update(Happy_NPC *self)
 			Happy_NPC_pace((Happy_NPC *)self);
 		}
 	} else {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
 }

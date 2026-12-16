@@ -170,8 +170,9 @@ void Shieldy_ctor(Shieldy *self, int32_t x, int32_t y, As3Xml *_xml, PlayState *
 
 void Shieldy_update(Shieldy *self)
 {
-	int _s1;
-	int32_t _t2;
+	FlxPoint *_t1;
+	int _s2;
+	int32_t _t3;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
 		if (AS3_NN(PlayState *, self->parent)->state != AS3_NN(PlayState *, self->parent)->S_TRANSITION) {
@@ -195,7 +196,7 @@ void Shieldy_update(Shieldy *self)
 		}
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
 		self->visible = false;
-		AS3_NN(FlxPoint *, self->velocity)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->shieldy_hit));
 		self->exists = false;
 		FlxObject_set_solid((FlxObject *)self, false);
@@ -216,9 +217,9 @@ void Shieldy_update(Shieldy *self)
 	AS3_NN(FlxSprite *, self->ul_pt)->y = self->y;
 	AS3_NN(FlxSprite *, self->dr_pt)->x = self->x;
 	AS3_NN(FlxSprite *, self->dr_pt)->y = (self->y + 10);
-	_t2 = self->state;
-	_s1 = (_t2 == Shieldy_S_R) ? 0 : (_t2 == Shieldy_S_L) ? 1 : (_t2 == Shieldy_S_U) ? 2 : (_t2 == Shieldy_S_D) ? 3 : -1;
-	switch (_s1) {
+	_t3 = self->state;
+	_s2 = (_t3 == Shieldy_S_R) ? 0 : (_t3 == Shieldy_S_L) ? 1 : (_t3 == Shieldy_S_U) ? 2 : (_t3 == Shieldy_S_D) ? 3 : -1;
+	switch (_s2) {
 	case 0:
 		if (Shieldy_touches_something((Shieldy *)self) || FlxG_collide((FlxBasic *)self->dr_pt, (FlxBasic *)AS3_NN(PlayState *, self->parent)->curMapBuf, any_obj(NULL))) {
 			self->state = Shieldy_S_L;

@@ -195,11 +195,14 @@ void Slasher_preUpdate(Slasher *self)
 
 void Slasher_update(Slasher *self)
 {
-	int _s1;
-	const char *_t2;
+	FlxPoint *_t1;
+	FlxSprite *_t2;
+	int _s3;
+	const char *_t4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	if (self->touching != FlxObject_NONE) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	}
 	if (self->initial_latency > 0) {
 		self->initial_latency -= FlxG_elapsed;
@@ -223,7 +226,7 @@ void Slasher_update(Slasher *self)
 				Registry_GRID_ENEMIES_DEAD++;
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
 			}
-			AS3_NN(FlxSprite *, self->wide_sprite)->visible = (AS3_NN(FlxSprite *, self->long_sprite)->visible = false);
+			_t2 = self->wide_sprite, AS3_NN(FlxSprite *, _t2)->visible = (AS3_NN(FlxSprite *, self->long_sprite)->visible = false);
 		}
 		return;
 	}
@@ -232,9 +235,9 @@ void Slasher_update(Slasher *self)
 	} else {
 		if (!self->started_attack_anim) {
 			self->started_attack_anim = true;
-			_t2 = AS3_NN(FlxAnim *, self->_curAnim)->name;
-			_s1 = as3_streq(_t2, "warning_r") ? 0 : as3_streq(_t2, "warning_l") ? 1 : as3_streq(_t2, "warning_d") ? 2 : as3_streq(_t2, "warning_u") ? 3 : -1;
-			switch (_s1) {
+			_t4 = AS3_NN(FlxAnim *, self->_curAnim)->name;
+			_s3 = as3_streq(_t4, "warning_r") ? 0 : as3_streq(_t4, "warning_l") ? 1 : as3_streq(_t4, "warning_d") ? 2 : as3_streq(_t4, "warning_u") ? 3 : -1;
+			switch (_s3) {
 			case 0:
 				FlxSprite_play((FlxSprite *)self, "attack_r", false);
 				break;
@@ -251,7 +254,7 @@ void Slasher_update(Slasher *self)
 			}
 			/* Some frame in the attack animation trigger sthe appearance of the slash attack */
 		} else if ((int64_t)self->_curFrame >= (int64_t)self->activate_attack_frame) {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			Slasher_attack((Slasher *)self);
 			/* Decrement the attack timers until state change */
 		}
@@ -410,10 +413,11 @@ void Slasher_update_long_pos(Slasher *self)
 
 void Slasher_update_wide_pos(Slasher *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->wide_sprite)->visible = true;
 	AS3_NN(FlxSprite *, self->wide_sprite)->angle = 0;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->wide_sprite)->scale)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->wide_sprite)->scale)->y = 1);
+	_t1 = AS3_NN(FlxSprite *, self->wide_sprite)->scale, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->wide_sprite)->scale)->y = 1);
 	if (((int32_t)(FlxSprite_get_facing((FlxSprite *)self)) & (((int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))))) != 0) {
 		FlxSprite_loadGraphic((FlxSprite *)self->wide_sprite, Slasher_wide_atk_sprite, true, false, 48, 16, false);
 		AS3_NN(FlxSprite *, self->wide_sprite)->x = ((self->x + ((Number)self->SPRITE_WIDTH / 2)) - ((Number)(AS3_NN(FlxSprite *, self->wide_sprite)->width) / 2));

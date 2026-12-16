@@ -368,14 +368,16 @@ void Registry_checkDoorInfo(void)
 {
 	bool door_debug = false;
 	int32_t i = 0;
+	const char *_t1;
+	const char *_t2;
 	door_debug = false;
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Registry_DOOR_INFO)->length); i++) {
 		if (!any_eq(dyn_get_site(&_dx1, &Registry_class, List_get(Registry_DOOR_INFO, i), "length"), any_num(0))) {
 			if (door_debug) {
 				As3_traceOn ? as3_trace(AS3_CAT("DOOR PAIR ", " ", as3_num_str(i), " ", ":")) : (void)0;
-				As3_traceOn ? as3_trace(any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(0)))) : (void)0;
+				_t1 = any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(0))), (As3_traceOn ? as3_trace(_t1) : (void)0);
 				if (!any_is_null(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(1)))) {
-					As3_traceOn ? as3_trace(any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(1)))) : (void)0;
+					_t2 = any_to_str(dyn_index_in(&Registry_class, List_get(Registry_DOOR_INFO, i), any_num(1))), (As3_traceOn ? as3_trace(_t2) : (void)0);
 				}
 			}
 		}
@@ -469,10 +471,10 @@ void Registry_embed2saveXML(void)
 		As3Bytes_writeObject(ba, any_obj(newMap));
 		AS3_NN(As3Bytes *, ba)->position = 0;
 		if (as3_streq(Xml_attr(newMap, "type"), "Stateless")) {
-			Xml_appendChild(Registry_RAW_STATELESS, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+			Xml_appendChild(Registry_RAW_STATELESS, any_obj((As3Xml *)as3_as(any_to_inst(As3Bytes_readObject(ba)), &As3Xml_class)));
 			Xml_appendChild(Registry_statelessXML, any_obj(newMap));
 		} else {
-			Xml_appendChild(Registry_RAW_STATEFUL, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+			Xml_appendChild(Registry_RAW_STATEFUL, any_obj((As3Xml *)as3_as(any_to_inst(As3Bytes_readObject(ba)), &As3Xml_class)));
 			Xml_appendChild(Registry_statefulXML, any_obj(newMap));
 		}
 	}
@@ -516,25 +518,31 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 	As3List *_l4;
 	int32_t _t5;
 	int32_t _t8;
-	int32_t _t23;
-	int32_t _t26;
-	As3List *_t29;
-	uint32_t _t30;
-	As3Xml *_t31;
-	As3List *_t32;
-	uint32_t _i33;
-	As3List *_l33;
-	uint32_t _i34;
-	As3List *_l34;
-	uint32_t _i35;
-	As3List *_l35;
-	uint32_t _i36;
-	As3List *_l36;
-	const char *_t37;
-	As3List *_t38;
-	uint32_t _t39;
-	As3Xml *_t40;
-	As3List *_t41;
+	const char *_t17;
+	const char *_t24;
+	const char *_t25;
+	const char *_t26;
+	int32_t _t27;
+	int32_t _t30;
+	const char *_t33;
+	As3List *_t34;
+	uint32_t _t35;
+	As3Xml *_t36;
+	As3List *_t37;
+	const char *_t38;
+	uint32_t _i39;
+	As3List *_l39;
+	uint32_t _i40;
+	As3List *_l40;
+	uint32_t _i41;
+	As3List *_l41;
+	uint32_t _i42;
+	As3List *_l42;
+	const char *_t43;
+	As3List *_t44;
+	uint32_t _t45;
+	As3Xml *_t46;
+	As3List *_t47;
 	/* For each area */
 	/* For each grid: */
 	/* If SAVE has something but DISK doesn't, remove it from save. */
@@ -608,12 +616,12 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 								As3_traceOn ? as3_trace("_----------------") : (void)0;
 							}
 							if (debug) {
-								As3_traceOn ? as3_trace(AS3_CAT("OLD ", Xml_toXMLString(Xml_childAt(s_grid, "*", j)))) : (void)0;
+								_t17 = AS3_CAT("OLD ", Xml_toXMLString(Xml_childAt(s_grid, "*", j))), (As3_traceOn ? as3_trace(_t17) : (void)0);
 							}
 							Xml_setAttr(Xml_childAt(s_grid, "*", j), "x", Xml_attr(o, "x"));
 							Xml_setAttr(Xml_childAt(s_grid, "*", j), "y", Xml_attr(o, "y"));
 							if (debug) {
-								As3_traceOn ? as3_trace(AS3_CAT("WHOA SHIT. CHANGING X AND Y: ", Xml_toXMLString(Xml_childAt(s_grid, "*", j)))) : (void)0;
+								_t24 = AS3_CAT("WHOA SHIT. CHANGING X AND Y: ", Xml_toXMLString(Xml_childAt(s_grid, "*", j))), (As3_traceOn ? as3_trace(_t24) : (void)0);
 							}
 						}
 						break;
@@ -625,12 +633,12 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 					AS3_NN(As3Bytes *, ba)->position = 0;
 					As3Bytes_writeObject(ba, any_obj(o));
 					AS3_NN(As3Bytes *, ba)->position = 0;
-					Xml_appendChild(s_grid, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+					Xml_appendChild(s_grid, any_obj((As3Xml *)as3_as(any_to_inst(As3Bytes_readObject(ba)), &As3Xml_class)));
 					if (debug) {
-						As3_traceOn ? as3_trace(AS3_CAT("ADDING OBJ ", Xml_toXMLString(o), "TO SAVE STATEFUL")) : (void)0;
+						_t25 = AS3_CAT("ADDING OBJ ", Xml_toXMLString(o), "TO SAVE STATEFUL"), (As3_traceOn ? as3_trace(_t25) : (void)0);
 					}
 					if (debug) {
-						As3_traceOn ? as3_trace(Xml_toXMLString(s_grid)) : (void)0;
+						_t26 = Xml_toXMLString(s_grid), (As3_traceOn ? as3_trace(_t26) : (void)0);
 					}
 				}
 				found_obj_match = false;
@@ -642,10 +650,10 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 				a += 2;
 			}
 			/* look for SAVE objs not in DISK */
-			for (i = 0; _t23 = i, (_t23 < Xml_childCount(s_grid, "*")); i++) {
+			for (i = 0; _t27 = i, (_t27 < Xml_childCount(s_grid, "*")); i++) {
 				o = Xml_childAt(s_grid, "*", i);
 				guid = Xml_attr(o, "guid");
-				for (j = 0; _t26 = j, (_t26 < Xml_childCount(grid, "*")); j++) {
+				for (j = 0; _t30 = j, (_t30 < Xml_childCount(grid, "*")); j++) {
 					if (as3_streq(guid, Xml_attr(Xml_childAt(grid, "*", j), "guid"))) {
 						found_obj_match = true;
 					}
@@ -653,19 +661,19 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 				/* If no match found in DISK, remove from SAVE */
 				if (false == found_obj_match) {
 					if (debug) {
-						As3_traceOn ? as3_trace(AS3_CAT("REMOVING OBJ", Xml_toXMLString(o), "FROM SAVE STATEFUL")) : (void)0;
+						_t33 = AS3_CAT("REMOVING OBJ", Xml_toXMLString(o), "FROM SAVE STATEFUL"), (As3_traceOn ? as3_trace(_t33) : (void)0);
 					}
-					_t29 = Xml_child(s_grid, "*");
-					_t32 = List_new();
-					for (_t30 = 0; _t29 != NULL && _t30 < _t29->length; _t30++) {
-						_t31 = (As3Xml *)any_to_obj(List_get(_t29, (int32_t)_t30));
-						if (_t31 != NULL && as3_streq(Xml_attr(_t31, "guid"), guid))
-							List_push(_t32, any_obj(_t31));
+					_t34 = Xml_child(s_grid, "*");
+					_t37 = List_new();
+					for (_t35 = 0; _t34 != NULL && _t35 < _t34->length; _t35++) {
+						_t36 = (As3Xml *)any_to_obj(List_get(_t34, (int32_t)_t35));
+						if (_t36 != NULL && as3_streq(Xml_attr(_t36, "guid"), guid))
+							List_push(_t37, any_obj(_t36));
 					}
-					dyn_delete(any_obj(_t32), any_num(0));
+					dyn_delete(any_obj(_t37), any_num(0));
 					/* fuck there is no way this works */
 					if (debug) {
-						As3_traceOn ? as3_trace(Xml_toXMLString(s_grid)) : (void)0;
+						_t38 = Xml_toXMLString(s_grid), (As3_traceOn ? as3_trace(_t38) : (void)0);
 					}
 				}
 				found_obj_match = false;
@@ -675,7 +683,7 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 				AS3_NN(As3Bytes *, ba)->position = 0;
 				As3Bytes_writeObject(ba, any_obj(s_grid));
 				AS3_NN(As3Bytes *, ba)->position = 0;
-				Xml_appendChild(s_map, any_obj(any_to_xml(As3Bytes_readObject(ba))));
+				Xml_appendChild(s_map, any_obj((As3Xml *)as3_as(any_to_inst(As3Bytes_readObject(ba)), &As3Xml_class)));
 			}
 			foundgridmatch = false;
 		}
@@ -684,14 +692,14 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 	/* In case we have objects in a grid in the save */
 	/* that aren't in a grid in the disk (and thus weren't caught earlier) */
 	/* we remove them from the save here. */
-	for (_l33 = Xml_child(save, "map"), _i33 = 0; _l33 != NULL && _i33 < _l33->length; _i33++) {
-		if (!list_has_item(_l33, _i33))
+	for (_l39 = Xml_child(save, "map"), _i39 = 0; _l39 != NULL && _i39 < _l39->length; _i39++) {
+		if (!list_has_item(_l39, _i39))
 			continue;
-		s_map = any_to_xml(List_get(_l33, _i33));
-		for (_l34 = Xml_child(disk, "map"), _i34 = 0; _l34 != NULL && _i34 < _l34->length; _i34++) {
-			if (!list_has_item(_l34, _i34))
+		s_map = any_to_xml(List_get(_l39, _i39));
+		for (_l40 = Xml_child(disk, "map"), _i40 = 0; _l40 != NULL && _i40 < _l40->length; _i40++) {
+			if (!list_has_item(_l40, _i40))
 				continue;
-			map = any_to_xml(List_get(_l34, _i34));
+			map = any_to_xml(List_get(_l40, _i40));
 			if (as3_streq(Xml_attr(s_map, "name"), Xml_attr(map, "name"))) {
 				found_map_match = true;
 				break;
@@ -701,14 +709,14 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 			continue;
 		}
 		found_map_match = false;
-		for (_l35 = Xml_child(s_map, "grid"), _i35 = 0; _l35 != NULL && _i35 < _l35->length; _i35++) {
-			if (!list_has_item(_l35, _i35))
+		for (_l41 = Xml_child(s_map, "grid"), _i41 = 0; _l41 != NULL && _i41 < _l41->length; _i41++) {
+			if (!list_has_item(_l41, _i41))
 				continue;
-			s_grid = any_to_xml(List_get(_l35, _i35));
-			for (_l36 = Xml_child(map, "grid"), _i36 = 0; _l36 != NULL && _i36 < _l36->length; _i36++) {
-				if (!list_has_item(_l36, _i36))
+			s_grid = any_to_xml(List_get(_l41, _i41));
+			for (_l42 = Xml_child(map, "grid"), _i42 = 0; _l42 != NULL && _i42 < _l42->length; _i42++) {
+				if (!list_has_item(_l42, _i42))
 					continue;
-				grid = any_to_xml(List_get(_l36, _i36));
+				grid = any_to_xml(List_get(_l42, _i42));
 				if (as3_streq(Xml_attr(s_grid, "grid_x"), Xml_attr(grid, "grid_x")) && as3_streq(Xml_attr(s_grid, "grid_y"), Xml_attr(grid, "grid_y"))) {
 					foundgridmatch = true;
 					break;
@@ -717,16 +725,16 @@ void Registry_patch_some_tree(As3Xml *disk, As3Xml *save)
 			/* DELETE ERRTHANG */
 			if (foundgridmatch == false) {
 				if (debug) {
-					_t37 = Xml_attr(s_map, "name"), (As3_traceOn ? as3_trace(AS3_CAT("ALLEGEDLY DELETING GHOST GRID", " ", _t37, " ", Xml_toString(s_grid))) : (void)0);
+					_t43 = Xml_attr(s_map, "name"), (As3_traceOn ? as3_trace(AS3_CAT("ALLEGEDLY DELETING GHOST GRID", " ", _t43, " ", Xml_toString(s_grid))) : (void)0);
 				}
-				_t38 = Xml_child(s_map, "*");
-				_t41 = List_new();
-				for (_t39 = 0; _t38 != NULL && _t39 < _t38->length; _t39++) {
-					_t40 = (As3Xml *)any_to_obj(List_get(_t38, (int32_t)_t39));
-					if (_t40 != NULL && (as3_streq(Xml_attr(_t40, "grid_x"), Xml_attr(s_grid, "grid_x")) && as3_streq(Xml_attr(_t40, "grid_y"), Xml_attr(s_grid, "grid_y"))))
-						List_push(_t41, any_obj(_t40));
+				_t44 = Xml_child(s_map, "*");
+				_t47 = List_new();
+				for (_t45 = 0; _t44 != NULL && _t45 < _t44->length; _t45++) {
+					_t46 = (As3Xml *)any_to_obj(List_get(_t44, (int32_t)_t45));
+					if (_t46 != NULL && (as3_streq(Xml_attr(_t46, "grid_x"), Xml_attr(s_grid, "grid_x")) && as3_streq(Xml_attr(_t46, "grid_y"), Xml_attr(s_grid, "grid_y"))))
+						List_push(_t47, any_obj(_t46));
 				}
-				dyn_delete(any_obj(_t41), any_num(0));
+				dyn_delete(any_obj(_t47), any_num(0));
 			}
 			foundgridmatch = false;
 		}

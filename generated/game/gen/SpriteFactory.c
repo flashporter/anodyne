@@ -646,20 +646,24 @@ int32_t SpriteFactory_deal_with_event(As3Xml *e, Any parent)
 	FlxBitmapFont *font = NULL;
 	int _s1;
 	int32_t _t2;
-	Point *_t3;
-	Point *_t4;
-	const char *_t5;
+	const void *_t3;
+	const void *_t4;
+	Point *_t5;
+	Point *_t6;
+	const char *_t7;
+	FlxBitmapFont *_t8;
+	FlxBitmapFont *_t9;
 	event_type = AS3_INT(parseInt(Xml_attr(e, "frame")));
 	_t2 = event_type;
 	_s1 = (_t2 == SpriteFactory_EVENT_TYPE_DARKNESS_ALPHA) ? 0 : (_t2 == SpriteFactory_EVENT_TYPE_SCALE_VOLUME) ? 1 : (_t2 == SpriteFactory_EVENT_TYPE_SET_ENTRANCE) ? 2 : (_t2 == SpriteFactory_EVENT_TYPE_TEXT) ? 3 : (_t2 == SpriteFactory_EVENT_TYPE_STATIC_OFF) ? 4 : -1;
 	switch (_s1) {
 	case 0:
 		Registry_EVENT_CHANGE_DARKNESS_ALPHA = true;
-		Registry_EVENT_CHANGE_DARKNESS_ALPHA_TARGET = as3_str_num(Xml_attr(e, "type"));
+		_t3 = &Registry_class, Registry_EVENT_CHANGE_DARKNESS_ALPHA_TARGET = as3_parseFloat(Xml_attr(e, "type"));
 		break;
 	case 1:
 		Registry_EVENT_CHANGE_VOLUME_SCALE = true;
-		Registry_EVENT_CHANGE_VOLUME_SCALE_TARGET = as3_str_num(Xml_attr(e, "type"));
+		_t4 = &Registry_class, Registry_EVENT_CHANGE_VOLUME_SCALE_TARGET = as3_parseFloat(Xml_attr(e, "type"));
 		break;
 	case 2:
 		checkpoint = Checkpoint_new(AS3_ANY_TO(Player *, dyn_get_site(&_dx40, NULL, parent, "player"), &Player_class), parent, e);
@@ -668,13 +672,13 @@ int32_t SpriteFactory_deal_with_event(As3Xml *e, Any parent)
 		break;
 	case 3:
 		if (as3_streq(as3_str_toString(AS3_NN(const char *, Xml_attr(e, "type"))), "street1")) {
-			font = (_t3 = Point_alloc(1, 1), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 0, 0, _t3, "apple_white")));
+			font = (_t5 = Point_alloc(1, 1), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 0, 0, _t5, "apple_white")));
 		} else {
-			font = (_t4 = Point_alloc(1, 1), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 0, 0, _t4, "apple_black")));
+			font = (_t6 = Point_alloc(1, 1), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(" ", "center", 0, 0, _t6, "apple_black")));
 		}
-		_t5 = SpriteFactory_set_text_event(as3_str_toString(AS3_NN(const char *, Xml_attr(e, "type")))), FlxBitmapFont_setText((FlxBitmapFont *)font, _t5, true, 0, 0, "center", true);
-		AS3_NN(FlxBitmapFont *, font)->x = parseInt(Xml_attr(e, "x"));
-		AS3_NN(FlxBitmapFont *, font)->y = parseInt(Xml_attr(e, "y"));
+		_t7 = SpriteFactory_set_text_event(as3_str_toString(AS3_NN(const char *, Xml_attr(e, "type")))), FlxBitmapFont_setText((FlxBitmapFont *)font, _t7, true, 0, 0, "center", true);
+		_t8 = font, AS3_NN(FlxBitmapFont *, _t8)->x = parseInt(Xml_attr(e, "x"));
+		_t9 = font, AS3_NN(FlxBitmapFont *, _t9)->y = parseInt(Xml_attr(e, "y"));
 		dyn_callv_site(&_dx44, NULL, dyn_get_site(&_dx43, NULL, parent, "bg_sprites"), "add", 1, (Any[]){any_obj(font)});
 		/* parent.sortables.add(font); */
 		AS3_NN(FlxBitmapFont *, font)->y += Registry_HEADER_HEIGHT;

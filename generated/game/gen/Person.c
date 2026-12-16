@@ -117,7 +117,9 @@ Person *Person_new(As3Xml *_xml, Player *_player, Any _parent)
 void Person_ctor(Person *self, As3Xml *_xml, Player *_player, Any _parent)
 {
 	Number _t1;
-	int32_t _t2;
+	Point *_t2;
+	Point *_t3;
+	int32_t _t4;
 	self->cid = CLASS_ID_PERSON;
 	AS3_STORE_FIELD(Point *, self, self->init_vel, Point_alloc(0, 0));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
@@ -155,7 +157,7 @@ void Person_ctor(Person *self, As3Xml *_xml, Player *_player, Any _parent)
 		FlxSprite_play((FlxSprite *)self, "walk_l", false);
 		break;
 	case 4:
-		self->init_vel->x = (self->init_vel->y = (_t2 = (-10), (_t2 + (20 * Math_random()))));
+		_t2 = self->init_vel, _t2->x = ((_t3 = self->init_vel, _t3->y = (_t4 = (-10), (_t4 + (20 * Math_random())))));
 		if (self->init_vel->x > 0) {
 			FlxSprite_play((FlxSprite *)self, "walk_r", false);
 		} else {

@@ -275,6 +275,8 @@ Player *Player_new(int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprite *darkness,
 
 void Player_reset_anodyne(Player *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	self->hasnt_stepped_off_the_door_yet = true;
 	AS3_NN(FlxSprite *, self->reflection)->exists = false;
@@ -300,7 +302,7 @@ void Player_reset_anodyne(Player *self)
 	self->state = self->S_GROUND;
 	AS3_NN(FlxPoint *, self->offset)->y = self->DEFAULT_Y_OFFSET;
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 1);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 1);
 	self->ANIM_STATE = self->as_idle;
 	FlxSprite_play((FlxSprite *)self, self->TRANSITION_IDLE, false);
 	if (self->start_in_slump == true) {
@@ -317,7 +319,7 @@ void Player_reset_anodyne(Player *self)
 			AS3_STORE_WB(FlxSprite *, AS3_NN(Light *, self->light)->followee, (FlxSprite *)self);
 		} else {
 			AS3_STORE_WB(FlxSprite *, AS3_NN(Light *, self->light)->followee, (FlxSprite *)self);
-			AS3_NN(FlxPoint *, AS3_NN(Light *, self->light)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(Light *, self->light)->scrollFactor)->y = 1);
+			_t2 = AS3_NN(Light *, self->light)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(Light *, self->light)->scrollFactor)->y = 1);
 			AS3_NN(Light *, self->light)->special_type = Light_L_PLAYER;
 			Light_setlighttype((Light *)self->light, Light_T_GLOW_LIGHT);
 		}
@@ -336,6 +338,7 @@ void Player_reset_anodyne(Player *self)
 
 void Player_ctor(Player *self, int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprite *darkness, Any _parent)
 {
+	FlxSprite *_t1;
 	self->cid = CLASS_ID_PLAYER;
 	AS3_STORE_FIELD(FlxSprite *, self, self->UL_Sentinel, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->LR_Sentinel, FlxSprite_new(0, 0, NULL));
@@ -408,7 +411,7 @@ void Player_ctor(Player *self, int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprit
 	Player_update_sentinels((Player *)self);
 	FlxSprite_makeGraphic((FlxSprite *)self->UL_Sentinel, 1, 1, 0xffffffffu, false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->LR_Sentinel, 1, 1, 0xffffffffu, false, NULL);
-	AS3_NN(FlxSprite *, self->UL_Sentinel)->visible = (AS3_NN(FlxSprite *, self->LR_Sentinel)->visible = false);
+	_t1 = self->UL_Sentinel, AS3_NN(FlxSprite *, _t1)->visible = (AS3_NN(FlxSprite *, self->LR_Sentinel)->visible = false);
 	self->lastGoodPt->x = self->x;
 	self->lastGoodPt->y = self->y;
 	/* Init items */
@@ -447,21 +450,26 @@ void Player_update(Player *self)
 {
 	int32_t tile_type = 0;
 	Any t = ANY_UNDEF;
-	Number _t1;
+	FlxSprite *_t1;
 	Number _t2;
-	int _s3;
-	const char *_t4;
+	FlxSprite *_t3;
+	Number _t4;
 	int _s5;
-	int32_t _t6;
-	uint32_t _i7;
-	As3List *_l7;
+	const char *_t6;
+	int _s7;
+	int32_t _t8;
+	uint32_t _i9;
+	As3List *_l9;
+	FlxPoint *_t10;
+	FlxPoint *_t11;
+	FlxPoint *_t12;
 	AS3_SELF(self);
 	if (Intra_is_mobile) {
 		if (Player_Player_mobile_timer > 0) {
 			FlxSprite_set_alpha(self->mobile_current, 0.9);
 			Player_Player_mobile_timer -= FlxG_elapsed;
-			AS3_NN(FlxSprite *, self->mobile_current)->x = (_t1 = ((((self->x + 8) - 2)) - AS3_NN(FlxPoint *, self->offset)->x), (_t1 + ((12 * cos(Player_Player_mobile_angle)))));
-			AS3_NN(FlxSprite *, self->mobile_current)->y = (_t2 = ((((self->y + 8) - 2)) - AS3_NN(FlxPoint *, self->offset)->y), (_t2 - ((12 * sin(Player_Player_mobile_angle)))));
+			_t1 = self->mobile_current, AS3_NN(FlxSprite *, _t1)->x = (_t2 = ((((self->x + 8) - 2)) - AS3_NN(FlxPoint *, self->offset)->x), (_t2 + ((12 * cos(Player_Player_mobile_angle)))));
+			_t3 = self->mobile_current, AS3_NN(FlxSprite *, _t3)->y = (_t4 = ((((self->y + 8) - 2)) - AS3_NN(FlxPoint *, self->offset)->y), (_t4 - ((12 * sin(Player_Player_mobile_angle)))));
 		} else {
 			FlxSprite_set_alpha(self->mobile_current, 0);
 		}
@@ -503,9 +511,9 @@ void Player_update(Player *self)
 		tile_type = AS3_INT(any_to_num(dyn_callv_site(&_dx2, &Player_class, dyn_get_site(&_dx1, &Player_class, self->parent, "map"), "getTile", 2, (Any[]){any_num(((Number)self->midpoint->x / 16)), any_num(((Number)((self->midpoint->y - Registry_HEADER_HEIGHT)) / 16))})));
 		AS3_NN(FlxSprite *, self->reflection)->visible = false;
 		AS3_NN(FlxSprite *, self->reflection_broom)->visible = false;
-		_t4 = Registry_CURRENT_MAP_NAME;
-		_s3 = as3_streq(_t4, "DEBUG") ? 0 : as3_streq(_t4, "WINDMILL") ? 1 : -1;
-		switch (_s3) {
+		_t6 = Registry_CURRENT_MAP_NAME;
+		_s5 = as3_streq(_t6, "DEBUG") ? 0 : as3_streq(_t6, "WINDMILL") ? 1 : -1;
+		switch (_s5) {
 		case 0:
 			if (tile_type == 47) {
 				AS3_NN(FlxSprite *, self->reflection)->visible = true;
@@ -537,9 +545,9 @@ void Player_update(Player *self)
 	if (!(Player_common_conditions((Player *)self) != 0)) {
 		return;
 	}
-	_t6 = self->state;
-	_s5 = (_t6 == self->S_GROUND) ? 0 : (_t6 == self->S_AIR) ? 1 : (_t6 == self->S_AUTO_JUMP) ? 2 : (_t6 == self->S_INTERACT) ? 3 : (_t6 == self->S_ENTER_FALL) ? 4 : (_t6 == self->S_LADDER) ? 5 : -1;
-	switch (_s5) {
+	_t8 = self->state;
+	_s7 = (_t8 == self->S_GROUND) ? 0 : (_t8 == self->S_AIR) ? 1 : (_t8 == self->S_AUTO_JUMP) ? 2 : (_t8 == self->S_INTERACT) ? 3 : (_t8 == self->S_ENTER_FALL) ? 4 : (_t8 == self->S_LADDER) ? 5 : -1;
+	switch (_s7) {
 	case 0:
 		AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
 		if (self->dontMove) {
@@ -551,10 +559,10 @@ void Player_update(Player *self)
 		}
 		Player_falling_logic((Player *)self);
 		Player_update_sentinels((Player *)self);
-		for (_l7 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives)), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
-			if (!list_has_item(_l7, _i7))
+		for (_l9 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives)), _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
+			if (!list_has_item(_l9, _i9))
 				continue;
-			t = List_get(_l7, _i7);
+			t = List_get(_l9, _i9);
 			if (!any_is_null(t)) {
 				if (!any_is_null(dyn_get_site(&_dx3, &Player_class, t, "active_region")) && any_to_bool(dyn_callv_site(&_dx5, &Player_class, dyn_get_site(&_dx4, &Player_class, t, "active_region"), "overlaps", 1, (Any[]){any_obj(self)}))) {
 					self->actions_disabled = true;
@@ -578,7 +586,7 @@ void Player_update(Player *self)
 		break;
 	case 1:
 		if (self->dontMove) {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t10 = self->velocity, AS3_NN(FlxPoint *, _t10)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		} else {
 			Player_air_movement((Player *)self);
 			Player_air_animation((Player *)self);
@@ -591,7 +599,7 @@ void Player_update(Player *self)
 		Player_auto_jump_animation((Player *)self);
 		break;
 	case 3:
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t11 = self->velocity, AS3_NN(FlxPoint *, _t11)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		if (self->s_interact_shadow_visibility_override) {
 			AS3_NN(FlxSprite *, self->my_shadow)->visible = true;
 		} else {
@@ -601,7 +609,7 @@ void Player_update(Player *self)
 		 * this state takes you out. */
 		break;
 	case 4:
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t12 = self->velocity, AS3_NN(FlxPoint *, _t12)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		self->angularVelocity = 400;
 		FlxSprite_set_frame((FlxSprite *)self, 2);
 		if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->offset), "y", 0, 1.7)) {
@@ -712,9 +720,11 @@ void Player_ground_movement(Player *self)
 	Dust *_raft = NULL;
 	int32_t tidx = 0;
 	FlxTile *tile = NULL;
-	Number _t1;
-	int _s2;
-	uint32_t _t3;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	Number _t3;
+	int _s4;
+	uint32_t _t5;
 	AS3_SELF(self);
 	Player_set_init_vel((Player *)self, 1);
 	if ((AS3_NN(FlxPoint *, self->velocity)->x != 0) && (AS3_NN(FlxPoint *, self->velocity)->y != 0)) {
@@ -722,7 +732,7 @@ void Player_ground_movement(Player *self)
 		AS3_NN(FlxPoint *, self->velocity)->y *= .7;
 	}
 	if ((self->ANIM_STATE != self->as_idle) && (self->ANIM_STATE != self->as_walk)) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	}
 	if (self->do_bump) {
 		AS3_NN(FlxPoint *, self->velocity)->x = self->bump_vel_x;
@@ -731,7 +741,7 @@ void Player_ground_movement(Player *self)
 		if (self->bump_timer < 0) {
 			self->do_bump = false;
 			self->bump_timer = self->BUMP_TIMER_MAX;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		}
 	} else if (self->zap_timer < self->ZAP_TIMER_MAX) {
 		self->slow_mul = 0.5;
@@ -749,7 +759,7 @@ void Player_ground_movement(Player *self)
 			dyn_callv_site(&_dx7, &Player_class, dyn_get_site(&_dx6, &Player_class, self->parent, "player_group"), "remove", 2, (Any[]){any_obj(self->raft), any_bool(true)});
 			AS3_STORE_FIELD(Dust *, self, self->raft, _raft);
 			dyn_callv_site(&_dx10, &Player_class, dyn_get_site(&_dx9, &Player_class, dyn_get_site(&_dx8, &Player_class, self->parent, "player_group"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->raft)});
-			_t1 = any_to_num(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length")), dyn_set_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length", any_add(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length"), any_num(1))), _t1;
+			_t3 = any_to_num(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length")), dyn_set_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length", any_num(((+(any_to_num(dyn_get_site(&_dx12, &Player_class, dyn_get_site(&_dx11, &Player_class, self->parent, "player_group"), "length")))) + 1))), _t3;
 		} else if (self->conveyer_fudge_factor == 1) {
 		}
 		self->ON_RAFT = true;
@@ -764,9 +774,9 @@ void Player_ground_movement(Player *self)
 			AS3_NN(Dust *, self->raft)->x = (self->x - 2);
 			AS3_NN(Dust *, self->raft)->y = (self->y - 2);
 		}
-		_t3 = self->ON_CONVEYER;
-		_s2 = (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 2 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 3 : -1;
-		switch (_s2) {
+		_t5 = self->ON_CONVEYER;
+		_s4 = (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 2 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 3 : -1;
+		switch (_s4) {
 		case 0:
 			AS3_NN(FlxPoint *, self->velocity)->y -= self->CONVEYER_VEL;
 			break;
@@ -865,7 +875,8 @@ void Player_air_animation(Player *self)
 {
 	int _s1;
 	uint32_t _t2;
-	int32_t _t3;
+	FlxPoint *_t3;
+	int32_t _t4;
 	AS3_SELF(self);
 	/* Play sfx, set the animation, set the shadow, hide the broom. */
 	if (!self->anim_air_did_up) {
@@ -901,7 +912,7 @@ void Player_air_animation(Player *self)
 	/* Move the shadow iwth the player. */
 	AS3_NN(FlxSprite *, self->my_shadow)->x = ((self->x + self->JUMP_SHADOW_X_OFF) + 1);
 	AS3_NN(FlxSprite *, self->my_shadow)->y = ((self->y + self->JUMP_SHADOW_Y_OFF) - 3);
-	AS3_NN(FlxPoint *, self->offset)->y = (Number)((_t3 = self->DEFAULT_Y_OFFSET, ((int64_t)_t3 + (AS3_INT(((((((Number)(((Number)(-4) * 24)) / ((self->jump_period * self->jump_period)))) * self->jump_timer) * ((self->jump_timer - self->jump_period)))))))));
+	_t3 = self->offset, AS3_NN(FlxPoint *, _t3)->y = (Number)((_t4 = self->DEFAULT_Y_OFFSET, ((int64_t)_t4 + (AS3_INT(((((((Number)(((Number)(-4) * 24)) / ((self->jump_period * self->jump_period)))) * self->jump_timer) * ((self->jump_timer - self->jump_period)))))))));
 	self->jump_timer += FlxG_elapsed;
 	/* On the way down, change the shadow animation */
 	if (!self->anim_air_did_down && (self->jump_timer > ((Number)self->jump_period / 2))) {
@@ -948,22 +959,6 @@ void Player_dash_logic(Player *self)
 	int32_t VEL_DASH_2 = 0;
 	int _s1;
 	uint32_t _t2;
-	Number _t3;
-	Number _t4;
-	Number _t5;
-	Number _t6;
-	Number _t7;
-	Number _t8;
-	Number _t9;
-	Number _t10;
-	Number _t11;
-	Number _t12;
-	Number _t13;
-	Number _t14;
-	Number _t15;
-	Number _t16;
-	Number _t17;
-	Number _t18;
 	AS3_SELF(self);
 	VEL_DASH_1 = AS3_INT((self->walkSpeed * 1.3));
 	VEL_DASH_2 = AS3_INT((self->walkSpeed * 1.77));
@@ -975,10 +970,10 @@ void Player_dash_logic(Player *self)
 		switch (_s1) {
 		case 0:
 			if (((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) != 0) {
-				_t3 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))), self->dash_flags = AS3_UINT(_t3), _t3;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))));
 				self->dash_v_state = 0;
 			} else {
-				_t4 = ((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))), self->dash_flags = AS3_UINT(_t4), _t4;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))));
 				if (self->dash_v_state < 2) {
 					self->dash_v_state++;
 					((self->dash_v_state == 2)) ? FlxSprite_play_sfx((FlxSprite *)self, "dash_2", false) : FlxSprite_play_sfx((FlxSprite *)self, "dash_1", false);
@@ -987,10 +982,10 @@ void Player_dash_logic(Player *self)
 			break;
 		case 1:
 			if (((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) != 0) {
-				_t5 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))), self->dash_flags = AS3_UINT(_t5), _t5;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))));
 				self->dash_v_state = 0;
 			} else {
-				_t6 = ((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))), self->dash_flags = AS3_UINT(_t6), _t6;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))));
 				if (self->dash_v_state < 2) {
 					self->dash_v_state++;
 					((self->dash_v_state == 2)) ? FlxSprite_play_sfx((FlxSprite *)self, "dash_2", false) : FlxSprite_play_sfx((FlxSprite *)self, "dash_1", false);
@@ -999,10 +994,10 @@ void Player_dash_logic(Player *self)
 			break;
 		case 2:
 			if (((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) != 0) {
-				_t7 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))), self->dash_flags = AS3_UINT(_t7), _t7;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))));
 				self->dash_h_state = 0;
 			} else {
-				_t8 = ((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))), self->dash_flags = AS3_UINT(_t8), _t8;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))));
 				if (self->dash_h_state < 2) {
 					self->dash_h_state++;
 					((self->dash_h_state == 2)) ? FlxSprite_play_sfx((FlxSprite *)self, "dash_2", false) : FlxSprite_play_sfx((FlxSprite *)self, "dash_1", false);
@@ -1011,10 +1006,10 @@ void Player_dash_logic(Player *self)
 			break;
 		case 3:
 			if (((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) != 0) {
-				_t9 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))), self->dash_flags = AS3_UINT(_t9), _t9;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))));
 				self->dash_h_state = 0;
 			} else {
-				_t10 = ((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))), self->dash_flags = AS3_UINT(_t10), _t10;
+				self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))));
 				if (self->dash_h_state < 2) {
 					self->dash_h_state++;
 					((self->dash_h_state == 2)) ? FlxSprite_play_sfx((FlxSprite *)self, "dash_2", false) : FlxSprite_play_sfx((FlxSprite *)self, "dash_1", false);
@@ -1029,30 +1024,30 @@ void Player_dash_logic(Player *self)
 	}
 	/* Stop dashing if not pressing the respective move key */
 	if (((((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))) != 0) && !(AS3_NN(Keys *, self->keyWatch)->UP)) {
-		_t11 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))), self->dash_flags = AS3_UINT(_t11), _t11;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))));
 		self->dash_v_state = 0;
 	} else if (((((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))) != 0) && !(AS3_NN(Keys *, self->keyWatch)->DOWN)) {
-		_t12 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))), self->dash_flags = AS3_UINT(_t12), _t12;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))));
 		self->dash_v_state = 0;
 	} else if (((((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))) != 0) && !(AS3_NN(Keys *, self->keyWatch)->RIGHT)) {
-		_t13 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))), self->dash_flags = AS3_UINT(_t13), _t13;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))));
 		self->dash_h_state = 0;
 	} else if (((((int32_t)(self->dash_flags) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))) != 0) && !(AS3_NN(Keys *, self->keyWatch)->LEFT)) {
-		_t14 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))), self->dash_flags = AS3_UINT(_t14), _t14;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))));
 		self->dash_h_state = 0;
 	}
 	/* Stop dashing if touching wall */
 	if (((((int32_t)(self->dash_flags) & (int32_t)(self->touching))) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) != 0) {
-		_t15 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))), self->dash_flags = AS3_UINT(_t15), _t15;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))))));
 		self->dash_v_state = 0;
 	} else if (((((int32_t)(self->dash_flags) & (int32_t)(self->touching))) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) != 0) {
-		_t16 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))), self->dash_flags = AS3_UINT(_t16), _t16;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))))));
 		self->dash_v_state = 0;
 	} else if (((((int32_t)(self->dash_flags) & (int32_t)(self->touching))) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) != 0) {
-		_t17 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))), self->dash_flags = AS3_UINT(_t17), _t17;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))))));
 		self->dash_h_state = 0;
 	} else if (((((int32_t)(self->dash_flags) & (int32_t)(self->touching))) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) != 0) {
-		_t18 = ((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))), self->dash_flags = AS3_UINT(_t18), _t18;
+		self->dash_flags = AS3_UINT(((int32_t)(self->dash_flags) & (~(int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))))));
 		self->dash_h_state = 0;
 	}
 	if (self->dash_v_state == 1) {
@@ -1078,8 +1073,11 @@ void Player_dash_logic(Player *self)
 void Player_auto_jump_animation(Player *self)
 {
 	Number a = NAN;
-	int32_t _t1;
-	int32_t _t2;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	int32_t _t3;
+	int32_t _t4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	if (!self->anim_air_did_down) {
 		FlxSprite_play((FlxSprite *)self, "jump_d", false);
@@ -1092,7 +1090,7 @@ void Player_auto_jump_animation(Player *self)
 		self->anim_air_did_up = true;
 		FlxSprite_play((FlxSprite *)self->my_shadow, "get_big", false);
 	}
-	AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	AS3_NN(FlxSprite *, self->my_shadow)->x = ((self->x + self->JUMP_SHADOW_X_OFF) + 3);
 	if (self->is_spring_jump) {
 		AS3_NN(FlxSprite *, self->my_shadow)->y = (self->y + 3);
@@ -1102,14 +1100,14 @@ void Player_auto_jump_animation(Player *self)
 	/* parabola between two pts */
 	/* x(x - t), where f(t/2) = h. - h = 16, solve for a */
 	a = ((-1) * (((Number)(((Number)4 * self->AUTO_JUMP_HEIGHT)) / ((self->auto_jump_period * self->auto_jump_period)))));
-	AS3_NN(FlxPoint *, self->offset)->y = (Number)((_t1 = self->DEFAULT_Y_OFFSET, ((int64_t)_t1 + (AS3_INT((((a * self->auto_jump_timer) * ((self->auto_jump_timer - self->auto_jump_period)))))))));
+	_t2 = self->offset, AS3_NN(FlxPoint *, _t2)->y = (Number)((_t3 = self->DEFAULT_Y_OFFSET, ((int64_t)_t3 + (AS3_INT((((a * self->auto_jump_timer) * ((self->auto_jump_timer - self->auto_jump_period)))))))));
 	/* also lerp the distance */
-	self->y = (Number)((_t2 = self->auto_jump_base_y, ((int64_t)_t2 + (AS3_INT((self->auto_jump_distance * (((Number)self->auto_jump_timer / self->auto_jump_period))))))));
+	self->y = (Number)((_t4 = self->auto_jump_base_y, ((int64_t)_t4 + (AS3_INT((self->auto_jump_distance * (((Number)self->auto_jump_timer / self->auto_jump_period))))))));
 	self->auto_jump_timer += FlxG_elapsed;
 	if (self->auto_jump_timer > self->auto_jump_period) {
 		FlxObject_set_solid((FlxObject *)self, true);
 		self->is_spring_jump = false;
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		self->auto_jump_timer = 0;
 		self->state = self->S_GROUND;
 		AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
@@ -1493,13 +1491,14 @@ bool Player_touches(Player *self, FlxSprite *o)
 /* Update the inventory blah blah */
 void Player_update_player_inventory(Player *self, Treasure *treasure)
 {
-	int _s1;
-	Number _t2;
+	const char *_t1;
+	int _s2;
+	Number _t3;
 	AS3_SELF(self);
-	As3_traceOn ? as3_trace(AS3_CAT("Get treasure number ", " ", as3_num_str(parseInt(Xml_attr(AS3_NN(Treasure *, treasure)->xml, "frame"))))) : (void)0;
-	_t2 = parseInt(Xml_attr(AS3_NN(Treasure *, treasure)->xml, "frame"));
-	_s1 = (_t2 == Treasure_IDX_BROOM) ? 0 : (_t2 == Treasure_IDX_KEY) ? 1 : (_t2 == Treasure_IDX_GROWTH) ? 2 : (_t2 == Treasure_IDX_JUMP) ? 3 : (_t2 == Treasure_IDX_WIDE) ? 4 : (_t2 == Treasure_IDX_LONG) ? 5 : (_t2 == Treasure_IDX_SWAP) ? 6 : -1;
-	switch (_s1) {
+	_t1 = as3_num_str(parseInt(Xml_attr(AS3_NN(Treasure *, treasure)->xml, "frame"))), (As3_traceOn ? as3_trace(AS3_CAT("Get treasure number ", " ", _t1)) : (void)0);
+	_t3 = parseInt(Xml_attr(AS3_NN(Treasure *, treasure)->xml, "frame"));
+	_s2 = (_t3 == Treasure_IDX_BROOM) ? 0 : (_t3 == Treasure_IDX_KEY) ? 1 : (_t3 == Treasure_IDX_GROWTH) ? 2 : (_t3 == Treasure_IDX_JUMP) ? 3 : (_t3 == Treasure_IDX_WIDE) ? 4 : (_t3 == Treasure_IDX_LONG) ? 5 : (_t3 == Treasure_IDX_SWAP) ? 6 : -1;
+	switch (_s2) {
 	case 0:
 		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), Registry_IDX_BROOM, any_bool(true));
 		(Achievements_inited ? (void)0 : Achievements_static_init()), Achievements_unlock(Achievements_A_GET_BROOM);
@@ -1593,11 +1592,12 @@ void Player_init_player_group(Player *self, FlxGroup *player_group, Player *play
  */
 int32_t Player_common_conditions(Player *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	Registry_CUR_HEALTH = AS3_NN(HealthBar *, self->health_bar)->cur_health;
 	if (any_eq(dyn_get_site(&_dx46, &Player_class, self->parent, "state"), dyn_get_site(&_dx47, &Player_class, self->parent, "S_TRANSITION"))) {
 		self->dontMove = true;
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		if (self->ON_RAFT) {
 			AS3_NN(Dust *, self->raft)->x = (self->x - 2);
 			AS3_NN(Dust *, self->raft)->y = (self->y - 3);
@@ -1661,6 +1661,7 @@ void Player_set_init_vel(Player *self, Number mul)
 	uint32_t col_bl2 = 0;
 	uint32_t col_tr2 = 0;
 	uint32_t col_br2 = 0;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	/* If actions are disabled (overlapping an NPC or something), then */
 	/* don't do the slidy-push thing */
@@ -1722,7 +1723,7 @@ void Player_set_init_vel(Player *self, Number mul)
 	}
 	if (AS3_NN(Keys *, self->keyWatch)->ACTION_1) {
 		self->turn_in_place_ticks += 1;
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		if (self->turn_in_place_ticks > 23) {
 			self->ANIM_STATE = self->as_idle;
 			if (AS3_NN(Keys *, self->keyWatch)->RIGHT) {
@@ -1742,8 +1743,9 @@ void Player_set_init_vel(Player *self, Number mul)
 
 void Player_ladder_logic(Player *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
-	AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	if (AS3_NN(Keys *, self->keyWatch)->UP) {
 		AS3_NN(FlxPoint *, self->velocity)->y = ((-(Number)self->walkSpeed) * 0.7);
 		FlxSprite_play((FlxSprite *)self, "climb", false);

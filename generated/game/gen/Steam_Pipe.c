@@ -114,9 +114,12 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 	int32_t i = 0;
 	FlxSprite *steam_cloud = NULL;
 	Number _t1;
-	As3List *_t2;
-	int32_t _t3;
-	int64_t _t4;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
+	FlxSprite *_t4;
+	As3List *_t5;
+	int32_t _t6;
+	int64_t _t7;
 	AS3_STORE_FIELD(FlxGroup *, self, self->steam_clouds, FlxGroup_new(6));
 	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
@@ -175,10 +178,10 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 		V_FlxGroup_add(self->steam_clouds, (FlxBasic *)steam_cloud);
 		AS3_NN(FlxSprite *, steam_cloud)->x = self->eject_pt->x;
 		AS3_NN(FlxSprite *, steam_cloud)->y = self->eject_pt->y;
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->scale)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->scale)->y = (0.8 + (0.2 * Math_random())));
-		AS3_NN(FlxSprite *, steam_cloud)->width = (AS3_NN(FlxSprite *, steam_cloud)->height = (self->width * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->scale)->x));
+		_t2 = AS3_NN(FlxSprite *, steam_cloud)->scale, AS3_NN(FlxPoint *, _t2)->x = ((_t3 = AS3_NN(FlxSprite *, steam_cloud)->scale, AS3_NN(FlxPoint *, _t3)->y = (0.8 + (0.2 * Math_random()))));
+		_t4 = steam_cloud, AS3_NN(FlxSprite *, _t4)->width = (AS3_NN(FlxSprite *, steam_cloud)->height = (self->width * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->scale)->x));
 		/* steam_cloud.angle = 360 * Math.random(); */
-		_t2 = self->timers, _t3 = i, _t4 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_set(_t2, _t3, any_num(_t4));
+		_t5 = self->timers, _t6 = i, _t7 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_set(_t5, _t6, any_num(_t7));
 		/* Timeouts for steam clouds to reset */
 		Steam_Pipe_set_vel((Steam_Pipe *)self, steam_cloud);
 	}
@@ -249,7 +252,7 @@ void Steam_Pipe_update(Steam_Pipe *self)
 		if (!list_has_item(_l4, _i4))
 			continue;
 		steam = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
-		_t5 = any_to_num(List_get(self->timers, ctr)), List_set(self->timers, ctr, any_num((any_to_num(List_get(self->timers, ctr)) - 1))), _t5;
+		_t5 = any_to_num(List_get(self->timers, ctr)), List_set(self->timers, ctr, any_num(((+(any_to_num(List_get(self->timers, ctr)))) - 1))), _t5;
 		if (any_eq(List_get(self->timers, ctr), any_num(0))) {
 			if (!self->disabled) {
 				_t6 = self->timers, _t7 = ctr, _t8 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_set(_t6, _t7, any_num(_t8));
@@ -282,33 +285,41 @@ void Steam_Pipe_set_vel(Steam_Pipe *self, FlxSprite *steam_cloud)
 {
 	int _s1;
 	uint32_t _t2;
-	int32_t _t3;
+	FlxPoint *_t3;
 	int32_t _t4;
-	Number _t5;
+	FlxPoint *_t5;
 	int32_t _t6;
-	Number _t7;
-	int32_t _t8;
-	int32_t _t9;
+	FlxPoint *_t7;
+	Number _t8;
+	FlxPoint *_t9;
 	int32_t _t10;
+	FlxPoint *_t11;
+	Number _t12;
+	FlxPoint *_t13;
+	int32_t _t14;
+	FlxPoint *_t15;
+	int32_t _t16;
+	FlxPoint *_t17;
+	int32_t _t18;
 	AS3_SELF(self);
 	_t2 = FlxSprite_get_facing((FlxSprite *)self);
 	_s1 = (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 0 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 1 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 2 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 3 : -1;
 	switch (_s1) {
 	case 0:
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->y = (_t3 = self->eject_vel, (_t3 + (20 * Math_random())));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->x = (_t4 = (-30), (_t4 + (60 * Math_random())));
+		_t3 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t3)->y = (_t4 = self->eject_vel, (_t4 + (20 * Math_random())));
+		_t5 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t5)->x = (_t6 = (-30), (_t6 + (60 * Math_random())));
 		break;
 	case 1:
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->y = (_t5 = (-(Number)self->eject_vel), (_t5 - (20 * Math_random())));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->x = (_t6 = (-30), (_t6 + (60 * Math_random())));
+		_t7 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t7)->y = (_t8 = (-(Number)self->eject_vel), (_t8 - (20 * Math_random())));
+		_t9 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t9)->x = (_t10 = (-30), (_t10 + (60 * Math_random())));
 		break;
 	case 2:
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->x = (_t7 = (-(Number)self->eject_vel), (_t7 - (20 * Math_random())));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->y = (_t8 = (-30), (_t8 + (60 * Math_random())));
+		_t11 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t11)->x = (_t12 = (-(Number)self->eject_vel), (_t12 - (20 * Math_random())));
+		_t13 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t13)->y = (_t14 = (-30), (_t14 + (60 * Math_random())));
 		break;
 	case 3:
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->x = (_t9 = self->eject_vel, (_t9 + (20 * Math_random())));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->velocity)->y = (_t10 = (-30), (_t10 + (60 * Math_random())));
+		_t15 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t15)->x = (_t16 = self->eject_vel, (_t16 + (20 * Math_random())));
+		_t17 = AS3_NN(FlxSprite *, steam_cloud)->velocity, AS3_NN(FlxPoint *, _t17)->y = (_t18 = (-30), (_t18 + (60 * Math_random())));
 		break;
 		;
 	}

@@ -123,6 +123,7 @@ void Health_Cicada_ctor(Health_Cicada *self, Player *_player, Any _parent, As3Xm
 	int32_t i = 0;
 	FlxSprite *box = NULL;
 	Number _t1;
+	FlxPoint *_t2;
 	AS3_STORE_FIELD(Point *, self, self->target, Point_alloc(0, 0));
 	AS3_STORE_FIELD(FlxGroup *, self, self->boxes, FlxGroup_new(10));
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
@@ -141,7 +142,7 @@ void Health_Cicada_ctor(Health_Cicada *self, Player *_player, Any _parent, As3Xm
 	}
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->width = (self->height = 8);
-	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 4);
+	_t2 = self->offset, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->offset)->y = 4);
 	self->x += 4;
 	self->y += 4;
 	self->visible = false;
@@ -351,7 +352,10 @@ void Health_Cicada_set_boxes(Health_Cicada *self)
 	FlxSprite *box = NULL;
 	uint32_t _i1;
 	As3List *_l1;
-	int32_t _t2;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
+	int32_t _t4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	self->nr_gnaws++;
 	SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->four_shooter_pop_group, 1);
@@ -363,9 +367,9 @@ void Health_Cicada_set_boxes(Health_Cicada *self)
 			continue;
 		}
 		FlxSprite_set_alpha(box, 1);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, box)->acceleration)->y = (50 + (20 * Math_random()));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, box)->velocity)->x = (_t2 = (-40), (_t2 + (80 * Math_random())));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, box)->velocity)->y = (10 + (20 * Math_random()));
+		_t2 = AS3_NN(FlxSprite *, box)->acceleration, AS3_NN(FlxPoint *, _t2)->y = (50 + (20 * Math_random()));
+		_t3 = AS3_NN(FlxSprite *, box)->velocity, AS3_NN(FlxPoint *, _t3)->x = (_t4 = (-40), (_t4 + (80 * Math_random())));
+		_t5 = AS3_NN(FlxSprite *, box)->velocity, AS3_NN(FlxPoint *, _t5)->y = (10 + (20 * Math_random()));
 		AS3_NN(FlxSprite *, box)->x = (self->x + 6);
 		AS3_NN(FlxSprite *, box)->y = (self->y + 6);
 	}

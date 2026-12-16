@@ -190,8 +190,11 @@ void Silverfish_update(Silverfish *self)
 	bool yes = false;
 	uint32_t _i1;
 	As3List *_l1;
-	uint32_t _i2;
-	As3List *_l2;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
+	uint32_t _i4;
+	As3List *_l4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	if (self->y < (((Number)Registry_CURRENT_GRID_Y * 160) - 16)) {
 		self->exists = false;
@@ -220,7 +223,7 @@ void Silverfish_update(Silverfish *self)
 			if ((FlxSprite_get_alpha(gas) > 0.3) && V_FlxObject_overlaps(gas, (FlxBasic *)self, false, NULL)) {
 				self->state = self->s_gas;
 				FlxSprite_play_sfx((FlxSprite *)self, "move", false);
-				AS3_NN(FlxPoint *, self->drag)->x = (AS3_NN(FlxPoint *, self->drag)->y = 10);
+				_t2 = self->drag, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->drag)->y = 10);
 				p = Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y);
 				_p = Point_alloc(self->x, self->y);
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(_p), any_point(p), any_obj(self->velocity), 70);
@@ -245,7 +248,7 @@ void Silverfish_update(Silverfish *self)
 			self->state = self->s_turning;
 		}
 	} else if (self->state == self->s_turning) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		self->t_turn += FlxG_elapsed;
 		if (((int32_t)(FlxSprite_get_facing((FlxSprite *)self)) & (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) != 0) {
 			FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)));
@@ -297,10 +300,10 @@ void Silverfish_update(Silverfish *self)
 		}
 	}
 	/* stop at switch pillars */
-	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-		if (!list_has_item(_l2, _i2))
+	for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+		if (!list_has_item(_l4, _i4))
 			continue;
-		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Switch_Pillar_class);
+		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Switch_Pillar_class);
 		if (sp == NULL) {
 			continue;
 		}
@@ -316,7 +319,7 @@ void Silverfish_update(Silverfish *self)
 				yes = true;
 			}
 			if (yes) {
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 				self->state = self->s_turning;
 			}
 		}

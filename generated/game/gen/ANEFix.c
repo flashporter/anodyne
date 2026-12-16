@@ -136,7 +136,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 	ane_dir = File_resolvePath((File *)ext_dir, "META-INF/ANE/");
 	ext_stream = FileStream_new();
 	_t2 = File_resolvePath((File *)ane_dir, "extension.xml"), FileStream_open((FileStream *)ext_stream, _t2, FileMode_READ);
-	ext_xml = Xml_parse(FileStream_readUTFBytes((FileStream *)ext_stream, FileStream_get_bytesAvailable(ext_stream)));
+	ext_xml = Xml_parseStrict(FileStream_readUTFBytes((FileStream *)ext_stream, FileStream_get_bytesAvailable(ext_stream)));
 	FileStream_close((FileStream *)ext_stream);
 	defaultNS = any_callv(any_obj(Xml_child(ext_xml, "namespace")), 1, (Any[]){any_str("")});
 	_t3 = XmlList_child(Xml_child(ext_xml, "platforms"), "platform");
@@ -190,8 +190,9 @@ static void ANEFix_fn1(ANEFix_fixANE_env *_penv, ProgressEvent *event)
 {
 	(void)_penv;
 	NativeProcess *process = NULL;
+	const char *_t1;
 	process = AS3_AS(any_to_inst(AS3_NN(ProgressEvent *, event)->target), NativeProcess);
-	As3_traceOn ? as3_trace(AS3_CAT("OUT -", " ", As3Bytes_readUTFBytes(AS3_NN(NativeProcess *, process)->standardOutput, As3Bytes_get_bytesAvailable(AS3_NN(NativeProcess *, process)->standardError)))) : (void)0;
+	_t1 = As3Bytes_readUTFBytes(AS3_NN(NativeProcess *, process)->standardOutput, As3Bytes_get_bytesAvailable(AS3_NN(NativeProcess *, process)->standardError)), (As3_traceOn ? as3_trace(AS3_CAT("OUT -", " ", _t1)) : (void)0);
 }
 
 static Any ANEFix_fn1_thunk(void *_penv, int argc, const Any *argv)
@@ -205,8 +206,9 @@ static void ANEFix_fn2(ANEFix_fixANE_env *_penv, ProgressEvent *event)
 {
 	(void)_penv;
 	NativeProcess *process = NULL;
+	const char *_t1;
 	process = AS3_AS(any_to_inst(AS3_NN(ProgressEvent *, event)->target), NativeProcess);
-	As3_traceOn ? as3_trace(AS3_CAT("ERROR -", " ", As3Bytes_readUTFBytes(AS3_NN(NativeProcess *, process)->standardError, As3Bytes_get_bytesAvailable(AS3_NN(NativeProcess *, process)->standardError)))) : (void)0;
+	_t1 = As3Bytes_readUTFBytes(AS3_NN(NativeProcess *, process)->standardError, As3Bytes_get_bytesAvailable(AS3_NN(NativeProcess *, process)->standardError)), (As3_traceOn ? as3_trace(AS3_CAT("ERROR -", " ", _t1)) : (void)0);
 }
 
 static Any ANEFix_fn2_thunk(void *_penv, int argc, const Any *argv)
@@ -219,7 +221,8 @@ static Any ANEFix_fn2_thunk(void *_penv, int argc, const Any *argv)
 static void ANEFix_fn3(ANEFix_fixANE_env *_penv, IOErrorEvent *event)
 {
 	(void)_penv;
-	As3_traceOn ? as3_trace(Event_toString((Event *)event)) : (void)0;
+	const char *_t1;
+	_t1 = Event_toString((Event *)event), (As3_traceOn ? as3_trace(_t1) : (void)0);
 }
 
 static Any ANEFix_fn3_thunk(void *_penv, int argc, const Any *argv)
@@ -265,6 +268,8 @@ static bool ANEFix_fn4(ANEFix_fixANE_env *_penv, const char *item, int32_t index
 	const char *lnk = NULL;
 	NativeProcessStartupInfo *nativeProcessStartupInfo = NULL;
 	NativeProcess *process = NULL;
+	NativeProcessStartupInfo *_t1;
+	NativeProcessStartupInfo *_t2;
 	ANEFix_fn4_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = _penv;
 	f = File_resolvePath((File *)_penv->framework_dir, item);
@@ -274,9 +279,9 @@ static bool ANEFix_fn4(ANEFix_fixANE_env *_penv, const char *item, int32_t index
 		lnk = FileStream_readUTFBytes((FileStream *)fs, FileStream_get_bytesAvailable(fs));
 		FileStream_close((FileStream *)fs);
 		nativeProcessStartupInfo = NativeProcessStartupInfo_new();
-		AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo), AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->executable, File_new("/bin/ln"));
+		_t1 = nativeProcessStartupInfo, AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, _t1), AS3_NN(NativeProcessStartupInfo *, _t1)->executable, File_new("/bin/ln"));
 		AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo), AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->workingDirectory, File_get_parent(f));
-		AS3_STORE_FIELD(As3List *, AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo), AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, Vector_make(List_filled(3, ANY_NULL), true));
+		_t2 = nativeProcessStartupInfo, AS3_STORE_FIELD(As3List *, AS3_NN(NativeProcessStartupInfo *, _t2), AS3_NN(NativeProcessStartupInfo *, _t2)->arguments, Vector_make(List_filled(3, ANY_NULL), true));
 		List_set(AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, 0, any_str("-Fs"));
 		List_set(AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, 1, any_str(lnk));
 		List_set(AS3_NN(NativeProcessStartupInfo *, nativeProcessStartupInfo)->arguments, 2, any_str(AS3_NN(File *, f)->name));
@@ -292,7 +297,6 @@ static bool ANEFix_fn4(ANEFix_fixANE_env *_penv, const char *item, int32_t index
 		_penv->fileFixed++;
 	}
 	return true;
-	return false;
 	return false;
 }
 

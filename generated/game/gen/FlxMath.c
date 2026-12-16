@@ -214,7 +214,7 @@ Number FlxMath_sqrt(Number val)
 	Number b = NAN;
 	Number a = NAN;
 	Number c = NAN;
-	if (isnan(val)) {
+	if (isnan((Number)val)) {
 		return NAN;
 	}
 	thresh = 0.002;
@@ -245,12 +245,10 @@ Number FlxMath_sqrt(Number val)
 int32_t FlxMath_miniRand(void)
 {
 	uint32_t result = 0;
-	Number _t1;
-	Number _t2;
 	result = FlxMath_mr;
 	result++;
-	_t1 = ((Number)result * 75), result = AS3_UINT(_t1), _t1;
-	_t2 = as3_mod(result, 65537), result = AS3_UINT(_t2), _t2;
+	result = AS3_UINT(((Number)result * 75));
+	result = AS3_UINT(as3_mod(result, 65537));
 	result--;
 	FlxMath_mr++;
 	if ((int64_t)FlxMath_mr == (int64_t)65536) {
@@ -279,10 +277,10 @@ int32_t FlxMath_rand(Number min, Number max, As3List *excludes)
 	Number _t2;
 	Number _t3;
 	Number _t4;
-	if (isnan(min)) {
+	if (isnan((Number)min)) {
 		min = 0;
 	}
-	if (isnan(max)) {
+	if (isnan((Number)max)) {
 		max = FlxMath_getrandmax;
 	}
 	if (min == max) {
@@ -325,10 +323,10 @@ Number FlxMath_randFloat(Number min, Number max)
 {
 	Number _t1;
 	Number _t2;
-	if (isnan(min)) {
+	if (isnan((Number)min)) {
 		min = 0;
 	}
-	if (isnan(max)) {
+	if (isnan((Number)max)) {
 		max = FlxMath_getrandmax;
 	}
 	if (min == max) {

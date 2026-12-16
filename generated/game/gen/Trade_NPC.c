@@ -218,6 +218,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 	FlxSprite *item = NULL;
 	int _s1;
 	Number _t2;
+	FlxPoint *_t3;
 	AS3_STORE_FIELD(Point *, self, self->midpoint, Point_alloc(0, 0));
 	AS3_STORE_FIELD(As3List *, self, self->shop_array, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
@@ -237,7 +238,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
 			V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
 			self->width = (self->height = 12);
-			AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
+			_t3 = self->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
 			dyn_callv_site(&_dx2, &Trade_NPC_class, dyn_get_site(&_dx1, &Trade_NPC_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self)});
 			self->state = Trade_NPC_s_cat_wait;
@@ -429,9 +430,10 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 {
 	int _s1;
 	int32_t _t2;
-	Number _t3;
-	const char *_t4;
+	FlxPoint *_t3;
+	Number _t4;
 	const char *_t5;
+	const char *_t6;
 	AS3_SELF(self);
 	self->midpoint->x = (self->x + (((Number)self->width / 2)));
 	self->midpoint->y = (self->y + (((Number)self->height / 2)));
@@ -486,7 +488,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_point(AS3_NN(Player *, self->player)->midpoint), any_point(self->midpoint))) > 16) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(self->midpoint), any_point(AS3_NN(Player *, self->player)->midpoint), any_obj(self->velocity), 70);
 		} else {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		}
 		if (((int32_t)(self->touching) & (((int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) | (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))))) != 0) {
 			AS3_NN(FlxPoint *, self->velocity)->y = 0;
@@ -496,7 +498,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 		}
 		if ((AS3_NN(FlxPoint *, self->velocity)->x == 0) && (AS3_NN(FlxPoint *, self->velocity)->y == 0)) {
 			/* Do nothing */
-		} else if (_t3 = Math_abs(AS3_NN(FlxPoint *, self->velocity)->x), (_t3 > Math_abs(AS3_NN(FlxPoint *, self->velocity)->y))) {
+		} else if (_t4 = Math_abs(AS3_NN(FlxPoint *, self->velocity)->x), (_t4 > Math_abs(AS3_NN(FlxPoint *, self->velocity)->y))) {
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
 				FlxSprite_play((FlxSprite *)self, "walk_r", false);
 			} else {
@@ -562,7 +564,7 @@ void Trade_NPC_u_cat(Trade_NPC *self)
 					Player_be_idle((Player *)self->player);
 					(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_miao, DH_scene_miao_randoms, "", Trade_NPC_cat_idx_icky_worry, false);
 				} else if (((((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_miao, "nexus")) != (-1)) && (((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_miao, "mitra")) != (-1))) && (((DH_inited ? (void)0 : DH_static_init()), DH_get_int_property(DH_name_miao, "shop")) != (-1))) {
-					_t4 = DH_name_miao, _t5 = DH_scene_miao_randoms, ((DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(_t4, _t5, "", (int32_t)(uint32_t)(((int64_t)5 + (AS3_INT((3 * Math_random()))))), false));
+					_t5 = DH_name_miao, _t6 = DH_scene_miao_randoms, ((DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(_t5, _t6, "", (int32_t)(uint32_t)(((int64_t)5 + (AS3_INT((3 * Math_random()))))), false));
 					As3_traceOn ? as3_trace("Saying random") : (void)0;
 				}
 			}
@@ -794,8 +796,9 @@ void Trade_NPC_u_monster_in(Trade_NPC *self)
 void Trade_NPC_u_shop(Trade_NPC *self)
 {
 	FlxSprite *item = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	Any _t1;
+	uint32_t _i2;
+	As3List *_l2;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 	AS3_NN(FlxSprite *, self->active_region)->x = (self->x - 2);
@@ -875,7 +878,7 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 			if (any_to_num(dyn_get_site(&_dx51, &Trade_NPC_class, dyn_get_site(&_dx50, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y")) < (-25)) {
 				if (any_eq(dyn_get_site(&_dx52, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "flickering"), any_bool(false))) {
 					dyn_set_site(&_dx53, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "alpha", any_num(0));
-					dyn_set_site(&_dx57, &Trade_NPC_class, dyn_get_site(&_dx56, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), "y", dyn_set_site(&_dx55, &Trade_NPC_class, dyn_get_site(&_dx54, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "acceleration"), "y", any_num(0)));
+					_t1 = dyn_get_site(&_dx54, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "velocity"), dyn_set_site(&_dx57, &Trade_NPC_class, _t1, "y", dyn_set_site(&_dx56, &Trade_NPC_class, dyn_get_site(&_dx55, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "acceleration"), "y", any_num(0)));
 					dyn_set_site(&_dx59, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "y", dyn_get_site(&_dx58, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 1), "y"));
 					dyn_set_site(&_dx60, &Trade_NPC_class, List_get(AS3_NN(FlxGroup *, self->items)->members, 2), "frame", any_num(57));
 				}
@@ -887,10 +890,10 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 			}
 		}
 	}
-	for (_l1 = AS3_NN(FlxGroup *, self->items)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l2 = AS3_NN(FlxGroup *, self->items)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		item = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
+		item = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		AS3_NN(FlxSprite *, item)->immovable = true;
 		FlxG_collide((FlxBasic *)self->player, (FlxBasic *)item, any_obj(NULL));
 		if ((((AS3_NN(Player *, self->player)->x < ((AS3_NN(FlxSprite *, item)->x + AS3_NN(FlxSprite *, item)->width) + 2)) && ((AS3_NN(Player *, self->player)->x + AS3_NN(Player *, self->player)->width) > (AS3_NN(FlxSprite *, item)->x - 2))) && (AS3_NN(Player *, self->player)->y < ((AS3_NN(FlxSprite *, item)->y + AS3_NN(FlxSprite *, item)->height) + 2))) && ((AS3_NN(Player *, self->player)->y + AS3_NN(Player *, self->player)->height) > (AS3_NN(FlxSprite *, item)->y - 2))) {

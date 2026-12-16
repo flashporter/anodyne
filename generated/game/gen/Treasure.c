@@ -160,7 +160,10 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 {
 	int _s1;
 	int32_t _t2;
-	Number _t3;
+	FlxSprite *_t3;
+	int32_t _t4;
+	const char *_t5;
+	Number _t6;
 	self->cid = CLASS_ID_TREASURE;
 	AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
@@ -191,7 +194,7 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 		break;
 	case 2:
 		FlxSprite_loadGraphic((FlxSprite *)self->item, PauseState_card_sheet_embed, false, false, 24, 24, false);
-		FlxSprite_set_frame(self->item, AS3_UINT(Treasure_get_card_frame((Treasure *)self)));
+		_t3 = self->item, FlxSprite_set_frame(_t3, AS3_UINT((_t4 = Treasure_get_card_frame((Treasure *)self))));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->x = 0.5;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->y = 0.5;
 		AS3_NN(FlxSprite *, self->item)->x -= 4;
@@ -208,7 +211,7 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 		if (FlxSprite_get_frame(self->item) == 4294967295u) {
 			FlxSprite_makeGraphic((FlxSprite *)self->item, 16, 16, 0xffff0000u, false, NULL);
 		}
-		As3_traceOn ? as3_trace(AS3_CAT("Loading card with frame ", " ", as3_num_str(FlxSprite_get_frame(self->item)))) : (void)0;
+		_t5 = as3_num_str(FlxSprite_get_frame(self->item)), (As3_traceOn ? as3_trace(AS3_CAT("Loading card with frame ", " ", _t5)) : (void)0);
 		if ((((int64_t)(FlxSprite_get_frame(self->item)) == (int64_t)Registry_CARD_GOLDMAN_IDX) && any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequesthelpedshopkeeper))) && any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), Registry_CARD_GOLDMAN_IDX))) {
 			self->CONTENT = Treasure_IDX_NOTHING;
 		}
@@ -271,7 +274,7 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 	}
 	AS3_NN(FlxSprite *, self->item)->visible = false;
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
-		_t3 = (Number)(FlxSprite_get_frame((FlxSprite *)self)), FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) + 1))), _t3;
+		_t6 = (Number)(FlxSprite_get_frame((FlxSprite *)self)), FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(+(FlxSprite_get_frame((FlxSprite *)self))) + 1))), _t6;
 	}
 	FlxSprite_makeGraphic((FlxSprite *)self->active_region, 10, 3, AS3_UINT(0x00000000), false, NULL);
 	AS3_NN(FlxSprite *, self->active_region)->x = (self->x + 3);
@@ -422,7 +425,7 @@ void Treasure_update(Treasure *self)
 			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_HAVE_A_SECRET, any_bool(true));
 		}
 		Xml_setAttr(self->xml, "alive", "false");
-		_t1 = (Number)(FlxSprite_get_frame((FlxSprite *)self)), FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) + 1))), _t1;
+		_t1 = (Number)(FlxSprite_get_frame((FlxSprite *)self)), FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(+(FlxSprite_get_frame((FlxSprite *)self))) + 1))), _t1;
 	}
 	if (self->start_growth_anim) {
 		Treasure_growth_anim((Treasure *)self);
@@ -432,6 +435,7 @@ void Treasure_update(Treasure *self)
 
 void Treasure_growth_anim(Treasure *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	switch (self->ctr) {
 	case 0:
@@ -446,7 +450,7 @@ void Treasure_growth_anim(Treasure *self)
 			AS3_NN(FlxSprite *, self->item)->y += ((24 * FlxG_elapsed));
 		}
 		if (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->x >= 1) {
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->y = 1);
+			_t1 = AS3_NN(FlxSprite *, self->item)->scale, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->y = 1);
 			self->ctr++;
 		}
 		break;

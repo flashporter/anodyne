@@ -157,6 +157,9 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 	int32_t i = 0;
 	FlxSprite *b = NULL;
 	Dust *d = NULL;
+	FlxPoint *_t1;
+	FlxSprite *_t2;
+	FlxPoint *_t3;
 	AS3_STORE_FIELD(FlxGroup *, self, self->s_bullets, FlxGroup_new(6));
 	AS3_STORE_FIELD(FlxGroup *, self, self->l_bullets, FlxGroup_new(6));
 	AS3_STORE_FIELD(FlxGroup *, self, self->dusts, FlxGroup_new(2));
@@ -175,7 +178,7 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->width = (self->height = 10);
-	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 3);
+	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 3);
 	AS3_NN(FlxPoint *, self->offset)->y = 8;
 	self->x = (self->tl->x + 72);
 	self->x += 3;
@@ -188,8 +191,8 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 		V_FlxSprite_addAnimation(b, "poof", LIST(any_num(0), any_num(1), any_num(2)), 12, false);
 		V_FlxSprite_addAnimation(b, "shoot", LIST(any_num(4), any_num(5)), 12, true);
 		FlxSprite_play((FlxSprite *)b, "spin", false);
-		AS3_NN(FlxSprite *, b)->width = (AS3_NN(FlxSprite *, b)->height = 8);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y = 4);
+		_t2 = b, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, b)->height = 8);
+		_t3 = AS3_NN(FlxSprite *, b)->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y = 4);
 		V_FlxGroup_add(self->s_bullets, (FlxBasic *)b);
 	}
 	FlxGroup_setAll((FlxGroup *)self->s_bullets, "exists", any_bool(false), true);
@@ -324,15 +327,16 @@ void Sage_Boss_active_state(Sage_Boss *self)
 /* Intro stuff. */
 void Sage_Boss_wait_state(Sage_Boss *self)
 {
-	Number _t1;
+	const void *_t1;
 	Number _t2;
+	Number _t3;
 	AS3_SELF(self);
 	if (self->substate_ctr == 0) {
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)));
 		FlxSprite_play((FlxSprite *)self, "idle", false);
 		self->substate_ctr++;
 	} else if (self->substate_ctr == 1) {
-		Registry_volume_scale = (((Registry_volume_scale > 0)) ? (Registry_volume_scale -= 0.01) : 0);
+		_t1 = &Registry_class, Registry_volume_scale = (((Registry_volume_scale > 0)) ? (Registry_volume_scale -= 0.01) : 0);
 		if (Registry_volume_scale != 0) {
 			return;
 		}
@@ -384,8 +388,8 @@ void Sage_Boss_wait_state(Sage_Boss *self)
 		}
 	} else if (self->substate_ctr == 6) {
 		self->gt += FlxG_elapsed;
-		self->x = (_t1 = (self->tl->x + 40), (_t1 + (60 * Math_random())));
-		self->y = (_t2 = (self->tl->y + 70), (_t2 - (40 * Math_random())));
+		self->x = (_t2 = (self->tl->x + 40), (_t2 + (60 * Math_random())));
+		self->y = (_t3 = (self->tl->y + 70), (_t3 - (40 * Math_random())));
 		if (self->gt > 2.16) {
 			self->gt = 0;
 			FlxG_flash(0xff000000u, 2.15, any_obj(NULL), false);
@@ -494,6 +498,7 @@ void Sage_Boss_stage_2(Sage_Boss *self)
 {
 	int32_t i = 0;
 	FlxSprite *ld = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	/* Wait for sage to stop flickering */
 	if (self->substate_ctr == 0) {
@@ -505,7 +510,7 @@ void Sage_Boss_stage_2(Sage_Boss *self)
 	} else if (self->substate_ctr == 1) {
 		for (i = 0; i < 2; i++) {
 			ld = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->l_bullets, NULL), FlxSprite);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ld)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ld)->velocity)->y = 0);
+			_t1 = AS3_NN(FlxSprite *, ld)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, ld)->velocity)->y = 0);
 			AS3_NN(FlxSprite *, ld)->exists = true;
 			FlxSprite_play((FlxSprite *)ld, "spin", false);
 			AS3_NN(FlxSprite *, ld)->x = ((self->tl->x + 48) + ((Number)((64 - AS3_NN(FlxSprite *, ld)->width)) / 2));
@@ -703,15 +708,19 @@ void Sage_Boss_stage_4(Sage_Boss *self)
 {
 	FlxSprite *d = NULL;
 	bool undo = false;
-	Number _t1;
-	uint32_t _i2;
-	As3List *_l2;
+	FlxPoint *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	Number _t4;
+	uint32_t _i5;
+	As3List *_l5;
+	FlxPoint *_t6;
 	AS3_SELF(self);
 	if (self->substate_ctr == 0) {
 		FlxSprite_play_sfx((FlxSprite *)self, "warp_out", false);
 		self->x = ((self->tl->x + 80) - ((Number)self->width / 2));
 		self->y = (self->tl->y + 38);
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		self->substate_ctr++;
 		return;
 	}
@@ -720,17 +729,17 @@ void Sage_Boss_stage_4(Sage_Boss *self)
 		self->s4_t = 0;
 		d = AS3_AS((void *)FlxGroup_getFirstDead((FlxGroup *)self->s_bullets), FlxSprite);
 		if (d != NULL) {
-			AS3_NN(FlxSprite *, d)->exists = (AS3_NN(FlxSprite *, d)->alive = true);
-			AS3_NN(FlxSprite *, d)->x = (_t1 = ((self->tl->x + 4) + 48), (_t1 + ((Number)16 * (AS3_INT((4 * Math_random()))))));
+			_t2 = d, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxSprite *, d)->alive = true);
+			_t3 = d, AS3_NN(FlxSprite *, _t3)->x = (_t4 = ((self->tl->x + 4) + 48), (_t4 + ((Number)16 * (AS3_INT((4 * Math_random()))))));
 			AS3_NN(FlxSprite *, d)->y = (self->tl->y + 16);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, d)->velocity)->y = any_to_num(List_get(self->s4_vel, (int32_t)(uint32_t)(((int64_t)self->s4_health_max - self->s4_health))));
 			FlxSprite_play((FlxSprite *)d, "shoot", false);
 		}
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-		if (!list_has_item(_l2, _i2))
+	for (_l5 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+		if (!list_has_item(_l5, _i5))
 			continue;
-		d = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
+		d = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
 		undo = false;
 		if ((d != NULL) && AS3_NN(FlxSprite *, d)->alive) {
 			if (V_FlxObject_overlaps(d, (FlxBasic *)self->player, false, NULL) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) {
@@ -746,7 +755,7 @@ void Sage_Boss_stage_4(Sage_Boss *self)
 			if (undo) {
 				FlxSprite_play((FlxSprite *)d, "poof", false);
 				AS3_NN(FlxSprite *, d)->alive = false;
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, d)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, d)->velocity)->y = 0);
+				_t6 = AS3_NN(FlxSprite *, d)->velocity, AS3_NN(FlxPoint *, _t6)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, d)->velocity)->y = 0);
 				undo = false;
 			}
 		}
@@ -809,6 +818,7 @@ void Sage_Boss_dying_state(Sage_Boss *self)
 void Sage_Boss_reset_state(Sage_Boss *self)
 {
 	FlxSprite *d = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	switch (self->active_substate) {
 	case 1:
@@ -824,7 +834,7 @@ void Sage_Boss_reset_state(Sage_Boss *self)
 		FlxObject_flicker((FlxObject *)self, 1.5);
 		self->state = self->S_ACTIVE;
 		self->active_substate++;
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		Sage_Boss_poof_small((Sage_Boss *)self);
 		break;
 	case 3:

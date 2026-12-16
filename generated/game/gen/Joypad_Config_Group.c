@@ -65,6 +65,11 @@ Joypad_Config_Group *Joypad_Config_Group_new(void)
 
 void Joypad_Config_Group_ctor(Joypad_Config_Group *self)
 {
+	FlxSprite *_t1;
+	FlxSprite *_t2;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
+	FlxSprite *_t5;
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->controls, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("JOYPAD CONFIG", "left", 5, 20, NULL, "apple_white")));
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->instructions, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("h", "left", 5, 65, NULL, "apple_white")));
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->yesno, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Yes   No", "center", 20, 140, NULL, "apple_white")));
@@ -75,7 +80,7 @@ void Joypad_Config_Group_ctor(Joypad_Config_Group *self)
 	AS3_STORE_FIELD(FlxSprite *, self, self->blackscrn, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 0));
 	FlxSprite_makeGraphic((FlxSprite *)self->blackscrn, 160, 180, 0xff000000u, false, NULL);
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->blackscrn)->scrollFactor, FlxPoint_new(0, 0));
+	_t1 = self->blackscrn, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t1), AS3_NN(FlxSprite *, _t1)->scrollFactor, FlxPoint_new(0, 0));
 	V_FlxGroup_add(self, (FlxBasic *)self->blackscrn);
 	V_FlxGroup_add(self, (FlxBasic *)self->controls);
 	V_FlxGroup_add(self, (FlxBasic *)self->instructions);
@@ -84,17 +89,17 @@ void Joypad_Config_Group_ctor(Joypad_Config_Group *self)
 	Joypad_Config_Group_set_instructions_text((Joypad_Config_Group *)self);
 	FlxSprite_loadGraphic((FlxSprite *)self->selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 	FlxSprite_set_frame(self->selector, 2);
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->selector)->scrollFactor, FlxPoint_new(0, 0));
+	_t2 = self->selector, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->scrollFactor, FlxPoint_new(0, 0));
 	AS3_NN(FlxSprite *, self->selector)->x = (AS3_NN(FlxBitmapFont *, self->yesno)->x - 8);
 	AS3_NN(FlxSprite *, self->selector)->y = AS3_NN(FlxBitmapFont *, self->yesno)->y;
 	V_FlxGroup_add(self, (FlxBasic *)self->selector);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->move_square)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->goal_square)->scrollFactor)->x = 0);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->move_square)->scrollFactor)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->goal_square)->scrollFactor)->y = 0);
+	_t3 = AS3_NN(FlxSprite *, self->move_square)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->goal_square)->scrollFactor)->x = 0);
+	_t4 = AS3_NN(FlxSprite *, self->move_square)->scrollFactor, AS3_NN(FlxPoint *, _t4)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->goal_square)->scrollFactor)->y = 0);
 	FlxSprite_makeGraphic((FlxSprite *)self->move_square, 16, 16, 0xfff0f0f0u, false, NULL);
 	FlxSprite_makeGraphic((FlxSprite *)self->goal_square, 16, 16, 0xffff0000u, false, NULL);
 	V_FlxGroup_add(self, (FlxBasic *)self->move_square);
 	V_FlxGroup_add(self, (FlxBasic *)self->goal_square);
-	AS3_NN(FlxSprite *, self->move_square)->visible = (AS3_NN(FlxSprite *, self->goal_square)->visible = false);
+	_t5 = self->move_square, AS3_NN(FlxSprite *, _t5)->visible = (AS3_NN(FlxSprite *, self->goal_square)->visible = false);
 }
 
 /* keys_idx is 0 to 7 */
@@ -122,7 +127,15 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 	int32_t a = 0;
 	int32_t j = 0;
 	int32_t next_id = 0;
-	int32_t _t1;
+	FlxBitmapFont *_t1;
+	const char *_t2;
+	int32_t _t3;
+	FlxBitmapFont *_t4;
+	const char *_t5;
+	FlxBitmapFont *_t6;
+	FlxSprite *_t7;
+	FlxBitmapFont *_t8;
+	const char *_t9;
 	AS3_SELF(self);
 	/* Force an exit out of the config if we d/c while configing */
 	if ((Keys_has_joypad == false) || ((Intra_IS_MAC && any_is_null(dyn_index_in(&Joypad_Config_Group_class, dyn_get_site(&_dx1, &Joypad_Config_Group_class, Main_mac_joy_manager, "joysticks"), any_num(0)))))) {
@@ -137,7 +150,7 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 			}
 		}
 	}
-	FlxBitmapFont_set_text(self->debugtext, AS3_CAT("Axes ", ((Keys_inited ? (void)0 : Keys_static_init()), Keys_get_axis_stats()), "\n", "Btns ", ((Keys_inited ? (void)0 : Keys_static_init()), Keys_get_btn_stats()), "\n", as3_num_toString(Keys_nr_axes, 10), "/", as3_num_toString(Keys_nr_btns, 10)));
+	_t1 = self->debugtext, FlxBitmapFont_set_text(_t1, (_t2 = AS3_CAT("Axes ", ((Keys_inited ? (void)0 : Keys_static_init()), Keys_get_axis_stats()), "\n", "Btns ", ((Keys_inited ? (void)0 : Keys_static_init()), Keys_get_btn_stats()), "\n", as3_num_toString(Keys_nr_axes, 10), "/", as3_num_toString(Keys_nr_btns, 10))));
 	if (self->state == self->S_DETECTED) {
 		if (Input_justPressed((Input *)FlxG_keys, "SPACE")) {
 			self->state = self->S_DONE;
@@ -146,7 +159,7 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 		} else if ((self->cursor_state == 0) && (((1 == ((Keys_inited ? (void)0 : Keys_static_init()), Keys_joy_any_axis())) || AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT))) {
 			self->cursor_state = 1;
 			AS3_NN(FlxSprite *, self->selector)->x += 40;
-		} else if ((self->cursor_state == 1) && (((_t1 = (-1), (_t1 == ((Keys_inited ? (void)0 : Keys_static_init()), Keys_joy_any_axis()))) || AS3_NN(Keys *, Registry_keywatch)->JP_LEFT))) {
+		} else if ((self->cursor_state == 1) && (((_t3 = (-1), (_t3 == ((Keys_inited ? (void)0 : Keys_static_init()), Keys_joy_any_axis()))) || AS3_NN(Keys *, Registry_keywatch)->JP_LEFT))) {
 			self->cursor_state = 0;
 			AS3_NN(FlxSprite *, self->selector)->x -= 40;
 		} else if (((Keys_inited ? (void)0 : Keys_static_init()), Keys_joy_any_button()) || Input_any((Input *)FlxG_keys)) {
@@ -169,7 +182,7 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 			}
 		}
 	} else if (self->state == self->S_IDLE) {
-		FlxBitmapFont_set_text(self->controls, AS3_CAT("Don't press anything.\n\nConfig starting in\n\n", as3_num_toFixed(self->wait_time, 2)));
+		_t4 = self->controls, FlxBitmapFont_set_text(_t4, (_t5 = AS3_CAT("Don't press anything.\n\nConfig starting in\n\n", as3_num_toFixed(self->wait_time, 2))));
 		self->wait_time -= FlxG_elapsed;
 		if (self->wait_time < 0) {
 			self->wait_time = 4;
@@ -186,7 +199,7 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 			if (next_id == 0) {
 				next_id = ((Keys_inited ? (void)0 : Keys_static_init()), Keys_joy_get_first_active_axis_id());
 			}
-			FlxBitmapFont_set_text(self->debugtext, AS3_CAT(FlxBitmapFont_get_text(self->debugtext), AS3_CAT("(", as3_num_toString(next_id, 10), ")")));
+			_t6 = self->debugtext, FlxBitmapFont_set_text(_t6, AS3_CAT(FlxBitmapFont_get_text(self->debugtext), AS3_CAT("(", as3_num_toString(next_id, 10), ")")));
 			if (self->cursor_state == 0) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_UP) == false) {
 					return;
@@ -235,7 +248,7 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 				FlxBitmapFont_set_text(self->controls, "Move the white square\nto the red square\nto confirm.\n\nOr, wait for the timer\nto run out\nto rebind the controls.");
 				AS3_NN(FlxBitmapFont *, self->instructions)->visible = true;
 				AS3_NN(FlxBitmapFont *, self->instructions)->y += 24;
-				AS3_NN(FlxSprite *, self->goal_square)->visible = (AS3_NN(FlxSprite *, self->move_square)->visible = true);
+				_t7 = self->goal_square, AS3_NN(FlxSprite *, _t7)->visible = (AS3_NN(FlxSprite *, self->move_square)->visible = true);
 				self->state = self->S_TEST;
 				/* Need to do test thing */
 			}
@@ -243,7 +256,7 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 	} else if (self->state == self->S_TEST) {
 		self->timeout -= FlxG_elapsed;
 		AS3_NN(FlxBitmapFont *, self->instructions)->y = 89;
-		FlxBitmapFont_set_text(self->instructions, as3_num_toFixed(self->timeout, 2));
+		_t8 = self->instructions, FlxBitmapFont_set_text(_t8, (_t9 = as3_num_toFixed(self->timeout, 2)));
 		if (self->timeout < 10) {
 			FlxBitmapFont_set_text(self->instructions, AS3_CAT(FlxBitmapFont_get_text(self->instructions), " "));
 		}
@@ -315,10 +328,12 @@ void Joypad_Config_Group_set_instructions_text(Joypad_Config_Group *self)
 
 void Joypad_Config_Group_reset_before_leave(Joypad_Config_Group *self)
 {
+	FlxSprite *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	self->timeout = 15;
-	AS3_NN(FlxSprite *, self->goal_square)->visible = (AS3_NN(FlxSprite *, self->move_square)->visible = false);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->move_square)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->move_square)->velocity)->y = 0);
+	_t1 = self->goal_square, AS3_NN(FlxSprite *, _t1)->visible = (AS3_NN(FlxSprite *, self->move_square)->visible = false);
+	_t2 = AS3_NN(FlxSprite *, self->move_square)->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->move_square)->velocity)->y = 0);
 	AS3_NN(FlxSprite *, self->move_square)->x = 100;
 	AS3_NN(FlxSprite *, self->move_square)->y = 110;
 	Joypad_Config_Group_set_instructions_text((Joypad_Config_Group *)self);

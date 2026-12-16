@@ -131,6 +131,7 @@ void Dash_Pad_ctor(Dash_Pad *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Dash_Pad_update(Dash_Pad *self)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->player_tracker)->x = (AS3_NN(Player *, self->player)->midpoint)->x;
 	AS3_NN(FlxSprite *, self->player_tracker)->y = (AS3_NN(Player *, self->player)->midpoint)->y;
@@ -139,7 +140,7 @@ void Dash_Pad_update(Dash_Pad *self)
 		AS3_NN(Player *, self->player)->SIG_DASH_TYPE = AS3_UINT(self->type);
 		FlxSprite_set_alpha((FlxSprite *)self, 0.5);
 		self->disabled = true;
-		As3_traceOn ? as3_trace(AS3_CAT("Sending SIG DASH (DURL) ", " ", as3_num_toString(self->type, 16))) : (void)0;
+		_t1 = as3_num_toString(self->type, 16), (As3_traceOn ? as3_trace(AS3_CAT("Sending SIG DASH (DURL) ", " ", _t1)) : (void)0);
 	} else {
 		self->t_disabled += FlxG_elapsed;
 		if (self->t_disabled > self->tm_disabled) {

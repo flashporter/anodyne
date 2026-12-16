@@ -233,8 +233,12 @@ void Pew_Laser_update(Pew_Laser *self)
 	int32_t k = 0;
 	int32_t ka = 0;
 	FlxSprite *b = NULL;
-	int _s1;
-	int32_t _t2;
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	int _s5;
+	int32_t _t6;
 	AS3_SELF(self);
 	self->bullet_timer -= FlxG_elapsed;
 	self->latency_ticks--;
@@ -265,7 +269,7 @@ void Pew_Laser_update(Pew_Laser *self)
 		}
 		if ((as3_mod(self->dir_type, 2) == 0) && any_eq(dyn_get_site(&_dx5, &Pew_Laser_class, dyn_get_site(&_dx4, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y"), any_num(0))) {
 			dyn_callv_site(&_dx6, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-			dyn_set_site(&_dx10, &Pew_Laser_class, dyn_get_site(&_dx9, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx8, &Pew_Laser_class, dyn_get_site(&_dx7, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+			_t1 = dyn_get_site(&_dx7, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), dyn_set_site(&_dx10, &Pew_Laser_class, _t1, "x", dyn_set_site(&_dx9, &Pew_Laser_class, dyn_get_site(&_dx8, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
 			dyn_set_site(&_dx11, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 			continue;
 		}
@@ -274,7 +278,7 @@ void Pew_Laser_update(Pew_Laser *self)
 			if (any_eq(dyn_get_site(&_dx12, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "cid"), any_num(CLASS_ID_DUST))) {
 				if ((dyn_bool_site(&_dx13, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "visible") && !any_eq(dyn_get_site(&_dx14, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "frame"), any_num(Dust_EMPTY_FRAME))) && any_to_bool(dyn_callv_site(&_dx15, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "overlaps", 1, (Any[]){List_get(AS3_NN(FlxGroup *, self->bullets)->members, i)}))) {
 					dyn_callv_site(&_dx16, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-					dyn_set_site(&_dx20, &Pew_Laser_class, dyn_get_site(&_dx19, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx18, &Pew_Laser_class, dyn_get_site(&_dx17, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+					_t2 = dyn_get_site(&_dx17, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), dyn_set_site(&_dx20, &Pew_Laser_class, _t2, "x", dyn_set_site(&_dx19, &Pew_Laser_class, dyn_get_site(&_dx18, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
 					dyn_set_site(&_dx21, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 					break;
 				}
@@ -287,7 +291,7 @@ void Pew_Laser_update(Pew_Laser *self)
 			if ((any_eq(dyn_get_site(&_dx22, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "cid"), any_num(CLASS_ID_SHIELDY)) && ((any_to_num(dyn_get_site(&_dx23, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "health")) > 0))) && as3_streq(any_to_str(dyn_get_site(&_dx25, &Pew_Laser_class, dyn_get_site(&_dx24, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "_curAnim"), "name")), "a")) {
 				if (any_to_bool(dyn_callv_site(&_dx26, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "overlaps", 1, (Any[]){List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka)}))) {
 					dyn_callv_site(&_dx27, &Pew_Laser_class, List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka), "hit", 2, (Any[]){any_str("Pew_Laser"), any_num(0)});
-					dyn_set_site(&_dx31, &Pew_Laser_class, dyn_get_site(&_dx30, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx29, &Pew_Laser_class, dyn_get_site(&_dx28, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+					_t3 = dyn_get_site(&_dx28, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), dyn_set_site(&_dx31, &Pew_Laser_class, _t3, "x", dyn_set_site(&_dx30, &Pew_Laser_class, dyn_get_site(&_dx29, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
 					dyn_callv_site(&_dx32, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
 					dyn_set_site(&_dx33, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 				}
@@ -296,7 +300,7 @@ void Pew_Laser_update(Pew_Laser *self)
 		if (V_FlxObject_overlaps(AS3_NN(PlayState *, self->parent)->player, AS3_ITEM_TO(FlxBasic *, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, i), &FlxBasic_class), false, NULL) && dyn_bool_site(&_dx34, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "exists")) {
 			Player_touchDamage((Player *)(AS3_NN(PlayState *, self->parent)->player), 1, "zap");
 			dyn_callv_site(&_dx35, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
-			dyn_set_site(&_dx39, &Pew_Laser_class, dyn_get_site(&_dx38, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "x", dyn_set_site(&_dx37, &Pew_Laser_class, dyn_get_site(&_dx36, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
+			_t4 = dyn_get_site(&_dx36, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), dyn_set_site(&_dx39, &Pew_Laser_class, _t4, "x", dyn_set_site(&_dx38, &Pew_Laser_class, dyn_get_site(&_dx37, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "velocity"), "y", any_num(0)));
 			dyn_set_site(&_dx40, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "solid", any_bool(false));
 		}
 	}
@@ -307,9 +311,9 @@ void Pew_Laser_update(Pew_Laser *self)
 			AS3_NN(FlxSprite *, b)->exists = true;
 			FlxObject_set_solid((FlxObject *)b, true);
 			FlxSprite_play((FlxSprite *)b, "a", false);
-			_t2 = self->dir_type;
-			_s1 = (_t2 == Pew_Laser_T_DOWN) ? 0 : (_t2 == Pew_Laser_T_FAST_DOWN) ? 1 : (_t2 == Pew_Laser_T_UP) ? 2 : (_t2 == Pew_Laser_T_FAST_UP) ? 3 : (_t2 == Pew_Laser_T_LEFT) ? 4 : (_t2 == Pew_Laser_T_FAST_LEFT) ? 5 : (_t2 == Pew_Laser_T_RIGHT) ? 6 : (_t2 == Pew_Laser_T_FAST_RIGHT) ? 7 : -1;
-			switch (_s1) {
+			_t6 = self->dir_type;
+			_s5 = (_t6 == Pew_Laser_T_DOWN) ? 0 : (_t6 == Pew_Laser_T_FAST_DOWN) ? 1 : (_t6 == Pew_Laser_T_UP) ? 2 : (_t6 == Pew_Laser_T_FAST_UP) ? 3 : (_t6 == Pew_Laser_T_LEFT) ? 4 : (_t6 == Pew_Laser_T_FAST_LEFT) ? 5 : (_t6 == Pew_Laser_T_RIGHT) ? 6 : (_t6 == Pew_Laser_T_FAST_RIGHT) ? 7 : -1;
+			switch (_s5) {
 			case 0:
 			case 1:
 				AS3_NN(FlxSprite *, b)->height = 3;

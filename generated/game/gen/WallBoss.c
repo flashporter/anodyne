@@ -204,6 +204,20 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	FlxSprite *de = NULL;
 	FlxSprite *b = NULL;
 	Number _t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
+	FlxSprite *_t7;
+	FlxSprite *_t8;
+	int32_t _t9;
+	FlxSprite *_t10;
+	FlxSprite *_t11;
+	FlxSprite *_t12;
+	int32_t _t13;
+	int32_t _t14;
+	int32_t _t15;
 	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
 	self->cid = CLASS_ID_WALLBOSS;
 	AS3_STORE_FIELD(FlxGroup *, self, self->death_explosions, FlxGroup_new(4));
@@ -261,7 +275,7 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 		V_FlxSprite_addAnimation(b, "move", LIST(any_num(0), any_num(1)), 12, true);
 		V_FlxSprite_addAnimation(b, "explode", LIST(any_num(2), any_num(3), any_num(4)), 10, false);
 		FlxSprite_play((FlxSprite *)b, "move", false);
-		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
+		_t2 = b, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->visible = true;
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false;
 		V_FlxSprite_addAnimation(b, "get_small", LIST(any_num(4), any_num(3), any_num(2), any_num(1), any_num(0)), 12, false);
@@ -290,11 +304,11 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	self->lhand_init_pt->x = AS3_NN(FlxSprite *, self->lhand)->x;
 	self->rhand_init_pt->y = AS3_NN(FlxSprite *, self->rhand)->y;
 	self->rhand_init_pt->x = AS3_NN(FlxSprite *, self->rhand)->x;
-	AS3_NN(FlxSprite *, self->rhand)->immovable = (AS3_NN(FlxSprite *, self->lhand)->immovable = true);
-	AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, self->lhand)->parabola_thing, Parabola_Thing_new(self->lhand, 64, self->period_lhand_stomp, "offset", "y"));
-	AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, self->rhand)->parabola_thing, Parabola_Thing_new(self->rhand, 32, 1.0, "offset", "y"));
-	AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, self->lhand)->my_shadow, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, AS3_NN(FlxSprite *, self->rhand)->my_shadow, FlxSprite_new(0, 0, NULL));
+	_t3 = self->rhand, AS3_NN(FlxSprite *, _t3)->immovable = (AS3_NN(FlxSprite *, self->lhand)->immovable = true);
+	_t4 = self->lhand, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t4), AS3_NN(FlxSprite *, _t4)->parabola_thing, Parabola_Thing_new(self->lhand, 64, self->period_lhand_stomp, "offset", "y"));
+	_t5 = self->rhand, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->parabola_thing, Parabola_Thing_new(self->rhand, 32, 1.0, "offset", "y"));
+	_t6 = self->lhand, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t6), AS3_NN(FlxSprite *, _t6)->my_shadow, FlxSprite_new(0, 0, NULL));
+	_t7 = self->rhand, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t7), AS3_NN(FlxSprite *, _t7)->my_shadow, FlxSprite_new(0, 0, NULL));
 	/* Load shadow anims */
 	/* This shadow has 5 frames, and its frame is determined by the fist's y-offset
 	 * (or height) */
@@ -334,12 +348,12 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	if (Registry_FUCK_IT_MODE_ON) {
 		self->s_face = self->s_face_dying;
 	}
-	FlxSprite_set_alpha(self->lhand, (FlxSprite_set_alpha(self->rhand, 0), 0));
+	_t8 = self->lhand, FlxSprite_set_alpha(_t8, (_t9 = (FlxSprite_set_alpha(self->rhand, 0), 0)));
 	/* Change player respawn point */
 	AS3_NN(Player *, self->player)->grid_entrance_x = AS3_INT((self->tl->x + 70));
 	AS3_NN(Player *, self->player)->grid_entrance_y = AS3_INT((self->tl->y + 65));
 	FlxG_watch(any_obj(self), "cur_phase", "phase");
-	FlxSprite_set_alpha(self->face, (FlxSprite_set_alpha(self->wall, (FlxSprite_set_alpha(self->lhand, (FlxSprite_set_alpha(self->rhand, 0), 0)), (FlxSprite_set_alpha(self->rhand, 0), 0))), (FlxSprite_set_alpha(self->lhand, (FlxSprite_set_alpha(self->rhand, 0), 0)), (FlxSprite_set_alpha(self->rhand, 0), 0))));
+	_t10 = self->face, FlxSprite_set_alpha(_t10, (_t15 = ((_t11 = self->wall, FlxSprite_set_alpha(_t11, (_t14 = ((_t12 = self->lhand, FlxSprite_set_alpha(_t12, (_t13 = (FlxSprite_set_alpha(self->rhand, 0), 0)))), _t13)))), _t14)));
 	FlxSprite_add_sfx((FlxSprite *)self, "hit_ground", any_obj(AS3_NN(SoundData *, Registry_sound_data)->wb_hit_ground));
 	FlxSprite_add_sfx((FlxSprite *)self, "tap_ground", any_obj(AS3_NN(SoundData *, Registry_sound_data)->wb_tap_ground));
 	FlxSprite_add_sfx((FlxSprite *)self, "fall", any_obj(AS3_NN(SoundData *, Registry_sound_data)->fall1));
@@ -358,22 +372,51 @@ void WallBoss_update(WallBoss *self)
 	int32_t ctr = 0;
 	int32_t sub_ctr = 0;
 	FlxSprite *de = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	FlxSprite *_t1;
 	FlxSprite *_t2;
 	Number _t3;
 	Number _t4;
-	int32_t _t5;
+	Number _t5;
 	uint32_t _i6;
 	As3List *_l6;
-	Number _t7;
-	Number _t8;
-	int32_t _t9;
-	uint32_t _i10;
-	As3List *_l10;
-	Number _t11;
-	Number _t12;
-	Number _t13;
+	FlxSprite *_t7;
+	FlxSprite *_t8;
+	Number _t9;
+	Number _t10;
+	FlxPoint *_t11;
+	int32_t _t12;
+	uint32_t _i13;
+	As3List *_l13;
+	FlxPoint *_t14;
+	FlxSprite *_t15;
+	Number _t16;
+	FlxSprite *_t17;
+	Number _t18;
+	FlxPoint *_t19;
+	int32_t _t20;
+	FlxPoint *_t21;
+	FlxPoint *_t22;
+	FlxPoint *_t23;
+	FlxSprite *_t24;
+	FlxSprite *_t25;
+	FlxPoint *_t26;
+	FlxPoint *_t27;
+	FlxPoint *_t28;
+	FlxPoint *_t29;
+	FlxPoint *_t30;
+	FlxPoint *_t31;
+	FlxPoint *_t32;
+	FlxPoint *_t33;
+	uint32_t _i34;
+	As3List *_l34;
+	FlxSprite *_t35;
+	Number _t36;
+	Number _t37;
+	FlxSprite *_t38;
+	Number _t39;
+	FlxPoint *_t40;
+	FlxPoint *_t41;
+	FlxPoint *_t42;
 	AS3_SELF(self);
 	if (self->do_intro) {
 		if (self->intro_ctr == 0) {
@@ -396,7 +439,7 @@ void WallBoss_update(WallBoss *self)
 			return;
 		} else if (self->intro_ctr == 2) {
 			FlxSprite_set_alpha(self->face, (FlxSprite_get_alpha(self->face) + 0.003));
-			FlxSprite_set_alpha(self->wall, (FlxSprite_set_alpha(self->lhand, (FlxSprite_set_alpha(self->rhand, FlxSprite_get_alpha(self->face)), FlxSprite_get_alpha(self->face))), (FlxSprite_set_alpha(self->rhand, FlxSprite_get_alpha(self->face)), FlxSprite_get_alpha(self->face))));
+			_t1 = self->wall, FlxSprite_set_alpha(_t1, (_t5 = ((_t2 = self->lhand, FlxSprite_set_alpha(_t2, (_t4 = (FlxSprite_set_alpha(self->rhand, (_t3 = FlxSprite_get_alpha(self->face))), _t3)))), _t4)));
 			if (FlxSprite_get_alpha(self->face) == 1) {
 				self->do_intro = false;
 			}
@@ -447,10 +490,10 @@ void WallBoss_update(WallBoss *self)
 			FlxSprite_play((FlxSprite *)self->face, "shoot", false);
 			FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
 			FlxGroup_setAll((FlxGroup *)self->face_bullets, "exists", any_bool(true), true);
-			for (_l1 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-				if (!list_has_item(_l1, _i1))
+			for (_l6 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+				if (!list_has_item(_l6, _i6))
 					continue;
-				s = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
+				s = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 				/* BARF */
 				if (s == NULL) {
 					continue;
@@ -458,9 +501,9 @@ void WallBoss_update(WallBoss *self)
 				AS3_NN(FlxSprite *, s)->x = (AS3_NN(FlxSprite *, self->face)->x + 32);
 				AS3_NN(FlxSprite *, s)->y = (AS3_NN(FlxSprite *, self->face)->y + 16);
 				AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, s), AS3_NN(FlxSprite *, s)->parabola_thing, NULL);
-				AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, s), AS3_NN(FlxSprite *, s)->parabola_thing, (_t2 = s, _t3 = (Number)(((int64_t)16 + (AS3_INT((8 * Math_random()))))), _t4 = (1 + (0.5 * Math_random())), Parabola_Thing_new(_t2, _t3, _t4, "offset", "y")));
+				_t7 = s, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t7), AS3_NN(FlxSprite *, _t7)->parabola_thing, (_t8 = s, _t9 = (Number)(((int64_t)16 + (AS3_INT((8 * Math_random()))))), _t10 = (1 + (0.5 * Math_random())), Parabola_Thing_new(_t8, _t9, _t10, "offset", "y")));
 				Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, s)->parabola_thing), "get_big");
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->velocity)->x = (Number)((_t5 = (-30), ((int64_t)_t5 + (AS3_INT((60 * Math_random()))))));
+				_t11 = AS3_NN(FlxSprite *, s)->velocity, AS3_NN(FlxPoint *, _t11)->x = (Number)((_t12 = (-30), ((int64_t)_t12 + (AS3_INT((60 * Math_random()))))));
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->velocity)->y = 30;
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->exists = true;
 				FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, s)->my_shadow), "get_small", false);
@@ -471,10 +514,10 @@ void WallBoss_update(WallBoss *self)
 		/* release bullets and chek for collisions. return to normal state */
 		/* when all bullets have hit the ground. */
 	} else if (self->s_face == self->s_face_shoot) {
-		for (_l6 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
-			if (!list_has_item(_l6, _i6))
+		for (_l13 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i13 = 0; _l13 != NULL && _i13 < _l13->length; _i13++) {
+			if (!list_has_item(_l13, _i13))
 				continue;
-			s = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
+			s = AS3_ITEM_TO(FlxSprite *, List_get(_l13, _i13), List_getObj(_l13, _i13), &FlxSprite_class);
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->x = AS3_NN(FlxSprite *, s)->x;
 			/* pin shadow to bullet */
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->y = AS3_NN(FlxSprite *, s)->y;
@@ -488,7 +531,7 @@ void WallBoss_update(WallBoss *self)
 					FlxSprite_play((FlxSprite *)s, "explode", false);
 					FlxSprite_play_sfx((FlxSprite *)self, "pop", false);
 					AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->exists = false;
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->velocity)->y = 0);
+					_t14 = AS3_NN(FlxSprite *, s)->velocity, AS3_NN(FlxPoint *, _t14)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->velocity)->y = 0);
 				} else {
 					if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, s)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, s)->_curFrame)) {
 						if (AS3_NN(FlxSprite *, s)->exists) {
@@ -573,8 +616,8 @@ void WallBoss_update(WallBoss *self)
 				self->nr_pushes = AS3_INT(any_to_num(List_get(self->max_nr_pushes, self->cur_phase)));
 			}
 		}
-		AS3_NN(FlxSprite *, self->lhand)->y = (_t7 = (self->lhand_init_pt->y + 4), (_t7 + (sin((self->t_float * 6.28)) * 8)));
-		AS3_NN(FlxSprite *, self->rhand)->y = (_t8 = (self->rhand_init_pt->y + 4), (_t8 - (sin((self->t_float * 6.28)) * 8)));
+		_t15 = self->lhand, AS3_NN(FlxSprite *, _t15)->y = (_t16 = (self->lhand_init_pt->y + 4), (_t16 + (sin((self->t_float * 6.28)) * 8)));
+		_t17 = self->rhand, AS3_NN(FlxSprite *, _t17)->y = (_t18 = (self->rhand_init_pt->y + 4), (_t18 - (sin((self->t_float * 6.28)) * 8)));
 		/* Logic for pushing */
 	} else if (self->s_hand == self->s_hand_push) {
 		sub_ctr = 0;
@@ -606,13 +649,13 @@ void WallBoss_update(WallBoss *self)
 					FlxSprite_play((FlxSprite *)self->rhand, "push", false);
 					FlxSprite_play_sfx((FlxSprite *)self, "push", false);
 					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = any_to_num(List_get(self->push_y_vel, self->cur_phase));
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->x = (_t9 = (-20), (_t9 - (40 * Math_random())));
+					_t19 = AS3_NN(FlxSprite *, self->rhand)->velocity, AS3_NN(FlxPoint *, _t19)->x = (_t20 = (-20), (_t20 - (40 * Math_random())));
 				}
 				if (self->push_type != 0) {
 					FlxSprite_play((FlxSprite *)self->lhand, "push", false);
 					FlxSprite_play_sfx((FlxSprite *)self, "push", false);
 					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = any_to_num(List_get(self->push_y_vel, self->cur_phase));
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->x = (20 + (40 * Math_random()));
+					_t21 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t21)->x = (20 + (40 * Math_random()));
 				}
 				self->ctr_hand_push++;
 			}
@@ -639,8 +682,8 @@ void WallBoss_update(WallBoss *self)
 				self->ctr_hand_push = 0;
 				FlxSprite_play((FlxSprite *)self->lhand, "idle", false);
 				FlxSprite_play((FlxSprite *)self->rhand, "idle", false);
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->x = 0);
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->x = 0);
+				_t22 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t22)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->x = 0);
+				_t23 = AS3_NN(FlxSprite *, self->rhand)->velocity, AS3_NN(FlxPoint *, _t23)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->x = 0);
 				WallBoss_set_next_push((WallBoss *)self);
 				self->nr_pushes--;
 				if (self->nr_pushes == 0) {
@@ -663,7 +706,7 @@ void WallBoss_update(WallBoss *self)
 			if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->rhand), "y", (self->tl->y + 16), 0.5)) {
 				self->ctr_hand_stomp++;
 				self->nr_falls = AS3_INT(any_to_num(List_get(self->max_nr_falls, self->cur_phase)));
-				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->lhand)->my_shadow)->visible = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->rhand)->my_shadow)->visible = true);
+				_t24 = AS3_NN(FlxSprite *, self->lhand)->my_shadow, AS3_NN(FlxSprite *, _t24)->visible = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->rhand)->my_shadow)->visible = true);
 			}
 			/* Stomp the rhand back and forth, have the lhand sort of follow the player */
 			/* state change when lhand stomps enough times */
@@ -718,7 +761,7 @@ void WallBoss_update(WallBoss *self)
 						if (self->nr_falls == 0) {
 							self->ctr_hand_stomp = 2;
 							AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->x = 0;
-							AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->rhand)->my_shadow)->visible = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->lhand)->my_shadow)->visible = false);
+							_t25 = AS3_NN(FlxSprite *, self->rhand)->my_shadow, AS3_NN(FlxSprite *, _t25)->visible = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->lhand)->my_shadow)->visible = false);
 						}
 					}
 					if ((AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->offset)->y < 8) && V_FlxObject_overlaps(AS3_NN(FlxSprite *, self->lhand)->my_shadow, (FlxBasic *)self->player, false, NULL)) {
@@ -791,22 +834,22 @@ void WallBoss_update(WallBoss *self)
 			if (AS3_NN(FlxSprite *, self->h_laser)->visible && !(FlxObject_get_flickering((FlxObject *)self->h_laser))) {
 				self->s_hand_h_laser_ctr++;
 				FlxSprite_play((FlxSprite *)self->h_laser, "move", false);
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 50);
+				_t26 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t26)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 50);
 			}
 		} else if (self->s_hand_h_laser_ctr == 1) {
 			if (AS3_NN(FlxSprite *, self->lhand)->y > (self->tl->y + ((Number)16 * 5))) {
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = (-65));
+				_t27 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t27)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = (-65));
 				self->s_hand_h_laser_ctr++;
 			}
 		} else if (self->s_hand_h_laser_ctr == 2) {
 			if (AS3_NN(FlxSprite *, self->lhand)->y < (self->tl->y + 18)) {
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 80);
+				_t28 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t28)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 80);
 				self->s_hand_h_laser_ctr++;
 			}
 		} else if (self->s_hand_h_laser_ctr == 3) {
 			if (AS3_NN(FlxSprite *, self->lhand)->y > (self->tl->y + ((Number)16 * 5))) {
 				self->s_hand_h_laser_ctr++;
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = (-20));
+				_t29 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t29)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = (-20));
 			}
 		} else {
 			if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->lhand), "y", self->lhand_init_pt->y, 1.5)) {
@@ -823,7 +866,7 @@ void WallBoss_update(WallBoss *self)
 			}
 			if (sub_ctr == 4) {
 				AS3_NN(FlxSprite *, self->h_laser)->visible = false;
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 0);
+				_t30 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t30)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 0);
 				self->s_hand = self->s_hand_float;
 				FlxSprite_play((FlxSprite *)self->lhand, "idle", false);
 				FlxSprite_play((FlxSprite *)self->rhand, "idle", false);
@@ -832,7 +875,7 @@ void WallBoss_update(WallBoss *self)
 		}
 	} else if (self->s_hand == self->s_hand_dying) {
 		if (AS3_NN(FlxSound *, AS3_NN(SoundData *, Registry_sound_data)->current_song)->playing) {
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = 0)));
+			_t31 = AS3_NN(FlxSprite *, self->rhand)->velocity, AS3_NN(FlxPoint *, _t31)->x = ((_t32 = AS3_NN(FlxSprite *, self->rhand)->velocity, AS3_NN(FlxPoint *, _t32)->y = ((_t33 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t33)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = 0)))));
 			SoundData_stop_current_song((SoundData *)Registry_sound_data);
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->sun_guy_death_s));
 			FlxG_flash(0xffffffffu, 3, any_obj(NULL), false);
@@ -851,15 +894,15 @@ void WallBoss_update(WallBoss *self)
 		FlxSprite_set_alpha(AS3_NN(FlxSprite *, self->lhand)->my_shadow, (FlxSprite_get_alpha(AS3_NN(FlxSprite *, self->lhand)->my_shadow) - self->fade_out_alpha_rate));
 		if (self->death_explosion_timer < 0) {
 			self->death_explosion_timer = self->tm_de;
-			for (_l10 = AS3_NN(FlxGroup *, self->death_explosions)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
-				if (!list_has_item(_l10, _i10))
+			for (_l34 = AS3_NN(FlxGroup *, self->death_explosions)->members, _i34 = 0; _l34 != NULL && _i34 < _l34->length; _i34++) {
+				if (!list_has_item(_l34, _i34))
 					continue;
-				de = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
+				de = AS3_ITEM_TO(FlxSprite *, List_get(_l34, _i34), List_getObj(_l34, _i34), &FlxSprite_class);
 				if (!(AS3_NN(FlxSprite *, de)->visible)) {
 					AS3_NN(FlxSprite *, de)->visible = true;
 					FlxSprite_play((FlxSprite *)de, "explode", false);
-					AS3_NN(FlxSprite *, de)->x = (_t11 = AS3_NN(FlxSprite *, self->wall)->x, (_t11 + (_t12 = ((160 - AS3_NN(FlxSprite *, de)->width)), (_t12 * Math_random()))));
-					AS3_NN(FlxSprite *, de)->y = (_t13 = AS3_NN(FlxSprite *, self->wall)->y, (_t13 + (32 * Math_random())));
+					_t35 = de, AS3_NN(FlxSprite *, _t35)->x = (_t36 = AS3_NN(FlxSprite *, self->wall)->x, (_t36 + (_t37 = ((160 - AS3_NN(FlxSprite *, de)->width)), (_t37 * Math_random()))));
+					_t38 = de, AS3_NN(FlxSprite *, _t38)->y = (_t39 = AS3_NN(FlxSprite *, self->wall)->y, (_t39 + (32 * Math_random())));
 					SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->enemy_explode_1_group, 1);
 					break;
 				} else {
@@ -878,7 +921,7 @@ void WallBoss_update(WallBoss *self)
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->lhand)->my_shadow)->visible = false;
 		}
 	} else if (self->s_hand == self->s_hand_dead) {
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 0)));
+		_t40 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t40)->x = ((_t41 = AS3_NN(FlxSprite *, self->rhand)->velocity, AS3_NN(FlxPoint *, _t41)->x = ((_t42 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t42)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = 0)))));
 	}
 	/* laser attacks */
 	SUPER(FlxBasic_update((FlxBasic *)self));

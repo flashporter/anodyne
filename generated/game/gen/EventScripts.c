@@ -216,16 +216,20 @@ bool EventScripts_check_x_zero(As3List *args)
 
 bool EventScripts_send_alpha_to(FlxSprite *o, Number target, Number rate)
 {
+	FlxSprite *_t1;
+	Number _t2;
+	FlxSprite *_t3;
+	Number _t4;
 	if (rate > 0) {
 		if (FlxSprite_get_alpha(o) >= target) {
 			return true;
 		}
-		FlxSprite_set_alpha(o, Math_min(1, (FlxSprite_get_alpha(o) + rate)));
+		_t1 = o, FlxSprite_set_alpha(_t1, (_t2 = Math_min(1, (FlxSprite_get_alpha(o) + rate))));
 	} else {
 		if (FlxSprite_get_alpha(o) <= target) {
 			return true;
 		}
-		FlxSprite_set_alpha(o, Math_max(0, (FlxSprite_get_alpha(o) + rate)));
+		_t3 = o, FlxSprite_set_alpha(_t3, (_t4 = Math_max(0, (FlxSprite_get_alpha(o) + rate))));
 	}
 	return false;
 	return false;
@@ -362,12 +366,13 @@ void EventScripts_make_explosion_and_sound(FlxSprite *enemy, int32_t ignore, int
 void EventScripts_boss_drop_health_up(int32_t x, int32_t y)
 {
 	HealthPickup *hp = NULL;
-	const char *_t1;
+	HealthPickup *_t1;
 	const char *_t2;
 	const char *_t3;
+	const char *_t4;
 	As3_traceOn ? as3_trace("Boss dropping health up") : (void)0;
 	hp = HealthPickup_new(x, y, HealthPickup_HP_EXTEND, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), NULL);
-	AS3_STORE_FIELD(As3Xml *, AS3_NN(HealthPickup *, hp), AS3_NN(HealthPickup *, hp)->xml, (_t1 = as3_num_toString(x, 10), _t2 = as3_num_toString(y, 10), _t3 = as3_num_toString(HealthPickup_HP_EXTEND, 10), EventScripts_fake_xml("HealthPickup", _t1, _t2, _t3, "true", "2", "0")));
+	_t1 = hp, AS3_STORE_FIELD(As3Xml *, AS3_NN(HealthPickup *, _t1), AS3_NN(HealthPickup *, _t1)->xml, (_t2 = as3_num_toString(x, 10), _t3 = as3_num_toString(y, 10), _t4 = as3_num_toString(HealthPickup_HP_EXTEND, 10), EventScripts_fake_xml("HealthPickup", _t2, _t3, _t4, "true", "2", "0")));
 	dyn_callv_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "stateful_gridXML"), "appendChild", 1, (Any[]){any_obj(AS3_NN(HealthPickup *, hp)->xml)});
 	dyn_callv_site(&_dx21, NULL, dyn_get_site(&_dx20, NULL, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "bg_sprites"), "add", 1, (Any[]){any_obj(hp)});
 }
@@ -384,8 +389,10 @@ void EventScripts_boss_drop_health_up(int32_t x, int32_t y)
 As3Xml *EventScripts_fake_xml(const char *name, const char *x, const char *y, const char *type_attr, const char *alive, const char *p, const char *frame)
 {
 	As3Xml *xml = NULL;
+	const char *_t1;
+	const char *_t2;
 	xml = Xml_parse("<Root x=\"0\" y=\"0\" p=\"\" alive=\"\" type=\"\" frame=\"\"/>");
-	As3_traceOn ? as3_trace(Xml_toXMLString(xml)) : (void)0;
+	_t1 = Xml_toXMLString(xml), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	Xml_setName(xml, name);
 	Xml_setAttr(xml, "p", p);
 	Xml_setAttr(xml, "x", x);
@@ -393,7 +400,7 @@ As3Xml *EventScripts_fake_xml(const char *name, const char *x, const char *y, co
 	Xml_setAttr(xml, "frame", frame);
 	Xml_setAttr(xml, "alive", alive);
 	Xml_setAttr(xml, "type", type_attr);
-	As3_traceOn ? as3_trace(Xml_toXMLString(xml)) : (void)0;
+	_t2 = Xml_toXMLString(xml), (As3_traceOn ? as3_trace(_t2) : (void)0);
 	return xml;
 	return NULL;
 }
@@ -408,10 +415,12 @@ void EventScripts_rotate_about_center_of_sprite(FlxSprite *pivot, Any rotatee, N
 {
 	Number pivot_x = NAN;
 	Number pivot_y = NAN;
+	Any _t1;
+	Any _t2;
 	pivot_x = (AS3_NN(FlxSprite *, pivot)->x + ((Number)(AS3_NN(FlxSprite *, pivot)->width) / 2));
 	pivot_y = (AS3_NN(FlxSprite *, pivot)->y + ((Number)(AS3_NN(FlxSprite *, pivot)->height) / 2));
-	dyn_set_site(&_dx23, NULL, rotatee, "x", any_num((((cos(any_to_num(dyn_get_site(&_dx22, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_x) + off_x)));
-	dyn_set_site(&_dx25, NULL, rotatee, "y", any_num((((sin(any_to_num(dyn_get_site(&_dx24, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_y) + off_y)));
+	_t1 = rotatee, dyn_set_site(&_dx23, NULL, _t1, "x", any_num((((cos(any_to_num(dyn_get_site(&_dx22, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_x) + off_x)));
+	_t2 = rotatee, dyn_set_site(&_dx25, NULL, _t2, "y", any_num((((sin(any_to_num(dyn_get_site(&_dx24, NULL, rotatee, "rotate_angle"))) * (radius)) + pivot_y) + off_y)));
 	dyn_set_site(&_dx27, NULL, rotatee, "rotate_angle", any_num(as3_mod(any_to_num((any_add(dyn_get_site(&_dx26, NULL, rotatee, "rotate_angle"), any_num(velocity)))), 6.28)));
 }
 
@@ -493,6 +502,7 @@ FlxBitmapFont *EventScripts_init_bitmap_font(const char *text, const char *align
 	FlxBitmapFont *b = NULL;
 	int _s1;
 	const char *_t2;
+	FlxPoint *_t3;
 	_t2 = type;
 	_s1 = as3_streq(_t2, "apple_black") ? 0 : as3_streq(_t2, "apple_white") ? 1 : as3_streq(_t2, "apple_white_OLD") ? 2 : as3_streq(_t2, "black") ? 3 : 4;
 	switch (_s1) {
@@ -537,7 +547,7 @@ FlxBitmapFont *EventScripts_init_bitmap_font(const char *text, const char *align
 	AS3_NN(FlxBitmapFont *, b)->x = x;
 	AS3_NN(FlxBitmapFont *, b)->y = y;
 	if (scrollFactor == NULL) {
-		AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, b)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, b)->scrollFactor)->y = 0);
+		_t3 = AS3_NN(FlxBitmapFont *, b)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, b)->scrollFactor)->y = 0);
 	} else {
 		AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, b)->scrollFactor)->x = scrollFactor->x;
 		AS3_NN(FlxPoint *, AS3_NN(FlxBitmapFont *, b)->scrollFactor)->y = scrollFactor->y;
@@ -636,12 +646,13 @@ uint32_t EventScripts_get_entity_to_entity_dir(int32_t e1x, int32_t e1y, int32_t
  */
 const char *EventScripts_face_and_play(Any e1, Any e2, const char *prefix)
 {
-	int _s1;
-	Any _t2;
-	dyn_set_site(&_dx43, NULL, e1, "facing", any_num(EventScripts_get_entity_to_entity_dir(AS3_INT(any_to_num(dyn_get_site(&_dx39, NULL, e1, "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx40, NULL, e1, "y"))), AS3_INT(any_to_num(dyn_get_site(&_dx41, NULL, e2, "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx42, NULL, e2, "y"))))));
-	_t2 = dyn_get_site(&_dx44, NULL, e1, "facing");
-	_s1 = any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) ? 0 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) ? 1 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) ? 2 : any_strict_eq(_t2, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) ? 3 : -1;
-	switch (_s1) {
+	Any _t1;
+	int _s2;
+	Any _t3;
+	_t1 = e1, dyn_set_site(&_dx43, NULL, _t1, "facing", any_num(EventScripts_get_entity_to_entity_dir(AS3_INT(any_to_num(dyn_get_site(&_dx39, NULL, e1, "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx40, NULL, e1, "y"))), AS3_INT(any_to_num(dyn_get_site(&_dx41, NULL, e2, "x"))), AS3_INT(any_to_num(dyn_get_site(&_dx42, NULL, e2, "y"))))));
+	_t3 = dyn_get_site(&_dx44, NULL, e1, "facing");
+	_s2 = any_strict_eq(_t3, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)))) ? 0 : any_strict_eq(_t3, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)))) ? 1 : any_strict_eq(_t3, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) ? 2 : any_strict_eq(_t3, any_num((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))) ? 3 : -1;
+	switch (_s2) {
 	case 0:
 		dyn_callv_site(&_dx45, NULL, e1, "play", 1, (Any[]){any_str(AS3_CAT(prefix, "_u"))});
 		break;
@@ -656,7 +667,7 @@ const char *EventScripts_face_and_play(Any e1, Any e2, const char *prefix)
 		break;
 		;
 	}
-	return any_coerce_str(((any_is_null(dyn_get_site(&_dx51, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_dx50, NULL, dyn_get_site(&_dx49, NULL, e1, "_curAnim"), "name")));
+	return any_coerce_str(((any_is_null(dyn_get_site(&_dx49, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_dx51, NULL, dyn_get_site(&_dx50, NULL, e1, "_curAnim"), "name")));
 	return NULL;
 }
 
@@ -681,7 +692,7 @@ const char *EventScripts_play_based_on_facing(Any e1, const char *prefix)
 		break;
 		;
 	}
-	return any_coerce_str(((any_is_null(dyn_get_site(&_dx59, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_dx58, NULL, dyn_get_site(&_dx57, NULL, e1, "_curAnim"), "name")));
+	return any_coerce_str(((any_is_null(dyn_get_site(&_dx57, NULL, e1, "_curAnim"))) ? any_str("") : dyn_get_site(&_dx59, NULL, dyn_get_site(&_dx58, NULL, e1, "_curAnim"), "name")));
 	return NULL;
 }
 
@@ -747,13 +758,14 @@ FlxSprite *EventScripts_make_shadow(const char *name, bool visible, int32_t fps)
  */
 FlxSprite *EventScripts_init_autosave_icon(FlxSprite *autosave_icon, const void *autosave_icon_embed)
 {
+	FlxPoint *_t1;
 	autosave_icon = FlxSprite_new((Number)(((int64_t)((int64_t)160 - 80) - 32)), 20, NULL);
 	/* (160 - 2 - 64, 20 + 160 - 2 - 64); */
 	FlxSprite_loadGraphic((FlxSprite *)autosave_icon, autosave_icon_embed, true, false, 64, 16, false);
 	AS3_NN(FlxSprite *, autosave_icon)->visible = false;
 	V_FlxSprite_addAnimation(autosave_icon, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, true);
 	FlxSprite_play((FlxSprite *)autosave_icon, "a", false);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, autosave_icon)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, autosave_icon)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, autosave_icon)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, autosave_icon)->scrollFactor)->y = 0);
 	return autosave_icon;
 	return NULL;
 }

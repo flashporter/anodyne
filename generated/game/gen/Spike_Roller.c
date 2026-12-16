@@ -260,8 +260,10 @@ void Spike_Roller_bounce_logic(Spike_Roller *self)
 
 void Spike_Roller_update(Spike_Roller *self)
 {
-	int _s1;
-	int32_t _t2;
+	FlxPoint *_t1;
+	int _s2;
+	int32_t _t3;
+	FlxSprite *_t4;
 	AS3_SELF(self);
 	if (!self->added_extras) {
 		self->added_extras = true;
@@ -293,7 +295,7 @@ void Spike_Roller_update(Spike_Roller *self)
 			self->x = self->init_pt->x;
 			self->y = self->init_pt->y;
 		} else {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		}
 		return;
 	} else {
@@ -303,9 +305,9 @@ void Spike_Roller_update(Spike_Roller *self)
 		Spike_Roller_bounce_logic((Spike_Roller *)self);
 		return;
 	}
-	_t2 = self->state;
-	_s1 = (_t2 == self->s_hidden) ? 0 : (_t2 == self->s_fall) ? 1 : (_t2 == self->s_roll) ? 2 : (_t2 == self->s_stopped) ? 3 : -1;
-	switch (_s1) {
+	_t3 = self->state;
+	_s2 = (_t3 == self->s_hidden) ? 0 : (_t3 == self->s_fall) ? 1 : (_t3 == self->s_roll) ? 2 : (_t3 == self->s_stopped) ? 3 : -1;
+	switch (_s2) {
 	case 0:
 		if (V_FlxObject_overlaps(self->player, (FlxBasic *)self->my_shadow, false, NULL)) {
 			self->state = self->s_fall;
@@ -313,7 +315,7 @@ void Spike_Roller_update(Spike_Roller *self)
 			AS3_NN(FlxSprite *, self->my_shadow)->exists = true;
 			self->exists = true;
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->fall1));
-			AS3_NN(FlxSprite *, self->my_shadow)->visible = (self->visible = true);
+			_t4 = self->my_shadow, AS3_NN(FlxSprite *, _t4)->visible = (self->visible = true);
 		}
 		break;
 	case 1:

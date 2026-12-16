@@ -304,6 +304,9 @@ void Intra_ctor(Intra *self)
 	As3List *_t1;
 	int32_t _t2;
 	As3List *_t3;
+	const void *_t4;
+	const void *_t5;
+	const void *_t6;
 	AS3_STORE_FIELD(Point *, self, self->full_scale_offset, Point_alloc(0, 0));
 	AS3_STORE_FIELD(Rectangle *, self, self->no_zone, Rectangle_alloc(1, 1, 1, 1));
 	AS3_STORE_FIELD(As3List *, self, self->move_ids, List_new());
@@ -314,10 +317,10 @@ void Intra_ctor(Intra *self)
 	}
 	(Registry_inited ? (void)0 : Registry_static_init()), Registry_embed2saveXML();
 	(Registry_inited ? (void)0 : Registry_static_init()), Registry_checkDoorInfo();
-	Registry_sound_data = SoundData_new();
+	_t4 = &Registry_class, AS3_STORE_WB(SoundData *, Registry_sound_data, SoundData_new());
 	Common_Sprites_init();
 	(DH_inited ? (void)0 : DH_static_init()), DH_init_dialogue_state(false);
-	Registry_CUR_HEALTH = (Registry_MAX_HEALTH = 6);
+	_t5 = &Registry_class, Registry_CUR_HEALTH = (Registry_MAX_HEALTH = 6);
 	Multitouch_inputMode = MultitouchInputMode_TOUCH_POINT;
 	Intra_is_demo = true;
 	/* Lots of little flags of whether debug stuff works - set true for release */
@@ -375,7 +378,7 @@ void Intra_ctor(Intra *self)
 	/* super(160, 180,  active, 3, 60,30); */
 	FlxG_set_volume(1);
 	if (Intra_is_ouya) {
-		(*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)) = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("ENTER"), any_str("OUYA_A"), any_str("Z"), any_str("OUYA_START"));
+		_t6 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("ENTER"), any_str("OUYA_A"), any_str("Z"), any_str("OUYA_START")));
 		Main_debugstring = AS3_CAT(Main_debugstring, "event listener added\n");
 		V_EventDispatcher_addEventListener(((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)Intra_handle_back_menu), false, 0, true);
 	}
@@ -384,6 +387,8 @@ void Intra_ctor(Intra *self)
 void Intra_update(Intra *self)
 {
 	int32_t long_length = 0;
+	const void *_t1;
+	Bitmap *_t2;
 	AS3_SELF(self);
 	if (Intra_is_mobile && (Intra_icon_thumb != NULL)) {
 		if (self->thumb_icon_timer > 0) {
@@ -463,7 +468,7 @@ void Intra_update(Intra *self)
 				SoundMixer_audioPlaybackMode = AudioPlaybackMode_AMBIENT;
 			} else {
 				AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_FULL_SCREEN_INTERACTIVE);
-				Main_debugstring = AS3_CAT(Main_debugstring, AS3_CAT(as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth, 10), ".", as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight, 10), "\n", as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth, 10), ".", as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight, 10), "\n"));
+				_t1 = &Main_class, AS3_STORE_WB(const char *, Main_debugstring, AS3_CAT(Main_debugstring, AS3_CAT(as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth, 10), ".", as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight, 10), "\n", as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth, 10), ".", as3_num_toString(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight, 10), "\n")));
 				self->activate_timer = 1;
 				self->force_normalize = true;
 			}
@@ -479,7 +484,7 @@ void Intra_update(Intra *self)
 			AS3_STORE_WB(const char *, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->systemIdleMode, SystemIdleMode_KEEP_AWAKE);
 			long_length = ((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth > AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight) ? AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth : AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight);
 			AS3_STORE_FIELD(Bitmap *, self, self->mobile_bg, Bitmap_new(BitmapData_new((int32_t)(uint32_t)(((int64_t)long_length + 100)), (int32_t)(uint32_t)(((int64_t)long_length + 100)), true, 0xff06101bu), "auto", false));
-			AS3_NN(Bitmap *, self->mobile_bg)->x = (AS3_NN(Bitmap *, self->mobile_bg)->y = 0);
+			_t2 = self->mobile_bg, AS3_NN(Bitmap *, _t2)->x = (AS3_NN(Bitmap *, self->mobile_bg)->y = 0);
 			DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)self->mobile_bg, 0);
 			Intra_position_ui((Intra *)self);
 			/* These don't need to be added to check for logical overlaps!! */
@@ -783,10 +788,9 @@ void Intra_handle_touch_move(Intra *self, Any e)
 	uint32_t flags = 0;
 	Number mx = NAN;
 	Number my = NAN;
-	Number _t1;
-	Number _t2;
-	Number _t3;
-	Number _t4;
+	const void *_t1;
+	const void *_t2;
+	const void *_t3;
 	AS3_SELF(self);
 	x = AS3_INT(any_to_num(dyn_get_site(&_dx1, &Intra_class, e, "stageX")));
 	y = AS3_INT(any_to_num(dyn_get_site(&_dx2, &Intra_class, e, "stageY")));
@@ -836,30 +840,30 @@ void Intra_handle_touch_move(Intra *self, Any e)
 	/* } */
 	flags = AS3_UINT(0x0);
 	if (Intra_inside((Intra *)self, x, y, any_obj(self->up_sprite))) {
-		_t1 = ((int32_t)(flags) | 8), flags = AS3_UINT(_t1), _t1;
+		flags = AS3_UINT(((int32_t)(flags) | 8));
 		/* U */
 		Keys_FORCE_UP = true;
 		Keys_FORCE_DOWN = false;
 	} else if (Intra_inside((Intra *)self, x, y, any_obj(self->down_sprite))) {
 		Keys_FORCE_UP = false;
-		_t2 = ((int32_t)(flags) | 2), flags = AS3_UINT(_t2), _t2;
+		flags = AS3_UINT(((int32_t)(flags) | 2));
 		/* D */
 		Keys_FORCE_DOWN = true;
 	} else {
-		Keys_FORCE_DOWN = (Keys_FORCE_UP = false);
+		_t1 = &Keys_class, Keys_FORCE_DOWN = (Keys_FORCE_UP = false);
 	}
 	if (Intra_inside((Intra *)self, x, y, any_obj(self->left_sprite))) {
-		_t3 = ((int32_t)(flags) | 1), flags = AS3_UINT(_t3), _t3;
+		flags = AS3_UINT(((int32_t)(flags) | 1));
 		/* L */
 		Keys_FORCE_LEFT = true;
 		Keys_FORCE_RIGHT = false;
 	} else if (Intra_inside((Intra *)self, x, y, any_obj(self->right_sprite))) {
-		_t4 = ((int32_t)(flags) | 4), flags = AS3_UINT(_t4), _t4;
+		flags = AS3_UINT(((int32_t)(flags) | 4));
 		/* R */
 		Keys_FORCE_RIGHT = true;
 		Keys_FORCE_LEFT = false;
 	} else {
-		Keys_FORCE_RIGHT = (Keys_FORCE_LEFT = false);
+		_t2 = &Keys_class, Keys_FORCE_RIGHT = (Keys_FORCE_LEFT = false);
 	}
 	if ((int64_t)flags != (int64_t)0) {
 		if (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx6, &Intra_class, e, "touchPointID")) == (-1)) {
@@ -867,7 +871,7 @@ void Intra_handle_touch_move(Intra *self, Any e)
 		}
 		mx = (AS3_NN(Bitmap *, Intra_icon_dpad)->x + (((Number)(V_DisplayObject_get_width(Intra_icon_dpad)) / 2)));
 		my = (AS3_NN(Bitmap *, Intra_icon_dpad)->y + (((Number)(V_DisplayObject_get_height(Intra_icon_dpad)) / 2)));
-		Player_Player_mobile_angle = Math_atan2((my - y), (x - mx));
+		_t3 = &Player_class, Player_Player_mobile_angle = Math_atan2((my - y), (x - mx));
 		Player_Player_mobile_timer = 1;
 		self->thumb_icon_timer = 0.25;
 		AS3_NN(Bitmap *, Intra_icon_thumb)->x = (x - ((Number)(V_DisplayObject_get_width(Intra_icon_thumb)) / 2));
@@ -930,6 +934,9 @@ void Intra_handle_mouse_click(Intra *self, Any e)
 	int32_t abc = 0;
 	Any et = ANY_NULL;
 	bool doreturn = false;
+	const void *_t1;
+	const void *_t2;
+	const void *_t3;
 	AS3_SELF(self);
 	if (Registry_keywatch == NULL) {
 		return;
@@ -1019,7 +1026,7 @@ void Intra_handle_mouse_click(Intra *self, Any e)
 		/* if the movement caused movement via the dpad */
 		/* then if it is released it should stop all movement */
 		if ((Rectangle_contains((Rectangle *)self->no_zone, any_to_num(dyn_get_site(&_dx53, &Intra_class, e, "stageX")), any_to_num(dyn_get_site(&_dx54, &Intra_class, e, "stageY"))) || (List_indexOf(AS3_NN(As3List *, self->game_move_ids), dyn_get_site(&_dx55, &Intra_class, e, "touchPointID")) != (-1))) || (List_indexOf(AS3_NN(As3List *, self->actually_moved_ids), dyn_get_site(&_dx56, &Intra_class, e, "touchPointID")) != (-1))) {
-			Keys_FORCE_DOWN = (Keys_FORCE_LEFT = (Keys_FORCE_RIGHT = (Keys_FORCE_UP = false)));
+			_t1 = &Keys_class, Keys_FORCE_DOWN = ((_t2 = &Keys_class, Keys_FORCE_LEFT = ((_t3 = &Keys_class, Keys_FORCE_RIGHT = (Keys_FORCE_UP = false)))));
 		}
 		if (Intra_inside((Intra *)self, AS3_INT(any_to_num(dyn_get_site(&_dx57, &Intra_class, e, "stageX"))), AS3_INT(any_to_num(dyn_get_site(&_dx58, &Intra_class, e, "stageY"))), any_obj(self->left_sprite))) {
 			Keys_FORCE_LEFT = false;
@@ -1116,6 +1123,9 @@ void Intra_resize(Intra *self)
 {
 	Number ratio = NAN;
 	int32_t ssp = 0;
+	Any _t1;
+	Any _t2;
+	DisplayObject *_t3;
 	AS3_SELF(self);
 	if (any_is_null(AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow)) {
 		return;
@@ -1133,8 +1143,8 @@ void Intra_resize(Intra *self)
 		/* Windowed */
 		ratio = ((Number)Intra_scale_factor / 3);
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_NORMAL);
-		dyn_set_site(&_dx100, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
-		dyn_set_site(&_dx101, &Intra_class, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
+		_t1 = AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, dyn_set_site(&_dx100, &Intra_class, _t1, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
+		_t2 = AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, dyn_set_site(&_dx101, &Intra_class, _t2, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
 		AS3_NN(DisplayObject *, Preloader_display)->scaleX = ratio;
 		AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio;
 		self->x = (self->y = 0);
@@ -1171,7 +1181,7 @@ void Intra_resize(Intra *self)
 			self->y = 0;
 			self->is_landscape = true;
 		}
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = (AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio);
+		_t3 = Preloader_display, AS3_NN(DisplayObject *, _t3)->scaleX = (AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio);
 		/* For some reason this scale value gets set or something if I do it earlier. oh well! */
 		self->full_scale_offset->x = self->x;
 		self->full_scale_offset->y = self->y;
@@ -1208,11 +1218,13 @@ void Intra_debug_mode(Intra *self)
 const void *Intra_make_play_or_roam_state(void)
 {
 	const void *state = NULL;
+	Any _t1;
+	Any _t2;
 	(Registry_inited ? (void)0 : Registry_static_init()), Registry_set_is_playstate(Registry_CURRENT_MAP_NAME);
 	if (Registry_is_playstate) {
-		state = &PlayState_class;
+		state = ((_t1 = any_class(&PlayState_class)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
 	} else {
-		state = &RoamState_class;
+		state = ((_t2 = any_class(&RoamState_class)), _t2.tag == ANY_T_CLASS ? any_to_classref(_t2) : NULL);
 	}
 	return state;
 	return NULL;
@@ -1225,6 +1237,7 @@ void Intra_update_not_mobile(Intra *self)
 	int32_t ssp = 0;
 	Bitmap *_b = NULL;
 	int32_t poop = 0;
+	DisplayObject *_t1;
 	AS3_SELF(self);
 	if (Intra_is_ouya) {
 		if (!self->did_mobile_setup) {
@@ -1236,7 +1249,7 @@ void Intra_update_not_mobile(Intra *self)
 					maybe_y = ((Number)(AS3_INT((3 * (((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight) / 540.0))))) / 3.0);
 					self->ratio = ((maybe_x < maybe_y) ? maybe_x : maybe_y);
 				}
-				AS3_NN(DisplayObject *, Preloader_display)->scaleX = (AS3_NN(DisplayObject *, Preloader_display)->scaleY = self->ratio);
+				_t1 = Preloader_display, AS3_NN(DisplayObject *, _t1)->scaleX = (AS3_NN(DisplayObject *, Preloader_display)->scaleY = self->ratio);
 				ssp = 0;
 				ssp = AS3_INT(((Number)((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth - ((480 * self->ratio)))) / 2));
 				self->x = ((Number)ssp / self->ratio);
@@ -1449,6 +1462,9 @@ void Intra_resize_mobile_game(Intra *self)
 {
 	int32_t l = 0;
 	int32_t s = 0;
+	UI_Offsets *_t1;
+	UI_Offsets *_t2;
+	UI_Offsets *_t3;
 	AS3_SELF(self);
 	As3_traceOn ? as3_trace(AS3_CAT("resize Scale ctr", " ", as3_num_str(Intra_scale_ctr))) : (void)0;
 	As3_traceOn ? as3_trace(AS3_CAT("fit: ", " ", as3_num_str(Intra_SCALE_TYPE_FIT))) : (void)0;
@@ -1461,15 +1477,15 @@ void Intra_resize_mobile_game(Intra *self)
 	}
 	if (Intra_scale_ctr == Intra_SCALE_TYPE_FIT) {
 		if (self->oriented_portrait) {
-			AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game = Math_min(((Number)(((Number)((Number)2 * l) / 3)) / 480.0), ((Number)s / 480.0));
+			_t1 = Main_ui_offsets, AS3_NN(UI_Offsets *, _t1)->scale_portrait_game = Math_min(((Number)(((Number)((Number)2 * l) / 3)) / 480.0), ((Number)s / 480.0));
 		} else {
 			AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game = ((Number)s / 540.0);
 		}
 	} else {
 		if (self->oriented_portrait) {
-			AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game = ((Number)(AS3_INT((3 * Math_min(((Number)(((Number)((Number)2 * l) / 3)) / 480.0), ((Number)s / 480.0))))) / 3.0);
+			_t2 = Main_ui_offsets, AS3_NN(UI_Offsets *, _t2)->scale_portrait_game = ((Number)(AS3_INT((3 * Math_min(((Number)(((Number)((Number)2 * l) / 3)) / 480.0), ((Number)s / 480.0))))) / 3.0);
 		} else {
-			AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game = ((Number)(AS3_INT((3 * (((Number)s / 540.0))))) / 3.0);
+			_t3 = Main_ui_offsets, AS3_NN(UI_Offsets *, _t3)->scale_landscape_game = ((Number)(AS3_INT((3 * (((Number)s / 540.0))))) / 3.0);
 		}
 	}
 	if (self->oriented_portrait) {
@@ -1719,6 +1735,7 @@ void Intra_position_bars(Intra *self)
 	Bitmap *right_bar_data = NULL;
 	Rectangle *r = NULL;
 	Point *p = NULL;
+	Bitmap *_t1;
 	AS3_SELF(self);
 	if (Intra_left_bar != NULL) {
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_left_bar);
@@ -1742,7 +1759,7 @@ void Intra_position_bars(Intra *self)
 		p->y += 2;
 	}
 	AS3_NN(Bitmap *, Intra_left_bar)->x = (self->no_zone->x - 4);
-	AS3_NN(Bitmap *, Intra_left_bar)->y = (AS3_NN(Bitmap *, Intra_right_bar)->y = self->no_zone->y);
+	_t1 = Intra_left_bar, AS3_NN(Bitmap *, _t1)->y = (AS3_NN(Bitmap *, Intra_right_bar)->y = self->no_zone->y);
 	AS3_NN(Bitmap *, Intra_right_bar)->x = ((self->no_zone->x + self->no_zone->width));
 	DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_left_bar, 1);
 	DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_right_bar, 2);
@@ -1765,8 +1782,14 @@ void Intra_move_from_touching_game_area(Intra *self, int32_t x, int32_t y)
 	Number xoff = NAN;
 	Number yoff = NAN;
 	Number slope = NAN;
+	const void *_t1;
+	const void *_t2;
+	const void *_t3;
+	const void *_t4;
+	const void *_t5;
+	const void *_t6;
 	AS3_SELF(self);
-	Keys_FORCE_DOWN = (Keys_FORCE_RIGHT = (Keys_FORCE_LEFT = (Keys_FORCE_UP = false)));
+	_t1 = &Keys_class, Keys_FORCE_DOWN = ((_t2 = &Keys_class, Keys_FORCE_RIGHT = ((_t3 = &Keys_class, Keys_FORCE_LEFT = (Keys_FORCE_UP = false)))));
 	regx = 0;
 	regy = 0;
 	/* Relative to topleft corner of 10x10 game area */
@@ -1801,7 +1824,7 @@ void Intra_move_from_touching_game_area(Intra *self, int32_t x, int32_t y)
 			Keys_FORCE_DOWN = true;
 			return;
 		} else {
-			Keys_FORCE_DOWN = (Keys_FORCE_UP = (Keys_FORCE_LEFT = (Keys_FORCE_RIGHT = false)));
+			_t4 = &Keys_class, Keys_FORCE_DOWN = ((_t5 = &Keys_class, Keys_FORCE_UP = ((_t6 = &Keys_class, Keys_FORCE_LEFT = (Keys_FORCE_RIGHT = false)))));
 			return;
 		}
 	}
@@ -1862,6 +1885,10 @@ void Intra_handle_orientation_change(Intra *self, StageOrientationEvent *e, cons
 {
 	bool force_landscape = false;
 	bool force_portrait = false;
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	force_landscape = false;
 	force_portrait = false;
@@ -1896,8 +1923,8 @@ void Intra_handle_orientation_change(Intra *self, StageOrientationEvent *e, cons
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_NORMAL);
 		self->t_back_dim = 0.5;
 	}
-	As3_traceOn ? as3_trace(AS3_CAT(as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth), " ", as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight))) : (void)0;
-	As3_traceOn ? as3_trace(AS3_CAT(as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth), " ", as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight))) : (void)0;
+	_t1 = as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth), _t2 = as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight), (As3_traceOn ? as3_trace(AS3_CAT(_t1, " ", _t2)) : (void)0);
+	_t3 = as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth), _t4 = as3_num_str(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight), (As3_traceOn ? as3_trace(AS3_CAT(_t3, " ", _t4)) : (void)0);
 	Intra_position_bars((Intra *)self);
 }
 
@@ -1931,7 +1958,6 @@ static BitmapData *Intra_fn1(Intra_position_ui_env *_penv, BitmapData *bitmapDat
 	Matrix_scale((Matrix *)matrix, scale, scale);
 	BitmapData_draw((BitmapData *)result, (const BitmapData *)bitmapData, (const Matrix *)matrix, NULL, NULL, NULL, false);
 	return result;
-	return NULL;
 	return NULL;
 }
 

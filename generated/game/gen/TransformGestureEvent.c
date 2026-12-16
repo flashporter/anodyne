@@ -48,8 +48,12 @@ void TransformGestureEvent_ctor(TransformGestureEvent *self, const char *type, b
 
 Event *TransformGestureEvent_clone(TransformGestureEvent *self)
 {
+	TransformGestureEvent *e = NULL;
 	AS3_SELF(self);
-	return (Event *)TransformGestureEvent_new(self->type, self->bubbles, self->cancelable, self->phase, self->localX, self->localY, self->scaleX, self->scaleY, self->rotation, self->offsetX, self->offsetY);
+	/* the fields the constructor does not take, or they are lost when an event is dispatched again (audit DR4) */
+	e = TransformGestureEvent_new(self->type, self->bubbles, self->cancelable, self->phase, self->localX, self->localY, self->scaleX, self->scaleY, self->rotation, self->offsetX, self->offsetY);
+	AS3_NN(TransformGestureEvent *, e)->velocity = self->velocity;
+	return (Event *)e;
 	return NULL;
 }
 

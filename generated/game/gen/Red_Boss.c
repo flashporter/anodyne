@@ -176,7 +176,10 @@ void Red_Boss_ctor(Red_Boss *self, As3Xml *_xml, PlayState *_parent, Player *_pl
 	Any _t3;
 	Number _t4;
 	FlxSprite *_t5;
-	Number _t6;
+	FlxSprite *_t6;
+	FlxSprite *_t7;
+	Number _t8;
+	FlxSprite *_t9;
 	self->cid = CLASS_ID_RED_BOSS;
 	AS3_STORE_FIELD(FlxSprite *, self, self->small_wave, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->big_wave, FlxSprite_new(0, 0, NULL));
@@ -240,8 +243,8 @@ void Red_Boss_ctor(Red_Boss *self, As3Xml *_xml, PlayState *_parent, Player *_pl
 		V_FlxSprite_addAnimation(b, "move", LIST(any_num(0), any_num(1)), 12, true);
 		V_FlxSprite_addAnimation(b, "explode", LIST(any_num(2), any_num(3), any_num(4), any_num(4)), 14, false);
 		/* load bulet shadow gfx */
-		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, b), AS3_NN(FlxSprite *, b)->parabola_thing, (_t5 = b, _t6 = (1.2 + Math_random()), Parabola_Thing_new(_t5, 48, _t6, "offset", "y")));
+		_t5 = b, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
+		_t6 = b, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t6), AS3_NN(FlxSprite *, _t6)->parabola_thing, (_t7 = b, _t8 = (1.2 + Math_random()), Parabola_Thing_new(_t7, 48, _t8, "offset", "y")));
 		Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 		AS3_NN(FlxSprite *, b)->visible = true;
 		FlxSprite_play((FlxSprite *)b, "move", false);
@@ -281,7 +284,7 @@ void Red_Boss_ctor(Red_Boss *self, As3Xml *_xml, PlayState *_parent, Player *_pl
 	V_FlxSprite_addAnimation(self->big_wave, "rise", LIST(any_num(2), any_num(1), any_num(0)), 8, false);
 	V_FlxSprite_addAnimation(self->big_wave, "fall", LIST(any_num(1), any_num(2), any_num(3)), 8, false);
 	FlxSprite_play((FlxSprite *)self->big_wave, "move", false);
-	AS3_NN(FlxSprite *, self->big_wave)->exists = (AS3_NN(FlxSprite *, self->small_wave)->exists = false);
+	_t9 = self->big_wave, AS3_NN(FlxSprite *, _t9)->exists = (AS3_NN(FlxSprite *, self->small_wave)->exists = false);
 	/* SFX* */
 	FlxSprite_add_sfx((FlxSprite *)self, "rise_from_water", any_obj(AS3_NN(SoundData *, Registry_sound_data)->bubble_loop));
 	FlxSprite_add_sfx((FlxSprite *)self, "bubble", any_obj(AS3_NN(SoundData *, Registry_sound_data)->bubble_group));
@@ -344,6 +347,10 @@ void Red_Boss_update(Red_Boss *self)
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
+	FlxPoint *_t3;
+	FlxSprite *_t4;
+	FlxPoint *_t5;
+	FlxPoint *_t6;
 	AS3_SELF(self);
 	self->timer += FlxG_elapsed;
 	AS3_NN(FlxSprite *, self->ripple)->x = (self->x - 11);
@@ -419,13 +426,13 @@ void Red_Boss_update(Red_Boss *self)
 			if (self->health <= 0) {
 				self->state = self->s_dying;
 				FlxSprite_stop_sfx((FlxSprite *)self, "rise_from_water");
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 				AS3_NN(FlxGroup *, self->tentacles)->exists = false;
 				AS3_NN(FlxGroup *, self->bullet_pool)->exists = false;
 				AS3_NN(FlxGroup *, self->bullet_shadows)->exists = false;
 				AS3_NN(FlxGroup *, self->tentacle_warnings)->exists = false;
 				AS3_NN(FlxGroup *, self->tentacles)->exists = false;
-				AS3_NN(FlxSprite *, self->big_wave)->exists = (AS3_NN(FlxSprite *, self->small_wave)->exists = false);
+				_t4 = self->big_wave, AS3_NN(FlxSprite *, _t4)->exists = (AS3_NN(FlxSprite *, self->small_wave)->exists = false);
 				AS3_NN(Player *, self->player)->angle = 0;
 				AS3_NN(Player *, self->player)->angularVelocity = 0;
 			}
@@ -525,7 +532,7 @@ void Red_Boss_update(Red_Boss *self)
 		if (self->dash_timer > self->dash_timer_max) {
 			self->dash_timer = 0;
 			self->state = self->s_stun_wave;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			return;
 		}
 		self->timer_tentacle_thrust -= FlxG_elapsed;
@@ -541,7 +548,7 @@ void Red_Boss_update(Red_Boss *self)
 		if (self->too_close_count == 2) {
 			self->too_close_count = 0;
 			self->state = self->s_l_splash;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t6 = self->velocity, AS3_NN(FlxPoint *, _t6)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			return;
 		}
 		/* Set xvel */
@@ -621,16 +628,20 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 	As3List *_l1;
 	int _s2;
 	int32_t _t3;
-	Number _t4;
+	FlxSprite *_t4;
 	Number _t5;
-	Number _t6;
-	As3List *_t7;
-	int32_t _t8;
-	Number _t9;
-	uint32_t _i10;
-	As3List *_l10;
-	uint32_t _i11;
-	As3List *_l11;
+	FlxSprite *_t6;
+	Number _t7;
+	Number _t8;
+	As3List *_t9;
+	int32_t _t10;
+	Number _t11;
+	uint32_t _i12;
+	As3List *_l12;
+	uint32_t _i13;
+	As3List *_l13;
+	FlxSprite *_t14;
+	Number _t15;
 	AS3_SELF(self);
 	if (self->sig_tentacle_thrust && !self->on_tentacle_thrust) {
 		self->sig_tentacle_thrust = false;
@@ -648,8 +659,8 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 				_s2 = ((int64_t)_t3 == (int64_t)FlxObject_NONE) ? 0 : ((int64_t)_t3 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 1 : ((int64_t)_t3 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : ((int64_t)_t3 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 3 : ((int64_t)_t3 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 4 : -1;
 				switch (_s2) {
 				case 0:
-					AS3_NN(FlxSprite *, t)->x = (_t4 = ((self->pt_rm_tl->x + ((Number)12 * (((int64_t)1 + t_ct)))) - 5), (_t4 + AS3_INT((10 * Math_random()))));
-					AS3_NN(FlxSprite *, t)->y = (_t6 = ((_t5 = self->pt_rm_tl->y, (_t5 + ((Number)16 * (AS3_INT((Math_random() * 3)))))) - 5), (_t6 + AS3_INT((10 * Math_random()))));
+					_t4 = t, AS3_NN(FlxSprite *, _t4)->x = (_t5 = ((self->pt_rm_tl->x + ((Number)12 * (((int64_t)1 + t_ct)))) - 5), (_t5 + AS3_INT((10 * Math_random()))));
+					_t6 = t, AS3_NN(FlxSprite *, _t6)->y = (_t8 = ((_t7 = self->pt_rm_tl->y, (_t7 + ((Number)16 * (AS3_INT((Math_random() * 3)))))) - 5), (_t8 + AS3_INT((10 * Math_random()))));
 					break;
 				case 1:
 					AS3_NN(FlxSprite *, t)->x = (self->x - 14);
@@ -669,7 +680,7 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 					break;
 					;
 				}
-				_t7 = self->tentacle_thrust_timers, _t8 = t_ct, _t9 = (2.0 + Math_random()), List_set(_t7, _t8, any_num(_t9));
+				_t9 = self->tentacle_thrust_timers, _t10 = t_ct, _t11 = (2.0 + Math_random()), List_set(_t9, _t10, any_num(_t11));
 				if ((int64_t)tt_type != (int64_t)FlxObject_NONE) {
 					AS3_NN(FlxSprite *, t)->y -= ((AS3_NN(FlxSprite *, t)->height - 10));
 				}
@@ -677,10 +688,10 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 			t_ct++;
 		}
 		tw_ct = 0;
-		for (_l10 = AS3_NN(FlxGroup *, self->tentacle_warnings)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
-			if (!list_has_item(_l10, _i10))
+		for (_l12 = AS3_NN(FlxGroup *, self->tentacle_warnings)->members, _i12 = 0; _l12 != NULL && _i12 < _l12->length; _i12++) {
+			if (!list_has_item(_l12, _i12))
 				continue;
-			tw = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
+			tw = AS3_ITEM_TO(FlxSprite *, List_get(_l12, _i12), List_getObj(_l12, _i12), &FlxSprite_class);
 			if (tw != NULL) {
 				AS3_NN(FlxSprite *, tw)->exists = true;
 				AS3_NN(FlxSprite *, tw)->visible = true;
@@ -693,10 +704,10 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 	}
 	if (self->on_tentacle_thrust) {
 		idx = 0;
-		for (_l11 = AS3_NN(FlxGroup *, self->tentacles)->members, _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
-			if (!list_has_item(_l11, _i11))
+		for (_l13 = AS3_NN(FlxGroup *, self->tentacles)->members, _i13 = 0; _l13 != NULL && _i13 < _l13->length; _i13++) {
+			if (!list_has_item(_l13, _i13))
 				continue;
-			t = AS3_ITEM_TO(FlxSprite *, List_get(_l11, _i11), List_getObj(_l11, _i11), &FlxSprite_class);
+			t = AS3_ITEM_TO(FlxSprite *, List_get(_l13, _i13), List_getObj(_l13, _i13), &FlxSprite_class);
 			if ((t != NULL) && AS3_NN(FlxSprite *, t)->visible) {
 				if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, AS3_ITEM_TO(FlxBasic *, List_get(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx), List_getObj(AS3_NN(FlxGroup *, self->tentacle_warnings)->members, idx), &FlxBasic_class), false, NULL)) {
 					Player_touchDamage((Player *)self->player, 1, " ");
@@ -716,7 +727,7 @@ void Red_Boss_sub_tentacle_thrust(Red_Boss *self, int32_t tt_type)
 					}
 				} else if (any_to_num(List_get(self->tentacle_thrust_timers, idx)) < 0.3) {
 					if (AS3_NN(FlxSprite *, t)->framePixels_y_push < AS3_NN(FlxSprite *, t)->height) {
-						AS3_NN(FlxSprite *, t)->framePixels_y_push = AS3_INT(Math_min(AS3_NN(FlxSprite *, t)->height, (Number)(((int64_t)(AS3_NN(FlxSprite *, t)->framePixels_y_push) + 3))));
+						_t14 = t, (_t15 = Math_min(AS3_NN(FlxSprite *, t)->height, (Number)(((int64_t)(AS3_NN(FlxSprite *, t)->framePixels_y_push) + 3))), AS3_NN(FlxSprite *, _t14)->framePixels_y_push = AS3_INT(_t15), _t15);
 					}
 				}
 				if (!(AS3_NN(FlxSprite *, t)->visible)) {
@@ -738,14 +749,19 @@ void Red_Boss_sub_l_splash(Red_Boss *self)
 	FlxSprite *b = NULL;
 	FlxSprite *shadow = NULL;
 	int32_t i = 0;
-	As3List *_t1;
-	int32_t _t2;
-	uint32_t _i3;
-	As3List *_l3;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
 	As3List *_t4;
 	int32_t _t5;
-	As3List *_t6;
-	int32_t _t7;
+	uint32_t _i6;
+	As3List *_l6;
+	As3List *_t7;
+	int32_t _t8;
+	As3List *_t9;
+	int32_t _t10;
+	FlxPoint *_t11;
+	FlxSprite *_t12;
 	AS3_SELF(self);
 	/* Do initialization. A signal to do the left splash
 	 * attack will generate four bullet thingies */
@@ -757,34 +773,34 @@ void Red_Boss_sub_l_splash(Red_Boss *self)
 			if (b == NULL) {
 				continue;
 			}
-			AS3_NN(FlxSprite *, b)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = true);
+			_t1 = b, AS3_NN(FlxSprite *, _t1)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = true);
 			shadow = AS3_NN(FlxSprite *, b)->my_shadow;
 			AS3_NN(FlxSprite *, shadow)->visible = true;
 			AS3_NN(FlxSprite *, b)->visible = false;
-			AS3_NN(FlxSprite *, shadow)->x = (AS3_NN(FlxSprite *, b)->x = (((any_to_num(dyn_get_site(&_dx5, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "x")) * 16) + self->pt_rm_tl->x) + 3));
-			AS3_NN(FlxSprite *, shadow)->y = (AS3_NN(FlxSprite *, b)->y = (((any_to_num(dyn_get_site(&_dx6, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "y")) * 16) + self->pt_rm_tl->y) + 4));
+			_t2 = shadow, AS3_NN(FlxSprite *, _t2)->x = (AS3_NN(FlxSprite *, b)->x = (((any_to_num(dyn_get_site(&_dx5, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "x")) * 16) + self->pt_rm_tl->x) + 3));
+			_t3 = shadow, AS3_NN(FlxSprite *, _t3)->y = (AS3_NN(FlxSprite *, b)->y = (((any_to_num(dyn_get_site(&_dx6, &Red_Boss_class, List_get(self->l_splash_start_tile_coords, i), "y")) * 16) + self->pt_rm_tl->y) + 4));
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = 0;
-			_t1 = self->l_splash_timers, _t2 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_set(_t1, _t2, any_num(0));
+			_t4 = self->l_splash_timers, _t5 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_set(_t4, _t5, any_num(0));
 		}
 		return;
 	}
 	/* do something with "to be removed" so that removing is in sync */
 	if (self->on_l_splash) {
-		for (_l3 = AS3_NN(FlxGroup *, self->bullet_pool)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
-			if (!list_has_item(_l3, _i3))
+		for (_l6 = AS3_NN(FlxGroup *, self->bullet_pool)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+			if (!list_has_item(_l6, _i6))
 				continue;
-			b = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
+			b = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 			if ((b == NULL) || !(AS3_NN(FlxSprite *, b)->exists)) {
 				continue;
 			}
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->x = AS3_NN(FlxSprite *, b)->x;
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->y = AS3_NN(FlxSprite *, b)->y;
-			_t4 = self->l_splash_timers, _t5 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_set(_t4, _t5, any_add(List_get(_t4, _t5), any_num(FlxG_elapsed)));
-			if (any_to_num((_t6 = self->l_splash_timers, _t7 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_get(_t6, _t7))) > 0.5) {
+			_t7 = self->l_splash_timers, _t8 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_set(_t7, _t8, any_add(List_get(_t7, _t8), any_num(FlxG_elapsed)));
+			if (any_to_num((_t9 = self->l_splash_timers, _t10 = List_indexOf(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullet_pool)->members), any_obj(b)), List_get(_t9, _t10))) > 0.5) {
 				if (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x == 0) {
 					AS3_NN(FlxSprite *, b)->visible = true;
 					FlxSprite_play_sfx((FlxSprite *)self, "bubble", true);
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->velocity)->x = AS3_INT((10 + (7 * Math_random())));
+					_t11 = AS3_NN(FlxSprite *, b)->velocity, AS3_NN(FlxPoint *, _t11)->x = AS3_INT((10 + (7 * Math_random())));
 					FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_small", false);
 				}
 				if (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y < 10) {
@@ -795,7 +811,7 @@ void Red_Boss_sub_l_splash(Red_Boss *self)
 				if ((Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing)) != 0) && (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y <= 4)) {
 					FlxSprite_play((FlxSprite *)b, "explode", false);
 					if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
-						AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = (AS3_NN(FlxSprite *, b)->exists = false);
+						_t12 = AS3_NN(FlxSprite *, b)->my_shadow, AS3_NN(FlxSprite *, _t12)->exists = (AS3_NN(FlxSprite *, b)->exists = false);
 						Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
 						FlxSprite_play((FlxSprite *)b, "move", false);
 						FlxSprite_play_sfx((FlxSprite *)self, "bubble", true);
@@ -813,6 +829,8 @@ void Red_Boss_do_stun_wave(Red_Boss *self)
 {
 	int32_t sub_ctr = 0;
 	int32_t _t1;
+	Player *_t2;
+	FlxPoint *_t3;
 	AS3_SELF(self);
 	sub_ctr = 0;
 	/* Oscillation incrments */
@@ -839,7 +857,7 @@ void Red_Boss_do_stun_wave(Red_Boss *self)
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->player), "x", self->pt_rm_tl->x, (-1.5));
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->player), "y", (self->pt_rm_tl->y + 60), (-1.5));
 	} else {
-		AS3_NN(Player *, self->player)->angularVelocity = (AS3_NN(Player *, self->player)->angle = 0);
+		_t2 = self->player, AS3_NN(Player *, _t2)->angularVelocity = (AS3_NN(Player *, self->player)->angle = 0);
 	}
 	if (AS3_NN(FlxSprite *, self->big_wave)->exists) {
 		if (V_FlxObject_overlaps(self->big_wave, (FlxBasic *)self->player, false, NULL) && (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->name, "move"))) {
@@ -941,7 +959,7 @@ void Red_Boss_do_stun_wave(Red_Boss *self)
 				sub_ctr++;
 			}
 			if (sub_ctr == 2) {
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->small_wave)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->big_wave)->velocity)->x = 0);
+				_t3 = AS3_NN(FlxSprite *, self->small_wave)->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->big_wave)->velocity)->x = 0);
 				self->player_hit_big_wave = false;
 				self->state = self->s_dash;
 				FlxSprite_play((FlxSprite *)self, "bob", false);

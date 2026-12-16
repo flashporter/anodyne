@@ -212,8 +212,9 @@ void Dust_update(Dust *self)
 {
 	Propelled *propelled = NULL;
 	FlxGroup *g = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	FlxPoint *_t1;
+	uint32_t _i2;
+	As3List *_l2;
 	AS3_SELF(self);
 	if (self->velocity == NULL) {
 		self->exists = false;
@@ -223,14 +224,14 @@ void Dust_update(Dust *self)
 	self->midpoint->x = (self->x + 8);
 	self->midpoint->y = (self->y + 8);
 	if (!self->ON_CONVEYER) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	}
 	/* Check for overlap with a Propelled and if so,
 	 * don't fall in a hole. If just poofed, then propel the Propelled. o_o*/
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		propelled = AS3_ITEM_TO(Propelled *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Propelled_class);
+		propelled = AS3_ITEM_TO(Propelled *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Propelled_class);
 		if (propelled != NULL) {
 			if (V_FlxObject_overlaps(propelled, (FlxBasic *)self, false, NULL)) {
 				/* Instead, if the propelled is inactive, turn it on, and remove teh dust */

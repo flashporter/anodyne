@@ -125,19 +125,23 @@ void Bullet_fire(Bullet *self, int32_t fromX, int32_t fromY, int32_t velX, int32
 {
 	int32_t _t1;
 	int32_t _t2;
-	int32_t _t3;
+	FlxPoint *_t3;
 	int32_t _t4;
-	int32_t _t5;
+	FlxPoint *_t5;
 	int32_t _t6;
+	FlxPoint *_t7;
+	int32_t _t8;
+	FlxPoint *_t9;
+	int32_t _t10;
 	AS3_SELF(self);
 	self->x = (Number)((_t1 = fromX, ((int64_t)_t1 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(AS3_NN(FlxPoint *, AS3_NN(FlxWeapon *, self->weapon)->rndFactorPosition)->x)), AS3_NN(FlxPoint *, AS3_NN(FlxWeapon *, self->weapon)->rndFactorPosition)->x, NULL)))));
 	self->y = (Number)((_t2 = fromY, ((int64_t)_t2 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(AS3_NN(FlxPoint *, AS3_NN(FlxWeapon *, self->weapon)->rndFactorPosition)->y)), AS3_NN(FlxPoint *, AS3_NN(FlxWeapon *, self->weapon)->rndFactorPosition)->y, NULL)))));
 	if (self->accelerates) {
-		AS3_NN(FlxPoint *, self->acceleration)->x = (Number)((_t3 = self->xAcceleration, ((int64_t)_t3 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
-		AS3_NN(FlxPoint *, self->acceleration)->y = (Number)((_t4 = self->yAcceleration, ((int64_t)_t4 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
+		_t3 = self->acceleration, AS3_NN(FlxPoint *, _t3)->x = (Number)((_t4 = self->xAcceleration, ((int64_t)_t4 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
+		_t5 = self->acceleration, AS3_NN(FlxPoint *, _t5)->y = (Number)((_t6 = self->yAcceleration, ((int64_t)_t6 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
 	} else {
-		AS3_NN(FlxPoint *, self->velocity)->x = (Number)((_t5 = velX, ((int64_t)_t5 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
-		AS3_NN(FlxPoint *, self->velocity)->y = (Number)((_t6 = velY, ((int64_t)_t6 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
+		_t7 = self->velocity, AS3_NN(FlxPoint *, _t7)->x = (Number)((_t8 = velX, ((int64_t)_t8 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
+		_t9 = self->velocity, AS3_NN(FlxPoint *, _t9)->y = (Number)((_t10 = velY, ((int64_t)_t10 + ((FlxMath_inited ? (void)0 : FlxMath_static_init()), FlxMath_rand((-(Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed)), (Number)(AS3_NN(FlxWeapon *, self->weapon)->rndFactorSpeed), NULL)))));
 	}
 	Bullet_postFire((Bullet *)self);
 }

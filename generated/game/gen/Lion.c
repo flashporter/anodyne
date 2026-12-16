@@ -149,6 +149,11 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 	int32_t i = 0;
 	FlxSprite *fireball = NULL;
 	Number _t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	int32_t _t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
 	AS3_STORE_FIELD(FlxSprite *, self, self->hori_hitbox, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->vert_hitbox, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxGroup *, self, self->fireballs, FlxGroup_new(10));
@@ -181,8 +186,8 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 	/* Make shadows */
 	FlxSprite_loadGraphic((FlxSprite *)self->h_shadow, Common_Sprites_shadow_sprite_28_10, true, false, 28, 10, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->v_shadow, Common_Sprites_shadow_sprite_28_10, true, false, 28, 10, false);
-	AS3_NN(FlxSprite *, self->v_shadow)->visible = (AS3_NN(FlxSprite *, self->h_shadow)->visible = false);
-	FlxSprite_set_frame(self->h_shadow, (FlxSprite_set_frame(self->v_shadow, 4), 4));
+	_t2 = self->v_shadow, AS3_NN(FlxSprite *, _t2)->visible = (AS3_NN(FlxSprite *, self->h_shadow)->visible = false);
+	_t3 = self->h_shadow, FlxSprite_set_frame(_t3, AS3_UINT((_t4 = (FlxSprite_set_frame(self->v_shadow, 4), 4))));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->h_shadow)->offset)->x = (-2);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->h_shadow)->offset)->y = (-24);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->v_shadow)->offset)->y = (-12);
@@ -197,12 +202,12 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->fireballs)); i++) {
 		fireball = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)fireball, Lion_lion_fireball_sprite, true, false, 16, 16, false);
-		AS3_NN(FlxSprite *, fireball)->width = (AS3_NN(FlxSprite *, fireball)->height = 8);
+		_t5 = fireball, AS3_NN(FlxSprite *, _t5)->width = (AS3_NN(FlxSprite *, fireball)->height = 8);
 		FlxSprite_centerOffsets((FlxSprite *)fireball, true);
 		V_FlxSprite_addAnimation(fireball, "shoot", LIST(any_num(0), any_num(1)), 10, true);
 		V_FlxSprite_addAnimation(fireball, "poof", LIST(any_num(2), any_num(3), any_num(4), any_num(5)), 10, false);
 		FlxSprite_play((FlxSprite *)fireball, "shoot", false);
-		AS3_NN(FlxSprite *, fireball)->alive = (AS3_NN(FlxSprite *, fireball)->exists = false);
+		_t6 = fireball, AS3_NN(FlxSprite *, _t6)->alive = (AS3_NN(FlxSprite *, fireball)->exists = false);
 		V_FlxGroup_add(self->fireballs, (FlxBasic *)fireball);
 	}
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
@@ -214,9 +219,12 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 
 void Lion_update(Lion *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	FlxSprite *_t3;
 	AS3_SELF(self);
 	if (any_eq(dyn_get_site(&_dx1, &Lion_class, self->parent, "state"), dyn_get_site(&_dx2, &Lion_class, self->parent, "S_TRANSITION"))) {
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
+		_t1 = AS3_NN(FlxSprite *, self->hitbox)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 		return;
 	}
 	if (!self->did_init) {
@@ -239,7 +247,7 @@ void Lion_update(Lion *self)
 	/* Stop moving if touchign solid tile */
 	FlxG_collide((FlxBasic *)self->hitbox, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx13, &Lion_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL));
 	if (AS3_NN(FlxSprite *, self->hitbox)->touching != FlxObject_NONE) {
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
+		_t2 = AS3_NN(FlxSprite *, self->hitbox)->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 	}
 	/* hurt player */
 	if (!(AS3_NN(Player *, self->player)->invincible) && V_FlxObject_overlaps(self->player, (FlxBasic *)self->hitbox, false, NULL)) {
@@ -269,7 +277,7 @@ void Lion_update(Lion *self)
 			Registry_GRID_ENEMIES_DEAD++;
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_explosion_and_sound((FlxSprite *)self, 0, 0);
 			self->exists = false;
-			AS3_NN(FlxSprite *, self->v_shadow)->exists = (AS3_NN(FlxSprite *, self->h_shadow)->exists = false);
+			_t3 = self->v_shadow, AS3_NN(FlxSprite *, _t3)->exists = (AS3_NN(FlxSprite *, self->h_shadow)->exists = false);
 		}
 	}
 	SUPER(FlxBasic_update((FlxBasic *)self));
@@ -364,30 +372,33 @@ void Lion_shoot_state(Lion *self)
 {
 	FlxSprite *fireball = NULL;
 	Dust *dust = NULL;
-	int _s1;
-	uint32_t _t2;
-	Any _t3;
-	Number _t4;
+	FlxPoint *_t1;
+	int _s2;
+	uint32_t _t3;
+	Any _t4;
 	Number _t5;
-	Any _t6;
+	Number _t6;
 	Any _t7;
-	Number _t8;
+	Any _t8;
 	Number _t9;
-	Any _t10;
+	Number _t10;
 	Any _t11;
-	Number _t12;
+	Any _t12;
 	Number _t13;
-	Any _t14;
+	Number _t14;
 	Any _t15;
-	Number _t16;
+	Any _t16;
 	Number _t17;
-	Any _t18;
-	uint32_t _i19;
-	As3List *_l19;
-	uint32_t _i20;
-	As3List *_l20;
+	Number _t18;
+	Any _t19;
+	FlxSprite *_t20;
+	uint32_t _i21;
+	As3List *_l21;
+	uint32_t _i22;
+	As3List *_l22;
+	FlxSprite *_t23;
 	AS3_SELF(self);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, self->hitbox)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 	if (self->ctr_shoot == 0) {
 		self->t_shoot += FlxG_elapsed;
 		if (self->t_shoot <= self->tm_shoot_warning) {
@@ -407,32 +418,32 @@ void Lion_shoot_state(Lion *self)
 				self->ctr_shots++;
 				FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
 				Lion_face_player((Lion *)self);
-				_t2 = FlxSprite_get_facing((FlxSprite *)self);
-				_s1 = (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
-				switch (_s1) {
+				_t3 = FlxSprite_get_facing((FlxSprite *)self);
+				_s2 = (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
+				switch (_s2) {
 				case 0:
 					AS3_NN(FlxSprite *, fireball)->x = (self->x + ((Number)self->width / 2));
 					AS3_NN(FlxSprite *, fireball)->y = (self->y - 2);
-					_t3 = any_obj(FlxObject_getMidpoint((FlxObject *)self, NULL)), _t6 = any_point((_t5 = (_t4 = self->x, (_t4 + (32 * Math_random()))), Point_alloc(_t5, (self->y - 32)))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t3, _t6, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
+					_t4 = any_obj(FlxObject_getMidpoint((FlxObject *)self, NULL)), _t7 = any_point((_t6 = (_t5 = self->x, (_t5 + (32 * Math_random()))), Point_alloc(_t6, (self->y - 32)))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t4, _t7, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
 					break;
 				case 1:
 					AS3_NN(FlxSprite *, fireball)->x = (self->x + ((Number)self->width / 2));
 					AS3_NN(FlxSprite *, fireball)->y = ((self->y + self->height) + 2);
-					_t7 = any_obj(FlxObject_getMidpoint((FlxObject *)self, NULL)), _t10 = any_point((_t9 = (_t8 = self->x, (_t8 + (32 * Math_random()))), Point_alloc(_t9, (self->y + 32)))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t7, _t10, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
+					_t8 = any_obj(FlxObject_getMidpoint((FlxObject *)self, NULL)), _t11 = any_point((_t10 = (_t9 = self->x, (_t9 + (32 * Math_random()))), Point_alloc(_t10, (self->y + 32)))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t8, _t11, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
 					break;
 				case 2:
 					AS3_NN(FlxSprite *, fireball)->x = (self->x + self->width);
 					AS3_NN(FlxSprite *, fireball)->y = (self->y + 6);
-					_t11 = any_point(Point_alloc((self->x + self->width), (self->y + 6))), _t14 = any_point((_t12 = (self->x + 80), Point_alloc(_t12, (_t13 = (self->y - 26), (_t13 + (52 * Math_random())))))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t11, _t14, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
+					_t12 = any_point(Point_alloc((self->x + self->width), (self->y + 6))), _t15 = any_point((_t13 = (self->x + 80), Point_alloc(_t13, (_t14 = (self->y - 26), (_t14 + (52 * Math_random())))))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t12, _t15, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
 					break;
 				case 3:
 					AS3_NN(FlxSprite *, fireball)->x = self->x;
 					AS3_NN(FlxSprite *, fireball)->y = (self->y + 6);
-					_t15 = any_point(Point_alloc(self->x, (self->y + 6))), _t18 = any_point((_t16 = (self->x - 30), Point_alloc(_t16, (_t17 = (self->y - 26), (_t17 + (52 * Math_random())))))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t15, _t18, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
+					_t16 = any_point(Point_alloc(self->x, (self->y + 6))), _t19 = any_point((_t17 = (self->x - 30), Point_alloc(_t17, (_t18 = (self->y - 26), (_t18 + (52 * Math_random())))))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t16, _t19, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
 					break;
 					;
 				}
-				AS3_NN(FlxSprite *, fireball)->exists = (AS3_NN(FlxSprite *, fireball)->alive = true);
+				_t20 = fireball, AS3_NN(FlxSprite *, _t20)->exists = (AS3_NN(FlxSprite *, fireball)->alive = true);
 				AS3_NN(FlxSprite *, fireball)->finished = false;
 				FlxSprite_play((FlxSprite *)fireball, "shoot", false);
 			}
@@ -442,15 +453,15 @@ void Lion_shoot_state(Lion *self)
 		}
 	}
 	/* Fireballs hit player and map */
-	for (_l19 = AS3_NN(FlxGroup *, self->fireballs)->members, _i19 = 0; _l19 != NULL && _i19 < _l19->length; _i19++) {
-		if (!list_has_item(_l19, _i19))
+	for (_l21 = AS3_NN(FlxGroup *, self->fireballs)->members, _i21 = 0; _l21 != NULL && _i21 < _l21->length; _i21++) {
+		if (!list_has_item(_l21, _i21))
 			continue;
-		fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l19, _i19), List_getObj(_l19, _i19), &FlxSprite_class);
+		fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l21, _i21), List_getObj(_l21, _i21), &FlxSprite_class);
 		if ((AS3_NN(FlxSprite *, fireball)->_curAnim != NULL) && !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, fireball)->_curAnim)->name, "poof")) {
-			for (_l20 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i20 = 0; _l20 != NULL && _i20 < _l20->length; _i20++) {
-				if (!list_has_item(_l20, _i20))
+			for (_l22 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i22 = 0; _l22 != NULL && _i22 < _l22->length; _i22++) {
+				if (!list_has_item(_l22, _i22))
 					continue;
-				dust = AS3_ITEM_TO(Dust *, List_get(_l20, _i20), List_getObj(_l20, _i20), &Dust_class);
+				dust = AS3_ITEM_TO(Dust *, List_get(_l22, _i22), List_getObj(_l22, _i22), &Dust_class);
 				if (dust != NULL) {
 					if (AS3_NN(Dust *, dust)->visible && V_FlxObject_overlaps(dust, (FlxBasic *)fireball, false, NULL)) {
 						FlxSprite_play((FlxSprite *)fireball, "poof", false);
@@ -482,7 +493,7 @@ void Lion_shoot_state(Lion *self)
 			}
 		}
 		if ((AS3_NN(FlxSprite *, fireball)->finished && (AS3_NN(FlxSprite *, fireball)->_curAnim != NULL)) && as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, fireball)->_curAnim)->name, "poof")) {
-			AS3_NN(FlxSprite *, fireball)->exists = (AS3_NN(FlxSprite *, fireball)->alive = false);
+			_t23 = fireball, AS3_NN(FlxSprite *, _t23)->exists = (AS3_NN(FlxSprite *, fireball)->alive = false);
 			FlxSprite_play((FlxSprite *)fireball, "shoot", false);
 		}
 	}
@@ -494,10 +505,13 @@ void Lion_shoot_state(Lion *self)
 
 void Lion_charge_state(Lion *self)
 {
-	Any _t1;
+	FlxPoint *_t1;
 	Any _t2;
-	int _s3;
-	uint32_t _t4;
+	Any _t3;
+	int _s4;
+	uint32_t _t5;
+	FlxSprite *_t6;
+	FlxPoint *_t7;
 	AS3_SELF(self);
 	if (self->ctr_charge == 0) {
 		/* Walk away forom the player */
@@ -516,7 +530,7 @@ void Lion_charge_state(Lion *self)
 		/* Face the player */
 		self->t_charge += FlxG_elapsed;
 		if (self->t_charge > 1.4) {
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
+			_t1 = AS3_NN(FlxSprite *, self->hitbox)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "walk_r")) {
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (-10);
 				FlxSprite_play((FlxSprite *)self, "warn_l", false);
@@ -536,12 +550,12 @@ void Lion_charge_state(Lion *self)
 		}
 	} else if (self->ctr_charge == 3) {
 		/* dash to theplayer */
-		_t1 = any_point(Point_alloc(self->x, self->y)), _t2 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t1, _t2, any_obj(AS3_NN(FlxSprite *, self->hitbox)->velocity), self->vel_charge));
+		_t2 = any_point(Point_alloc(self->x, self->y)), _t3 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t2, _t3, any_obj(AS3_NN(FlxSprite *, self->hitbox)->velocity), self->vel_charge));
 		self->ctr_charge++;
 		AS3_NN(FlxPoint *, self->scale)->x = 1;
-		_t4 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_entity_to_entity_dir(AS3_INT(self->x), AS3_INT(self->y), AS3_INT(AS3_NN(Player *, self->player)->x), AS3_INT(AS3_NN(Player *, self->player)->y)));
-		_s3 = (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 2 : (_t4 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 3 : -1;
-		switch (_s3) {
+		_t5 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_entity_to_entity_dir(AS3_INT(self->x), AS3_INT(self->y), AS3_INT(AS3_NN(Player *, self->player)->x), AS3_INT(AS3_NN(Player *, self->player)->y)));
+		_s4 = (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 2 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 3 : -1;
+		switch (_s4) {
 		case 0:
 			AS3_NN(FlxSprite *, self->v_shadow)->visible = true;
 			FlxSprite_play((FlxSprite *)self, "pounce_u", false);
@@ -581,8 +595,8 @@ void Lion_charge_state(Lion *self)
 		if ((Parabola_Thing_tick((Parabola_Thing *)self->parabola_thing) != 0) || (((self->touching != FlxObject_NONE) && (AS3_NN(FlxPoint *, self->offset)->y > 4)))) {
 			AS3_NN(FlxPoint *, self->offset)->y = 0;
 			Parabola_Thing_reset_time((Parabola_Thing *)self->parabola_thing);
-			AS3_NN(FlxSprite *, self->h_shadow)->visible = (AS3_NN(FlxSprite *, self->v_shadow)->visible = false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
+			_t6 = self->h_shadow, AS3_NN(FlxSprite *, _t6)->visible = (AS3_NN(FlxSprite *, self->v_shadow)->visible = false);
+			_t7 = AS3_NN(FlxSprite *, self->hitbox)->velocity, AS3_NN(FlxPoint *, _t7)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->hitbox)->velocity)->y = 0);
 			self->ctr_charge = 0;
 			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "pounce_l")) {
 				FlxSprite_play((FlxSprite *)self, "walk_l", false);

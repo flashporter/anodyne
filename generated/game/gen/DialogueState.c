@@ -158,6 +158,14 @@ void DialogueState_update(DialogueState *self)
 	int32_t i = 0;
 	int _s1;
 	int32_t _t2;
+	FlxBitmapFont *_t3;
+	const char *_t4;
+	FlxBitmapFont *_t5;
+	const char *_t6;
+	FlxBitmapFont *_t7;
+	const char *_t8;
+	FlxBitmapFont *_t9;
+	const char *_t10;
 	AS3_SELF(self);
 	if (!self->chunked_dialogue && !self->is_finished) {
 		DialogueState_set_box_position((DialogueState *)self, DialogueState_box_align);
@@ -179,16 +187,16 @@ void DialogueState_update(DialogueState *self)
 				self->next_char_timer /= 2;
 			}
 			if ((self->cur_line_nr == 0) && (self->cur_char_nr == 0)) {
-				FlxBitmapFont_set_text(self->dialogue, DialogueState_get_next_char((DialogueState *)self, self->lines));
+				_t3 = self->dialogue, FlxBitmapFont_set_text(_t3, (_t4 = DialogueState_get_next_char((DialogueState *)self, self->lines)));
 			} else {
 				SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->dialogue_blip_group, 1);
-				FlxBitmapFont_set_text(self->dialogue, AS3_CAT(FlxBitmapFont_get_text(self->dialogue), DialogueState_get_next_char((DialogueState *)self, self->lines)));
+				_t5 = self->dialogue, FlxBitmapFont_set_text(_t5, (_t6 = AS3_CAT(FlxBitmapFont_get_text(self->dialogue), DialogueState_get_next_char((DialogueState *)self, self->lines))));
 				if (Registry_FUCK_IT_MODE_ON) {
 					for (asdf = 0; asdf < 10; asdf++) {
 						if (self->state != self->s_writing) {
 							break;
 						}
-						FlxBitmapFont_set_text(self->dialogue, AS3_CAT(FlxBitmapFont_get_text(self->dialogue), DialogueState_get_next_char((DialogueState *)self, self->lines)));
+						_t7 = self->dialogue, FlxBitmapFont_set_text(_t7, (_t8 = AS3_CAT(FlxBitmapFont_get_text(self->dialogue), DialogueState_get_next_char((DialogueState *)self, self->lines))));
 					}
 				}
 			}
@@ -217,7 +225,7 @@ void DialogueState_update(DialogueState *self)
 					self->bump_timer = 0.01;
 				}
 				/* Prevent empty string breaking FLxBitmapFont */
-				FlxBitmapFont_set_text(self->dialogue, as3_str_substring(AS3_NN(const char *, FlxBitmapFont_get_text(self->dialogue)), 2, 0x7fffffff));
+				_t9 = self->dialogue, FlxBitmapFont_set_text(_t9, (_t10 = as3_str_substring(AS3_NN(const char *, FlxBitmapFont_get_text(self->dialogue)), 2, 0x7fffffff)));
 				AS3_NN(FlxBitmapFont *, self->dialogue)->y = self->base_y;
 				self->state = self->s_writing;
 				self->bump_state_ctr = 0;
@@ -453,8 +461,11 @@ void DialogueState_set_box_position(DialogueState *self, uint32_t position)
 
 void DialogueState_change_visibility(DialogueState *self, bool visible)
 {
+	FlxBitmapFont *_t1;
+	FlxBitmapFont *_t2;
+	FlxSprite *_t3;
 	AS3_SELF(self);
-	AS3_NN(FlxBitmapFont *, self->dialogue_shadow)->visible = (AS3_NN(FlxBitmapFont *, self->dialogue)->visible = (AS3_NN(FlxSprite *, self->dialogue_box)->visible = (AS3_NN(FlxSprite *, self->blinky_box)->visible = visible)));
+	_t1 = self->dialogue_shadow, AS3_NN(FlxBitmapFont *, _t1)->visible = ((_t2 = self->dialogue, AS3_NN(FlxBitmapFont *, _t2)->visible = ((_t3 = self->dialogue_box, AS3_NN(FlxSprite *, _t3)->visible = (AS3_NN(FlxSprite *, self->blinky_box)->visible = visible)))));
 }
 
 void DialogueState_push(DialogueState *self, FlxState *_parent)

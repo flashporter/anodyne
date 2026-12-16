@@ -226,17 +226,27 @@ void Console_update(Console *self)
 void Console_sound_test(Console *self)
 {
 	PlayState *p = NULL;
+	FlxPoint *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	FlxBitmapFont *_t4;
+	FlxSprite *_t5;
+	FlxBitmapFont *_t6;
+	FlxBitmapFont *_t7;
+	const char *_t8;
+	FlxBitmapFont *_t9;
+	const char *_t10;
 	AS3_SELF(self);
 	if (self->soundtest_init == false) {
 		AS3_STORE_FIELD(FlxSprite *, self, self->sound_bg, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sound_bg, Checkpoint_checkpoint_save_box_sprite, true, false, 80, 29, false);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_bg)->scrollFactor)->y = 0);
+		_t1 = AS3_NN(FlxSprite *, self->sound_bg)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_bg)->scrollFactor)->y = 0);
 		AS3_NN(FlxSprite *, self->sound_bg)->x = ((Number)((160 - AS3_NN(FlxSprite *, self->sound_bg)->width)) / 2);
 		AS3_NN(FlxSprite *, self->sound_bg)->y = (20 + ((Number)((160 - AS3_NN(FlxSprite *, self->sound_bg)->height)) / 2));
 		AS3_STORE_FIELD(FlxBitmapFont *, self, self->sound_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(self->snd_text, "center", AS3_INT((AS3_NN(FlxSprite *, self->sound_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->sound_bg)->y + 3)), NULL, "apple_black")));
 		AS3_STORE_FIELD(FlxSprite *, self, self->sound_select_1, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sound_select_1, PauseState_arrows_sprite, true, false, 7, 7, false);
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->sound_select_1)->scrollFactor, FlxPoint_new(0, 0));
+		_t2 = self->sound_select_1, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->scrollFactor, FlxPoint_new(0, 0));
 		V_FlxSprite_addAnimation(self->sound_select_1, "flash", LIST(any_num(0), any_num(1)), 12, true);
 		FlxSprite_play((FlxSprite *)self->sound_select_1, "flash", false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_select_1)->scale)->x = (-1);
@@ -249,14 +259,14 @@ void Console_sound_test(Console *self)
 		self->soundtest_init = true;
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2 && ((((self->snd_ctr == 1)) || ((self->snd_ctr == 2))))) {
-		AS3_NN(FlxSprite *, self->sound_bg)->visible = (AS3_NN(FlxBitmapFont *, self->sound_text)->visible = (AS3_NN(FlxSprite *, self->sound_select_1)->visible = false));
+		_t3 = self->sound_bg, AS3_NN(FlxSprite *, _t3)->visible = ((_t4 = self->sound_text, AS3_NN(FlxBitmapFont *, _t4)->visible = (AS3_NN(FlxSprite *, self->sound_select_1)->visible = false)));
 		dyn_set_site(&_dx10, &Console_class, dyn_get_site(&_dx9, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "state", dyn_get_site(&_dx8, &Console_class, dyn_get_site(&_dx7, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "S_GROUND"));
 		self->state = 0;
 		self->snd_ctr = 0;
 		return;
 	}
 	if (self->snd_ctr == 0) {
-		AS3_NN(FlxSprite *, self->sound_bg)->visible = (AS3_NN(FlxBitmapFont *, self->sound_text)->visible = (AS3_NN(FlxSprite *, self->sound_select_1)->visible = true));
+		_t5 = self->sound_bg, AS3_NN(FlxSprite *, _t5)->visible = ((_t6 = self->sound_text, AS3_NN(FlxBitmapFont *, _t6)->visible = (AS3_NN(FlxSprite *, self->sound_select_1)->visible = true)));
 		dyn_set_site(&_dx14, &Console_class, dyn_get_site(&_dx13, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "state", dyn_get_site(&_dx12, &Console_class, dyn_get_site(&_dx11, &Console_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "player"), "S_INTERACT"));
 		self->snd_ctr = 1;
 	} else if (self->snd_ctr == 1) {
@@ -267,7 +277,7 @@ void Console_sound_test(Console *self)
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 			self->snd_ctr = 3;
 			AS3_NN(FlxSprite *, self->sound_select_1)->visible = false;
-			FlxBitmapFont_set_text(self->sound_text, AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10)));
+			_t7 = self->sound_text, FlxBitmapFont_set_text(_t7, (_t8 = AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10))));
 		}
 	} else if (self->snd_ctr == 2) {
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_UP) {
@@ -275,7 +285,7 @@ void Console_sound_test(Console *self)
 			self->snd_ctr = 1;
 		}
 		if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-			FlxBitmapFont_set_text(self->sound_text, AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10)));
+			_t9 = self->sound_text, FlxBitmapFont_set_text(_t9, (_t10 = AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10))));
 			self->snd_ctr = 4;
 			AS3_NN(FlxSprite *, self->sound_select_1)->visible = false;
 		}
@@ -289,6 +299,10 @@ void Console_sound_test(Console *self)
 void Console_do_sfx(Console *self)
 {
 	SoundData *s = NULL;
+	FlxBitmapFont *_t1;
+	const char *_t2;
+	FlxBitmapFont *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	if (Console_sfxs == NULL) {
 		s = Registry_sound_data;
@@ -302,11 +316,11 @@ void Console_do_sfx(Console *self)
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->snd_idx < ((int64_t)(AS3_NN(As3List *, Console_sfxs)->length) - 1))) {
 		self->snd_idx += 1;
-		FlxBitmapFont_set_text(self->sound_text, AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10)));
+		_t1 = self->sound_text, FlxBitmapFont_set_text(_t1, (_t2 = AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10))));
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && (self->snd_idx > 0)) {
 		self->snd_idx -= 1;
-		FlxBitmapFont_set_text(self->sound_text, AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10)));
+		_t3 = self->sound_text, FlxBitmapFont_set_text(_t3, (_t4 = AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10))));
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		if (any_to_bool(List_get(Console_sfxs, self->snd_idx))) {
@@ -321,6 +335,10 @@ void Console_do_sfx(Console *self)
 
 void Console_do_music(Console *self)
 {
+	FlxBitmapFont *_t1;
+	const char *_t2;
+	FlxBitmapFont *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	if (Console_musicks == NULL) {
 		Console_musicks = List_ofStrs(_table17, 37);
@@ -332,11 +350,11 @@ void Console_do_music(Console *self)
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->music_idx < ((int64_t)(AS3_NN(As3List *, Console_musicks)->length) - 1))) {
 		self->music_idx++;
-		FlxBitmapFont_set_text(self->sound_text, AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10)));
+		_t1 = self->sound_text, FlxBitmapFont_set_text(_t1, (_t2 = AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10))));
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_LEFT && (self->music_idx > 0)) {
 		self->music_idx--;
-		FlxBitmapFont_set_text(self->sound_text, AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10)));
+		_t3 = self->sound_text, FlxBitmapFont_set_text(_t3, (_t4 = AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10))));
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 		SoundData_start_song_from_title((SoundData *)Registry_sound_data, any_coerce_str(List_get(Console_musicks, self->music_idx)));

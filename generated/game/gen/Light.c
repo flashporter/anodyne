@@ -149,8 +149,11 @@ void Light_update(Light *self)
 {
 	int32_t _x = 0;
 	int32_t _y = 0;
-	Number _t1;
-	Number _t2;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	Number _t3;
+	FlxPoint *_t4;
+	Number _t5;
 	AS3_SELF(self);
 	if (self->followee != NULL) {
 		if (self->special_type == Light_L_PLAYER) {
@@ -182,7 +185,7 @@ void Light_update(Light *self)
 			/* Wait for a bit before locking onto the player */
 			if (V_FlxObject_overlaps(self, (FlxBasic *)self->followee, true, NULL) && (self->lock_latency < 0)) {
 				self->locked_on = true;
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			}
 			/* If locked on follow the player */
 			if (self->locked_on) {
@@ -211,8 +214,8 @@ void Light_update(Light *self)
 	}
 	self->flicker_timer--;
 	if ((self->flicker_timer < 0) && (self->flicker_rate != 0)) {
-		AS3_NN(FlxPoint *, self->scale)->x = (_t1 = self->base_x_scale, (_t1 + (Math_random() * 0.2)));
-		AS3_NN(FlxPoint *, self->scale)->y = (_t2 = self->base_y_scale, (_t2 + (Math_random() * 0.2)));
+		_t2 = self->scale, AS3_NN(FlxPoint *, _t2)->x = (_t3 = self->base_x_scale, (_t3 + (Math_random() * 0.2)));
+		_t4 = self->scale, AS3_NN(FlxPoint *, _t4)->y = (_t5 = self->base_y_scale, (_t5 + (Math_random() * 0.2)));
 		self->flicker_timer = self->flicker_rate;
 	} else {
 		AS3_NN(FlxPoint *, self->scale)->x = self->base_x_scale;
@@ -233,15 +236,17 @@ void Light_randomize_velocity(Light *self)
 {
 	int32_t i = 0;
 	int32_t base_speed = 0;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	i = AS3_INT((4 * Math_random()));
 	base_speed = 30;
 	switch (i) {
 	case 0:
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = base_speed);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = base_speed);
 		break;
 	case 1:
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = (-(Number)base_speed));
+		_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->velocity)->y = (-(Number)base_speed));
 		break;
 	case 2:
 		AS3_NN(FlxPoint *, self->velocity)->x = base_speed;

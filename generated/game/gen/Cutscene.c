@@ -171,6 +171,12 @@ void Cutscene_windmill_out(Cutscene *self, int32_t a, int32_t b)
 
 void Cutscene_step_windmill_opening(Cutscene *self)
 {
+	FlxSprite *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
 	AS3_SELF(self);
 	switch (self->ctr_cutscene) {
 	case 0:
@@ -195,7 +201,7 @@ void Cutscene_step_windmill_opening(Cutscene *self)
 		FlxSprite_set_alpha(self->fade, (FlxSprite_get_alpha(self->fade) + 0.01));
 		if (FlxSprite_get_alpha(self->fade) == 1) {
 			self->ctr_cutscene++;
-			AS3_NN(FlxSprite *, self->entity_1)->exists = (AS3_NN(FlxTilemap *, self->scene_1)->exists = true);
+			_t1 = self->entity_1, AS3_NN(FlxSprite *, _t1)->exists = (AS3_NN(FlxTilemap *, self->scene_1)->exists = true);
 		}
 		break;
 	case 4:
@@ -215,8 +221,8 @@ void Cutscene_step_windmill_opening(Cutscene *self)
 	case 5:
 		FlxSprite_set_alpha(self->fade, (FlxSprite_get_alpha(self->fade) + 0.01));
 		if (FlxSprite_get_alpha(self->fade) == 1) {
-			AS3_NN(FlxSprite *, self->entity_1)->exists = (AS3_NN(FlxTilemap *, self->scene_1)->exists = false);
-			AS3_NN(FlxSprite *, self->entity_2)->exists = (AS3_NN(FlxTilemap *, self->scene_2)->exists = true);
+			_t2 = self->entity_1, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxTilemap *, self->scene_1)->exists = false);
+			_t3 = self->entity_2, AS3_NN(FlxSprite *, _t3)->exists = (AS3_NN(FlxTilemap *, self->scene_2)->exists = true);
 			self->ctr_cutscene++;
 		}
 		break;
@@ -237,8 +243,8 @@ void Cutscene_step_windmill_opening(Cutscene *self)
 	case 7:
 		FlxSprite_set_alpha(self->fade, (FlxSprite_get_alpha(self->fade) + 0.01));
 		if (FlxSprite_get_alpha(self->fade) == 1) {
-			AS3_NN(FlxSprite *, self->entity_2)->exists = (AS3_NN(FlxTilemap *, self->scene_2)->exists = false);
-			AS3_NN(FlxSprite *, self->entity_3)->exists = (AS3_NN(FlxTilemap *, self->scene_3)->exists = true);
+			_t4 = self->entity_2, AS3_NN(FlxSprite *, _t4)->exists = (AS3_NN(FlxTilemap *, self->scene_2)->exists = false);
+			_t5 = self->entity_3, AS3_NN(FlxSprite *, _t5)->exists = (AS3_NN(FlxTilemap *, self->scene_3)->exists = true);
 			self->ctr_cutscene++;
 		}
 		break;
@@ -260,7 +266,7 @@ void Cutscene_step_windmill_opening(Cutscene *self)
 		FlxSprite_set_alpha(self->fade, (FlxSprite_get_alpha(self->fade) + 0.01));
 		if (FlxSprite_get_alpha(self->fade) == 1) {
 			self->ctr_cutscene++;
-			AS3_NN(FlxSprite *, self->entity_3)->exists = (AS3_NN(FlxTilemap *, self->scene_3)->exists = false);
+			_t6 = self->entity_3, AS3_NN(FlxSprite *, _t6)->exists = (AS3_NN(FlxTilemap *, self->scene_3)->exists = false);
 		}
 		break;
 	case 10:
@@ -414,6 +420,7 @@ FlxTilemap *Cutscene_load_cutscene_view(Cutscene *self, const char *map_name, co
 	As3List *submap_data = NULL;
 	int32_t i = 0;
 	const char *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	CSV = ((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), CSV_Data_getMap(map_name, 1));
 	tilemap = FlxTilemap_new();
@@ -425,7 +432,7 @@ FlxTilemap *Cutscene_load_cutscene_view(Cutscene *self, const char *map_name, co
 	V_FlxBasic_destroy(tilemap);
 	tilemap = FlxTilemap_new();
 	_t1 = ((FlxTilemap_inited ? (void)0 : FlxTilemap_static_init()), FlxTilemap_arrayToCSV(submap_data, 10, false)), FlxTilemap_loadMap((FlxTilemap *)tilemap, _t1, tileset, 16, 16, FlxTilemap_OFF, 0, 1, 1);
-	AS3_NN(FlxPoint *, AS3_NN(FlxTilemap *, tilemap)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxTilemap *, tilemap)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxTilemap *, tilemap)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxTilemap *, tilemap)->scrollFactor)->y = 0);
 	AS3_NN(FlxTilemap *, tilemap)->y = Registry_HEADER_HEIGHT;
 	return tilemap;
 	return NULL;
@@ -436,6 +443,7 @@ void Cutscene_inst_red_cave_left(Cutscene *self)
 	Solid_Sprite *ss = NULL;
 	FlxSprite *overlay = NULL;
 	As3Xml *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "REDSEA", TileData_Red_Sea_Tiles, 2, 4, 10, 10, 0, 0));
 	ss = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Solid_Sprite", "48", "68", "red_cave_r_ss", "true", "0", "0")), Solid_Sprite_new(_t1, true, NULL));
@@ -443,7 +451,7 @@ void Cutscene_inst_red_cave_left(Cutscene *self)
 	AS3_STORE_FIELD(FlxSprite *, self, self->pushee, (FlxSprite *)ss);
 	self->pushdown = (AS3_NN(Solid_Sprite *, ss)->framePixels_y_push = 64);
 	overlay = FlxSprite_new(0, 20, Common_Sprites_redsea_blend);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, overlay)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
 	AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, overlay), AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
 	V_FlxGroup_add(self, (FlxBasic *)overlay);
 }
@@ -453,6 +461,7 @@ void Cutscene_inst_red_cave_right(Cutscene *self)
 	Solid_Sprite *ss = NULL;
 	FlxSprite *overlay = NULL;
 	As3Xml *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "REDSEA", TileData_Red_Sea_Tiles, 4, 4, 10, 10, 0, 0));
 	ss = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Solid_Sprite", "48", "68", "red_cave_r_ss", "true", "0", "0")), Solid_Sprite_new(_t1, true, NULL));
@@ -460,7 +469,7 @@ void Cutscene_inst_red_cave_right(Cutscene *self)
 	overlay = FlxSprite_new(0, 20, Common_Sprites_redsea_blend);
 	V_FlxGroup_add(self, (FlxBasic *)overlay);
 	AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, overlay), AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, overlay)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
 	AS3_STORE_FIELD(FlxSprite *, self, self->pushee, (FlxSprite *)ss);
 	self->pushdown = (AS3_NN(Solid_Sprite *, ss)->framePixels_y_push = 64);
 }
@@ -470,6 +479,7 @@ void Cutscene_inst_red_cave_north(Cutscene *self)
 	Solid_Sprite *ss = NULL;
 	FlxSprite *overlay = NULL;
 	As3Xml *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	V_FlxGroup_add(self, (FlxBasic *)Cutscene_load_cutscene_view((Cutscene *)self, "REDSEA", TileData_Red_Sea_Tiles, 3, 3, 10, 10, 0, 0));
 	ss = (_t1 = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_fake_xml("Solid_Sprite", "48", "68", "red_cave_n_ss", "true", "0", "0")), Solid_Sprite_new(_t1, true, NULL));
@@ -478,7 +488,7 @@ void Cutscene_inst_red_cave_north(Cutscene *self)
 	overlay = FlxSprite_new(0, 20, Common_Sprites_redsea_blend);
 	V_FlxGroup_add(self, (FlxBasic *)overlay);
 	AS3_STORE_FIELD(const char *, AS3_NN(FlxSprite *, overlay), AS3_NN(FlxSprite *, overlay)->blend, "hardlight");
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, overlay)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, overlay)->scrollFactor)->y = 0);
 	self->pushdown = (AS3_NN(Solid_Sprite *, ss)->framePixels_y_push = 64);
 }
 

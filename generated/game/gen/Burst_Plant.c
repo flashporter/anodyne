@@ -123,8 +123,10 @@ void Burst_Plant_ctor(Burst_Plant *self, As3Xml *_xml, Player *_player, Any _par
 	FlxSprite *bullet = NULL;
 	Number _t1;
 	FlxSprite *_t2;
-	Number _t3;
-	Number _t4;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	Number _t5;
+	Number _t6;
 	AS3_STORE_FIELD(FlxGroup *, self, self->bullets, FlxGroup_new(8));
 	self->cid = CLASS_ID_BURSTPLANT;
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
@@ -144,13 +146,13 @@ void Burst_Plant_ctor(Burst_Plant *self, As3Xml *_xml, Player *_player, Any _par
 		V_FlxSprite_addAnimation(bullet, "move", LIST(any_num(0), any_num(1)), 12, true);
 		V_FlxSprite_addAnimation(bullet, "explode", LIST(any_num(2), any_num(3), any_num(4), any_num(4)), 10, false);
 		FlxSprite_play((FlxSprite *)bullet, "move", false);
-		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, bullet), AS3_NN(FlxSprite *, bullet)->my_shadow, FlxSprite_new(0, 0, NULL));
+		_t2 = bullet, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->my_shadow, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)(AS3_NN(FlxSprite *, bullet)->my_shadow), Common_Sprites_shadow_sprite_8_8, true, false, 8, 8, false);
 		V_FlxSprite_addAnimation(AS3_NN(FlxSprite *, bullet)->my_shadow, "get_big", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 8, false);
 		V_FlxSprite_addAnimation(AS3_NN(FlxSprite *, bullet)->my_shadow, "get_small", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 8, false);
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, bullet)->my_shadow), "get_big", false);
 		V_FlxGroup_add(self->bullets, (FlxBasic *)bullet);
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, bullet), AS3_NN(FlxSprite *, bullet)->parabola_thing, (_t2 = bullet, _t3 = (Number)(((int64_t)24 + (AS3_INT((10 * Math_random()))))), _t4 = (0.7 + Math_random()), Parabola_Thing_new(_t2, _t3, _t4, "offset", "y")));
+		_t3 = bullet, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->parabola_thing, (_t4 = bullet, _t5 = (Number)(((int64_t)24 + (AS3_INT((10 * Math_random()))))), _t6 = (0.7 + Math_random()), Parabola_Thing_new(_t4, _t5, _t6, "offset", "y")));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = 10;
 	}
 	self->tm_timeout = (0.4 + Math_random());
@@ -173,15 +175,21 @@ void Burst_Plant_update(Burst_Plant *self)
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
-	Number _t3;
-	Number _t4;
-	int32_t _t5;
-	Any _t6;
-	Any _t7;
-	uint32_t _i8;
-	As3List *_l8;
-	uint32_t _i9;
-	As3List *_l9;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	FlxPoint *_t6;
+	Number _t7;
+	Number _t8;
+	FlxPoint *_t9;
+	int32_t _t10;
+	Any _t11;
+	Any _t12;
+	uint32_t _i13;
+	As3List *_l13;
+	FlxPoint *_t14;
+	uint32_t _i15;
+	As3List *_l15;
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
@@ -230,9 +238,9 @@ void Burst_Plant_update(Burst_Plant *self)
 					continue;
 				bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 				/* init pos, vel etc - randomized a bit of course */
-				AS3_NN(FlxSprite *, bullet)->x = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->x = (self->x + 5));
-				AS3_NN(FlxSprite *, bullet)->y = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->y = (self->y + 6));
-				AS3_NN(FlxSprite *, bullet)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->exists = true);
+				_t3 = bullet, AS3_NN(FlxSprite *, _t3)->x = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->x = (self->x + 5));
+				_t4 = bullet, AS3_NN(FlxSprite *, _t4)->y = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->y = (self->y + 6));
+				_t5 = bullet, AS3_NN(FlxSprite *, _t5)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->exists = true);
 				Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, bullet)->parabola_thing));
 				FlxSprite_play((FlxSprite *)bullet, "move", false);
 				FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, bullet)->my_shadow), "get_small", false);
@@ -241,11 +249,11 @@ void Burst_Plant_update(Burst_Plant *self)
 				sign = ((Math_random() > 0.5) ? (-1) : 1);
 				self->max_x_vel = AS3_INT((10 + (30 * Math_random())));
 				if (subctr > 0) {
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = (_t3 = (-(Number)self->max_x_vel), (_t3 + (_t4 = ((Number)2 * self->max_x_vel), (_t4 * Math_random()))));
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = (_t5 = sign, (_t5 * Math_sqrt((((Number)self->max_x_vel * self->max_x_vel) - (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x)))));
+					_t6 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t6)->x = (_t7 = (-(Number)self->max_x_vel), (_t7 + (_t8 = ((Number)2 * self->max_x_vel), (_t8 * Math_random()))));
+					_t9 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t9)->y = (_t10 = sign, (_t10 * Math_sqrt((((Number)self->max_x_vel * self->max_x_vel) - (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x)))));
 				} else {
 					/* one bullet tries to hit the player */
-					_t6 = any_point(Point_alloc(self->x, self->y)), _t7 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t6, _t7, any_obj(AS3_NN(FlxSprite *, bullet)->velocity), (2.5 * self->max_x_vel)));
+					_t11 = any_point(Point_alloc(self->x, self->y)), _t12 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t11, _t12, any_obj(AS3_NN(FlxSprite *, bullet)->velocity), (2.5 * self->max_x_vel)));
 					AS3_NN(Parabola_Thing *, AS3_NN(FlxSprite *, bullet)->parabola_thing)->period = 1.5;
 				}
 				subctr++;
@@ -256,10 +264,10 @@ void Burst_Plant_update(Burst_Plant *self)
 			FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
 		}
 	} else if (self->state == self->s_shoot) {
-		for (_l8 = AS3_NN(FlxGroup *, self->bullets)->members, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
-			if (!list_has_item(_l8, _i8))
+		for (_l13 = AS3_NN(FlxGroup *, self->bullets)->members, _i13 = 0; _l13 != NULL && _i13 < _l13->length; _i13++) {
+			if (!list_has_item(_l13, _i13))
 				continue;
-			bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l8, _i8), List_getObj(_l8, _i8), &FlxSprite_class);
+			bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l13, _i13), List_getObj(_l13, _i13), &FlxSprite_class);
 			/* move the bullets' offsets */
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->x = AS3_NN(FlxSprite *, bullet)->x;
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->y = AS3_NN(FlxSprite *, bullet)->y;
@@ -270,7 +278,7 @@ void Burst_Plant_update(Burst_Plant *self)
 					/* If bullet hits ground, explode */
 					AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->exists = false;
 					FlxSprite_play((FlxSprite *)bullet, "explode", false);
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
+					_t14 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t14)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
 					if ((int64_t)(FlxSprite_get_frame(bullet)) == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, bullet)->_curAnim)->frames)->length) - 1)) {
 						AS3_NN(FlxSprite *, bullet)->exists = false;
 						FlxSprite_play_sfx((FlxSprite *)self, "pop", false);
@@ -297,10 +305,10 @@ void Burst_Plant_update(Burst_Plant *self)
 		Xml_setAttr(self->xml, "alive", "false");
 	} else if (self->state == self->s_dead) {
 		FlxGroup_setAll((FlxGroup *)self->bullets, "exists", any_bool(false), true);
-		for (_l9 = AS3_NN(FlxGroup *, self->bullets)->members, _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
-			if (!list_has_item(_l9, _i9))
+		for (_l15 = AS3_NN(FlxGroup *, self->bullets)->members, _i15 = 0; _l15 != NULL && _i15 < _l15->length; _i15++) {
+			if (!list_has_item(_l15, _i15))
 				continue;
-			bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l9, _i9), List_getObj(_l9, _i9), &FlxSprite_class);
+			bullet = AS3_ITEM_TO(FlxSprite *, List_get(_l15, _i15), List_getObj(_l15, _i15), &FlxSprite_class);
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->exists = false;
 		}
 		self->exists = false;

@@ -297,7 +297,10 @@ void Circus_Folks_update(Circus_Folks *self)
 void Circus_Folks_arthur_logic(Circus_Folks *self)
 {
 	int32_t sub_ctr = 0;
-	int32_t _t1;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	int32_t _t3;
+	FlxPoint *_t4;
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
@@ -331,10 +334,10 @@ void Circus_Folks_arthur_logic(Circus_Folks *self)
 	} else if (self->ctr == 2) {
 		/* wobble left and right until dust under arthur */
 		self->t_hurt += FlxG_elapsed;
-		AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->my_shadow)->offset)->x = (_t1 = (-3), (_t1 * sin(((((Number)self->t_hurt / self->tm_hurt)) * 6.28)))));
+		_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = ((_t2 = AS3_NN(FlxSprite *, self->my_shadow)->offset, AS3_NN(FlxPoint *, _t2)->x = (_t3 = (-3), (_t3 * sin(((((Number)self->t_hurt / self->tm_hurt)) * 6.28))))));
 		if (V_FlxObject_overlaps(self->dust_pillow, (FlxBasic *)self, false, NULL) && (AS3_NN(FlxPoint *, self->offset)->x <= 0.5)) {
 			self->ctr++;
-			AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->my_shadow)->offset)->x = 0);
+			_t4 = self->offset, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->my_shadow)->offset)->x = 0);
 			FlxSprite_play((FlxSprite *)self, "fall_1", false);
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->fall1));
 			FlxSprite_play((FlxSprite *)self->my_shadow, "get_big", false);
@@ -480,6 +483,8 @@ void Circus_Folks_both_logic(Circus_Folks *self)
 /* Stand, talk, walk into eachother, flash, load a+j sprite, go to walk. */
 void Circus_Folks_intro_state(Circus_Folks *self)
 {
+	FlxPoint *_t1;
+	FlxSprite *_t2;
 	AS3_SELF(self);
 	if (self->skip_intro) {
 		self->ctr = 3;
@@ -515,13 +520,13 @@ void Circus_Folks_intro_state(Circus_Folks *self)
 	case 2:
 		/* Stop when touching. */
 		if (AS3_NN(FlxSprite *, self->arthur)->x > (self->tl->x + 64)) {
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->x = 0);
+			_t1 = AS3_NN(FlxSprite *, self->arthur)->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->x = 0);
 			self->ctr++;
 		}
 		break;
 	case 3:
 		/* Load joint sprite. */
-		AS3_NN(FlxSprite *, self->javiera)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = false);
+		_t2 = self->javiera, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = false);
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)));
 		FlxSprite_play((FlxSprite *)self, "walk_l", false);
 		self->visible = true;
@@ -564,8 +569,11 @@ void Circus_Folks_jump_state(Circus_Folks *self)
 	Any _t1;
 	Any _t2;
 	Any _t3;
-	int _s4;
-	uint32_t _t5;
+	FlxPoint *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
+	int _s7;
+	uint32_t _t8;
 	AS3_SELF(self);
 	/* Set target coords. for jump, switch facing for animation, reset parabola and shadow. */
 	if (self->ctr == 0) {
@@ -599,7 +607,7 @@ void Circus_Folks_jump_state(Circus_Folks *self)
 			FlxSprite_play_sfx((FlxSprite *)self, "jump_down", false);
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->wb_tap_ground));
 			AS3_NN(FlxSprite *, self->my_shadow)->visible = false;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			AS3_NN(FlxPoint *, self->offset)->y = 16;
 			self->x = self->tx;
 			self->y = self->ty;
@@ -620,11 +628,11 @@ void Circus_Folks_jump_state(Circus_Folks *self)
 				return;
 			}
 			AS3_NN(FlxSprite *, sw2)->exists = true;
-			AS3_NN(FlxSprite *, sw2)->x = (AS3_NN(FlxSprite *, sw1)->x = self->x);
-			AS3_NN(FlxSprite *, sw1)->y = (AS3_NN(FlxSprite *, sw2)->y = self->y);
-			_t5 = FlxSprite_get_facing((FlxSprite *)self);
-			_s4 = (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t5 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
-			switch (_s4) {
+			_t5 = sw2, AS3_NN(FlxSprite *, _t5)->x = (AS3_NN(FlxSprite *, sw1)->x = self->x);
+			_t6 = sw1, AS3_NN(FlxSprite *, _t6)->y = (AS3_NN(FlxSprite *, sw2)->y = self->y);
+			_t8 = FlxSprite_get_facing((FlxSprite *)self);
+			_s7 = (_t8 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t8 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t8 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t8 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
+			switch (_s7) {
 			case 0:
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw1)->velocity)->x = (-(Number)self->sw_vel);
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw2)->velocity)->y = (-(Number)self->sw_vel);
@@ -674,12 +682,22 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 	uint32_t e2e = 0;
 	FlxSprite *s1 = NULL;
 	FlxSprite *s2 = NULL;
-	int _s1;
-	uint32_t _t2;
+	FlxPoint *_t1;
+	int _s2;
+	uint32_t _t3;
+	FlxSprite *_t4;
+	FlxPoint *_t5;
+	FlxPoint *_t6;
+	FlxPoint *_t7;
+	FlxPoint *_t8;
+	FlxSprite *_t9;
+	FlxSprite *_t10;
+	FlxPoint *_t11;
+	FlxSprite *_t12;
 	AS3_SELF(self);
 	/* Switch places */
 	if (self->ctr == 0) {
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		FlxSprite_play((FlxSprite *)self, "switch", false);
 		self->ctr++;
 		/* Wait for switch to be done. */
@@ -692,9 +710,9 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 	} else if (self->ctr == 2) {
 		e2e = ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_get_entity_to_entity_dir(AS3_INT(self->x), AS3_INT(self->y), AS3_INT(AS3_NN(Player *, self->player)->x), AS3_INT(AS3_NN(Player *, self->player)->y)));
 		FlxSprite_set_facing(self->arthur, e2e);
-		_t2 = e2e;
-		_s1 = (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t2 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
-		switch (_s1) {
+		_t3 = e2e;
+		_s2 = (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 0 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 1 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 2 : (_t3 == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 3 : -1;
+		switch (_s2) {
 		case 0:
 			FlxSprite_play((FlxSprite *)self, "throw_u", false);
 			break;
@@ -716,7 +734,7 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 		if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, self->arthur)->velocity), self->throw_vel);
 			self->visible = false;
-			AS3_NN(FlxSprite *, self->arthur)->exists = (AS3_NN(FlxSprite *, self->javiera)->exists = true);
+			_t4 = self->arthur, AS3_NN(FlxSprite *, _t4)->exists = (AS3_NN(FlxSprite *, self->javiera)->exists = true);
 			FlxSprite_play((FlxSprite *)self->arthur, "roll", false);
 			AS3_NN(FlxSprite *, self->javiera)->x = self->x;
 			AS3_NN(FlxSprite *, self->javiera)->y = self->y;
@@ -730,19 +748,19 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 	} else if (self->ctr == 4) {
 		if ((AS3_NN(FlxSprite *, self->arthur)->x < self->tl->x) && (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x < 0)) {
 			AS3_NN(FlxSprite *, self->arthur)->x = self->tl->x;
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
+			_t5 = AS3_NN(FlxSprite *, self->arthur)->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
 			FlxSprite_set_facing(self->arthur, FlxObject_NONE);
 		} else if ((AS3_NN(FlxSprite *, self->arthur)->x > (self->tl->x + 112)) && (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x > 0)) {
 			AS3_NN(FlxSprite *, self->arthur)->x = (self->tl->x + 112);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
+			_t6 = AS3_NN(FlxSprite *, self->arthur)->velocity, AS3_NN(FlxPoint *, _t6)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
 			FlxSprite_set_facing(self->arthur, FlxObject_NONE);
 		} else if ((AS3_NN(FlxSprite *, self->arthur)->y > (self->tl->y + 112)) && (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y > 0)) {
 			AS3_NN(FlxSprite *, self->arthur)->y = (self->tl->y + 112);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
+			_t7 = AS3_NN(FlxSprite *, self->arthur)->velocity, AS3_NN(FlxPoint *, _t7)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
 			FlxSprite_set_facing(self->arthur, FlxObject_NONE);
 		} else if ((AS3_NN(FlxSprite *, self->arthur)->y < self->tl->y) && (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y < 0)) {
 			AS3_NN(FlxSprite *, self->arthur)->y = self->tl->y;
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
+			_t8 = AS3_NN(FlxSprite *, self->arthur)->velocity, AS3_NN(FlxPoint *, _t8)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
 			FlxSprite_set_facing(self->arthur, FlxObject_NONE);
 		}
 		if (FlxSprite_get_facing(self->arthur) == FlxObject_NONE) {
@@ -758,8 +776,8 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 				self->ctr++;
 				return;
 			}
-			AS3_NN(FlxSprite *, s1)->x = (AS3_NN(FlxSprite *, s2)->x = AS3_NN(FlxSprite *, self->arthur)->x);
-			AS3_NN(FlxSprite *, s1)->y = (AS3_NN(FlxSprite *, s2)->y = AS3_NN(FlxSprite *, self->arthur)->y);
+			_t9 = s1, AS3_NN(FlxSprite *, _t9)->x = (AS3_NN(FlxSprite *, s2)->x = AS3_NN(FlxSprite *, self->arthur)->x);
+			_t10 = s1, AS3_NN(FlxSprite *, _t10)->y = (AS3_NN(FlxSprite *, s2)->y = AS3_NN(FlxSprite *, self->arthur)->y);
 			if ((AS3_NN(FlxSprite *, self->arthur)->x == self->tl->x) || (AS3_NN(FlxSprite *, self->arthur)->x == (self->tl->x + 112))) {
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s1)->velocity)->y = self->sw_vel;
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s2)->velocity)->y = (-(Number)self->sw_vel);
@@ -808,7 +826,7 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 		}
 		if (((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_distance(any_obj(self->javiera), any_obj(self->arthur))) < 12) {
 			self->ctr++;
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->y = 0);
+			_t11 = AS3_NN(FlxSprite *, self->javiera)->velocity, AS3_NN(FlxPoint *, _t11)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->y = 0);
 			FlxSprite_play((FlxSprite *)self->arthur, "walk_d", false);
 		}
 		/* Flash and then go to walk */
@@ -817,7 +835,7 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 		/* flash */
 		self->x = AS3_NN(FlxSprite *, self->javiera)->x;
 		self->y = AS3_NN(FlxSprite *, self->javiera)->y;
-		AS3_NN(FlxSprite *, self->javiera)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = false);
+		_t12 = self->javiera, AS3_NN(FlxSprite *, _t12)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = false);
 		self->visible = true;
 		if (self->x < (self->tl->x + 16)) {
 			FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN)));
@@ -840,15 +858,22 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 void Circus_Folks_dying_logic(Circus_Folks *self)
 {
 	Number n = NAN;
-	Any _t1;
-	Any _t2;
-	Any _t3;
-	Any _t4;
+	FlxPoint *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Any _t8;
+	FlxPoint *_t9;
+	FlxPoint *_t10;
+	FlxSprite *_t11;
 	AS3_SELF(self);
 	if (self->ctr == 0) {
 		Registry_volume_scale = 0;
 		SoundData_stop_current_song((SoundData *)Registry_sound_data);
-		AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+		_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 		FlxSprite_play((FlxSprite *)self, "dying", false);
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->sun_guy_death_s));
 		FlxG_shake(0.04, 1.0, any_obj(NULL), true, 0);
@@ -859,13 +884,13 @@ void Circus_Folks_dying_logic(Circus_Folks *self)
 		if (((DH_inited ? (void)0 : DH_static_init()), DH_scene_is_finished(DH_name_circus_folks, DH_scene_circus_folks_after_fight, "")) && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
 			self->ctr++;
 			self->visible = false;
-			AS3_NN(FlxSprite *, self->javiera)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = true);
+			_t2 = self->javiera, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = true);
 			AS3_NN(FlxSprite *, self->arthur)->x = self->x;
 			AS3_NN(FlxSprite *, self->arthur)->y = self->y;
 			AS3_NN(FlxSprite *, self->javiera)->x = self->x;
 			AS3_NN(FlxSprite *, self->javiera)->y = (self->y - 16);
-			AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, self->arthur)->parabola_thing, Parabola_Thing_new(self->arthur, 24, 1.0, "offset", "y"));
-			AS3_STORE_WB(Parabola_Thing *, AS3_NN(FlxSprite *, self->javiera)->parabola_thing, Parabola_Thing_new(self->javiera, 18, 0.8, "offset", "y"));
+			_t3 = self->arthur, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->parabola_thing, Parabola_Thing_new(self->arthur, 24, 1.0, "offset", "y"));
+			_t4 = self->javiera, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t4), AS3_NN(FlxSprite *, _t4)->parabola_thing, Parabola_Thing_new(self->javiera, 18, 0.8, "offset", "y"));
 			FlxSprite_set_frame(self->arthur, 1);
 			FlxSprite_set_frame(self->javiera, 1);
 			self->tm_jump = 2;
@@ -881,19 +906,19 @@ void Circus_Folks_dying_logic(Circus_Folks *self)
 			self->t_jump = 0;
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->floor_crack));
 			self->ctr++;
-			_t1 = any_obj(self->arthur), _t2 = any_point(Point_alloc((self->tl->x + 64), (self->tl->y + 40))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t1, _t2, any_obj(AS3_NN(FlxSprite *, self->arthur)->velocity), 40));
-			_t3 = any_obj(self->javiera), _t4 = any_point(Point_alloc((self->tl->x + 36), (self->tl->y + 50))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t3, _t4, any_obj(AS3_NN(FlxSprite *, self->javiera)->velocity), 70));
+			_t5 = any_obj(self->arthur), _t6 = any_point(Point_alloc((self->tl->x + 64), (self->tl->y + 40))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t5, _t6, any_obj(AS3_NN(FlxSprite *, self->arthur)->velocity), 40));
+			_t7 = any_obj(self->javiera), _t8 = any_point(Point_alloc((self->tl->x + 36), (self->tl->y + 50))), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t7, _t8, any_obj(AS3_NN(FlxSprite *, self->javiera)->velocity), 70));
 		}
 	} else if (self->ctr == 3) {
 		if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, self->arthur)->parabola_thing)) != 0) {
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
+			_t9 = AS3_NN(FlxSprite *, self->arthur)->velocity, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arthur)->velocity)->y = 0);
 			FlxSprite_set_alpha(self->arthur, (FlxSprite_get_alpha(self->arthur) - 0.005));
 			if ((AS3_NN(FlxSprite *, self->arthur)->_curAnim == NULL) || !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->arthur)->_curAnim)->name, "fall")) {
 				FlxSprite_play((FlxSprite *)self->arthur, "fall", false);
 			}
 		}
 		if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, self->javiera)->parabola_thing)) != 0) {
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->y = 0);
+			_t10 = AS3_NN(FlxSprite *, self->javiera)->velocity, AS3_NN(FlxPoint *, _t10)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->javiera)->velocity)->y = 0);
 			FlxSprite_set_alpha(self->javiera, (FlxSprite_get_alpha(self->javiera) - 0.005));
 			if ((AS3_NN(FlxSprite *, self->javiera)->_curAnim == NULL) || !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->javiera)->_curAnim)->name, "fall")) {
 				FlxSprite_play((FlxSprite *)self->javiera, "fall", false);
@@ -916,7 +941,7 @@ void Circus_Folks_dying_logic(Circus_Folks *self)
 		Registry_GRID_ENEMIES_DEAD++;
 		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Circus_Boss_Dead_Idx, any_bool(true));
 		Xml_setAttr(self->xml, "alive", "false");
-		AS3_NN(FlxSprite *, self->javiera)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = false);
+		_t11 = self->javiera, AS3_NN(FlxSprite *, _t11)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = false);
 	}
 }
 
@@ -965,8 +990,11 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 	FlxSprite *sw = NULL;
 	uint32_t _i1;
 	As3List *_l1;
-	uint32_t _i2;
-	As3List *_l2;
+	FlxPoint *_t2;
+	uint32_t _i3;
+	As3List *_l3;
+	FlxPoint *_t4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	if ((self->state == self->s_dying) || (self->state == self->s_dead)) {
 		for (_l1 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -975,17 +1003,17 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 			shockwave = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if (!as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, shockwave)->_curAnim)->name, "evaporate")) {
 				FlxSprite_play((FlxSprite *)shockwave, "evaporate", false);
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, shockwave)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, shockwave)->velocity)->y = 0);
+				_t2 = AS3_NN(FlxSprite *, shockwave)->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, shockwave)->velocity)->y = 0);
 			} else {
 				FlxSprite_set_alpha(shockwave, (FlxSprite_get_alpha(shockwave) - 0.1));
 			}
 		}
 		return;
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-		if (!list_has_item(_l2, _i2))
+	for (_l3 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (!list_has_item(_l3, _i3))
 			continue;
-		sw = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
+		sw = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 		if ((sw == NULL) || !(AS3_NN(FlxSprite *, sw)->exists)) {
 			continue;
 		}
@@ -1018,12 +1046,12 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 			Player_touchDamage((Player *)self->player, 1, " ");
 			AS3_NN(FlxSprite *, sw)->alive = false;
 			FlxSprite_play((FlxSprite *)sw, "evaporate", false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw)->velocity)->y = 0);
+			_t4 = AS3_NN(FlxSprite *, sw)->velocity, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw)->velocity)->y = 0);
 		}
 		if (AS3_NN(Broom *, AS3_NN(Player *, self->player)->broom)->visible && V_FlxObject_overlaps(AS3_NN(Player *, self->player)->broom, (FlxBasic *)sw, false, NULL)) {
 			AS3_NN(FlxSprite *, sw)->alive = false;
 			FlxSprite_play((FlxSprite *)sw, "evaporate", false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw)->velocity)->y = 0);
+			_t5 = AS3_NN(FlxSprite *, sw)->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, sw)->velocity)->y = 0);
 		}
 	}
 }
@@ -1044,6 +1072,8 @@ void Circus_Folks_load_javiera(Circus_Folks *self, FlxSprite *javiera_ref)
 
 void Circus_Folks_load_arthur(Circus_Folks *self, FlxSprite *arthur_ref)
 {
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	AS3_SELF(self);
 	FlxSprite_loadGraphic((FlxSprite *)arthur_ref, Circus_Folks_arthur_sprite, true, false, 16, 16, false);
 	V_FlxSprite_addAnimation(arthur_ref, "walk_d", LIST(any_num(0), any_num(1)), 8, true);
@@ -1057,9 +1087,9 @@ void Circus_Folks_load_arthur(Circus_Folks *self, FlxSprite *arthur_ref)
 	V_FlxSprite_addAnimation(arthur_ref, "fall_1", LIST(any_num(10)), 8, true);
 	V_FlxSprite_addAnimation(arthur_ref, "fall", LIST(any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(6)), 2, false);
 	/* Should end on an empty frame */
-	AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, arthur_ref), AS3_NN(FlxSprite *, arthur_ref)->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 32, 1, "offset", "y"));
+	_t1 = arthur_ref, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t1), AS3_NN(FlxSprite *, _t1)->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 32, 1, "offset", "y"));
 	Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, arthur_ref)->parabola_thing), "get_big");
-	AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, arthur_ref), AS3_NN(FlxSprite *, arthur_ref)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
+	_t2 = arthur_ref, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
 	FlxSprite_play((FlxSprite *)arthur_ref, "wobble", false);
 }
 

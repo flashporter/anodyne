@@ -121,6 +121,7 @@ void Follower_Bro_update(Follower_Bro *self)
 {
 	int _s1;
 	int32_t _t2;
+	FlxPoint *_t3;
 	AS3_SELF(self);
 	_t2 = self->state;
 	_s1 = (_t2 == self->s_hidden) ? 0 : (_t2 == self->s_walk) ? 1 : (_t2 == self->s_gone) ? 2 : (_t2 == self->s_disappearing) ? 3 : -1;
@@ -142,7 +143,7 @@ void Follower_Bro_update(Follower_Bro *self)
 		}
 		FlxObject_set_solid((FlxObject *)self, true);
 		if (AS3_NN(Player *, self->player_ref)->y > self->y) {
-			AS3_NN(FlxPoint *, self->velocity)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
+			_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->y = (AS3_NN(FlxPoint *, self->velocity)->x = 0);
 			FlxSprite_set_frame((FlxSprite *)self, 1);
 		} else {
 			AS3_NN(FlxPoint *, self->velocity)->y = (-10);

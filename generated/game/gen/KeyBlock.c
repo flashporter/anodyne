@@ -239,6 +239,7 @@ void KeyBlock_unlock(KeyBlock *self)
 void KeyBlock_update(KeyBlock *self)
 {
 	bool open_the_gate = false;
+	Any _t1;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self, (FlxBasic *)self->player, any_obj(NULL));
 	if (Input_justPressed((Input *)FlxG_keys, "G") && Intra_is_test) {
@@ -252,7 +253,7 @@ void KeyBlock_update(KeyBlock *self)
 				KeyBlock_unlock((KeyBlock *)self);
 				Xml_setAttr(self->xml, "alive", as3_bool_str(false));
 				(Registry_inited ? (void)0 : Registry_static_init()), Registry_change_nr_keys((-1));
-				dyn_set_site(&_dx2, &KeyBlock_class, dyn_get_site(&_dx1, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "number_of_keys_text"), "text", any_str(AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))));
+				_t1 = dyn_get_site(&_dx1, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "number_of_keys_text"), dyn_set_site(&_dx2, &KeyBlock_class, _t1, "text", any_str(AS3_CAT("x", as3_num_toString(((Registry_inited ? (void)0 : Registry_static_init()), Registry_get_nr_keys()), 10))));
 			} else if ((((self->t < 0) && as3_streq(Xml_attr(self->xml, "alive"), "true")) && self->alive) && (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_GROUND)) {
 				Player_be_idle((Player *)self->player);
 				(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup(((DH_inited ? (void)0 : DH_static_init()), DH_lk("keyblock", 0)));
@@ -490,7 +491,7 @@ void KeyBlock_unlock_anim(KeyBlock *self)
 			if (((((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)0) || ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)6)) || ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)7)) || ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) >= (int64_t)8)) {
 				FlxSprite_set_frame((FlxSprite *)self, 1);
 			} else {
-				_t1 = (Number)(FlxSprite_get_frame((FlxSprite *)self)), FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) + 1))), _t1;
+				_t1 = (Number)(FlxSprite_get_frame((FlxSprite *)self)), FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(+(FlxSprite_get_frame((FlxSprite *)self))) + 1))), _t1;
 			}
 		}
 	} else if (self->ctr == 9) {

@@ -152,7 +152,12 @@ Checkpoint *Checkpoint_new(Player *_player, Any _parent, As3Xml *_xml)
 void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xml)
 {
 	Number _t1;
-	const char *_t2;
+	FlxPoint *_t2;
+	FlxSprite *_t3;
+	const char *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
+	FlxBitmapFont *_t7;
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
@@ -168,34 +173,38 @@ void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xm
 		V_FlxSprite_addAnimation(self, "active", LIST(any_num(1), any_num(2), any_num(3)), 10, false);
 	}
 	self->width = (self->height = 8);
-	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 4);
+	_t2 = self->offset, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->offset)->y = 4);
 	self->x += 4;
 	self->y += 4;
 	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_bg, Checkpoint_checkpoint_save_box_sprite, true, false, 80, 29, false);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->x = ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->width)) / 2);
 	AS3_NN(FlxSprite *, self->save_dialog_bg)->y = (20 + ((Number)((160 - AS3_NN(FlxSprite *, self->save_dialog_bg)->height)) / 2));
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_bg)->scrollFactor, FlxPoint_new(0, 0));
+	_t3 = self->save_dialog_bg, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->scrollFactor, FlxPoint_new(0, 0));
 	/* save_dialog_text = EventScripts.init_bitmap_font("Save game?\n  Yes\n  No", "left", save_dialog_bg.x + 5, save_dialog_bg.y + 2, null, "apple_white"); */
-	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, (_t2 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t2, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
+	AS3_STORE_FIELD(FlxBitmapFont *, self, self->save_dialog_text, (_t4 = ((DH_inited ? (void)0 : DH_static_init()), DH_lk("checkpoint", 0)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font(_t4, "left", AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->x + 5)), AS3_INT((AS3_NN(FlxSprite *, self->save_dialog_bg)->y + 2)), NULL, "apple_white"))));
 	V_FlxSprite_set_color((FlxSprite *)self->save_dialog_text, AS3_UINT(0xffffff));
 	AS3_NN(FlxBitmapFont *, self->save_dialog_text)->drop_shadow = true;
 	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_selector, PauseState_arrows_sprite, true, false, 7, 7, false);
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scrollFactor, FlxPoint_new(0, 0));
+	_t5 = self->save_dialog_selector, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->scrollFactor, FlxPoint_new(0, 0));
 	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);
 	FlxSprite_play((FlxSprite *)self->save_dialog_selector, "flash", false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scale)->x = (-1);
 	dyn_callv_site(&_dx2, &Checkpoint_class, dyn_get_site(&_dx1, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_bg)});
 	dyn_callv_site(&_dx4, &Checkpoint_class, dyn_get_site(&_dx3, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_text)});
 	dyn_callv_site(&_dx6, &Checkpoint_class, dyn_get_site(&_dx5, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_selector)});
-	AS3_NN(FlxSprite *, self->save_dialog_bg)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = false));
+	_t6 = self->save_dialog_bg, AS3_NN(FlxSprite *, _t6)->visible = ((_t7 = self->save_dialog_text, AS3_NN(FlxBitmapFont *, _t7)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = false)));
 }
 
 void Checkpoint_update(Checkpoint *self)
 {
 	int _s1;
 	int32_t _t2;
+	FlxSprite *_t3;
+	FlxSprite *_t4;
+	FlxSprite *_t5;
+	FlxSprite *_t6;
 	AS3_SELF(self);
 	Checkpoint_oscillate_autosave((Checkpoint *)self);
 	if (!self->did_init) {
@@ -264,7 +273,7 @@ void Checkpoint_update(Checkpoint *self)
 				self->state = self->s_dialog;
 				AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_INTERACT;
 				Player_be_idle((Player *)self->player);
-				AS3_NN(FlxSprite *, self->save_dialog_bg)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = true));
+				_t3 = self->save_dialog_bg, AS3_NN(FlxSprite *, _t3)->visible = ((_t4 = self->save_dialog_selector, AS3_NN(FlxSprite *, _t4)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = true)));
 				AS3_NN(FlxSprite *, self->save_dialog_selector)->x = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->x + 4);
 				AS3_NN(FlxSprite *, self->save_dialog_selector)->y = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->y + 8);
 			} else {
@@ -327,7 +336,7 @@ void Checkpoint_update(Checkpoint *self)
 				Save_save();
 				self->autosave_started = true;
 			}
-			AS3_NN(FlxSprite *, self->save_dialog_bg)->visible = (AS3_NN(FlxSprite *, self->save_dialog_selector)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = false));
+			_t5 = self->save_dialog_bg, AS3_NN(FlxSprite *, _t5)->visible = ((_t6 = self->save_dialog_selector, AS3_NN(FlxSprite *, _t6)->visible = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->visible = false)));
 			self->ctr = 0;
 			AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_GROUND;
 			self->state = self->s_active;
@@ -343,6 +352,9 @@ void Checkpoint_update(Checkpoint *self)
 
 void Checkpoint_update_global_checkpoint(Checkpoint *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	if (self->saved_coords) {
 		return;
@@ -351,7 +363,7 @@ void Checkpoint_update_global_checkpoint(Checkpoint *self)
 	dyn_set_site(&_dx16, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area", any_str(Registry_CURRENT_MAP_NAME));
 	dyn_set_site(&_dx17, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x", any_num(self->x));
 	dyn_set_site(&_dx18, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y", any_num(self->y));
-	As3_traceOn ? as3_trace(AS3_CAT("Check point updated: ", " ", any_to_str(dyn_get_site(&_dx19, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), " ", any_to_str(dyn_get_site(&_dx20, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), " ", any_to_str(dyn_get_site(&_dx21, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")))) : (void)0;
+	_t1 = any_to_str(dyn_get_site(&_dx19, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), _t2 = any_to_str(dyn_get_site(&_dx20, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), _t3 = any_to_str(dyn_get_site(&_dx21, &Checkpoint_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")), (As3_traceOn ? as3_trace(AS3_CAT("Check point updated: ", " ", _t1, " ", _t2, " ", _t3)) : (void)0);
 }
 
 void Checkpoint_oscillate_autosave(Checkpoint *self)

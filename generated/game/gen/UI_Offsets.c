@@ -109,6 +109,7 @@ void UI_Offsets_set_defaults(UI_Offsets *self, int32_t sw, int32_t sh, int32_t f
 	int32_t action_bottom = 0;
 	int32_t game_bottom = 0;
 	int32_t margin_h = 0;
+	Point *_t1;
 	AS3_SELF(self);
 	l = ((sw > sh) ? sw : sh);
 	s = ((sw > sh) ? sh : sw);
@@ -171,7 +172,7 @@ void UI_Offsets_set_defaults(UI_Offsets *self, int32_t sw, int32_t sh, int32_t f
 		}
 		self->portrait_x_a1->x = ((margin_w) + ((Number)(((((Number)margin_w / 2.0)) - ((48.0 * self->scale_portrait_x_a1)))) / 2.0));
 		self->portrait_c_a2->x = (self->portrait_x_a1->x + (((Number)margin_w / 2.0)));
-		self->portrait_c_a2->y = (self->portrait_x_a1->y = (game_bottom + ((Number)(((((int64_t)action_bottom - game_bottom)) - ((self->scale_portrait_c_a2 * 96.0)))) / 2.0)));
+		_t1 = self->portrait_c_a2, _t1->y = (self->portrait_x_a1->y = (game_bottom + ((Number)(((((int64_t)action_bottom - game_bottom)) - ((self->scale_portrait_c_a2 * 96.0)))) / 2.0)));
 		self->scale_portrait_pause = Math_min(((Number)(AS3_INT(((((Number)((margin_w * 0.8)) / 96.0)) * 2))) / 2.0), ((Number)(AS3_INT(((((Number)(((margin_h * 0.9) * .25)) / 48.0)) * 2))) / 2.0));
 		if (self->scale_portrait_pause < 1) {
 			self->scale_portrait_pause = 0.77;

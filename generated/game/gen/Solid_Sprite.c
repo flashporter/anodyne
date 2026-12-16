@@ -99,6 +99,9 @@ Solid_Sprite *Solid_Sprite_new(As3Xml *_xml, bool is_cutscene, Player *_player)
 
 void Solid_Sprite_ctor(Solid_Sprite *self, As3Xml *_xml, bool is_cutscene, Player *_player)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
 	self->cid = CLASS_ID_SOLID_SPRITE;
 	self->x = parseInt(Xml_attr(_xml, "x"));
 	self->y = parseInt(Xml_attr(_xml, "y"));
@@ -122,7 +125,7 @@ void Solid_Sprite_ctor(Solid_Sprite *self, As3Xml *_xml, bool is_cutscene, Playe
 			if (is_cutscene) {
 				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 20, true);
 				FlxSprite_play((FlxSprite *)self, "a", false);
-				AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+				_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 			}
 		}
 	} else if (as3_streq(self->type_str, "red_cave_l_ss")) {
@@ -150,7 +153,7 @@ void Solid_Sprite_ctor(Solid_Sprite *self, As3Xml *_xml, bool is_cutscene, Playe
 			if (is_cutscene) {
 				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 20, true);
 				FlxSprite_play((FlxSprite *)self, "a", false);
-				AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+				_t2 = self->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 			}
 		}
 	} else if (as3_streq(self->type_str, "red_cave_n_ss")) {
@@ -168,7 +171,7 @@ void Solid_Sprite_ctor(Solid_Sprite *self, As3Xml *_xml, bool is_cutscene, Playe
 			if (is_cutscene) {
 				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 20, true);
 				FlxSprite_play((FlxSprite *)self, "a", false);
-				AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+				_t3 = self->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 			}
 		}
 	} else if (as3_streq(self->type_str, "blocker")) {

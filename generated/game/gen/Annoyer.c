@@ -140,6 +140,7 @@ void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_pl
 {
 	int32_t i = 0;
 	FlxSprite *fireball = NULL;
+	FlxSprite *_t1;
 	AS3_STORE_FIELD(Point *, self, self->swoop_to_point, Point_alloc(0, 0));
 	self->cid = CLASS_ID_ANNOYER;
 	AS3_STORE_FIELD(FlxGroup *, self, self->fireballs, FlxGroup_new(4));
@@ -173,7 +174,7 @@ void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_pl
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->fireballs)); i++) {
 			fireball = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)fireball, Lion_lion_fireball_sprite, true, false, 16, 16, false);
-			AS3_NN(FlxSprite *, fireball)->width = (AS3_NN(FlxSprite *, fireball)->height = 8);
+			_t1 = fireball, AS3_NN(FlxSprite *, _t1)->width = (AS3_NN(FlxSprite *, fireball)->height = 8);
 			FlxSprite_centerOffsets((FlxSprite *)fireball, true);
 			V_FlxGroup_add(self->fireballs, (FlxBasic *)fireball);
 			V_FlxSprite_addAnimation(fireball, "shoot", LIST(any_num(0), any_num(1)), 8, true);
@@ -194,18 +195,22 @@ void Annoyer_update(Annoyer *self)
 	FlxSprite *fireball = NULL;
 	bool res = false;
 	bool res2 = false;
-	Any _t1;
+	FlxPoint *_t1;
 	Any _t2;
-	uint32_t _i3;
-	As3List *_l3;
-	int _s4;
-	int32_t _t5;
+	Any _t3;
+	FlxSprite *_t4;
+	uint32_t _i5;
+	As3List *_l5;
+	FlxSprite *_t6;
+	int _s7;
+	int32_t _t8;
+	FlxPoint *_t9;
 	AS3_SELF(self);
 	if (self->just_hit) {
 		self->just_hit_timer -= FlxG_elapsed;
 		if ((self->just_hit_timer < 0) && (self->state != self->S_DEAD)) {
 			self->state = self->S_WAIT;
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			self->just_hit_timer = 0.4;
 			self->just_hit = false;
 		}
@@ -222,14 +227,14 @@ void Annoyer_update(Annoyer *self)
 			AS3_NN(FlxSprite *, fireball)->x = self->x;
 			AS3_NN(FlxSprite *, fireball)->y = self->y;
 			FlxSprite_set_alpha(fireball, 1);
-			_t1 = any_point(Point_alloc(self->x, self->y)), _t2 = any_point(Point_alloc(AS3_NN(Player *, self->target)->x, AS3_NN(Player *, self->target)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t1, _t2, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
-			AS3_NN(FlxSprite *, fireball)->visible = (AS3_NN(FlxSprite *, fireball)->alive = true);
+			_t2 = any_point(Point_alloc(self->x, self->y)), _t3 = any_point(Point_alloc(AS3_NN(Player *, self->target)->x, AS3_NN(Player *, self->target)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t2, _t3, any_obj(AS3_NN(FlxSprite *, fireball)->velocity), self->vel_fireball));
+			_t4 = fireball, AS3_NN(FlxSprite *, _t4)->visible = (AS3_NN(FlxSprite *, fireball)->alive = true);
 			FlxSprite_play((FlxSprite *)fireball, "shoot", false);
 		}
-		for (_l3 = AS3_NN(FlxGroup *, self->fireballs)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
-			if (!list_has_item(_l3, _i3))
+		for (_l5 = AS3_NN(FlxGroup *, self->fireballs)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+			if (!list_has_item(_l5, _i5))
 				continue;
-			fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
+			fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
 			if ((AS3_NN(FlxSprite *, fireball)->_curAnim != NULL) && !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, fireball)->_curAnim)->name, "poof")) {
 				if ((((FlxSprite_get_alpha(fireball) < 0.9) && !(AS3_NN(Player *, self->target)->invincible)) && AS3_NN(FlxSprite *, fireball)->alive) && V_FlxObject_overlaps(self->target, (FlxBasic *)fireball, false, NULL)) {
 					Player_touchDamage((Player *)self->target, 1, " ");
@@ -245,7 +250,7 @@ void Annoyer_update(Annoyer *self)
 				}
 			} else {
 				if (AS3_NN(FlxSprite *, fireball)->finished) {
-					AS3_NN(FlxSprite *, fireball)->alive = (AS3_NN(FlxSprite *, fireball)->visible = false);
+					_t6 = fireball, AS3_NN(FlxSprite *, _t6)->alive = (AS3_NN(FlxSprite *, fireball)->visible = false);
 				}
 			}
 		}
@@ -261,9 +266,9 @@ void Annoyer_update(Annoyer *self)
 	if (any_eq(dyn_get_site(&_dx3, &Annoyer_class, self->parent, "state"), dyn_get_site(&_dx4, &Annoyer_class, self->parent, "S_TRANSITION"))) {
 		self->state = self->S_WAIT;
 	}
-	_t5 = self->state;
-	_s4 = (_t5 == self->S_WAIT) ? 0 : (_t5 == self->S_APPROACH) ? 1 : (_t5 == self->S_CIRCLE) ? 2 : (_t5 == self->S_ATTACK) ? 3 : (_t5 == self->S_HIT) ? 4 : (_t5 == self->S_DEAD) ? 5 : -1;
-	switch (_s4) {
+	_t8 = self->state;
+	_s7 = (_t8 == self->S_WAIT) ? 0 : (_t8 == self->S_APPROACH) ? 1 : (_t8 == self->S_CIRCLE) ? 2 : (_t8 == self->S_ATTACK) ? 3 : (_t8 == self->S_HIT) ? 4 : (_t8 == self->S_DEAD) ? 5 : -1;
+	switch (_s7) {
 	case 0:
 		self->wait_timer -= FlxG_elapsed;
 		if (self->wait_timer < 0) {
@@ -322,7 +327,7 @@ void Annoyer_update(Annoyer *self)
 			FlxSprite_loadGraphic((FlxSprite *)self, SpriteFactory_SPRITE_ENEMY_EXPLODE_2, true, false, 24, 24, false);
 			V_FlxSprite_addAnimation(self, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
 			FlxSprite_play((FlxSprite *)self, "explode", false);
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t9 = self->velocity, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			self->state = self->S_DEAD;
 		}
 		break;
@@ -365,11 +370,13 @@ void Annoyer_rotate_about_center_of_sprite(Annoyer *self, FlxSprite *pivot, Any 
 {
 	Number pivot_x = NAN;
 	Number pivot_y = NAN;
+	Any _t1;
+	Any _t2;
 	AS3_SELF(self);
 	pivot_x = (AS3_NN(FlxSprite *, pivot)->x + ((Number)(AS3_NN(FlxSprite *, pivot)->width) / 2));
 	pivot_y = (AS3_NN(FlxSprite *, pivot)->y + ((Number)(AS3_NN(FlxSprite *, pivot)->height) / 2));
-	dyn_set_site(&_dx9, &Annoyer_class, rotatee, "x", any_num((((cos(any_to_num(dyn_get_site(&_dx8, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_x) - 8)));
-	dyn_set_site(&_dx11, &Annoyer_class, rotatee, "y", any_num((((sin(any_to_num(dyn_get_site(&_dx10, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_y) - 5)));
+	_t1 = rotatee, dyn_set_site(&_dx9, &Annoyer_class, _t1, "x", any_num((((cos(any_to_num(dyn_get_site(&_dx8, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_x) - 8)));
+	_t2 = rotatee, dyn_set_site(&_dx11, &Annoyer_class, _t2, "y", any_num((((sin(any_to_num(dyn_get_site(&_dx10, &Annoyer_class, rotatee, "rotate_angle"))) * (radius)) + pivot_y) - 5)));
 	dyn_set_site(&_dx13, &Annoyer_class, rotatee, "rotate_angle", any_num(as3_mod(any_to_num((any_add(dyn_get_site(&_dx12, &Annoyer_class, rotatee, "rotate_angle"), any_num(velocity)))), 6.28)));
 }
 
@@ -377,7 +384,8 @@ int32_t Annoyer_hit(Annoyer *self, const char *type, uint32_t hit_dir)
 {
 	int _s1;
 	uint32_t _t2;
-	int32_t _t3;
+	FlxPoint *_t3;
+	int32_t _t4;
 	AS3_SELF(self);
 	if (!self->just_hit) {
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->player_hit_1));
@@ -386,7 +394,7 @@ int32_t Annoyer_hit(Annoyer *self, const char *type, uint32_t hit_dir)
 		switch (_s1) {
 		case 0:
 			AS3_NN(FlxPoint *, self->velocity)->y = (-150);
-			AS3_NN(FlxPoint *, self->velocity)->x = (_t3 = (-30), (_t3 + (60 * Math_random())));
+			_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = (_t4 = (-30), (_t4 + (60 * Math_random())));
 			break;
 		case 1:
 			AS3_NN(FlxPoint *, self->velocity)->y = 150;

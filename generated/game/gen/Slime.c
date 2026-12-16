@@ -145,14 +145,20 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 {
 	int32_t i = 0;
 	FlxSprite *goo = NULL;
-	As3List *_t1;
+	FlxPoint *_t1;
 	As3List *_t2;
-	int32_t _t3;
-	int32_t _t4;
+	As3List *_t3;
+	FlxSprite *_t4;
 	FlxSprite *_t5;
-	Number _t6;
-	As3List *_t7;
-	As3List *_t8;
+	FlxPoint *_t6;
+	int32_t _t7;
+	FlxPoint *_t8;
+	int32_t _t9;
+	FlxSprite *_t10;
+	FlxSprite *_t11;
+	Number _t12;
+	As3List *_t13;
+	As3List *_t14;
 	AS3_STORE_FIELD(FlxSound *, self, self->slime_hit_sound, FlxSound_new());
 	self->cid = CLASS_ID_SLIME;
 	AS3_STORE_FIELD(FlxGroup *, self, self->goo_group, FlxGroup_new(7));
@@ -172,7 +178,7 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 	}
 	V_FlxSprite_addAnimation(self, "Rise", LIST(any_num(7), any_num(7), any_num(6), any_num(6), any_num(5), any_num(5), any_num(4), any_num(4), any_num(8), any_num(0), any_num(8), any_num(0)), 15, false);
 	self->width = (self->height = 12);
-	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
+	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
 	if (frame_type != Slime_RISE_T) {
 		FlxSprite_play((FlxSprite *)self, "Move", false);
 	} else {
@@ -193,28 +199,28 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 		goo = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)goo, Slime_Slime_Goo_Sprite, true, false, 6, 6, false);
 		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-			_t1 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t1, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t2 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t2, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		} else {
-			_t2 = LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(1), any_num(3), any_num(1), any_num(2), any_num(1), any_num(0)), V_FlxSprite_addAnimation(goo, "move", _t2, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t3 = LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(1), any_num(3), any_num(1), any_num(2), any_num(1), any_num(0)), V_FlxSprite_addAnimation(goo, "move", _t3, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		}
 		FlxSprite_play((FlxSprite *)goo, "move", false);
-		AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, goo), AS3_NN(FlxSprite *, goo)->my_shadow, FlxSprite_new(0, 0, NULL));
+		_t4 = goo, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t4), AS3_NN(FlxSprite *, _t4)->my_shadow, FlxSprite_new(0, 0, NULL));
 		FlxSprite_makeGraphic((FlxSprite *)(AS3_NN(FlxSprite *, goo)->my_shadow), 3, 3, 0xff010101u, false, NULL);
 		V_FlxGroup_add(self->goo_group, (FlxBasic *)goo);
 		dyn_callv_site(&_dx2, &Slime_class, dyn_get_site(&_dx1, &Slime_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, goo)->my_shadow)});
-		AS3_NN(FlxSprite *, goo)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = ((Math_random() > 0.5) ? (_t3 = (-10), (_t3 - (5 * Math_random()))) : (10 + (5 * Math_random())));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = ((Math_random() > 0.5) ? (_t4 = (-10), (_t4 - (5 * Math_random()))) : (10 + (5 * Math_random())));
-		AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, goo), AS3_NN(FlxSprite *, goo)->parabola_thing, (_t5 = goo, _t6 = (0.8 + (0.3 * Math_random())), Parabola_Thing_new(_t5, 16, _t6, "offset", "y")));
+		_t5 = goo, AS3_NN(FlxSprite *, _t5)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false);
+		_t6 = AS3_NN(FlxSprite *, goo)->velocity, AS3_NN(FlxPoint *, _t6)->x = ((Math_random() > 0.5) ? (_t7 = (-10), (_t7 - (5 * Math_random()))) : (10 + (5 * Math_random())));
+		_t8 = AS3_NN(FlxSprite *, goo)->velocity, AS3_NN(FlxPoint *, _t8)->y = ((Math_random() > 0.5) ? (_t9 = (-10), (_t9 - (5 * Math_random()))) : (10 + (5 * Math_random())));
+		_t10 = goo, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t10), AS3_NN(FlxSprite *, _t10)->parabola_thing, (_t11 = goo, _t12 = (0.8 + (0.3 * Math_random())), Parabola_Thing_new(_t11, 16, _t12, "offset", "y")));
 	}
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->goo_bullets)); i++) {
 		goo = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)goo, Slime_Slime_Goo_Sprite, true, false, 6, 6, false);
 		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-			_t7 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t7, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t13 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t13, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		} else {
 			FlxSprite_loadGraphic((FlxSprite *)goo, Slime_embed_slime_bullet, true, false, 8, 8, false);
-			_t8 = LIST(any_num(0), any_num(1)), V_FlxSprite_addAnimation(goo, "move", _t8, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t14 = LIST(any_num(0), any_num(1)), V_FlxSprite_addAnimation(goo, "move", _t14, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		}
 		FlxSprite_play((FlxSprite *)goo, "move", false);
 		AS3_NN(FlxSprite *, goo)->exists = false;
@@ -244,14 +250,20 @@ void Slime_update(Slime *self)
 	int32_t res = 0;
 	Key *key = NULL;
 	FlxSprite *goo = NULL;
-	int32_t _t1;
+	FlxPoint *_t1;
 	int32_t _t2;
-	uint32_t _i3;
-	As3List *_l3;
-	Any _t4;
-	Any _t5;
+	FlxPoint *_t3;
+	int32_t _t4;
+	FlxPoint *_t5;
 	uint32_t _i6;
 	As3List *_l6;
+	FlxPoint *_t7;
+	Any _t8;
+	Any _t9;
+	uint32_t _i10;
+	As3List *_l10;
+	FlxPoint *_t11;
+	FlxPoint *_t12;
 	AS3_SELF(self);
 	if (Registry_is_playstate) {
 		if (!any_eq(dyn_get_site(&_dx9, &Slime_class, self->parent, "state"), dyn_get_site(&_dx10, &Slime_class, self->parent, "S_TRANSITION"))) {
@@ -320,10 +332,10 @@ void Slime_update(Slime *self)
 		self->change_vel_timer -= FlxG_elapsed;
 		if (!self->gotHit && (self->change_vel_timer < 0)) {
 			self->change_vel_timer = self->change_vel_timer_max;
-			AS3_NN(FlxPoint *, self->velocity)->x = ((_t1 = self->VEL, (_t1 * Math_random())) - ((Number)self->VEL / 2));
-			AS3_NN(FlxPoint *, self->velocity)->y = ((_t2 = self->VEL, (_t2 * Math_random())) - ((Number)self->VEL / 2));
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = ((_t2 = self->VEL, (_t2 * Math_random())) - ((Number)self->VEL / 2));
+			_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->y = ((_t4 = self->VEL, (_t4 * Math_random())) - ((Number)self->VEL / 2));
 			if ((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)1) {
-				AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+				_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			}
 		} else {
 			if (self->gotHit) {
@@ -337,10 +349,10 @@ void Slime_update(Slime *self)
 		}
 	}
 	/* update goo effect */
-	for (_l3 = AS3_NN(FlxGroup *, self->goo_group)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
-		if (!list_has_item(_l3, _i3))
+	for (_l6 = AS3_NN(FlxGroup *, self->goo_group)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+		if (!list_has_item(_l6, _i6))
 			continue;
-		goo = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
+		goo = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
 		if ((goo != NULL) && AS3_NN(FlxSprite *, goo)->exists) {
 			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, goo)->parabola_thing)) != 0) {
 				if (FlxSprite_get_alpha(goo) == 1) {
@@ -349,7 +361,7 @@ void Slime_update(Slime *self)
 				FlxSprite_set_alpha(goo, (FlxSprite_get_alpha(goo) - 0.01));
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = false;
 				AS3_STORE_FIELD(FlxAnim *, AS3_NN(FlxSprite *, goo), AS3_NN(FlxSprite *, goo)->_curAnim, NULL);
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
+				_t7 = AS3_NN(FlxSprite *, goo)->velocity, AS3_NN(FlxPoint *, _t7)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
 			} else {
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->x = AS3_NN(FlxSprite *, goo)->x;
 				AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->y = AS3_NN(FlxSprite *, goo)->y;
@@ -371,13 +383,13 @@ void Slime_update(Slime *self)
 				AS3_NN(FlxSprite *, goo)->x = self->x;
 				AS3_NN(FlxSprite *, goo)->y = self->y;
 				FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
-				_t4 = any_point(Point_alloc(self->x, self->y)), _t5 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t4, _t5, any_obj(AS3_NN(FlxSprite *, goo)->velocity), self->BULLET_VEL));
+				_t8 = any_point(Point_alloc(self->x, self->y)), _t9 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t8, _t9, any_obj(AS3_NN(FlxSprite *, goo)->velocity), self->BULLET_VEL));
 			}
 		}
-		for (_l6 = AS3_NN(FlxGroup *, self->goo_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
-			if (!list_has_item(_l6, _i6))
+		for (_l10 = AS3_NN(FlxGroup *, self->goo_bullets)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+			if (!list_has_item(_l10, _i10))
 				continue;
-			goo = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
+			goo = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
 			if ((goo == NULL) || !(AS3_NN(FlxSprite *, goo)->exists)) {
 				continue;
 			}
@@ -389,10 +401,10 @@ void Slime_update(Slime *self)
 			FlxSprite_set_alpha(goo, (FlxSprite_get_alpha(goo) - 0.013));
 			if (FlxSprite_get_alpha(goo) <= 0.3) {
 				AS3_NN(FlxSprite *, goo)->exists = false;
-				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = 0);
+				_t11 = AS3_NN(FlxSprite *, goo)->velocity, AS3_NN(FlxPoint *, _t11)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = 0);
 			} else {
 				if ((!(AS3_NN(Player *, self->player)->invincible) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) && V_FlxObject_overlaps(goo, (FlxBasic *)self->player, false, NULL)) {
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
+					_t12 = AS3_NN(FlxSprite *, goo)->velocity, AS3_NN(FlxPoint *, _t12)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, goo)->velocity)->y = 0);
 					FlxSprite_set_alpha(goo, 0);
 					Player_touchDamage((Player *)self->player, 1, " ");
 				}
@@ -412,8 +424,10 @@ int32_t Slime_hit(Slime *self, const char *type, int32_t dir)
 {
 	int32_t i = 0;
 	FlxSprite *goo = NULL;
-	int _s1;
-	int32_t _t2;
+	FlxSprite *_t1;
+	FlxPoint *_t2;
+	int _s3;
+	int32_t _t4;
 	AS3_SELF(self);
 	if (self->visible == false) {
 		return (-1);
@@ -421,14 +435,14 @@ int32_t Slime_hit(Slime *self, const char *type, int32_t dir)
 	if (as3_streq(type, "broom") && !self->gotHit) {
 		for (i = 0; i < 2; i++) {
 			goo = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->goo_group, NULL), FlxSprite);
-			AS3_NN(FlxSprite *, goo)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = true);
+			_t1 = goo, AS3_NN(FlxSprite *, _t1)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, goo)->my_shadow)->exists = true);
 			AS3_NN(FlxSprite *, goo)->x = self->x;
 			AS3_NN(FlxSprite *, goo)->y = self->y;
 		}
 		self->health -= 1;
 		FlxSound_play((FlxSound *)self->slime_hit_sound);
 		if (self->health == 0) {
-			AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			if (!self->INCREMENTED_REGISTRY) {
 				self->INCREMENTED_REGISTRY = true;
 				Registry_GRID_ENEMIES_DEAD++;
@@ -444,9 +458,9 @@ int32_t Slime_hit(Slime *self, const char *type, int32_t dir)
 		} else {
 			FlxSprite_play((FlxSprite *)self, "Hurt", false);
 		}
-		_t2 = dir;
-		_s1 = ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 0 : ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 1 : ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 2 : ((int64_t)_t2 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 3 : -1;
-		switch (_s1) {
+		_t4 = dir;
+		_s3 = ((int64_t)_t4 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))) ? 0 : ((int64_t)_t4 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 1 : ((int64_t)_t4 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP))) ? 2 : ((int64_t)_t4 == (int64_t)(*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_DOWN))) ? 3 : -1;
+		switch (_s3) {
 		case 0:
 			AS3_NN(FlxPoint *, self->velocity)->x = (-100);
 			break;
