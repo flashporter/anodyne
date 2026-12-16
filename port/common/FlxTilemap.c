@@ -34,7 +34,7 @@ static bool relief_of(const FlxTilemap *self, Relief *r)
 typedef bool AN_ReliefOf(const FlxTilemap *map, Relief *r);
 AN_ReliefOf *const AN_relief = relief_of; /* (FlxSprite.c) */
 
-/* as2c-base: 63ec75f5c866 */
+/* as2c-base: c07823dc0ae6 */
 void FlxTilemap_draw(FlxTilemap *self)
 {
 	const PlayState *s = PORT_STATE(PlayState);

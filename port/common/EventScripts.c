@@ -3,7 +3,7 @@
 
 #include "game/game.h"
 
-/* as2c-base: 2d8d32172465 */
+/* as2c-base: 1ead01e121cb */
 FlxBitmapFont *EventScripts_init_bitmap_font(const char *text, const char *alignment, int32_t x, int32_t y, Point *scrollFactor, const char *type)
 {
 	const char *lang = DH_language_type;

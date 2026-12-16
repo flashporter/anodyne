@@ -23,7 +23,7 @@ static void tr_arrows(PauseState *self)
 	}
 }
 
-/* as2c-base: 51ff09bb9df9 */
+/* as2c-base: 95c2843b4970 */
 void PauseState_settings_logic(PauseState *self)
 {
 	Keys *keys = AS3_NN(Keys *, Registry_keywatch);

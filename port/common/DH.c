@@ -51,7 +51,7 @@ static void tr_fill_dialogue(void)
 	}
 }
 
-/* as2c-base: 44ffa1af648a */
+/* as2c-base: 8bde9f572bd5 */
 void DH_init_dialogue_state(bool only_change_dialogue)
 {
 	if (!is_tr(DH_language_type)) {
