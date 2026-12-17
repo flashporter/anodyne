@@ -215,6 +215,7 @@ static const As3GcRef Intra_gcRefs[] = {
 	{(uint16_t)offsetof(Intra, opaqueBackground), 1},
 	{(uint16_t)offsetof(Intra, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Intra, scale9Grid), 0},
+	{(uint16_t)offsetof(Intra, _clipBd), 0},
 	{(uint16_t)offsetof(Intra, _cacheBd), 0},
 	{(uint16_t)offsetof(Intra, _ct), 0},
 	{(uint16_t)offsetof(Intra, focusRect), 1},
@@ -254,7 +255,7 @@ const As3Class Intra_class = {
 	"Intra", &FlxGame_class, (void *(*)(void))Intra_new,
 	.gvt = &Intra_gvt,
 	.gcRefs = Intra_gcRefs,
-	.gcRefCount = 47,
+	.gcRefCount = 48,
 };
 
 Intra *Intra_new(void)
