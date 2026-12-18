@@ -79,7 +79,7 @@ void URLStream_load(URLStream *self, URLRequest *request)
 	_env->self_ = NULL;
 	_env->id = 0;
 	/* the file whole and binary: a text read stops at a NUL byte and changes what is not UTF-8 */
-	AS3_STORE_WB(As3Bytes *, _env->data, (((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url)) ? NativeFile_readBytes(AS3_NN(URLRequest *, _env->request)->url) : NULL));
+	AS3_STORE_WB(As3Bytes *, _env->data, (((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url)) ? NativeFile_readBytes(((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_gameFile(AS3_NN(URLRequest *, _env->request)->url))) : NULL));
 	AS3_STORE_WB(URLStream *, _env->self_, self);
 	_env->id = ++self->_loading;
 	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLStream_fn1, URLStream_fn1_thunk, 0), 0, List_new(), false);
