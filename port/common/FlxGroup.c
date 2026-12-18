@@ -175,7 +175,7 @@ static void room(PlayState *s)
 	}
 }
 
-/* as2c-base: a796c8bedbdd */
+/* as2c-base: b22f442dcef7 */
 void FlxGroup_draw(FlxGroup *self)
 {
 	if (as3_is(self, &PauseState_class)) {

@@ -39,7 +39,7 @@ static bool room_of(const PlayState *s, Number x, Number y, Relief *r)
 	return m != NULL && x >= m->x && y >= m->y && x < m->x + 160 && y < m->y + 160 && AN_relief(m, r);
 }
 
-/* as2c-base: f009aff710e7 */
+/* as2c-base: a633139d9842 */
 void FlxSprite_draw(FlxSprite *self)
 {
 	const PlayState *s = PORT_STATE(PlayState);
