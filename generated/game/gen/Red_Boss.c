@@ -467,7 +467,7 @@ void Red_Boss_update(Red_Boss *self)
 			FlxSprite_play_sfx((FlxSprite *)self, "death", false);
 			FlxSprite_play((FlxSprite *)self, "die", false);
 		} else {
-			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
+			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame)) {
 				FlxSprite_play((FlxSprite *)self, "last_death_frame", false);
 			}
 		}
@@ -810,7 +810,7 @@ void Red_Boss_sub_l_splash(Red_Boss *self)
 				}
 				if ((Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing)) != 0) && (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y <= 4)) {
 					FlxSprite_play((FlxSprite *)b, "explode", false);
-					if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
+					if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
 						_t12 = AS3_NN(FlxSprite *, b)->my_shadow, AS3_NN(FlxSprite *, _t12)->exists = (AS3_NN(FlxSprite *, b)->exists = false);
 						Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
 						FlxSprite_play((FlxSprite *)b, "move", false);
@@ -846,7 +846,7 @@ void Red_Boss_do_stun_wave(Red_Boss *self)
 				self->small_wave_fallen = true;
 				FlxSprite_play((FlxSprite *)self->small_wave, "fall", false);
 			}
-			if (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->small_wave)->_curAnim)->name, "fall") && (((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->small_wave)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, self->small_wave)->_curFrame)))) {
+			if (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->small_wave)->_curAnim)->name, "fall") && (((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->small_wave)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, self->small_wave)->_curFrame)))) {
 				AS3_NN(FlxSprite *, self->small_wave)->exists = false;
 				self->small_wave_fallen = false;
 			}
@@ -876,7 +876,7 @@ void Red_Boss_do_stun_wave(Red_Boss *self)
 		}
 		if (AS3_NN(FlxSprite *, self->big_wave)->x < (self->pt_rm_tl->x + 16)) {
 			FlxSprite_play((FlxSprite *)self->big_wave, "fall", false);
-			if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, self->big_wave)->_curFrame)) {
+			if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, self->big_wave)->_curFrame)) {
 				AS3_NN(FlxSprite *, self->big_wave)->exists = false;
 				AS3_NN(Player *, self->player)->angularVelocity = 0;
 				AS3_NN(Player *, self->player)->angle = 0;
@@ -934,7 +934,7 @@ void Red_Boss_do_stun_wave(Red_Boss *self)
 				FlxSprite_play((FlxSprite *)self->big_wave, "rise", false);
 			}
 		}
-		if (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->name, "rise") && (((int64_t)(AS3_NN(FlxSprite *, self->big_wave)->_curFrame) == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->frames)->length) - 1)))) {
+		if (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->name, "rise") && (((int64_t)(AS3_NN(FlxSprite *, self->big_wave)->_curFrame) == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->big_wave)->_curAnim)->frames))) - 1)))) {
 			self->ctr++;
 			self->big_wave_risen = false;
 			FlxSprite_play((FlxSprite *)self->big_wave, "move", false);

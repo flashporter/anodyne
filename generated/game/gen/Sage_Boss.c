@@ -434,7 +434,7 @@ void Sage_Boss_stage_1(Sage_Boss *self)
 	AS3_SELF(self);
 	/* Periodically shoot */
 	self->t_s1 += FlxG_elapsed;
-	if (self->t_s1 > any_to_num(List_get(self->tm_s1, (int32_t)(uint32_t)(((int64_t)self->s1_max_health - self->s1_health))))) {
+	if (self->t_s1 > any_to_num(List_getN(self->tm_s1, (Number)(((int64_t)self->s1_max_health - self->s1_health))))) {
 		b = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->l_bullets, NULL), FlxSprite);
 		if (b != NULL) {
 			FlxSprite_play((FlxSprite *)b, "spin", false);
@@ -545,7 +545,7 @@ void Sage_Boss_stage_2(Sage_Boss *self)
 	if (self->substate_ctr == 3) {
 		/* Down */
 		if (!self->s2_set_vel) {
-			AS3_NN(FlxPoint *, self->velocity)->y = any_to_num(List_get(self->s2_dash_vel, (int32_t)(uint32_t)(((int64_t)self->s2_max_health - self->s2_health))));
+			AS3_NN(FlxPoint *, self->velocity)->y = any_to_num(List_getN(self->s2_dash_vel, (Number)(((int64_t)self->s2_max_health - self->s2_health))));
 			self->s2_set_vel = true;
 			FlxSprite_play((FlxSprite *)self, "dash_d", false);
 		}
@@ -556,7 +556,7 @@ void Sage_Boss_stage_2(Sage_Boss *self)
 	} else if (self->substate_ctr == 4) {
 		if (!self->s2_set_vel) {
 			FlxSprite_play((FlxSprite *)self, "dash_u", false);
-			AS3_NN(FlxPoint *, self->velocity)->y = (-(any_to_num(List_get(self->s2_dash_vel, (int32_t)(uint32_t)(((int64_t)self->s2_max_health - self->s2_health))))));
+			AS3_NN(FlxPoint *, self->velocity)->y = (-(any_to_num(List_getN(self->s2_dash_vel, (Number)(((int64_t)self->s2_max_health - self->s2_health))))));
 			self->s2_set_vel = true;
 		}
 		if (self->y < (self->tl->y + 16)) {
@@ -650,7 +650,7 @@ void Sage_Boss_stage_3(Sage_Boss *self)
 	if (self->substate_ctr == 3) {
 		/* Down */
 		if (!self->s3_set_vel) {
-			AS3_NN(FlxPoint *, self->velocity)->y = any_to_num(List_get(self->s3_dash_vel, (int32_t)(uint32_t)(((int64_t)self->s3_max_health - self->s3_health))));
+			AS3_NN(FlxPoint *, self->velocity)->y = any_to_num(List_getN(self->s3_dash_vel, (Number)(((int64_t)self->s3_max_health - self->s3_health))));
 			self->s3_set_vel = true;
 			FlxSprite_play((FlxSprite *)self, "dash_d", false);
 		}
@@ -661,7 +661,7 @@ void Sage_Boss_stage_3(Sage_Boss *self)
 	} else if (self->substate_ctr == 4) {
 		if (!self->s3_set_vel) {
 			FlxSprite_play((FlxSprite *)self, "dash_u", false);
-			AS3_NN(FlxPoint *, self->velocity)->y = (-(any_to_num(List_get(self->s3_dash_vel, (int32_t)(uint32_t)(((int64_t)self->s3_max_health - self->s3_health))))));
+			AS3_NN(FlxPoint *, self->velocity)->y = (-(any_to_num(List_getN(self->s3_dash_vel, (Number)(((int64_t)self->s3_max_health - self->s3_health))))));
 			self->s3_set_vel = true;
 		}
 		if (self->y < (self->tl->y + 16)) {
@@ -732,7 +732,7 @@ void Sage_Boss_stage_4(Sage_Boss *self)
 			_t2 = d, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxSprite *, d)->alive = true);
 			_t3 = d, AS3_NN(FlxSprite *, _t3)->x = (_t4 = ((self->tl->x + 4) + 48), (_t4 + ((Number)16 * (AS3_INT((4 * Math_random()))))));
 			AS3_NN(FlxSprite *, d)->y = (self->tl->y + 16);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, d)->velocity)->y = any_to_num(List_get(self->s4_vel, (int32_t)(uint32_t)(((int64_t)self->s4_health_max - self->s4_health))));
+			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, d)->velocity)->y = any_to_num(List_getN(self->s4_vel, (Number)(((int64_t)self->s4_health_max - self->s4_health))));
 			FlxSprite_play((FlxSprite *)d, "shoot", false);
 		}
 	}

@@ -1410,8 +1410,8 @@ void PauseState_equip_logic(PauseState *self)
 			dyn_set_site(&_dx103, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", any_num(AS3_NN(FlxSprite *, self->trade_item)->y));
 			dyn_set_site(&_dx104, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((AS3_NN(FlxSprite *, self->trade_item)->x - 3)));
 		} else if (self->equip_cursor_idx > 11) {
-			dyn_set_site(&_dx106, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", dyn_get_site(&_dx105, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, (int32_t)(uint32_t)(((int64_t)self->equip_cursor_idx - 12))), "y"));
-			dyn_set_site(&_dx108, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_dx107, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->key_icons)->members, (int32_t)(uint32_t)(((int64_t)self->equip_cursor_idx - 12))), "x")) - 3)));
+			dyn_set_site(&_dx106, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "y", dyn_get_site(&_dx105, &PauseState_class, List_getN(AS3_NN(FlxGroup *, self->key_icons)->members, (Number)(((int64_t)self->equip_cursor_idx - 12))), "y"));
+			dyn_set_site(&_dx108, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->selectors)->members, 1), "x", any_num((any_to_num(dyn_get_site(&_dx107, &PauseState_class, List_getN(AS3_NN(FlxGroup *, self->key_icons)->members, (Number)(((int64_t)self->equip_cursor_idx - 12))), "x")) - 3)));
 		}
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
@@ -2172,7 +2172,7 @@ void PauseState_secretz_logic(PauseState *self)
 		self->secretz_idx -= 4;
 	}
 	if (AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
-		if ((((int64_t)(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->trophies)->members)->length) - 1) >= self->secretz_idx) && dyn_bool_site(&_dx226, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, self->secretz_idx), "visible")) {
+		if ((((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->trophies)->members))) - 1) >= self->secretz_idx) && dyn_bool_site(&_dx226, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->trophies)->members, self->secretz_idx), "visible")) {
 			AS3_STORE_FIELD(As3List *, self, self->secretz_wordz, List_new());
 			for (ij = 0; ij < 13; ij++) {
 				List_push(AS3_NN(As3List *, self->secretz_wordz), any_str(((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", ij))));
@@ -2219,7 +2219,7 @@ void PauseState_set_card_images(PauseState *self)
 	int32_t card_page_idx = 0;
 	AS3_SELF(self);
 	for (card_page_idx = 0; card_page_idx < 12; card_page_idx++) {
-		if (any_eq(any_num(1), List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), AS3_INT((card_page_idx + ((Number)self->cur_cards_pg * 12)))))) {
+		if (any_eq(any_num(1), List_getN((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (card_page_idx + ((Number)self->cur_cards_pg * 12))))) {
 			As3_traceOn ? as3_trace(as3_num_str((card_page_idx + ((Number)self->cur_cards_pg * 12)))) : (void)0;
 			dyn_set_site(&_dx237, &PauseState_class, List_get(AS3_NN(FlxGroup *, self->cards)->members, card_page_idx), "frame", any_num((card_page_idx + ((Number)self->cur_cards_pg * 12))));
 		} else {

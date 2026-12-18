@@ -285,12 +285,12 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 	if (self->multiLine) {
 		lines = as3_str_split(AS3_NN(const char *, self->_text), "\n", 0x7fffffff);
 		if ((int64_t)self->fixedWidth > (int64_t)0) {
-			temp = BitmapData_new((int32_t)(self->fixedWidth), AS3_INT(((((Number)(AS3_NN(As3List *, lines)->length) * (((int64_t)self->characterHeight + self->customSpacingY)))) - self->customSpacingY)), true, AS3_UINT(0xf));
+			temp = BitmapData_new((int32_t)(self->fixedWidth), AS3_INT(((((Number)(List_length(AS3_NN(As3List *, lines))) * (((int64_t)self->characterHeight + self->customSpacingY)))) - self->customSpacingY)), true, AS3_UINT(0xf));
 		} else {
-			temp = (_t1 = AS3_INT(((Number)(FlxBitmapFont_getLongestLine((FlxBitmapFont *)self)) * (((int64_t)self->characterWidth + self->customSpacingX)))), BitmapData_new(_t1, AS3_INT(((((Number)(AS3_NN(As3List *, lines)->length) * (((int64_t)self->characterHeight + self->customSpacingY)))) - self->customSpacingY)), true, AS3_UINT(0xf)));
+			temp = (_t1 = AS3_INT(((Number)(FlxBitmapFont_getLongestLine((FlxBitmapFont *)self)) * (((int64_t)self->characterWidth + self->customSpacingX)))), BitmapData_new(_t1, AS3_INT(((((Number)(List_length(AS3_NN(As3List *, lines))) * (((int64_t)self->characterHeight + self->customSpacingY)))) - self->customSpacingY)), true, AS3_UINT(0xf)));
 		}
 		/* Loop through each line of text */
-		for (i = 0; i < AS3_NN(As3List *, lines)->length; i++) {
+		for (i = 0; i < List_length(AS3_NN(As3List *, lines)); i++) {
 			/* This line of text is held in lines[i] - need to work out the alignment */
 			_t3 = self->align;
 			_s2 = as3_streq(_t3, FlxBitmapFont_ALIGN_LEFT) ? 0 : as3_streq(_t3, FlxBitmapFont_ALIGN_RIGHT) ? 1 : as3_streq(_t3, FlxBitmapFont_ALIGN_CENTER) ? 2 : -1;
@@ -299,10 +299,10 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 				cx = 0;
 				break;
 			case 1:
-				cx = AS3_INT((temp->width - ((any_to_num(dyn_get_site(&_dx2, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX))))));
+				cx = AS3_INT((temp->width - ((any_to_num(dyn_get_site(&_dx2, &FlxBitmapFont_class, List_getU(lines, i), "length")) * (((int64_t)self->characterWidth + self->customSpacingX))))));
 				break;
 			case 2:
-				cx = AS3_INT(((((Number)temp->width / 2)) - (((Number)((any_to_num(dyn_get_site(&_dx3, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) * (((int64_t)self->characterWidth + self->customSpacingX)))) / 2))));
+				cx = AS3_INT(((((Number)temp->width / 2)) - (((Number)((any_to_num(dyn_get_site(&_dx3, &FlxBitmapFont_class, List_getU(lines, i), "length")) * (((int64_t)self->characterWidth + self->customSpacingX)))) / 2))));
 				cx = AS3_INT((cx + ((Number)self->customSpacingX / 2)));
 				break;
 				;
@@ -311,7 +311,7 @@ void FlxBitmapFont_buildBitmapFontText(FlxBitmapFont *self)
 			if (cx < 0) {
 				cx = 0;
 			}
-			FlxBitmapFont_pasteLine((FlxBitmapFont *)self, temp, any_coerce_str(List_get(lines, (int32_t)(i))), AS3_UINT(cx), AS3_UINT(cy), self->customSpacingX);
+			FlxBitmapFont_pasteLine((FlxBitmapFont *)self, temp, any_coerce_str(List_getU(lines, i)), AS3_UINT(cx), AS3_UINT(cy), self->customSpacingX);
 			cy = (int32_t)(uint32_t)(((int64_t)cy + ((int64_t)self->characterHeight + self->customSpacingY)));
 		}
 	} else {
@@ -360,8 +360,8 @@ FlxSprite *FlxBitmapFont_getCharacter(FlxBitmapFont *self, const char *char_)
 	AS3_SELF(self);
 	output = FlxSprite_new(0, 0, NULL);
 	temp = BitmapData_new((int32_t)(self->characterWidth), (int32_t)(self->characterHeight), true, AS3_UINT(0xf));
-	if ((((void *)(_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_getObj(_t1, AS3_INT(_t2)))) != NULL) && (as3_str_charCodeAt(AS3_NN(const char *, char_), 0) != 32)) {
-		_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_get(_t4, AS3_INT(_t5))))), BitmapData_copyPixels((BitmapData *)temp, _t3, _t6, (*Point_alloc(0, 0)), false);
+	if ((((void *)any_to_obj((_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_getN(_t1, _t2)))) != NULL) && (as3_str_charCodeAt(AS3_NN(const char *, char_), 0) != 32)) {
+		_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_getN(_t4, _t5)))), BitmapData_copyPixels((BitmapData *)temp, _t3, _t6, Point_new(0, 0), false);
 	}
 	FlxSprite_set_pixels(output, temp);
 	return output;
@@ -387,8 +387,8 @@ BitmapData *FlxBitmapFont_getCharacterAsBitmapData(FlxBitmapFont *self, const ch
 	AS3_SELF(self);
 	temp = BitmapData_new((int32_t)(self->characterWidth), (int32_t)(self->characterHeight), true, AS3_UINT(0xf));
 	/* if (grabData[char.charCodeAt(0)] is Rectangle && char.charCodeAt(0) != 32) */
-	if (((void *)(_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_getObj(_t1, AS3_INT(_t2)))) != NULL) {
-		_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_get(_t4, AS3_INT(_t5))))), BitmapData_copyPixels((BitmapData *)temp, _t3, _t6, (*Point_alloc(0, 0)), false);
+	if (((void *)any_to_obj((_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_getN(_t1, _t2)))) != NULL) {
+		_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, char_), 0), List_getN(_t4, _t5)))), BitmapData_copyPixels((BitmapData *)temp, _t3, _t6, Point_new(0, 0), false);
 	}
 	return temp;
 	return NULL;
@@ -420,8 +420,8 @@ void FlxBitmapFont_pasteLine(FlxBitmapFont *self, BitmapData *output, const char
 			x = (uint32_t)(((int64_t)x + ((int64_t)self->characterWidth + customSpacingX)));
 		} else {
 			/* If the character doesn't exist in the font then we don't want a blank space, we just want to skip it */
-			if (((void *)(_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_getObj(_t1, AS3_INT(_t2)))) != NULL) {
-				_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_get(_t4, AS3_INT(_t5))))), BitmapData_copyPixels((BitmapData *)output, _t3, _t6, (*Point_alloc((Number)(x), (Number)(y))), false);
+			if (((void *)any_to_obj((_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_getN(_t1, _t2)))) != NULL) {
+				_t3 = (const BitmapData *)self->fontSet, _t6 = (*(Rectangle *)any_to_obj((_t4 = self->grabData, _t5 = as3_str_charCodeAt(AS3_NN(const char *, line), (Number)(c)), List_getN(_t4, _t5)))), BitmapData_copyPixels((BitmapData *)output, _t3, _t6, Point_new((Number)(x), (Number)(y)), false);
 				x = (uint32_t)(((int64_t)x + ((int64_t)self->characterWidth + customSpacingX)));
 				if ((int64_t)x > (int64_t)output->width) {
 					break;
@@ -445,9 +445,9 @@ uint32_t FlxBitmapFont_getLongestLine(FlxBitmapFont *self)
 	longestLine = 0;
 	if (as3_strlen(AS3_NN(const char *, self->_text)) > 0) {
 		lines = as3_str_split(AS3_NN(const char *, self->_text), "\n", 0x7fffffff);
-		for (i = 0; i < AS3_NN(As3List *, lines)->length; i++) {
-			if (any_to_num(dyn_get_site(&_dx4, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")) > longestLine) {
-				longestLine = AS3_UINT(any_to_num(dyn_get_site(&_dx5, &FlxBitmapFont_class, List_get(lines, (int32_t)(i)), "length")));
+		for (i = 0; i < List_length(AS3_NN(As3List *, lines)); i++) {
+			if (any_to_num(dyn_get_site(&_dx4, &FlxBitmapFont_class, List_getU(lines, i), "length")) > longestLine) {
+				longestLine = AS3_UINT(any_to_num(dyn_get_site(&_dx5, &FlxBitmapFont_class, List_getU(lines, i), "length")));
 			}
 		}
 	}
@@ -472,7 +472,7 @@ const char *FlxBitmapFont_removeUnsupportedCharacters(FlxBitmapFont *self, bool 
 	AS3_SELF(self);
 	newString = "";
 	for (c = 0; (int64_t)c < (int64_t)(as3_strlen(AS3_NN(const char *, self->_text))); c++) {
-		if (((((void *)(_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, self->_text), (Number)(c)), List_getObj(_t1, AS3_INT(_t2)))) != NULL) || (as3_str_charCodeAt(AS3_NN(const char *, self->_text), (Number)(c)) == 32)) || (((stripCR == false) && as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\n")))) {
+		if (((((void *)any_to_obj((_t1 = self->grabData, _t2 = as3_str_charCodeAt(AS3_NN(const char *, self->_text), (Number)(c)), List_getN(_t1, _t2)))) != NULL) || (as3_str_charCodeAt(AS3_NN(const char *, self->_text), (Number)(c)) == 32)) || (((stripCR == false) && as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\n")))) {
 			newString = AS3_CAT(AS3_NN(const char *, newString), as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)));
 		} else if ((!as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\r") && !as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\n")) && !as3_streq(as3_str_charAt(AS3_NN(const char *, self->_text), (Number)(c)), "\t")) {
 			/* trace(_text); */

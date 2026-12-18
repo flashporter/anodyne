@@ -179,7 +179,7 @@ void Dustmaid_update(Dustmaid *self)
 		}
 	} else if (self->state == self->s_chasing) {
 		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "turn_dark")) {
-			if ((int64_t)self->_curFrame == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1)) {
+			if ((int64_t)self->_curFrame == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1)) {
 			} else {
 				return;
 			}

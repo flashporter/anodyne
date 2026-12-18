@@ -192,7 +192,7 @@ void Water_Anim_ctor(Water_Anim *self, As3List *args)
 	AS3_STORE_FIELD(FlxGroup *, self, self->anim_tiles, FlxGroup_new(0));
 	/* set up group and indices */
 	/* TileData.make_anim_tile(anim_tiles,map_name,., */
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->target_tiles)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->target_tiles))); i++) {
 		_t3 = self->anim_tiles, _t4 = self->map_name, _t5 = AS3_INT(any_to_num(List_get(self->target_tile_types, i))), _t6 = AS3_INT((self->tl->x + (16 * (as3_mod(any_to_num(List_get(self->target_tiles, i)), 10))))), ((TileData_inited ? (void)0 : TileData_static_init()), TileData_make_anim_tile(_t3, _t4, _t5, _t6, AS3_INT((_t7 = self->tl->y, (_t7 + ((Number)16 * (AS3_INT(((Number)(any_to_num(List_get(self->target_tiles, i))) / 10)))))))));
 	}
 	FlxGroup_setAll((FlxGroup *)self->anim_tiles, "visible", any_bool(false), true);
@@ -208,7 +208,7 @@ void Water_Anim_ctor(Water_Anim *self, As3List *args)
 bool Water_Anim_set_next_tile(Water_Anim *self)
 {
 	AS3_SELF(self);
-	if ((int64_t)self->cur_idx < (int64_t)(AS3_NN(As3List *, self->target_tiles)->length)) {
+	if ((int64_t)self->cur_idx < (int64_t)(List_length(AS3_NN(As3List *, self->target_tiles)))) {
 		if (!any_eq(dyn_callv_site(&_dx3, &Water_Anim_class, dyn_index_in(&Water_Anim_class, (*((TileData_inited ? (void)0 : TileData_static_init()), &TileData_animtiles_indices_dict)), any_str(Registry_CURRENT_MAP_NAME)), "indexOf", 1, (Any[]){List_get(self->target_tile_types, self->cur_idx)}), any_num((-1)))) {
 			dyn_set_site(&_dx4, &Water_Anim_class, List_get(AS3_NN(FlxGroup *, self->anim_tiles)->members, self->anim_idx), "visible", any_bool(true));
 			self->anim_idx++;

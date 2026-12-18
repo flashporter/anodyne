@@ -890,7 +890,7 @@ void NPC_gu_easter(NPC *self)
 			AS3_NN(FlxPoint *, self->velocity)->x = 25;
 			self->ctr = 2;
 		} else if (self->ctr == 2) {
-			if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame) {
+			if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame) {
 				FlxSprite_play((FlxSprite *)self, "idle", false);
 				AS3_NN(FlxPoint *, self->velocity)->x = 0;
 				self->ctr = 3;
@@ -905,7 +905,7 @@ void NPC_gu_easter(NPC *self)
 				FlxSprite_play((FlxSprite *)self, "hop", false);
 			}
 		} else if (self->ctr == 4) {
-			if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame) {
+			if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame) {
 				FlxSprite_play((FlxSprite *)self, "idle", false);
 				AS3_NN(FlxPoint *, self->velocity)->x = 0;
 				self->ctr = 0;
@@ -1156,8 +1156,8 @@ void NPC_gu_windmill(NPC *self)
 			;
 		}
 		NPC_set_pos((NPC *)self, b);
-		List_set(NPC_windmill_info, AS3_INT(((Number)2 * i)), any_num(AS3_NN(FlxSprite *, b)->_curFrame));
-		List_set(NPC_windmill_info, AS3_INT((((Number)2 * i) + 1)), any_num(AS3_NN(FlxSprite *, b)->angle));
+		List_setN(NPC_windmill_info, ((Number)2 * i), any_num(AS3_NN(FlxSprite *, b)->_curFrame));
+		List_setN(NPC_windmill_info, (((Number)2 * i) + 1), any_num(AS3_NN(FlxSprite *, b)->angle));
 	}
 }
 

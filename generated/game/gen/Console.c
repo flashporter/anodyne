@@ -314,7 +314,7 @@ void Console_do_sfx(Console *self)
 		FlxBitmapFont_set_text(self->sound_text, self->snd_text);
 		AS3_NN(FlxSprite *, self->sound_select_1)->visible = true;
 	}
-	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->snd_idx < ((int64_t)(AS3_NN(As3List *, Console_sfxs)->length) - 1))) {
+	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->snd_idx < ((int64_t)(List_length(AS3_NN(As3List *, Console_sfxs))) - 1))) {
 		self->snd_idx += 1;
 		_t1 = self->sound_text, FlxBitmapFont_set_text(_t1, (_t2 = AS3_CAT("SFX\n\n", as3_num_toString(self->snd_idx, 10))));
 	}
@@ -348,7 +348,7 @@ void Console_do_music(Console *self)
 		AS3_NN(FlxSprite *, self->sound_select_1)->visible = true;
 		FlxBitmapFont_set_text(self->sound_text, self->snd_text);
 	}
-	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->music_idx < ((int64_t)(AS3_NN(As3List *, Console_musicks)->length) - 1))) {
+	if (AS3_NN(Keys *, Registry_keywatch)->JP_RIGHT && (self->music_idx < ((int64_t)(List_length(AS3_NN(As3List *, Console_musicks))) - 1))) {
 		self->music_idx++;
 		_t1 = self->sound_text, FlxBitmapFont_set_text(_t1, (_t2 = AS3_CAT("MUSIC\n", as3_num_toString(self->music_idx, 10))));
 	}

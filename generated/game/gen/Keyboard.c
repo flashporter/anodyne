@@ -115,7 +115,7 @@ void Keyboard_handleKeyDown(Keyboard *self, KeyboardEvent *FlashEvent)
 	Any object = ANY_NULL;
 	AS3_SELF(self);
 	object = any_obj(NULL);
-	object = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, FlashEvent)->keyCode));
+	object = List_getU(self->_map, AS3_NN(KeyboardEvent *, FlashEvent)->keyCode);
 	if (any_is_null(object)) {
 		return;
 	}
@@ -137,7 +137,7 @@ void Keyboard_handleKeyUp(Keyboard *self, KeyboardEvent *FlashEvent)
 	Any object = ANY_NULL;
 	AS3_SELF(self);
 	object = any_obj(NULL);
-	object = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, FlashEvent)->keyCode));
+	object = List_getU(self->_map, AS3_NN(KeyboardEvent *, FlashEvent)->keyCode);
 	if (any_is_null(object)) {
 		return;
 	}

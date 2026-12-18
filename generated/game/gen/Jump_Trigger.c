@@ -190,7 +190,7 @@ void Jump_Trigger_update(Jump_Trigger *self)
 			if (!self->activated) {
 				FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(self->frame_mid));
 			}
-			if (((self->_curAnim != NULL) && as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "wobble")) && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
+			if (((self->_curAnim != NULL) && as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "wobble")) && ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame)) {
 				FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(self->frame_mid));
 				self->activated = false;
 			}

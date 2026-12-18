@@ -175,7 +175,7 @@ void Big_Door_ctor(Big_Door *self, As3Xml *_xml, Player *_player)
 	FlxSprite_set_alpha(self->white_flash, 0);
 	AS3_NN(FlxSprite *, self->white_flash)->y += Registry_HEADER_HEIGHT;
 	_t5 = self->white_flash, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->scrollFactor, FlxPoint_new(0, 0));
-	if (any_to_bool((_t6 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), _t7 = parseInt(Xml_attr(self->xml, "frame")), List_get(_t6, AS3_INT(_t7))))) {
+	if (any_to_bool((_t6 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), _t7 = parseInt(Xml_attr(self->xml, "frame")), List_getN(_t6, _t7)))) {
 		self->exists = false;
 	}
 }
@@ -225,7 +225,7 @@ void Big_Door_update(Big_Door *self)
 				self->state = self->s_locked_anim;
 				/* Set the "0.x" text".. */
 				_t1 = AS3_CAT(as3_num_toString(Registry_nr_growths, 10), "\n---"), FlxBitmapFont_setText((FlxBitmapFont *)self->score_text_1, _t1, true, 0, 0, "center", true);
-				_t4 = any_to_str((_t2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_Reqs)), _t3 = parseInt(Xml_attr(self->xml, "frame")), List_get(_t2, AS3_INT(_t3)))), FlxBitmapFont_setText((FlxBitmapFont *)self->score_text_2, _t4, true, 0, 0, "center", true);
+				_t4 = any_to_str((_t2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_Reqs)), _t3 = parseInt(Xml_attr(self->xml, "frame")), List_getN(_t2, _t3))), FlxBitmapFont_setText((FlxBitmapFont *)self->score_text_2, _t4, true, 0, 0, "center", true);
 				AS3_NN(FlxBitmapFont *, self->score_text_1)->x = (-20);
 				AS3_NN(FlxBitmapFont *, self->score_text_2)->x = (Number)(((int64_t)Registry_SCREEN_WIDTH_IN_PIXELS + 20));
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->big_door_locked));
@@ -236,7 +236,7 @@ void Big_Door_update(Big_Door *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self) < 0.01) {
 			self->state = self->s_open;
 			self->exists = false;
-			_t5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), _t6 = parseInt(Xml_attr(self->xml, "frame")), List_set(_t5, AS3_INT(_t6), any_bool(true));
+			_t5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), _t6 = parseInt(Xml_attr(self->xml, "frame")), List_setN(_t5, _t6, any_bool(true));
 		}
 	} else if (self->state == self->s_open) {
 		/* FADE IN FOR LOCKED DOOR */
@@ -263,7 +263,7 @@ void Big_Door_update(Big_Door *self)
 		if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->score_text_2), "x", ((Number)Registry_SCREEN_WIDTH_IN_PIXELS / 2), 4)) {
 			text_move_ctr++;
 		}
-		if ((text_move_ctr == 2) && (any_to_num(dyn_get_site(&_dx9, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, (int32_t)(uint32_t)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha")) >= 1)) {
+		if ((text_move_ctr == 2) && (any_to_num(dyn_get_site(&_dx9, &Big_Door_class, List_getN(AS3_NN(FlxGroup *, self->locked_squares)->members, (Number)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha")) >= 1)) {
 			FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) + 0.05));
 			if (FlxSprite_get_alpha(self->white_flash) == 1) {
 				text_move_ctr++;
@@ -293,7 +293,7 @@ void Big_Door_update(Big_Door *self)
 		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->score_text_2), "x", (-20), 3);
 		FlxSprite_set_alpha((FlxSprite *)self->score_text_1, (FlxSprite_get_alpha((FlxSprite *)self->score_text_1) - 0.02));
 		FlxSprite_set_alpha((FlxSprite *)self->score_text_2, (FlxSprite_get_alpha((FlxSprite *)self->score_text_2) - 0.02));
-		if ((((FlxSprite_get_alpha((FlxSprite *)self->score_text_1) == 0) && (FlxSprite_get_alpha((FlxSprite *)self->score_text_2) == 0))) && any_eq(dyn_get_site(&_dx18, &Big_Door_class, List_get(AS3_NN(FlxGroup *, self->locked_squares)->members, (int32_t)(uint32_t)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha"), any_num(0))) {
+		if ((((FlxSprite_get_alpha((FlxSprite *)self->score_text_1) == 0) && (FlxSprite_get_alpha((FlxSprite *)self->score_text_2) == 0))) && any_eq(dyn_get_site(&_dx18, &Big_Door_class, List_getN(AS3_NN(FlxGroup *, self->locked_squares)->members, (Number)(((int64_t)(FlxGroup_get_maxSize(self->locked_squares)) - 1))), "alpha"), any_num(0))) {
 			FlxGroup_setAll((FlxGroup *)self->locked_squares, "angularVelocity", any_num(0), true);
 			FlxGroup_setAll((FlxGroup *)self->locked_squares, "angle", any_num(0), true);
 			FlxGroup_setAll((FlxGroup *)self->locked_squares, "alpha", any_num(0), true);

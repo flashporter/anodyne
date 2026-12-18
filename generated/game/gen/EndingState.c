@@ -284,20 +284,20 @@ void EndingState_update(EndingState *self)
 			return;
 		}
 	}
-	if ((AS3_NN(FlxBitmapFont *, self->text)->y < (-165)) && (self->ctr < ((int64_t)(AS3_NN(As3List *, self->dialogue)->length) - 1))) {
+	if ((AS3_NN(FlxBitmapFont *, self->text)->y < (-165)) && (self->ctr < ((int64_t)(List_length(AS3_NN(As3List *, self->dialogue))) - 1))) {
 		AS3_NN(FlxBitmapFont *, self->text)->y = 180;
 		self->ctr++;
 		FlxBitmapFont_set_text(self->text, AS3_CAT(as3_any_add_str(List_get(self->dialogue, self->ctr), self->filler)));
-		if (self->ctr == ((int64_t)(AS3_NN(As3List *, self->dialogue)->length) - 1)) {
+		if (self->ctr == ((int64_t)(List_length(AS3_NN(As3List *, self->dialogue))) - 1)) {
 			AS3_STORE_FIELD(FlxBitmapFont *, self, self->stop_text, self->text);
 		} else if (self->ctr >= self->PG_SPRITES_START) {
 			EndingState_make_sprites((EndingState *)self, self->ctr, self->text);
 		}
-	} else if ((AS3_NN(FlxBitmapFont *, self->text2)->y < (-165)) && (self->ctr < ((int64_t)(AS3_NN(As3List *, self->dialogue)->length) - 1))) {
+	} else if ((AS3_NN(FlxBitmapFont *, self->text2)->y < (-165)) && (self->ctr < ((int64_t)(List_length(AS3_NN(As3List *, self->dialogue))) - 1))) {
 		AS3_NN(FlxBitmapFont *, self->text2)->y = 180;
 		self->ctr++;
 		FlxBitmapFont_set_text(self->text2, AS3_CAT(as3_any_add_str(List_get(self->dialogue, self->ctr), self->filler)));
-		if (self->ctr == ((int64_t)(AS3_NN(As3List *, self->dialogue)->length) - 1)) {
+		if (self->ctr == ((int64_t)(List_length(AS3_NN(As3List *, self->dialogue))) - 1)) {
 			AS3_STORE_FIELD(FlxBitmapFont *, self, self->stop_text, self->text2);
 		} else if (self->ctr >= self->PG_SPRITES_START) {
 			EndingState_make_sprites((EndingState *)self, self->ctr, self->text2);
@@ -349,8 +349,8 @@ void EndingState_update(EndingState *self)
 		V_FlxSprite_set_color((FlxSprite *)self->text2, AS3_UINT(0x000000));
 		_t7 = self->text, AS3_NN(FlxBitmapFont *, _t7)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = false);
 		_t8 = self->bg, AS3_NN(FlxSprite *, _t8)->x = (AS3_NN(FlxSprite *, self->overlay)->x = 0);
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_loadGraphic((FlxSprite *)self->overlay, EndingState_embed_screenies, true, false, 160, 160, false);
 			AS3_NN(FlxSprite *, self->overlay)->y = 10;
 			FlxSprite_set_alpha(self->overlay, 0);
@@ -364,8 +364,8 @@ void EndingState_update(EndingState *self)
 		V_FlxSprite_set_color((FlxSprite *)self->text, AS3_UINT(0xffffff));
 		V_FlxSprite_set_color((FlxSprite *)self->text2, AS3_UINT(0xffffff));
 		_t9 = self->text, AS3_NN(FlxBitmapFont *, _t9)->drop_shadow = (AS3_NN(FlxBitmapFont *, self->text2)->drop_shadow = true);
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_loadGraphic((FlxSprite *)self->bg, EndingState_embed_screenies, true, false, 160, 160, false);
 			FlxSprite_set_frame(self->bg, 1);
 			AS3_NN(FlxSprite *, self->bg)->y = 10;
@@ -374,128 +374,128 @@ void EndingState_update(EndingState *self)
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 8:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 2);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 9:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 3);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 10:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 4);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 11:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 5);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 12:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 6);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 13:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 7);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 14:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 8);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 15:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 9);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 16:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 10);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 17:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 11);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 18:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 12);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 19:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 13);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 20:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 14);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 21:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 15);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) - self->fade_rate));
 		break;
 	case 22:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 16);
 		}
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		break;
 	case 23:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->bg, 17);
 		}
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) + self->fade_rate));
@@ -503,8 +503,8 @@ void EndingState_update(EndingState *self)
 		FlxSprite_set_alpha(self->dimoverlay, (FlxSprite_get_alpha(self->dimoverlay) - 0.001));
 		break;
 	case 24:
-		if (!(any_to_bool(List_get(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)))))) {
-			List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		if (!(any_to_bool(List_getN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)))))) {
+			List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 			FlxSprite_set_frame(self->overlay, 18);
 			if (self->stop_text == self->text2) {
 				EndingState_make_sprites((EndingState *)self, self->ctr, self->text2);
@@ -512,7 +512,7 @@ void EndingState_update(EndingState *self)
 				EndingState_make_sprites((EndingState *)self, self->ctr, self->text);
 			}
 		}
-		List_set(self->init_sprites, (int32_t)(uint32_t)(((int64_t)self->ctr - 2)), any_bool(true));
+		List_setN(self->init_sprites, (Number)(((int64_t)self->ctr - 2)), any_bool(true));
 		FlxSprite_set_alpha(self->overlay, (FlxSprite_get_alpha(self->overlay) + self->fade_rate));
 		FlxSprite_set_alpha(self->bg, (FlxSprite_get_alpha(self->bg) - self->fade_rate));
 		if (FlxSprite_get_alpha(self->overlay) >= 1) {

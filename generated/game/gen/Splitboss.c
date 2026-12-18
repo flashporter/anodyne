@@ -559,7 +559,7 @@ void Splitboss_do_h_dethballz(Splitboss *self)
 		self->t_dethballz += FlxG_elapsed;
 		if (self->t_dethballz > any_to_num(List_get(self->h_dethballz_timeouts, self->phase))) {
 			/* sfx pew pew */
-			len = (int32_t)(AS3_NN(As3List *, self->dethball_queue)->length);
+			len = (int32_t)(List_length(AS3_NN(As3List *, self->dethball_queue)));
 			for (iter = 0; iter < len; iter++) {
 				DETHBALL = AS3_ANY_TO(FlxSprite *, List_pop(AS3_NN(As3List *, self->dethball_queue)), &FlxSprite_class);
 				AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, DETHBALL)->velocity)->y = 40;
@@ -594,7 +594,7 @@ void Splitboss_do_h_dethballz(Splitboss *self)
 				continue;
 			DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 			if ((DETHBALL != NULL) && AS3_NN(FlxSprite *, DETHBALL)->exists) {
-				if (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, DETHBALL)->_curAnim)->name, "fizzle") && (((int64_t)(AS3_NN(FlxSprite *, DETHBALL)->_curFrame) == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, DETHBALL)->_curAnim)->frames)->length) - 1)))) {
+				if (as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, DETHBALL)->_curAnim)->name, "fizzle") && (((int64_t)(AS3_NN(FlxSprite *, DETHBALL)->_curFrame) == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, DETHBALL)->_curAnim)->frames))) - 1)))) {
 					AS3_NN(FlxSprite *, DETHBALL)->exists = false;
 					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, DETHBALL)->velocity)->y = 0;
 				}

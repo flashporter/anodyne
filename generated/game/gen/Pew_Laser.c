@@ -253,7 +253,7 @@ void Pew_Laser_update(Pew_Laser *self)
 	 parent.members.splice(parent.members.indexOf(this), 1);
 	 parent.members.splice(idx1, 0, this);
 	 }*/
-	for (j = 0; (int64_t)j < (int64_t)(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullets)->members)->length); j++) {
+	for (j = 0; (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxGroup *, self->bullets)->members))); j++) {
 		b1 = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->bullets)->members, j), List_getObj(AS3_NN(FlxGroup *, self->bullets)->members, j), &FlxSprite_class);
 		if (((((AS3_NN(FlxSprite *, b1)->y < AS3_NN(PlayState *, self->parent)->upperBorder)) || (((AS3_NN(FlxSprite *, b1)->y + AS3_NN(FlxSprite *, b1)->height) > AS3_NN(PlayState *, self->parent)->lowerBorder))) || (((AS3_NN(FlxSprite *, b1)->x + AS3_NN(FlxSprite *, b1)->width) > AS3_NN(PlayState *, self->parent)->rightBorder))) || ((AS3_NN(FlxSprite *, b1)->x < AS3_NN(PlayState *, self->parent)->leftBorder))) {
 			AS3_NN(FlxSprite *, b1)->exists = false;
@@ -274,7 +274,7 @@ void Pew_Laser_update(Pew_Laser *self)
 			continue;
 		}
 		/* LOL FUCK IT EVERYTHING BECOMES GLOBAL */
-		for (k = 0; (int64_t)k < (int64_t)(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)))->length); k++) {
+		for (k = 0; (int64_t)k < (int64_t)(List_length(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))))); k++) {
 			if (any_eq(dyn_get_site(&_dx12, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "cid"), any_num(CLASS_ID_DUST))) {
 				if ((dyn_bool_site(&_dx13, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "visible") && !any_eq(dyn_get_site(&_dx14, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "frame"), any_num(Dust_EMPTY_FRAME))) && any_to_bool(dyn_callv_site(&_dx15, &Pew_Laser_class, List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), k), "overlaps", 1, (Any[]){List_get(AS3_NN(FlxGroup *, self->bullets)->members, i)}))) {
 					dyn_callv_site(&_dx16, &Pew_Laser_class, List_get(AS3_NN(FlxGroup *, self->bullets)->members, i), "play", 1, (Any[]){any_str("b")});
@@ -284,7 +284,7 @@ void Pew_Laser_update(Pew_Laser *self)
 				}
 			}
 		}
-		for (ka = 0; (int64_t)ka < (int64_t)(AS3_NN(As3List *, AS3_NN(PlayState *, self->parent)->statefuls)->length); ka++) {
+		for (ka = 0; (int64_t)ka < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(PlayState *, self->parent)->statefuls))); ka++) {
 			if (any_is_null(List_get(AS3_NN(PlayState *, self->parent)->statefuls, ka))) {
 				continue;
 			}

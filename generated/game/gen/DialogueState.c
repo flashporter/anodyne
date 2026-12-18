@@ -241,7 +241,7 @@ void DialogueState_update(DialogueState *self)
 		if (AS3_NN(Keys *, Registry_keywatch)->ACTION_1 || AS3_NN(Keys *, Registry_keywatch)->ACTION_2) {
 			/* When done */
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->dialogue_bloop));
-			if (((int64_t)self->cur_line_nr == (int64_t)(AS3_NN(As3List *, self->lines)->length)) && ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 || AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2))) {
+			if (((int64_t)self->cur_line_nr == (int64_t)(List_length(AS3_NN(As3List *, self->lines)))) && ((AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1 || AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_2))) {
 				self->is_finished = true;
 				self->chunked_dialogue = false;
 				self->cur_line_nr = (self->cur_char_nr = 0);
@@ -250,7 +250,7 @@ void DialogueState_update(DialogueState *self)
 				self->state = self->s_done;
 				Registry_cur_dialogue = "";
 				DialogueState_change_visibility((DialogueState *)self, false);
-			} else if (!self->forced_input && ((int64_t)self->cur_line_nr != (int64_t)(AS3_NN(As3List *, self->lines)->length))) {
+			} else if (!self->forced_input && ((int64_t)self->cur_line_nr != (int64_t)(List_length(AS3_NN(As3List *, self->lines))))) {
 				AS3_NN(FlxSprite *, self->blinky_box)->visible = false;
 				self->state = self->s_bumping_up;
 			} else if (self->forced_input) {
@@ -412,14 +412,14 @@ const char *DialogueState_get_next_char(DialogueState *self, As3List *lines)
 			if (self->nr_lines_in_buffer == self->Max_Lines_In_Buffer) {
 				self->state = self->s_waiting;
 				self->did_initial_read = true;
-			} else if ((int64_t)self->cur_line_nr == (int64_t)(AS3_NN(As3List *, lines)->length)) {
+			} else if ((int64_t)self->cur_line_nr == (int64_t)(List_length(AS3_NN(As3List *, lines)))) {
 				self->state = self->s_waiting;
 				AS3_NN(FlxSprite *, self->blinky_box)->visible = true;
 				self->blinky_box_timer = self->blinky_box_timer_max;
 			}
 		} else {
 			self->lines_since_last_wait++;
-			if ((self->lines_since_last_wait == self->max_lines_since_last_wait) || ((int64_t)self->cur_line_nr == (int64_t)(AS3_NN(As3List *, lines)->length))) {
+			if ((self->lines_since_last_wait == self->max_lines_since_last_wait) || ((int64_t)self->cur_line_nr == (int64_t)(List_length(AS3_NN(As3List *, lines))))) {
 				self->lines_since_last_wait = 0;
 				self->state = self->s_waiting;
 				AS3_NN(FlxSprite *, self->blinky_box)->visible = true;

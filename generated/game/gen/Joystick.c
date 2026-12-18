@@ -79,7 +79,7 @@ void Joystick_main(Joystick *self, const char *command)
 	AS3_STORE_FIELD(File *, AS3_NN(NativeProcessStartupInfo *, processInfo), AS3_NN(NativeProcessStartupInfo *, processInfo)->executable, self->extensionPath);
 	commandSplit = as3_str_split(AS3_NN(const char *, command), " ", 0x7fffffff);
 	args = Vector_make(List_new(), false);
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, commandSplit)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, commandSplit))); i++) {
 		List_push(AS3_NN(As3List *, args), any_str(any_coerce_str(List_get(commandSplit, i))));
 	}
 	AS3_STORE_FIELD(As3List *, AS3_NN(NativeProcessStartupInfo *, processInfo), AS3_NN(NativeProcessStartupInfo *, processInfo)->arguments, args);
@@ -143,7 +143,7 @@ bool Joystick_buttonIsDown(Joystick *self, Number volatile joystickNum, Number v
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ bool _ret = as3_streq(any_to_str(dyn_index_in(&Joystick_class, dyn_index_in(&Joystick_class, List_get(self->inputStatus, AS3_INT(joystickNum)), any_num(1)), any_num(buttonNum))), "1");
+			{ bool _ret = as3_streq(any_to_str(dyn_index_in(&Joystick_class, dyn_index_in(&Joystick_class, List_getN(self->inputStatus, joystickNum), any_num(1)), any_num(buttonNum))), "1");
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();
@@ -171,7 +171,7 @@ Number Joystick_getAxis(Joystick *self, Number volatile joystickNum, Number vola
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ Number _ret = any_to_num(dyn_index_in(&Joystick_class, dyn_index_in(&Joystick_class, List_get(self->inputStatus, AS3_INT(joystickNum)), any_num(0)), any_num(axisNum)));
+			{ Number _ret = any_to_num(dyn_index_in(&Joystick_class, dyn_index_in(&Joystick_class, List_getN(self->inputStatus, joystickNum), any_num(0)), any_num(axisNum)));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();
@@ -199,7 +199,7 @@ Number Joystick_getTotalButtons(Joystick *self, Number volatile joystickNum)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ Number _ret = any_to_num(dyn_index_in(&Joystick_class, List_get(self->capable, AS3_INT(joystickNum)), any_num(1)));
+			{ Number _ret = any_to_num(dyn_index_in(&Joystick_class, List_getN(self->capable, joystickNum), any_num(1)));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();
@@ -227,7 +227,7 @@ Number Joystick_getTotalAxes(Joystick *self, Number volatile joystickNum)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ Number _ret = any_to_num(dyn_index_in(&Joystick_class, List_get(self->capable, AS3_INT(joystickNum)), any_num(0)));
+			{ Number _ret = any_to_num(dyn_index_in(&Joystick_class, List_getN(self->capable, joystickNum), any_num(0)));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();
@@ -313,15 +313,15 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 			/* Array for each joystick string. */
 			inputArray = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Joystick_class, List_get(as3_str_split(AS3_NN(const char *, input), ":", 0x7fffffff), 1), "split", 1, (Any[]){any_str("|")})));
 			/* Split up axis positions and button states for each axis. */
-			loc_inputStatus = List_newLength((Number)(AS3_NN(As3List *, inputArray)->length));
-			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, inputArray)->length); i++) {
+			loc_inputStatus = List_newLength((Number)(List_length(AS3_NN(As3List *, inputArray))));
+			for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, inputArray))); i++) {
 				_t2 = loc_inputStatus, _t3 = i, _t4 = dyn_callv_site(&_dx2, &Joystick_class, List_get(inputArray, i), "split", 1, (Any[]){any_str("~")}), List_set(_t2, _t3, _t4);
 			}
 			/* Set total joysticks. */
 			if (as3_streq(any_to_str(List_get(inputArray, 0)), "none")) {
 				self->total = 0;
 			} else {
-				self->total = (Number)(AS3_NN(As3List *, loc_inputStatus)->length);
+				self->total = (Number)(List_length(AS3_NN(As3List *, loc_inputStatus)));
 			}
 			/* Index each axis and button. */
 			for (i = 0; i < self->total; i++) {

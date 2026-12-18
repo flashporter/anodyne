@@ -353,16 +353,16 @@ As3List *Save_duplicate_array(As3List *next, As3List *old, As3List *ref)
 	Number _t1;
 	if ((ref != NULL) && (old != NULL)) {
 		if (any_strict_eq(List_get(ref, 0), any_bool(false))) {
-			if (AS3_NN(As3List *, old)->length < AS3_NN(As3List *, ref)->length) {
+			if (List_length(AS3_NN(As3List *, old)) < List_length(AS3_NN(As3List *, ref))) {
 				As3_traceOn ? as3_trace("Array with falses in save was shorter than in disk") : (void)0;
-				for (j = (int32_t)(AS3_NN(As3List *, old)->length); (int64_t)j < (int64_t)(AS3_NN(As3List *, ref)->length); j++) {
+				for (j = (int32_t)(List_length(AS3_NN(As3List *, old))); (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, ref))); j++) {
 					List_push(AS3_NN(As3List *, old), any_bool(false));
 				}
 			}
 		} else if (any_strict_eq(List_get(ref, 0), any_num(0)) || any_strict_eq(List_get(ref, 0), any_num(1))) {
-			if (AS3_NN(As3List *, old)->length < AS3_NN(As3List *, ref)->length) {
+			if (List_length(AS3_NN(As3List *, old)) < List_length(AS3_NN(As3List *, ref))) {
 				As3_traceOn ? as3_trace("Array with 0sr in save was shorter than in disk") : (void)0;
-				for (_t1 = AS3_NN(As3List *, old)->length, j = AS3_INT(_t1), _t1; (int64_t)j < (int64_t)(AS3_NN(As3List *, ref)->length); j++) {
+				for (_t1 = List_length(AS3_NN(As3List *, old)), j = AS3_INT(_t1), _t1; (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, ref))); j++) {
 					List_push(AS3_NN(As3List *, old), any_num(0));
 				}
 			}
@@ -372,7 +372,7 @@ As3List *Save_duplicate_array(As3List *next, As3List *old, As3List *ref)
 	if (old == NULL) {
 		return LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 	}
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, old)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, old))); i++) {
 		List_push(AS3_NN(As3List *, next), List_get(old, i));
 	}
 	return next;

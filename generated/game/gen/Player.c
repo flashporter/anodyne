@@ -1244,7 +1244,7 @@ void Player_ground_animation(Player *self)
 		}
 		self->ANIM_STATE = self->as_walk;
 		self->_curFrame = AS3_UINT(any_to_num(dyn_index_in(&Player_class, self->last_frame, any_str(AS3_NN(FlxAnim *, self->_curAnim)->name))));
-		self->_curIndex = AS3_UINT(any_to_num(List_get(AS3_NN(FlxAnim *, self->_curAnim)->frames, (int32_t)(self->_curFrame))));
+		self->_curIndex = AS3_UINT(any_to_num(List_getU(AS3_NN(FlxAnim *, self->_curAnim)->frames, self->_curFrame)));
 		break;
 	case 7:
 		if (self->idle_ticks > 0) {

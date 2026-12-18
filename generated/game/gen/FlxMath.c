@@ -170,8 +170,8 @@ As3List *FlxMath_sinCosGenerator(uint32_t length, Number sinAmplitude, Number co
 	for (c = 0; c < length; c++) {
 		cos_ -= (sin_ * frq);
 		sin_ += (cos_ * frq);
-		List_set(FlxMath_cosTable, (int32_t)(c), any_num(cos_));
-		List_set(FlxMath_sinTable, (int32_t)(c), any_num(sin_));
+		List_setU(FlxMath_cosTable, c, any_num(cos_));
+		List_setU(FlxMath_sinTable, c, any_num(sin_));
 	}
 	return FlxMath_sinTable;
 	return NULL;

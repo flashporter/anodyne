@@ -702,7 +702,7 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 		self->ctr++;
 		/* Wait for switch to be done. */
 	} else if (self->ctr == 1) {
-		if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame) {
+		if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame) {
 			FlxG_flash(0xffffffffu, 0.2, any_obj(NULL), false);
 			self->ctr++;
 		}
@@ -731,7 +731,7 @@ void Circus_Folks_throw_state(Circus_Folks *self)
 		/* Wait for throw anim to finish, then separate a+j into separate sprites. */
 		/* Move arthur at the player. */
 	} else if (self->ctr == 3) {
-		if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame) {
+		if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame) {
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, self->arthur)->velocity), self->throw_vel);
 			self->visible = false;
 			_t4 = self->arthur, AS3_NN(FlxSprite *, _t4)->exists = (AS3_NN(FlxSprite *, self->javiera)->exists = true);
@@ -881,7 +881,7 @@ void Circus_Folks_dying_logic(Circus_Folks *self)
 		(DH_inited ? (void)0 : DH_static_init()), DH_start_dialogue(DH_name_circus_folks, DH_scene_circus_folks_after_fight, "", (-1), false);
 		self->ctr++;
 	} else if (self->ctr == 1) {
-		if (((DH_inited ? (void)0 : DH_static_init()), DH_scene_is_finished(DH_name_circus_folks, DH_scene_circus_folks_after_fight, "")) && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
+		if (((DH_inited ? (void)0 : DH_static_init()), DH_scene_is_finished(DH_name_circus_folks, DH_scene_circus_folks_after_fight, "")) && ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame)) {
 			self->ctr++;
 			self->visible = false;
 			_t2 = self->javiera, AS3_NN(FlxSprite *, _t2)->exists = (AS3_NN(FlxSprite *, self->arthur)->exists = true);
@@ -1018,7 +1018,7 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 			continue;
 		}
 		if (!(AS3_NN(FlxSprite *, sw)->alive)) {
-			if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, sw)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, sw)->_curFrame)) {
+			if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, sw)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, sw)->_curFrame)) {
 				AS3_NN(FlxSprite *, sw)->exists = false;
 				AS3_NN(FlxSprite *, sw)->alive = true;
 				FlxSprite_play((FlxSprite *)sw, "move", false);

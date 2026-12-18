@@ -142,7 +142,7 @@ BitmapData *FlxGridOverlay_createGrid(int32_t cellWidth, int32_t cellHeight, int
 			if (x == 0) {
 				rowColor = lastColor;
 			}
-			_t1 = (*Rectangle_alloc(x, y, cellWidth, cellHeight)), BitmapData_fillRect((BitmapData *)grid, _t1, lastColor);
+			_t1 = Rectangle_new(x, y, cellWidth, cellHeight), BitmapData_fillRect((BitmapData *)grid, _t1, lastColor);
 			if (lastColor == color1) {
 				lastColor = color2;
 			} else {

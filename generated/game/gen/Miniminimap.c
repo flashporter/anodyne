@@ -176,7 +176,7 @@ void Miniminimap_update_graphics_routine(Miniminimap *self, int32_t _x, int32_t 
 	source_rect = Rectangle_alloc(0, 0, 5, 5);
 	dest_point = Point_alloc(0, 0);
 	visited = ((As3List *)any_to_obj(dyn_index_in(&Miniminimap_class, (*((MinimapState_inited ? (void)0 : MinimapState_static_init()), &MinimapState_visited)), any_str(Registry_CURRENT_MAP_NAME))));
-	List_set(visited, AS3_INT((((Number)w * Registry_CURRENT_GRID_Y) + Registry_CURRENT_GRID_X)), any_num(1));
+	List_setN(visited, (((Number)w * Registry_CURRENT_GRID_Y) + Registry_CURRENT_GRID_X), any_num(1));
 	data = FlxTilemap_getData((FlxTilemap *)self->t, false);
 	/* tile idex */
 	/* tile type */
@@ -222,7 +222,7 @@ void Miniminimap_switch_map(Miniminimap *self)
 		return;
 	}
 	self->visible = true;
-	s = any_coerce_str(as3_newv(any_to_classref(dyn_index_in(&Miniminimap_class, (*((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), &CSV_Data_minimap_csv)), any_str(Registry_CURRENT_MAP_NAME))), 0, NULL));
+	s = any_coerce_str(as3_new_value(dyn_index_in(&Miniminimap_class, (*((CSV_Data_inited ? (void)0 : CSV_Data_static_init()), &CSV_Data_minimap_csv)), any_str(Registry_CURRENT_MAP_NAME)), 0, NULL));
 	AS3_STORE_FIELD(FlxTilemap *, self, self->t, FlxTilemap_new());
 	FlxTilemap_loadMap((FlxTilemap *)self->t, s, Miniminimap_embed_miniminimap_tiles, 5, 5, FlxTilemap_OFF, 0, 1, 1);
 	AS3_STORE_FIELD(FlxTilemap *, self, self->minimap, _minimap);

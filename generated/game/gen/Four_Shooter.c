@@ -153,7 +153,7 @@ void Four_Shooter_update(Four_Shooter *self)
 		Four_Shooter_shoot((Four_Shooter *)self);
 		Four_Shooter_rotate((Four_Shooter *)self);
 	} else {
-		if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame) {
+		if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame) {
 			if (self->state == self->S_DIAG) {
 				FlxSprite_play((FlxSprite *)self, "diag", false);
 			} else {

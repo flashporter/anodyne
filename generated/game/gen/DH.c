@@ -228,8 +228,8 @@ bool DH_start_dialogue(const char *name, const char *scene, const char *_area, i
 	/* Grab the dialogue chunk, if we hit the end, loop, otherwise increment position counter */
 	if (pos == (-1)) {
 		DH_most_recently_played_chunk_pos = AS3_INT(any_to_num(dyn_get_site(&_dx4, &DH_class, cur_scene_state, "pos")));
-		Registry_cur_dialogue = any_coerce_str(dyn_index_in(&DH_class, any_obj(cur_scene_dialogue), dyn_get_site(&_dx5, &DH_class, cur_scene_state, "pos")));
-		if (any_eq(dyn_get_site(&_dx6, &DH_class, cur_scene_state, "pos"), any_num(((int64_t)(AS3_NN(As3List *, cur_scene_dialogue)->length) - 1)))) {
+		Registry_cur_dialogue = any_coerce_str(List_index_in(&DH_class, cur_scene_dialogue, dyn_get_site(&_dx5, &DH_class, cur_scene_state, "pos")));
+		if (any_eq(dyn_get_site(&_dx6, &DH_class, cur_scene_state, "pos"), any_num(((int64_t)(List_length(AS3_NN(As3List *, cur_scene_dialogue))) - 1)))) {
 			dyn_set_site(&_dx8, &DH_class, cur_scene_state, "pos", dyn_get_site(&_dx7, &DH_class, cur_scene_state, "loop"));
 		} else {
 			_t1 = any_to_num(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos")), dyn_set_site(&_dx9, &DH_class, cur_scene_state, "pos", any_num(((+(any_to_num(dyn_get_site(&_dx9, &DH_class, cur_scene_state, "pos")))) + 1))), _t1;
@@ -320,7 +320,7 @@ void DH_update_current_scene_on_chunk_finish(void)
 	if (any_is_null(DH_current_active_scene)) {
 		return;
 	}
-	if (DH_most_recently_played_chunk_pos == ((int64_t)(AS3_NN(As3List *, DH_current_active_dialogue)->length) - 1)) {
+	if (DH_most_recently_played_chunk_pos == ((int64_t)(List_length(AS3_NN(As3List *, DH_current_active_dialogue))) - 1)) {
 		dyn_set_site(&_dx15, &DH_class, DH_current_active_scene, "finished", any_bool(true));
 	}
 	DH_current_active_dialogue = NULL;
@@ -343,7 +343,7 @@ void DH_reset_scenes_on_map_change(void)
 {
 	Any scene = ANY_NULL;
 	Any _t1;
-	while ((int64_t)(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change))) > (int64_t)0) {
 		scene = ((_t1 = List_pop(AS3_NN(As3List *, DH_scenes_to_reset_on_map_change))), any_is_null(_t1) ? ANY_NULL : _t1);
 		dyn_set_site(&_dx18, &DH_class, scene, "pos", any_num(0));
 	}

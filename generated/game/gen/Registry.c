@@ -254,7 +254,7 @@ bool Registry_all_bosses_dead(void)
 	int32_t i = 0;
 	indices = LIST(any_num(Registry_GE_Apartment_Boss_Dead_Idx), any_num(Registry_GE_Bedroom_Boss_Dead_Idx), any_num(Registry_GE_Circus_Boss_Dead_Idx), any_num(Registry_GE_Crowd_Boss_Dead_Idx), any_num(Registry_GE_Hotel_Boss_Dead_Idx), any_num(Registry_GE_Redcave_Boss_Dead_Idx));
 	for (i = 0; i < 6; i++) {
-		if (!(any_to_bool(dyn_index_in(&Registry_class, any_obj(Registry_GE_States), List_get(indices, i))))) {
+		if (!(any_to_bool(List_index_in(&Registry_class, Registry_GE_States, List_get(indices, i))))) {
 			return false;
 		}
 	}
@@ -334,22 +334,22 @@ void Registry_reset_events(void)
 void Registry_reset_subgroups(void)
 {
 	int32_t ctr = 0;
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_dust)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_dust))) > (int64_t)0) {
 		List_pop(AS3_NN(As3List *, Registry_subgroup_dust));
 	}
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_propelled)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_propelled))) > (int64_t)0) {
 		List_pop(AS3_NN(As3List *, Registry_subgroup_propelled));
 	}
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_interactives)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_interactives))) > (int64_t)0) {
 		List_pop(AS3_NN(As3List *, Registry_subgroup_interactives));
 	}
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_on_off_lasers)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_on_off_lasers))) > (int64_t)0) {
 		List_pop(AS3_NN(As3List *, Registry_subgroup_on_off_lasers));
 	}
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_switch_pillars)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_switch_pillars))) > (int64_t)0) {
 		List_pop(AS3_NN(As3List *, Registry_subgroup_switch_pillars));
 	}
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_spike_rollers)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_spike_rollers))) > (int64_t)0) {
 		List_pop(AS3_NN(As3List *, Registry_subgroup_spike_rollers));
 	}
 	Registry_subgroup_spike_rollers = NULL;
@@ -361,7 +361,7 @@ void Registry_reset_subgroups(void)
 	Registry_subgroup_gas = NULL;
 	Registry_subgroup_gas = List_new();
 	/* SHOULD ALL BE ZEROS */
-	As3_traceOn ? as3_trace(AS3_CAT(as3_num_str(AS3_NN(As3List *, Registry_subgroup_dust)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_propelled)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_interactives)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_on_off_lasers)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_switch_pillars)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_spike_rollers)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_gates)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_dash_traps)->length), " ", as3_num_str(AS3_NN(As3List *, Registry_subgroup_gas)->length))) : (void)0;
+	As3_traceOn ? as3_trace(AS3_CAT(as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_dust))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_propelled))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_interactives))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_on_off_lasers))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_switch_pillars))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_spike_rollers))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_gates))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_dash_traps))), " ", as3_num_str(List_length(AS3_NN(As3List *, Registry_subgroup_gas))))) : (void)0;
 }
 
 void Registry_checkDoorInfo(void)
@@ -371,7 +371,7 @@ void Registry_checkDoorInfo(void)
 	const char *_t1;
 	const char *_t2;
 	door_debug = false;
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Registry_DOOR_INFO)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, Registry_DOOR_INFO))); i++) {
 		if (!any_eq(dyn_get_site(&_dx1, &Registry_class, List_get(Registry_DOOR_INFO, i), "length"), any_num(0))) {
 			if (door_debug) {
 				As3_traceOn ? as3_trace(AS3_CAT("DOOR PAIR ", " ", as3_num_str(i), " ", ":")) : (void)0;
@@ -440,7 +440,7 @@ void Registry_embed2saveXML(void)
 			grid_y = AS3_INT(((Number)y / Registry_SCREEN_HEIGHT_IN_PIXELS));
 			y += Registry_HEADER_HEIGHT;
 			if (as3_streq(Xml_name(o), "Door")) {
-				dyn_callv_site(&_dx2, &Registry_class, (_t3 = Registry_DOOR_INFO, _t4 = parseInt(Xml_attr(o, "frame")), List_get(_t3, AS3_INT(_t4))), "push", 1, (Any[]){any_obj(LIST(any_num(x), any_num(y), any_str(Xml_attr(newMap, "name"))))});
+				dyn_callv_site(&_dx2, &Registry_class, (_t3 = Registry_DOOR_INFO, _t4 = parseInt(Xml_attr(o, "frame")), List_getN(_t3, _t4)), "push", 1, (Any[]){any_obj(LIST(any_num(x), any_num(y), any_str(Xml_attr(newMap, "name"))))});
 			}
 			/* Append the object "o" to the grid node if it already exists. */
 			grid_exists = false;
@@ -769,7 +769,7 @@ void Registry_set_is_playstate(const char *next_map_name)
 void Registry_destroy_destroyems(void)
 {
 	Any p = ANY_UNDEF;
-	while ((int64_t)(AS3_NN(As3List *, Registry_subgroup_destroyems)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, Registry_subgroup_destroyems))) > (int64_t)0) {
 		p = List_pop(AS3_NN(As3List *, Registry_subgroup_destroyems));
 		if (!any_is_null(p)) {
 			dyn_callv_site(&_dx7, &Registry_class, p, "destroy", 0, NULL);

@@ -199,13 +199,13 @@ void Treasure_ctor(Treasure *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _pa
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->item)->scale)->y = 0.5;
 		AS3_NN(FlxSprite *, self->item)->x -= 4;
 		if ((self->xml != NULL) && as3_streq(Xml_attr(self->xml, "alive"), "false")) {
-			List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (int32_t)(FlxSprite_get_frame(self->item)), any_num(1));
+			List_setU((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), FlxSprite_get_frame(self->item), any_num(1));
 		}
 		/* oops */
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false") && (FlxSprite_get_frame(self->item) != 4294967295u)) {
-			if (any_eq(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (int32_t)(FlxSprite_get_frame(self->item))), any_num(0))) {
+			if (any_eq(List_getU((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), FlxSprite_get_frame(self->item)), any_num(0))) {
 				Registry_nr_growths++;
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (int32_t)(FlxSprite_get_frame(self->item)), any_num(1));
+				List_setU((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), FlxSprite_get_frame(self->item), any_num(1));
 			}
 		}
 		if (FlxSprite_get_frame(self->item) == 4294967295u) {
@@ -322,7 +322,7 @@ void Treasure_update(Treasure *self)
 					List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), 48, any_num(1));
 					(Achievements_inited ? (void)0 : Achievements_static_init()), Achievements_unlock(Achievements_A_GET_49TH_CARD);
 				} else {
-					List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (int32_t)(FlxSprite_get_frame(self->item)), any_num(1));
+					List_setU((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), FlxSprite_get_frame(self->item), any_num(1));
 				}
 				dyn_set_site(&_dx7, &Treasure_class, dyn_get_site(&_dx6, &Treasure_class, self->parent, "player"), "state", dyn_get_site(&_dx5, &Treasure_class, dyn_get_site(&_dx4, &Treasure_class, self->parent, "player"), "S_GROUND"));
 			}

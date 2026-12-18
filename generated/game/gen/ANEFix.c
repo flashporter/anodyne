@@ -70,12 +70,13 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 	const char *volatile framework = NULL;
 	As3List *volatile symlink = NULL;
 	File *_t2;
-	As3List *_t3;
-	uint32_t _t4;
-	As3Xml *_t5;
-	As3List *_t6;
+	const char *_t3;
+	As3List *_t4;
+	uint32_t _t5;
+	As3Xml *_t6;
 	As3List *_t7;
-	const char *_t8;
+	As3List *_t8;
+	const char *_t9;
 	ANEFix_fixANE_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
 	_env->extensionID = extensionID;
@@ -138,15 +139,15 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 	_t2 = File_resolvePath((File *)ane_dir, "extension.xml"), FileStream_open((FileStream *)ext_stream, _t2, FileMode_READ);
 	ext_xml = Xml_parseStrict(FileStream_readUTFBytes((FileStream *)ext_stream, FileStream_get_bytesAvailable(ext_stream)));
 	FileStream_close((FileStream *)ext_stream);
-	defaultNS = any_callv(any_obj(Xml_child(ext_xml, "namespace")), 1, (Any[]){any_str("")});
-	_t3 = XmlList_child(Xml_child(ext_xml, "platforms"), "platform");
-	_t6 = List_new();
-	for (_t4 = 0; _t3 != NULL && _t4 < _t3->length; _t4++) {
-		_t5 = (As3Xml *)any_to_obj(List_get(_t3, (int32_t)_t4));
-		if (_t5 != NULL && as3_streq(Xml_attr(_t5, "name"), "MacOS-x86"))
-			List_push(_t6, any_obj(_t5));
+	defaultNS = (_t3 = Xml_namespacePrefix(ext_xml, ""), _t3 != NULL ? any_str(_t3) : ANY_UNDEF);
+	_t4 = XmlList_child(Xml_child(ext_xml, "platforms"), "platform");
+	_t7 = List_new();
+	for (_t5 = 0; _t4 != NULL && _t5 < _t4->length; _t5++) {
+		_t6 = (As3Xml *)any_to_obj(List_get(_t4, (int32_t)_t5));
+		if (_t6 != NULL && as3_streq(Xml_attr(_t6, "name"), "MacOS-x86"))
+			List_push(_t7, any_obj(_t6));
 	}
-	framework = any_coerce_str(dyn_callv_site(&_dx1, &ANEFix_class, any_obj(XmlList_child(XmlList_child(_t6, "applicationDeployment"), "nativeLibrary")), "text", 0, NULL));
+	framework = any_coerce_str(dyn_callv_site(&_dx1, &ANEFix_class, any_obj(XmlList_child(XmlList_child(_t7, "applicationDeployment"), "nativeLibrary")), "text", 0, NULL));
 	if (!(as3_str_truthy(framework))) {
 		if (!any_is_null(_env->onExit)) {
 			As3_traceOn ? as3_trace("Nope! 80") : (void)0;
@@ -159,7 +160,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 	/* list of symlink files */
 	symlink = Vector_make(List_filled(3, ANY_NULL), true);
 	List_set(symlink, 0, any_str("Resources"));
-	_t7 = symlink, _t8 = as3_str_substr(AS3_NN(const char *, AS3_NN(File *, _env->framework_dir)->name), 0, (Number)(((int64_t)((int64_t)(as3_strlen(AS3_NN(const char *, AS3_NN(File *, _env->framework_dir)->name))) - (as3_strlen(AS3_NN(const char *, AS3_NN(File *, _env->framework_dir)->extension)))) - 1))), List_set(_t7, 1, any_str(_t8));
+	_t8 = symlink, _t9 = as3_str_substr(AS3_NN(const char *, AS3_NN(File *, _env->framework_dir)->name), 0, (Number)(((int64_t)((int64_t)(as3_strlen(AS3_NN(const char *, AS3_NN(File *, _env->framework_dir)->name))) - (as3_strlen(AS3_NN(const char *, AS3_NN(File *, _env->framework_dir)->extension)))) - 1))), List_set(_t8, 1, any_str(_t9));
 	List_set(symlink, 2, any_str("Versions/Current"));
 	_env->fileToFix = (int32_t)(AS3_NN(As3List *, symlink)->length);
 	_env->fileFixed = 0;

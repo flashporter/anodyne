@@ -279,7 +279,7 @@ void Burst_Plant_update(Burst_Plant *self)
 					AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, bullet)->my_shadow)->exists = false;
 					FlxSprite_play((FlxSprite *)bullet, "explode", false);
 					_t14 = AS3_NN(FlxSprite *, bullet)->velocity, AS3_NN(FlxPoint *, _t14)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bullet)->velocity)->y = 0);
-					if ((int64_t)(FlxSprite_get_frame(bullet)) == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, bullet)->_curAnim)->frames)->length) - 1)) {
+					if ((int64_t)(FlxSprite_get_frame(bullet)) == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, bullet)->_curAnim)->frames))) - 1)) {
 						AS3_NN(FlxSprite *, bullet)->exists = false;
 						FlxSprite_play_sfx((FlxSprite *)self, "pop", false);
 					}

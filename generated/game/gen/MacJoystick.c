@@ -64,7 +64,7 @@ void MacJoystick_updateAxes(MacJoystick *self, As3List *params)
 	if (!any_eq(List_get(params, 0), any_num(self->id))) {
 		as3_throw(any_obj(Error_new("Invalid joystick ID for Axes update", 0)));
 	}
-	for (i = 1; (int64_t)i < (int64_t)(AS3_NN(As3List *, params)->length); ++i) {
+	for (i = 1; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, params))); ++i) {
 		_t1 = self->axes, _t2 = ((int64_t)i - 1), _t3 = any_to_num(List_get(params, i)), List_set(_t1, (int32_t)(uint32_t)(_t2), any_num(_t3));
 	}
 }

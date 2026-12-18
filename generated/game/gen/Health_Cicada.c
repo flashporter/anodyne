@@ -277,9 +277,9 @@ void Health_Cicada_dungeon_logic(Health_Cicada *self)
 					(Achievements_inited ? (void)0 : Achievements_static_init()), Achievements_unlock(Achievements_Extra_health_1);
 				}
 				HealthBar_upgrade_health(self->player);
-				dyn_set_site(&_dx1, &Health_Cicada_class, List_get(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (int32_t)(uint32_t)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "visible", any_bool(false));
-				self->target->x = any_to_num(any_add(dyn_get_site(&_dx2, &Health_Cicada_class, List_get(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (int32_t)(uint32_t)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "x"), any_num(self->tl->x)));
-				self->target->y = (any_to_num(any_add(dyn_get_site(&_dx3, &Health_Cicada_class, List_get(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (int32_t)(uint32_t)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "y"), any_num(self->tl->y))) - Registry_HEADER_HEIGHT);
+				dyn_set_site(&_dx1, &Health_Cicada_class, List_getN(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (Number)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "visible", any_bool(false));
+				self->target->x = any_to_num(any_add(dyn_get_site(&_dx2, &Health_Cicada_class, List_getN(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (Number)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "x"), any_num(self->tl->x)));
+				self->target->y = (any_to_num(any_add(dyn_get_site(&_dx3, &Health_Cicada_class, List_getN(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (Number)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "y"), any_num(self->tl->y))) - Registry_HEADER_HEIGHT);
 			}
 			break;
 		case 2:
@@ -316,7 +316,7 @@ void Health_Cicada_dungeon_logic(Health_Cicada *self)
 			}
 			if (self->nr_gnaws == 3) {
 				self->ctr++;
-				dyn_set_site(&_dx4, &Health_Cicada_class, List_get(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (int32_t)(uint32_t)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "visible", any_bool(true));
+				dyn_set_site(&_dx4, &Health_Cicada_class, List_getN(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->members, (Number)(((int64_t)(AS3_NN(HealthBar *, AS3_NN(Player *, self->player)->health_bar)->max_health) - 1))), "visible", any_bool(true));
 				FlxSprite_play((FlxSprite *)self, "fly", false);
 				AS3_NN(FlxPoint *, self->velocity)->y = (-40);
 				Xml_setAttr(self->xml, "alive", "false");

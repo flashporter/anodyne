@@ -608,7 +608,7 @@ void Sun_Guy_charge_state(Sun_Guy *self)
 				self->times_hurt_player++;
 			}
 		} else {
-			if ((int64_t)(AS3_NN(FlxSprite *, self->sun_guy_wave)->_curFrame) == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->sun_guy_wave)->_curAnim)->frames)->length) - 1)) {
+			if ((int64_t)(AS3_NN(FlxSprite *, self->sun_guy_wave)->_curFrame) == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->sun_guy_wave)->_curAnim)->frames))) - 1)) {
 				AS3_NN(FlxSprite *, self->sun_guy_wave)->visible = false;
 				self->sun_wave_evaporating = false;
 				self->S_CHARGE_CTR = 3;

@@ -44,6 +44,7 @@ static const As3GcRef Video_gcRefs[] = {
 	{(uint16_t)offsetof(Video, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Video, scale9Grid), 0},
 	{(uint16_t)offsetof(Video, _clipBd), 0},
+	{(uint16_t)offsetof(Video, _filterBd), 0},
 	{(uint16_t)offsetof(Video, _cacheBd), 0},
 	{(uint16_t)offsetof(Video, _ct), 0},
 };
@@ -51,7 +52,7 @@ const As3Class Video_class = {
 	"Video", &DisplayObject_class, NULL,
 	.gvt = &Video_gvt,
 	.gcRefs = Video_gcRefs,
-	.gcRefCount = 16,
+	.gcRefCount = 17,
 };
 
 Video *Video_new(int32_t width, int32_t height)

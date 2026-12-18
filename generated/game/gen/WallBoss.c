@@ -533,7 +533,7 @@ void WallBoss_update(WallBoss *self)
 					AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, s)->my_shadow)->exists = false;
 					_t14 = AS3_NN(FlxSprite *, s)->velocity, AS3_NN(FlxPoint *, _t14)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, s)->velocity)->y = 0);
 				} else {
-					if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, s)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, s)->_curFrame)) {
+					if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, s)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, s)->_curFrame)) {
 						if (AS3_NN(FlxSprite *, s)->exists) {
 							AS3_NN(FlxSprite *, s)->alive = true;
 							AS3_NN(FlxSprite *, s)->exists = false;
@@ -906,7 +906,7 @@ void WallBoss_update(WallBoss *self)
 					SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->enemy_explode_1_group, 1);
 					break;
 				} else {
-					if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, de)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, de)->_curFrame)) {
+					if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, de)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, de)->_curFrame)) {
 						AS3_NN(FlxSprite *, de)->visible = false;
 					}
 				}

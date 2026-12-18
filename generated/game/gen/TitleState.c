@@ -414,7 +414,7 @@ void TitleState_name_fade_state(TitleState *self)
 	if (self->name_timer < 0) {
 		FlxBitmapFont_set_text(self->name_buffer, " ");
 		self->name_timer = self->name_timer_max;
-		idx = AS3_INT((Math_random() * AS3_NN(As3List *, self->name_array_nrs)->length));
+		idx = AS3_INT((Math_random() * List_length(AS3_NN(As3List *, self->name_array_nrs))));
 		List_set(self->name_array_visibilities, 13, any_bool(true));
 		dyn_index_set_in(&TitleState_class, any_obj(self->name_array_visibilities), List_get(self->name_array_nrs, idx), any_bool(true));
 		List_spliceDrop(AS3_NN(As3List *, self->name_array_nrs), idx, 1, NULL);
@@ -426,7 +426,7 @@ void TitleState_name_fade_state(TitleState *self)
 			}
 		}
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->name_array_nrs)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->name_array_nrs))) == (int64_t)0) {
 		self->state = self->S_NAME_BLUR;
 	}
 	return;

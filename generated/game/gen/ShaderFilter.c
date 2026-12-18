@@ -4,6 +4,9 @@
 static const GameVT ShaderFilter_gvt = {
 	.BitmapFilter_clone = (void *)ShaderFilter_clone,
 	.BitmapFilter_applyTo = (void *)ShaderFilter_applyTo,
+	.BitmapFilter_padX = (void *)BitmapFilter_padX,
+	.BitmapFilter_padY = (void *)BitmapFilter_padY,
+	.BitmapFilter_filterKey = (void *)BitmapFilter_filterKey,
 };
 static const As3GcRef ShaderFilter_gcRefs[] = {
 	{(uint16_t)offsetof(ShaderFilter, shader), 0},

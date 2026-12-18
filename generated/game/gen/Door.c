@@ -419,7 +419,7 @@ void Door_update(Door *self)
 			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "whirl")) {
 				FlxSprite_play((FlxSprite *)self, "transition", false);
 			}
-			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "transition") && ((int64_t)self->_curFrame == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1))) {
+			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "transition") && ((int64_t)self->_curFrame == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1))) {
 				FlxSprite_play((FlxSprite *)self, "whirl_red", false);
 			}
 		}
@@ -860,7 +860,7 @@ bool Door_have_all_cards(Door *self, const char *map)
 		return false;
 	}
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, (*((PauseState_inited ? (void)0 : PauseState_static_init()), &PauseState_card_data)), any_str(map)) == false) {
-		if (any_eq(dyn_index_in(&Door_class, any_obj((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State))), dyn_index_in(&Door_class, Door_Nexus_Key_Hash, any_num(self->index_))), any_bool(false))) {
+		if (any_eq(List_index_in(&Door_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State)), dyn_index_in(&Door_class, Door_Nexus_Key_Hash, any_num(self->index_))), any_bool(false))) {
 			return false;
 		}
 		return true;

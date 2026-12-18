@@ -859,7 +859,7 @@ void Mitra_idle_card(Mitra *self)
 		}
 		i = AS3_INT((36 * Math_random()));
 		for (j = 0; j < 36; j++) {
-			if (!(any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), AS3_INT(as3_mod((((int64_t)i + j)), 36)))))) {
+			if (!(any_to_bool(List_getN((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), as3_mod((((int64_t)i + j)), 36))))) {
 				(DH_inited ? (void)0 : DH_static_init()), DH_set_scene_to_pos(DH_name_mitra, DH_scene_mitra_fields_card_hints, AS3_INT(as3_mod((((int64_t)i + j)), 36)));
 				break;
 			}

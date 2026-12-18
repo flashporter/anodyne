@@ -203,7 +203,7 @@ bool EventScripts_check_x_zero(As3List *args)
 	bool ret = false;
 	int32_t i = 0;
 	ret = true;
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, args)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, args))); i++) {
 		next = AS3_ITEM_TO(FlxSprite *, List_get(args, i), List_getObj(args, i), &FlxSprite_class);
 		if (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, next)->velocity)->x != 0) {
 			ret = false;

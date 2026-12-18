@@ -353,7 +353,7 @@ void RoamState_state_exiting(RoamState *self)
 	 * reset grid state, determine beginning state of the transition */
 	if (!self->cleaned_up_before_exit) {
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_reset_events();
-		for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->entities)->length); i++) {
+		for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->entities))); i++) {
 			List_pop(AS3_NN(As3List *, self->entities));
 		}
 		self->cleaned_up_before_exit = true;
@@ -532,7 +532,7 @@ void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t g
 	Any _t6;
 	Any _t7;
 	AS3_SELF(self);
-	prev_len = (int32_t)(AS3_NN(As3List *, self->entities)->length);
+	prev_len = (int32_t)(List_length(AS3_NN(As3List *, self->entities)));
 	for (_l1 = xml, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
@@ -540,8 +540,8 @@ void RoamState_add_from_xml(RoamState *self, As3List *xml, int32_t gx, int32_t g
 		if (load_all || (((parseInt(Xml_attr(grid, "grid_x")) == gx) && (parseInt(Xml_attr(grid, "grid_y")) == gy)))) {
 			for (i = 0; _t2 = i, (_t2 < Xml_childCount(grid, "*")); i++) {
 				_t5 = Xml_childAt(grid, "*", i), SpriteFactory_makeSprite(_t5, i, self->entities, self->entities, self->player, any_obj(self), self->darkness);
-				if ((int64_t)(AS3_NN(As3List *, self->entities)->length) != (int64_t)prev_len) {
-					while ((int64_t)prev_len < (int64_t)(AS3_NN(As3List *, self->entities)->length)) {
+				if ((int64_t)(List_length(AS3_NN(As3List *, self->entities))) != (int64_t)prev_len) {
+					while ((int64_t)prev_len < (int64_t)(List_length(AS3_NN(As3List *, self->entities)))) {
 						if (dyn_has_in(AS3_SCOPE_PUBLIC, List_get(self->entities, prev_len), any_str("gx"))) {
 							_t6 = List_get(self->entities, prev_len), dyn_set_site(&_dx4, &RoamState_class, _t6, "gx", any_num(parseInt(Xml_attr(grid, "grid_x"))));
 							_t7 = List_get(self->entities, prev_len), dyn_set_site(&_dx5, &RoamState_class, _t7, "gy", any_num(parseInt(Xml_attr(grid, "grid_y"))));

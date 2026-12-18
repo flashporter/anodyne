@@ -122,7 +122,7 @@ int32_t HealthBar_modify_health(HealthBar *self, int32_t change_amount)
 		self->cur_health = AS3_INT(Math_min(self->max_health, (Number)(((int64_t)self->cur_health + change_amount))));
 		while (nrChanges < change_amount) {
 			/* Iterate backwards to find the most recent emptied health box, then make it visible */
-			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
+			for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->members))); i++) {
 				if (!any_is_null(List_get(self->members, i)) && any_eq(dyn_get_site(&_dx1, NULL, List_get(self->members, i), "alive"), any_bool(false))) {
 					dyn_set_site(&_dx2, NULL, List_get(self->members, i), "alive", any_bool(true));
 					dyn_set_site(&_dx3, NULL, List_get(self->members, i), "frame", any_num(self->FULL_FRAME));

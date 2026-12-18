@@ -704,7 +704,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 		}
 	}
 	self->t_shoot_bullets += FlxG_elapsed;
-	if (self->t_shoot_bullets > any_to_num(List_get(self->tm_shoot_bullets, (int32_t)(uint32_t)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))) {
+	if (self->t_shoot_bullets > any_to_num(List_getN(self->tm_shoot_bullets, (Number)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))) {
 		self->t_shoot_bullets = 0;
 		Briar_Boss_atk_big_shoot_bullets((Briar_Boss *)self, (int32_t)(uint32_t)(((int64_t)self->blue_health + self->happy_health)));
 	}
@@ -721,7 +721,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 			}
 		}
 	}
-	if (((AS3_NN(FlxSprite *, self->body)->_curAnim != NULL) && as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->body)->_curAnim)->name, "active")) && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->body)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, self->body)->_curFrame))) {
+	if (((AS3_NN(FlxSprite *, self->body)->_curAnim != NULL) && as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->body)->_curAnim)->name, "active")) && ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->body)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, self->body)->_curFrame))) {
 		FlxSprite_play((FlxSprite *)self->body, "idle", false);
 	}
 	/* Also do an attack when less than 3 health. */
@@ -730,7 +730,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 		/* Make thorns follow the player across the screen and begin to pop up. */
 		self->t_atk_big += FlxG_elapsed;
 		/* Speed of the attack increases */
-		if (self->t_atk_big > any_to_num(List_get(self->tm_atk_big, (int32_t)(uint32_t)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))) {
+		if (self->t_atk_big > any_to_num(List_getN(self->tm_atk_big, (Number)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))) {
 			self->t_atk_big = 0;
 			FlxSprite_play((FlxSprite *)self->body, "active", false);
 			if (self->iter_atk_big == 0) {
@@ -755,7 +755,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 				}
 				/* SFX */
 				FlxSprite_play((FlxSprite *)self->thorn_ref, "attack", false);
-				AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->thorn_ref)->_curAnim)->delay = ((Number)1 / (any_to_num(List_get(self->atk_big_fps, (int32_t)(uint32_t)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))));
+				AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->thorn_ref)->_curAnim)->delay = ((Number)1 / (any_to_num(List_getN(self->atk_big_fps, (Number)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))));
 				self->iter_atk_big += 1;
 			}
 		}
@@ -780,7 +780,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 			self->iter_atk_big = 0;
 			self->ctr_atk_big = 0;
 			self->ctr_atk_big_atks += 1;
-			if (self->ctr_atk_big_atks > any_to_num(List_get(self->atk_big_max_atks, (int32_t)(uint32_t)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))) {
+			if (self->ctr_atk_big_atks > any_to_num(List_getN(self->atk_big_max_atks, (Number)(((int64_t)6 - (((int64_t)self->blue_health + self->happy_health))))))) {
 				self->ctr_atk_big_atks = 0;
 				if (self->happy_health == 0) {
 					self->state = self->S_ATK_HAPPY;
@@ -836,7 +836,7 @@ void Briar_Boss_state_atk_blue(Briar_Boss *self)
 		}
 		Briar_Boss_new_bul((Briar_Boss *)self, self->ice_exs, NULL, AS3_INT((AS3_NN(FlxSprite *, self->ice_crystal)->x - 4)), AS3_INT((AS3_NN(FlxSprite *, self->ice_crystal)->y - 4)), 0, 0, 0, 0, "move");
 		FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->teleguy_down));
-		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(self->atk_blue_init_pt), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, self->ice_crystal)->velocity), any_to_num(List_get(self->atk_blue_vels, (int32_t)(uint32_t)(((int64_t)3 - self->happy_health)))));
+		(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(self->atk_blue_init_pt), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, self->ice_crystal)->velocity), any_to_num(List_getN(self->atk_blue_vels, (Number)(((int64_t)3 - self->happy_health)))));
 		self->atk_blue_ctr = 1;
 		self->t_atk_blue = 0;
 		break;
@@ -852,7 +852,7 @@ void Briar_Boss_state_atk_blue(Briar_Boss *self)
 			Briar_Boss_new_bul((Briar_Boss *)self, self->ice_exs, NULL, AS3_INT((AS3_NN(FlxSprite *, self->ice_crystal)->x - 4)), AS3_INT((AS3_NN(FlxSprite *, self->ice_crystal)->y - 4)), 0, 0, 0, 0, "move");
 			FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->broom_hit));
 			self->atk_blue_vel_mul += 0.15;
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self->ice_crystal), any_point(self->atk_blue_pt), any_obj(AS3_NN(FlxSprite *, self->ice_crystal)->velocity), any_to_num(List_get(self->atk_blue_vels, (int32_t)(uint32_t)(((int64_t)3 - self->happy_health)))));
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self->ice_crystal), any_point(self->atk_blue_pt), any_obj(AS3_NN(FlxSprite *, self->ice_crystal)->velocity), any_to_num(List_getN(self->atk_blue_vels, (Number)(((int64_t)3 - self->happy_health)))));
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->ice_crystal)->velocity)->x *= self->atk_blue_vel_mul;
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->ice_crystal)->velocity)->y *= self->atk_blue_vel_mul;
 			self->atk_blue_ctr = 2;
@@ -867,7 +867,7 @@ void Briar_Boss_state_atk_blue(Briar_Boss *self)
 			Briar_Boss_new_bul((Briar_Boss *)self, self->ice_exs, NULL, AS3_INT((AS3_NN(FlxSprite *, self->ice_crystal)->x - 4)), AS3_INT((AS3_NN(FlxSprite *, self->ice_crystal)->y - 4)), 0, 0, 0, 0, "move");
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->sb_ball_appear, 1);
 			self->atk_blue_vel_mul += 0.15;
-			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self->ice_crystal), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, self->ice_crystal)->velocity), any_to_num(List_get(self->atk_blue_vels, (int32_t)(uint32_t)(((int64_t)3 - self->happy_health)))));
+			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(self->ice_crystal), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, self->ice_crystal)->velocity), any_to_num(List_getN(self->atk_blue_vels, (Number)(((int64_t)3 - self->happy_health)))));
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->ice_crystal)->velocity)->x *= self->atk_blue_vel_mul;
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->ice_crystal)->velocity)->y *= self->atk_blue_vel_mul;
 			if ((self->happy_health == 3) && (self->atk_blue_vel_mul >= 1.6)) {

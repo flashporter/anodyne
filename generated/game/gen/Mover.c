@@ -146,7 +146,7 @@ void Mover_update(Mover *self)
 	AS3_SELF(self);
 	if (self->alive) {
 		if (self->move_timer > 0) {
-			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "foom") && (((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame))) {
+			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "foom") && (((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame))) {
 				FlxSprite_play((FlxSprite *)self, "still", false);
 			}
 			self->move_timer -= FlxG_elapsed;
@@ -174,7 +174,7 @@ void Mover_update(Mover *self)
 			AS3_NN(Player *, self->player)->additional_x_vel = AS3_INT(AS3_NN(FlxPoint *, self->velocity)->x);
 			AS3_NN(Player *, self->player)->additional_y_vel = AS3_INT(AS3_NN(FlxPoint *, self->velocity)->y);
 		}
-		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && (((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame))) {
+		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && (((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame))) {
 			self->visible = false;
 		}
 		for (_l7 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers)), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {

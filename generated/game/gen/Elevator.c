@@ -283,8 +283,8 @@ void Elevator_update(Elevator *self)
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->elevator_open));
 			} else {
 				/* move */
-				Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx11, &Elevator_class, List_get(self->locations, AS3_INT((any_to_num(List_get(self->choices, (int32_t)(uint32_t)(((int64_t)self->selector_idx - 1)))) - 1))), "x"), any_num(8))));
-				Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(any_add(any_add(dyn_get_site(&_dx12, &Elevator_class, List_get(self->locations, AS3_INT((any_to_num(List_get(self->choices, (int32_t)(uint32_t)(((int64_t)self->selector_idx - 1)))) - 1))), "y"), any_num(Registry_HEADER_HEIGHT)), any_num(30))));
+				Registry_ENTRANCE_PLAYER_X = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx11, &Elevator_class, List_getN(self->locations, (any_to_num(List_getN(self->choices, (Number)(((int64_t)self->selector_idx - 1)))) - 1)), "x"), any_num(8))));
+				Registry_ENTRANCE_PLAYER_Y = AS3_INT(any_to_num(any_add(any_add(dyn_get_site(&_dx12, &Elevator_class, List_getN(self->locations, (any_to_num(List_getN(self->choices, (Number)(((int64_t)self->selector_idx - 1)))) - 1)), "y"), any_num(Registry_HEADER_HEIGHT)), any_num(30))));
 				dyn_set_site(&_dx13, &Elevator_class, self->parent, "SWITCH_MAPS", any_bool(true));
 				Registry_NEXT_MAP_NAME = "HOTEL";
 				AS3_NN(Player *, self->player)->state = AS3_NN(Player *, self->player)->S_GROUND;

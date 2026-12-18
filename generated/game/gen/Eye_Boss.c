@@ -450,13 +450,13 @@ void Eye_Boss_do_land(Eye_Boss *self)
 	if (self->state == self->s_land_pace) {
 		/* Occasionally shoot a big bullet. */
 		self->t_shoot += FlxG_elapsed;
-		if (self->t_shoot > any_to_num(List_get(self->tm_shoot, AS3_INT((self->phase_2_health - self->health))))) {
+		if (self->t_shoot > any_to_num(List_getN(self->tm_shoot, (self->phase_2_health - self->health)))) {
 			self->t_shoot = 0;
 			FlxSprite_play((FlxSprite *)self, "blink_land", false);
 			FlxSprite_play_sfx((FlxSprite *)self, "land_shoot", false);
 			Eye_Boss_shoot_big_bullet((Eye_Boss *)self);
 		}
-		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "blink_land") && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
+		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "blink_land") && ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame)) {
 			FlxSprite_play((FlxSprite *)self, "walk", false);
 		}
 		/* Pace about a small 3x3 grid of points */
@@ -585,7 +585,7 @@ void Eye_Boss_do_land(Eye_Boss *self)
 			}
 			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing)) != 0) {
 				FlxSprite_play((FlxSprite *)b, "pop_land", false);
-				if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
+				if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
 					Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
 					Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 					_t7 = b, AS3_NN(FlxSprite *, _t7)->exists = ((_t8 = b, AS3_NN(FlxSprite *, _t8)->alive = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false)));
@@ -627,7 +627,7 @@ void Eye_Boss_do_land(Eye_Boss *self)
 			AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->y = AS3_NN(FlxSprite *, b)->y;
 			if (Parabola_Thing_tick((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing)) != 0) {
 				FlxSprite_play((FlxSprite *)b, "explode", false);
-				if ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames)->length) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
+				if ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, b)->_curAnim)->frames))) - 1) == (int64_t)(AS3_NN(FlxSprite *, b)->_curFrame)) {
 					Parabola_Thing_reset_time((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing));
 					Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, b)->parabola_thing), "get_big");
 					_t17 = b, AS3_NN(FlxSprite *, _t17)->alive = ((_t18 = b, AS3_NN(FlxSprite *, _t18)->exists = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false)));
@@ -690,7 +690,7 @@ void Eye_Boss_do_water(Eye_Boss *self)
 		}
 		/* Timeout for launching a bullet */
 		self->t_blink += FlxG_elapsed;
-		if (self->t_blink > any_to_num(List_get(self->tm_blink, AS3_INT((self->max_health - self->health))))) {
+		if (self->t_blink > any_to_num(List_getN(self->tm_blink, (self->max_health - self->health)))) {
 			self->t_blink = 0;
 			bullet = AS3_AS((void *)FlxGroup_getFirstDead((FlxGroup *)self->grp_water_bullets), FlxSprite);
 			if (bullet == NULL) {

@@ -265,7 +265,7 @@ void On_Off_Laser_update(On_Off_Laser *self)
 		break;
 	case 1:
 		FlxObject_flicker((FlxObject *)self->laser, 0.05);
-		if ((int64_t)(AS3_NN(FlxSprite *, self->laser)->_curFrame) == (int64_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->laser)->_curAnim)->frames)->length) - 1))) {
+		if ((int64_t)(AS3_NN(FlxSprite *, self->laser)->_curFrame) == (int64_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->laser)->_curAnim)->frames))) - 1))) {
 			FlxSprite_play((FlxSprite *)self->laser, "steam_is_harmful", false);
 			self->state = self->s_hurting;
 		}
@@ -283,7 +283,7 @@ void On_Off_Laser_update(On_Off_Laser *self)
 		break;
 	case 3:
 		FlxObject_flicker((FlxObject *)self->laser, 0.05);
-		if ((int64_t)(AS3_NN(FlxSprite *, self->laser)->_curFrame) == (int64_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->laser)->_curAnim)->frames)->length) - 1))) {
+		if ((int64_t)(AS3_NN(FlxSprite *, self->laser)->_curFrame) == (int64_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, self->laser)->_curAnim)->frames))) - 1))) {
 			FlxSprite_play((FlxSprite *)self->laser, "idle_invisible", false);
 			AS3_NN(FlxSprite *, self->laser)->visible = false;
 			self->state = self->s_idle;

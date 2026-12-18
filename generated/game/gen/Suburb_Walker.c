@@ -308,7 +308,7 @@ void Suburb_Walker_update(Suburb_Walker *self)
 			Player_be_idle((Player *)self->player);
 		}
 		if (self->finished) {
-			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && ((int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1) == (int64_t)self->_curFrame)) {
+			if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && ((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame)) {
 				FlxSound_play((FlxSound *)(AS3_NN(SoundData *, Registry_sound_data)->player_hit_1));
 				FlxSprite_play((FlxSprite *)self, "dead", false);
 				_t5 = self->blood, AS3_NN(FlxSprite *, _t5)->x = (_t6 = (self->x - 3), (_t6 + (6 * Math_random())));

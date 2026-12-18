@@ -435,7 +435,7 @@ void PlayState_create(PlayState *self)
 	PlayState_loadStatelessSprites((PlayState *)self);
 	PlayState_loadStatefulSprites((PlayState *)self);
 	/* NEEDS TO STAY */
-	for (id = 0; (int64_t)id < (int64_t)(AS3_NN(As3List *, self->otherObjects)->length); id++) {
+	for (id = 0; (int64_t)id < (int64_t)(List_length(AS3_NN(As3List *, self->otherObjects))); id++) {
 		As3_traceOn ? as3_trace(AS3_CAT("otherObject constructor: ", " ", any_to_str(List_get(self->otherObjects, id)))) : (void)0;
 		V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->otherObjects, id), List_getObj(self->otherObjects, id), &FlxBasic_class));
 	}
@@ -915,7 +915,7 @@ void PlayState_stateTransition(PlayState *self)
 		PlayState_clearStateful((PlayState *)self);
 		/* Update the XML as necessary */
 		PlayState_loadStatefulSprites((PlayState *)self);
-		for (id = 0; (int64_t)id < (int64_t)(AS3_NN(As3List *, self->otherObjects)->length); id++) {
+		for (id = 0; (int64_t)id < (int64_t)(List_length(AS3_NN(As3List *, self->otherObjects))); id++) {
 			V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->otherObjects, id), List_getObj(self->otherObjects, id), &FlxBasic_class));
 		}
 		/* trace("Added ", id, " other objects to grid from XML"); */
@@ -1037,7 +1037,7 @@ As3List *PlayState_get_submap_from_map(PlayState *self, int32_t gridX, int32_t g
 	gridTileOffsetY = AS3_INT(((Number)gridY * Registry_SCREEN_HEIGHT_IN_TILES));
 	for (j = 0; j < Registry_SCREEN_HEIGHT_IN_TILES; j++) {
 		for (i = 0; i < Registry_SCREEN_WIDTH_IN_TILES; i++) {
-			tileType = AS3_INT(any_to_num(List_get(self->mapData, AS3_INT(((((Number)(((int64_t)gridTileOffsetY + j)) * (AS3_NN(FlxTilemap *, self->map)->widthInTiles)) + gridTileOffsetX) + i)))));
+			tileType = AS3_INT(any_to_num(List_getN(self->mapData, ((((Number)(((int64_t)gridTileOffsetY + j)) * (AS3_NN(FlxTilemap *, self->map)->widthInTiles)) + gridTileOffsetX) + i))));
 			if (make_anims) {
 				(TileData_inited ? (void)0 : TileData_static_init()), TileData_make_anim_tile(self->anim_tiles_group, Registry_CURRENT_MAP_NAME, tileType, AS3_INT((((Number)gridTileOffsetX * 16) + ((Number)16 * i))), AS3_INT(((((Number)gridTileOffsetY * 16) + ((Number)16 * j)) + 20)));
 			}
@@ -1142,7 +1142,7 @@ void PlayState_deletePrevStateless(PlayState *self)
 	FlxBasic *o = NULL;
 	AS3_SELF(self);
 	nrKilled = 0;
-	while ((int64_t)(AS3_NN(As3List *, self->oldStateless)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->oldStateless))) > (int64_t)0) {
 		o = AS3_ANY_TO(FlxBasic *, List_pop(AS3_NN(As3List *, self->oldStateless)), &FlxBasic_class);
 		/* trace(o); */
 		FlxGroup_remove((FlxGroup *)self->sortables, o, true);
@@ -1157,7 +1157,7 @@ void PlayState_deletePrevStateless(PlayState *self)
 void PlayState_clearStateless(PlayState *self)
 {
 	AS3_SELF(self);
-	while ((int64_t)(AS3_NN(As3List *, self->statelesses)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->statelesses))) > (int64_t)0) {
 		List_push(AS3_NN(As3List *, self->oldStateless), List_pop(AS3_NN(As3List *, self->statelesses)));
 	}
 	AS3_STORE_FIELD(As3Xml *, self, self->stateless_gridXML, NULL);
@@ -1205,7 +1205,7 @@ void PlayState_loadStatefulSprites(PlayState *self)
 		}
 	}
 	/* Now add these sprites in */
-	for (id = 0; (int64_t)id < (int64_t)(AS3_NN(As3List *, self->statefuls)->length); id++) {
+	for (id = 0; (int64_t)id < (int64_t)(List_length(AS3_NN(As3List *, self->statefuls))); id++) {
 		V_FlxGroup_add(self->sortables, AS3_ITEM_TO(FlxBasic *, List_get(self->statefuls, id), List_getObj(self->statefuls, id), &FlxBasic_class));
 	}
 }
@@ -1218,7 +1218,7 @@ void PlayState_clearStateful(PlayState *self)
 {
 	Any o = ANY_NULL;
 	AS3_SELF(self);
-	while ((int64_t)(AS3_NN(As3List *, self->statefuls)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->statefuls))) > (int64_t)0) {
 		o = List_pop(AS3_NN(As3List *, self->statefuls));
 		if (!any_is_null(o)) {
 			List_push(AS3_NN(As3List *, self->oldObjects), o);
@@ -1236,7 +1236,7 @@ void PlayState_deletePrevStateful(PlayState *self)
 	FlxBasic *o = NULL;
 	int32_t nr = 0;
 	AS3_SELF(self);
-	while ((int64_t)(AS3_NN(As3List *, self->oldObjects)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->oldObjects))) > (int64_t)0) {
 		o = AS3_AS(any_to_inst(List_pop(AS3_NN(As3List *, self->oldObjects))), FlxBasic);
 		if (o != NULL) {
 			nr++;
@@ -1261,7 +1261,7 @@ void PlayState_clearOthers(PlayState *self)
 	uint32_t _i4;
 	As3List *_l4;
 	AS3_SELF(self);
-	while ((int64_t)(AS3_NN(As3List *, self->otherObjects)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->otherObjects))) > (int64_t)0) {
 		List_push(AS3_NN(As3List *, self->oldOthers), List_pop(AS3_NN(As3List *, self->otherObjects)));
 	}
 	for (_l1 = AS3_NN(FlxGroup *, self->bg_sprites)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -1300,7 +1300,7 @@ void PlayState_deleteOtherObjects(PlayState *self)
 	Any o = ANY_UNDEF;
 	AS3_SELF(self);
 	/* trace("Removing ", oldOthers.length, " other objects"); */
-	while ((int64_t)(AS3_NN(As3List *, self->oldOthers)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->oldOthers))) > (int64_t)0) {
 		o = List_pop(AS3_NN(As3List *, self->oldOthers));
 		if (any_is_null(o)) {
 			continue;
@@ -1888,7 +1888,7 @@ void PlayState_destroy(PlayState *self)
 	As3_traceOn ? as3_trace("destroying playstate") : (void)0;
 	Registry_E_DESTROY_PLAYSTATE = false;
 	FlxGroup_remove((FlxGroup *)self, (FlxBasic *)Registry_keywatch, true);
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->members))); i++) {
 		if (!any_is_null(List_get(self->members, i))) {
 			List_set(self->members, i, any_obj(NULL));
 		}
@@ -2180,7 +2180,7 @@ void PlayState_draw(PlayState *self)
 			Registry_GFX_WAVE_TABLE_ROLLOVER = AS3_INT(as3_mod((((int64_t)Registry_GFX_WAVE_TABLE_ROLLOVER + 1)), 15));
 			if (Registry_GFX_WAVE_TABLE_ROLLOVER == 0) {
 				Registry_GFX_WAVE_TABLE_INDEX++;
-				if ((int64_t)((int64_t)Registry_GFX_WAVE_TABLE_INDEX + 1) > (int64_t)(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_WAVE_TABLE)))->length)) {
+				if ((int64_t)((int64_t)Registry_GFX_WAVE_TABLE_INDEX + 1) > (int64_t)(List_length(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GFX_WAVE_TABLE)))))) {
 					Registry_GFX_WAVE_TABLE_INDEX = 0;
 				}
 			}

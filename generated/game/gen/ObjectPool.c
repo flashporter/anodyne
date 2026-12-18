@@ -30,7 +30,7 @@ Any ObjectPool_getNew(ObjectPool *self)
 	Any object = ANY_UNDEF;
 	AS3_SELF(self);
 	object = any_obj(NULL);
-	if ((int64_t)(AS3_NN(As3List *, self->_objects)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->_objects))) > (int64_t)0) {
 		object = List_pop(AS3_NN(As3List *, self->_objects));
 	} else {
 		object = as3_newv(self->_objectClass, 0, NULL);

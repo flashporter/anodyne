@@ -900,7 +900,7 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 			if ((((DH_inited ? (void)0 : DH_static_init()), DH_a_chunk_is_playing()) == false) && AS3_NN(Keys *, Registry_keywatch)->JP_ACTION_1) {
 				AS3_NN(Player *, self->player)->actions_disabled = true;
 				Player_be_idle((Player *)self->player);
-				if (any_to_bool(List_get(self->shop_array, (int32_t)(uint32_t)(((int64_t)(FlxSprite_get_frame(item)) - 54))))) {
+				if (any_to_bool(List_getN(self->shop_array, (Number)(((int64_t)(FlxSprite_get_frame(item)) - 54))))) {
 					(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup("Too bad, looks like you can't afford this item!  Come back later, when you have the cash!");
 					(DH_inited ? (void)0 : DH_static_init()), DH_dialogue_popup(((DH_inited ? (void)0 : DH_static_init()), DH_lk("tradenpc", 6)));
 					break;

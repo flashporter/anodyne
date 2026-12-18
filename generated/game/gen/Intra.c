@@ -216,6 +216,7 @@ static const As3GcRef Intra_gcRefs[] = {
 	{(uint16_t)offsetof(Intra, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Intra, scale9Grid), 0},
 	{(uint16_t)offsetof(Intra, _clipBd), 0},
+	{(uint16_t)offsetof(Intra, _filterBd), 0},
 	{(uint16_t)offsetof(Intra, _cacheBd), 0},
 	{(uint16_t)offsetof(Intra, _ct), 0},
 	{(uint16_t)offsetof(Intra, focusRect), 1},
@@ -255,7 +256,7 @@ const As3Class Intra_class = {
 	"Intra", &FlxGame_class, (void *(*)(void))Intra_new,
 	.gvt = &Intra_gvt,
 	.gcRefs = Intra_gcRefs,
-	.gcRefCount = 48,
+	.gcRefCount = 49,
 };
 
 Intra *Intra_new(void)
@@ -313,7 +314,7 @@ void Intra_ctor(Intra *self)
 	AS3_STORE_FIELD(As3List *, self, self->move_ids, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->game_move_ids, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->actually_moved_ids, List_new());
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)))->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO))))); i++) {
 		_t1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), _t2 = i, _t3 = List_new(), List_set(_t1, _t2, any_obj(_t3));
 	}
 	(Registry_inited ? (void)0 : Registry_static_init()), Registry_embed2saveXML();
@@ -1276,7 +1277,7 @@ void Intra_update_not_mobile(Intra *self)
 			Intra_scale_ctr = 0;
 		}
 		if (Intra_is_test) {
-			for (poop = 0; (int64_t)poop < (int64_t)(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State)))->length); poop++) {
+			for (poop = 0; (int64_t)poop < (int64_t)(List_length(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State))))); poop++) {
 				/* Registry.Nexus_Door_State[poop] = true; */
 			}
 		}
