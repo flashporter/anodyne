@@ -80,6 +80,7 @@ const As3Class Lion_class = {
 	.gvt = &Lion_gvt,
 	.gcRefs = Lion_gcRefs,
 	.gcRefCount = 38,
+	.qualified = "entity.enemy.circus::Lion",
 };
 
 Lion *Lion_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -166,20 +167,20 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 	self->health = self->max_health;
 	FlxObject_set_solid((FlxObject *)self, false);
 	FlxSprite_loadGraphic((FlxSprite *)self, Lion_lion_sprite, true, false, 32, 32, false);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(0), any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(0), any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(10), any_num(11)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(5), any_num(6)), 5, true);
-	V_FlxSprite_addAnimation(self, "warn_l", LIST(any_num(3)), 5, true);
-	V_FlxSprite_addAnimation(self, "warn_r", LIST(any_num(3)), 5, true);
-	V_FlxSprite_addAnimation(self, "shoot_l", LIST(any_num(2)), 15, true);
-	V_FlxSprite_addAnimation(self, "shoot_r", LIST(any_num(2)), 15, true);
-	V_FlxSprite_addAnimation(self, "shoot_d", LIST(any_num(12)), 15, true);
-	V_FlxSprite_addAnimation(self, "shoot_u", LIST(any_num(7)), 15, true);
-	V_FlxSprite_addAnimation(self, "pounce_r", LIST(any_num(4)), 0, true);
-	V_FlxSprite_addAnimation(self, "pounce_l", LIST(any_num(4)), 0, true);
-	V_FlxSprite_addAnimation(self, "pounce_u", LIST(any_num(9)), 0, true);
-	V_FlxSprite_addAnimation(self, "pounce_d", LIST(any_num(14)), 0, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(0, 1), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(0, 1), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(10, 11), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(5, 6), 5, true);
+	V_FlxSprite_addAnimation(self, "warn_l", LIST_NUMS(3), 5, true);
+	V_FlxSprite_addAnimation(self, "warn_r", LIST_NUMS(3), 5, true);
+	V_FlxSprite_addAnimation(self, "shoot_l", LIST_NUMS(2), 15, true);
+	V_FlxSprite_addAnimation(self, "shoot_r", LIST_NUMS(2), 15, true);
+	V_FlxSprite_addAnimation(self, "shoot_d", LIST_NUMS(12), 15, true);
+	V_FlxSprite_addAnimation(self, "shoot_u", LIST_NUMS(7), 15, true);
+	V_FlxSprite_addAnimation(self, "pounce_r", LIST_NUMS(4), 0, true);
+	V_FlxSprite_addAnimation(self, "pounce_l", LIST_NUMS(4), 0, true);
+	V_FlxSprite_addAnimation(self, "pounce_u", LIST_NUMS(9), 0, true);
+	V_FlxSprite_addAnimation(self, "pounce_d", LIST_NUMS(14), 0, true);
 	FlxSprite_play((FlxSprite *)self, "walk_r", false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Lion_on_anim_change));
 	FlxSprite_add_sfx((FlxSprite *)self, "shoot", any_obj(AS3_NN(SoundData *, Registry_sound_data)->fireball_group));
@@ -204,8 +205,8 @@ void Lion_ctor(Lion *self, As3Xml *_xml, Player *_player, Any _parent)
 		FlxSprite_loadGraphic((FlxSprite *)fireball, Lion_lion_fireball_sprite, true, false, 16, 16, false);
 		_t5 = fireball, AS3_NN(FlxSprite *, _t5)->width = (AS3_NN(FlxSprite *, fireball)->height = 8);
 		FlxSprite_centerOffsets((FlxSprite *)fireball, true);
-		V_FlxSprite_addAnimation(fireball, "shoot", LIST(any_num(0), any_num(1)), 10, true);
-		V_FlxSprite_addAnimation(fireball, "poof", LIST(any_num(2), any_num(3), any_num(4), any_num(5)), 10, false);
+		V_FlxSprite_addAnimation(fireball, "shoot", LIST_NUMS(0, 1), 10, true);
+		V_FlxSprite_addAnimation(fireball, "poof", LIST_NUMS(2, 3, 4, 5), 10, false);
 		FlxSprite_play((FlxSprite *)fireball, "shoot", false);
 		_t6 = fireball, AS3_NN(FlxSprite *, _t6)->alive = (AS3_NN(FlxSprite *, fireball)->exists = false);
 		V_FlxGroup_add(self->fireballs, (FlxBasic *)fireball);
@@ -453,12 +454,12 @@ void Lion_shoot_state(Lion *self)
 		}
 	}
 	/* Fireballs hit player and map */
-	for (_l21 = AS3_NN(FlxGroup *, self->fireballs)->members, _i21 = 0; _l21 != NULL && _i21 < _l21->length; _i21++) {
+	for (_l21 = list_values(AS3_NN(FlxGroup *, self->fireballs)->members), _i21 = 0; _l21 != NULL && _i21 < _l21->length; _i21++) {
 		if (!list_has_item(_l21, _i21))
 			continue;
 		fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l21, _i21), List_getObj(_l21, _i21), &FlxSprite_class);
 		if ((AS3_NN(FlxSprite *, fireball)->_curAnim != NULL) && !as3_streq(AS3_NN(FlxAnim *, AS3_NN(FlxSprite *, fireball)->_curAnim)->name, "poof")) {
-			for (_l22 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i22 = 0; _l22 != NULL && _i22 < _l22->length; _i22++) {
+			for (_l22 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i22 = 0; _l22 != NULL && _i22 < _l22->length; _i22++) {
 				if (!list_has_item(_l22, _i22))
 					continue;
 				dust = AS3_ITEM_TO(Dust *, List_get(_l22, _i22), List_getObj(_l22, _i22), &Dust_class);

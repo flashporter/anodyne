@@ -62,6 +62,7 @@ const As3Class Key_class = {
 	.gvt = &Key_gvt,
 	.gcRefs = Key_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::Key",
 };
 
 Key *Key_new(int32_t _x, int32_t _y, Player *_player, Any _parent, As3Xml *_xml)

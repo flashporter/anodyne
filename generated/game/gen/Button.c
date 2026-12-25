@@ -73,6 +73,7 @@ const As3Class Button_class = {
 	.gvt = &Button_gvt,
 	.gcRefs = Button_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.gadget::Button",
 };
 
 Button *Button_new(int32_t x, int32_t y, As3Xml *_xml, Any _parent)
@@ -118,7 +119,7 @@ Button *Button_new(int32_t x, int32_t y, As3Xml *_xml, Any _parent)
 void Button_ctor(Button *self, int32_t x, int32_t y, As3Xml *_xml, Any _parent)
 {
 	self->cid = CLASS_ID_BUTTON;
-	AS3_STORE_FIELD(As3List *, self, self->overlappable_cids, LIST(any_num(CLASS_ID_PLAYER), any_num(CLASS_ID_SINGLEPUSHBLOCK), any_num(CLASS_ID_SILVERFISH), any_num(CLASS_ID_SHIELDY), any_num(CLASS_ID_MOVER), any_num(CLASS_ID_RAT), any_num(CLASS_ID_MITRA)));
+	AS3_STORE_FIELD(As3List *, self, self->overlappable_cids, LIST_NUMS(CLASS_ID_PLAYER, CLASS_ID_SINGLEPUSHBLOCK, CLASS_ID_SILVERFISH, CLASS_ID_SHIELDY, CLASS_ID_MOVER, CLASS_ID_RAT, CLASS_ID_MITRA));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, x, y, NULL));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	self->immovable = true;

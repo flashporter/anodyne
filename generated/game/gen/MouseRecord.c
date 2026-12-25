@@ -5,13 +5,14 @@ const As3Class MouseRecord_class = {
 	"MouseRecord", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel.system.replay::MouseRecord",
 };
 
-MouseRecord *MouseRecord_new(int32_t X, int32_t Y, int32_t Button, int32_t Wheel)
+MouseRecord *MouseRecord_new(int32_t X, int32_t Y, int32_t Button_, int32_t Wheel)
 {
 	MouseRecord *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MouseRecord_class;
-	MouseRecord_ctor(self, X, Y, Button, Wheel);
+	MouseRecord_ctor(self, X, Y, Button_, Wheel);
 	return self;
 }
 
@@ -23,11 +24,11 @@ MouseRecord *MouseRecord_new(int32_t X, int32_t Y, int32_t Button, int32_t Wheel
  * @param Button	The state of the left mouse button.
  * @param Wheel		The state of the mouse wheel.
  */
-void MouseRecord_ctor(MouseRecord *self, int32_t X, int32_t Y, int32_t Button, int32_t Wheel)
+void MouseRecord_ctor(MouseRecord *self, int32_t X, int32_t Y, int32_t Button_, int32_t Wheel)
 {
 	self->x = X;
 	self->y = Y;
-	self->button = Button;
+	self->button = Button_;
 	self->wheel = Wheel;
 }
 

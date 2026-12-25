@@ -34,6 +34,7 @@ const As3Class MinimapState_class = {
 	.gvt = &MinimapState_gvt,
 	.gcRefs = MinimapState_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "states::MinimapState",
 };
 
 MinimapState *MinimapState_new(void)

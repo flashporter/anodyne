@@ -10,6 +10,7 @@ const As3Class NativeProcessStartupInfo_class = {
 	"NativeProcessStartupInfo", NULL, (void *(*)(void))NativeProcessStartupInfo_new,
 	.gcRefs = NativeProcessStartupInfo_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.desktop::NativeProcessStartupInfo",
 };
 
 NativeProcessStartupInfo *NativeProcessStartupInfo_new(void)

@@ -9,6 +9,7 @@ const char *TransformGestureEvent_GESTURE_DIRECTIONAL_TAP = "gestureDirectionalT
 
 static const GameVT TransformGestureEvent_gvt = {
 	.Event_clone = (void *)TransformGestureEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef TransformGestureEvent_gcRefs[] = {
 	{(uint16_t)offsetof(TransformGestureEvent, type), 0},
@@ -21,6 +22,7 @@ const As3Class TransformGestureEvent_class = {
 	.gvt = &TransformGestureEvent_gvt,
 	.gcRefs = TransformGestureEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::TransformGestureEvent",
 };
 
 TransformGestureEvent *TransformGestureEvent_new(const char *type, bool bubbles, bool cancelable, const char *phase, Number localX, Number localY, Number scaleX, Number scaleY, Number rotation, Number offsetX, Number offsetY)

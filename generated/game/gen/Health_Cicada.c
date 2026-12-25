@@ -71,6 +71,7 @@ const As3Class Health_Cicada_class = {
 	.gvt = &Health_Cicada_gvt,
 	.gcRefs = Health_Cicada_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.interactive::Health_Cicada",
 };
 
 Health_Cicada *Health_Cicada_new(Player *_player, Any _parent, As3Xml *_xml)
@@ -132,13 +133,13 @@ void Health_Cicada_ctor(Health_Cicada *self, Player *_player, Any _parent, As3Xm
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Health_Cicada_health_cicada_embed, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
-		V_FlxSprite_addAnimation(self, "idle", LIST(any_num(6), any_num(7), any_num(6), any_num(7), any_num(6), any_num(6), any_num(6), any_num(6)), 8, true);
-		V_FlxSprite_addAnimation(self, "fly", LIST(any_num(4), any_num(5)), 14, true);
-		V_FlxSprite_addAnimation(self, "gnaw", LIST(any_num(6), any_num(7)), 14, true);
+		V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(6, 7, 6, 7, 6, 6, 6, 6), 8, true);
+		V_FlxSprite_addAnimation(self, "fly", LIST_NUMS(4, 5), 14, true);
+		V_FlxSprite_addAnimation(self, "gnaw", LIST_NUMS(6, 7), 14, true);
 	} else {
-		V_FlxSprite_addAnimation(self, "idle", LIST(any_num(2), any_num(3), any_num(2), any_num(3), any_num(2), any_num(2), any_num(2), any_num(2)), 8, true);
-		V_FlxSprite_addAnimation(self, "fly", LIST(any_num(0), any_num(1)), 14, true);
-		V_FlxSprite_addAnimation(self, "gnaw", LIST(any_num(2), any_num(3)), 14, true);
+		V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(2, 3, 2, 3, 2, 2, 2, 2), 8, true);
+		V_FlxSprite_addAnimation(self, "fly", LIST_NUMS(0, 1), 14, true);
+		V_FlxSprite_addAnimation(self, "gnaw", LIST_NUMS(2, 3), 14, true);
 	}
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->width = (self->height = 8);
@@ -300,7 +301,7 @@ void Health_Cicada_dungeon_logic(Health_Cicada *self)
 			break;
 		case 3:
 			/* do the box animation a few more times */
-			for (_l5 = AS3_NN(FlxGroup *, self->boxes)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+			for (_l5 = list_values(AS3_NN(FlxGroup *, self->boxes)->members), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 				if (!list_has_item(_l5, _i5))
 					continue;
 				b = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
@@ -324,7 +325,7 @@ void Health_Cicada_dungeon_logic(Health_Cicada *self)
 			break;
 		case 4:
 			/* fade the last boxes out, then disappear after flying off */
-			for (_l6 = AS3_NN(FlxGroup *, self->boxes)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+			for (_l6 = list_values(AS3_NN(FlxGroup *, self->boxes)->members), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 				if (!list_has_item(_l6, _i6))
 					continue;
 				b2 = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
@@ -359,7 +360,7 @@ void Health_Cicada_set_boxes(Health_Cicada *self)
 	AS3_SELF(self);
 	self->nr_gnaws++;
 	SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->four_shooter_pop_group, 1);
-	for (_l1 = AS3_NN(FlxGroup *, self->boxes)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->boxes)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		box = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);

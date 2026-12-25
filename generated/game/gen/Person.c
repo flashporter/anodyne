@@ -63,6 +63,7 @@ const As3Class Person_class = {
 	.gvt = &Person_gvt,
 	.gcRefs = Person_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.crowd::Person",
 };
 
 Person *Person_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -127,10 +128,10 @@ void Person_ctor(Person *self, As3Xml *_xml, Player *_player, Any _parent)
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Person_person_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(2), any_num(3)), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(2, 3), 5, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Person_on_anim_change));
 	self->height = 2;
 	self->width = 4;

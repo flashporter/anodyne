@@ -81,6 +81,7 @@ const As3Class Broom_class = {
 	.gvt = &Broom_gvt,
 	.gcRefs = Broom_gcRefs,
 	.gcRefCount = 37,
+	.qualified = "entity.player::Broom",
 };
 
 Broom *Broom_new(Player *_root, int32_t _x, int32_t _y)
@@ -140,9 +141,9 @@ void Broom_ctor(Broom *self, Player *_root, int32_t _x, int32_t _y)
 	self->x = (AS3_NN(Player *, self->root)->x - 10);
 	self->y = AS3_NN(Player *, self->root)->y;
 	FlxSprite_loadGraphic((FlxSprite *)self, Broom_Broom_Sprite, true, true, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "stab", LIST(any_num(1), any_num(2), any_num(2), any_num(1), any_num(0), any_num(0)), 20, false);
-	V_FlxSprite_addAnimation(self, "stab2", LIST(any_num(4), any_num(5), any_num(5), any_num(4), any_num(3), any_num(9)), 20, false);
-	V_FlxSprite_addAnimation(self, "stab3", LIST(any_num(7), any_num(8), any_num(8), any_num(7), any_num(6), any_num(9)), 20, false);
+	V_FlxSprite_addAnimation(self, "stab", LIST_NUMS(1, 2, 2, 1, 0, 0), 20, false);
+	V_FlxSprite_addAnimation(self, "stab2", LIST_NUMS(4, 5, 5, 4, 3, 9), 20, false);
+	V_FlxSprite_addAnimation(self, "stab3", LIST_NUMS(7, 8, 8, 7, 6, 9), 20, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->wide_attack_h, Broom_Wide_Attack_h, true, false, AS3_UINT(self->WATK_W), AS3_UINT(self->WATK_H), false);
 	FlxSprite_loadGraphic((FlxSprite *)self->wide_attack_v, Broom_Wide_Attack_v, true, false, AS3_UINT(self->WATK_H), AS3_UINT(self->WATK_W), false);
 	FlxSprite_loadGraphic((FlxSprite *)self->long_attack_h, Broom_Long_Attack_h, true, false, AS3_UINT(self->LATK_H), AS3_UINT(self->LATK_W), false);
@@ -151,10 +152,10 @@ void Broom_ctor(Broom *self, Player *_root, int32_t _x, int32_t _y)
 	/* avoid complexity in the code. */
 	/* ASSUMES THAT LONG ATTACK FACES LEFT/UP BY DEFAULT */
 	/* ASSUMES THAT WIDE ATTACK FACES LEFT/UP BY DEFAULT */
-	V_FlxSprite_addAnimation(self->wide_attack_h, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 14, false);
-	V_FlxSprite_addAnimation(self->wide_attack_v, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 14, false);
-	V_FlxSprite_addAnimation(self->long_attack_h, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 14, false);
-	V_FlxSprite_addAnimation(self->long_attack_v, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 14, false);
+	V_FlxSprite_addAnimation(self->wide_attack_h, "a", LIST_NUMS(0, 1, 2, 3, 4), 14, false);
+	V_FlxSprite_addAnimation(self->wide_attack_v, "a", LIST_NUMS(0, 1, 2, 3, 4), 14, false);
+	V_FlxSprite_addAnimation(self->long_attack_h, "a", LIST_NUMS(0, 1, 2, 3, 4), 14, false);
+	V_FlxSprite_addAnimation(self->long_attack_v, "a", LIST_NUMS(0, 1, 2, 3, 4), 14, false);
 }
 
 bool Broom_is_active(Broom *self)

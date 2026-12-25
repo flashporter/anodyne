@@ -84,6 +84,7 @@ const As3Class Sage_Boss_class = {
 	.gvt = &Sage_Boss_gvt,
 	.gcRefs = Sage_Boss_gcRefs,
 	.gcRefCount = 46,
+	.qualified = "entity.enemy.etc::Sage_Boss",
 };
 
 Sage_Boss *Sage_Boss_new(As3List *args)
@@ -163,19 +164,19 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 	AS3_STORE_FIELD(FlxGroup *, self, self->s_bullets, FlxGroup_new(6));
 	AS3_STORE_FIELD(FlxGroup *, self, self->l_bullets, FlxGroup_new(6));
 	AS3_STORE_FIELD(FlxGroup *, self, self->dusts, FlxGroup_new(2));
-	AS3_STORE_FIELD(As3List *, self, self->tm_s1, LIST(any_num(1.6), any_num(1.4), any_num(1.2)));
-	AS3_STORE_FIELD(As3List *, self, self->s2_dash_vel, LIST(any_num(50), any_num(70), any_num(90)));
-	AS3_STORE_FIELD(As3List *, self, self->s3_dash_vel, LIST(any_num(80), any_num(90), any_num(100), any_num(115)));
-	AS3_STORE_FIELD(As3List *, self, self->s4_vel, LIST(any_num(50), any_num(60), any_num(70)));
+	AS3_STORE_FIELD(As3List *, self, self->tm_s1, LIST_NUMS(1.6, 1.4, 1.2));
+	AS3_STORE_FIELD(As3List *, self, self->s2_dash_vel, LIST_NUMS(50, 70, 90));
+	AS3_STORE_FIELD(As3List *, self, self->s3_dash_vel, LIST_NUMS(80, 90, 100, 115));
+	AS3_STORE_FIELD(As3List *, self, self->s4_vel, LIST_NUMS(50, 60, 70));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	/* MARINA_ANIMS */
 	FlxSprite_loadGraphic((FlxSprite *)self, Sage_Boss_embed_sage_boss, true, false, 16, 24, false);
-	V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(4)), 10, true);
-	V_FlxSprite_addAnimation(self, "idle", LIST(any_num(4)), 0, true);
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
-	V_FlxSprite_addAnimation(self, "dash_d", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
-	V_FlxSprite_addAnimation(self, "dash_u", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
+	V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0, 4), 10, true);
+	V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(4), 0, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(0, 1, 2, 3), 5, true);
+	V_FlxSprite_addAnimation(self, "dash_d", LIST_NUMS(0, 1, 2, 3), 5, true);
+	V_FlxSprite_addAnimation(self, "dash_u", LIST_NUMS(0, 1, 2, 3), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(0, 1, 2, 3), 5, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->width = (self->height = 10);
 	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 3);
@@ -187,9 +188,9 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->s_bullets)); i++) {
 		b = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)b, Sage_Boss_embed_sage_attacks, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(b, "spin", LIST(any_num(0), any_num(1)), 24, true);
-		V_FlxSprite_addAnimation(b, "poof", LIST(any_num(0), any_num(1), any_num(2)), 12, false);
-		V_FlxSprite_addAnimation(b, "shoot", LIST(any_num(4), any_num(5)), 12, true);
+		V_FlxSprite_addAnimation(b, "spin", LIST_NUMS(0, 1), 24, true);
+		V_FlxSprite_addAnimation(b, "poof", LIST_NUMS(0, 1, 2), 12, false);
+		V_FlxSprite_addAnimation(b, "shoot", LIST_NUMS(4, 5), 12, true);
 		FlxSprite_play((FlxSprite *)b, "spin", false);
 		_t2 = b, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, b)->height = 8);
 		_t3 = AS3_NN(FlxSprite *, b)->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, b)->offset)->y = 4);
@@ -201,8 +202,8 @@ void Sage_Boss_ctor(Sage_Boss *self, As3List *args)
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->l_bullets)); i++) {
 		b = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)b, Sage_Boss_embed_sage_long_attacks, true, false, 64, 16, false);
-		V_FlxSprite_addAnimation(b, "spin", LIST(any_num(0), any_num(1)), 24, true);
-		V_FlxSprite_addAnimation(b, "poof", LIST(any_num(0), any_num(1), any_num(2)), 12, false);
+		V_FlxSprite_addAnimation(b, "spin", LIST_NUMS(0, 1), 24, true);
+		V_FlxSprite_addAnimation(b, "poof", LIST_NUMS(0, 1, 2), 12, false);
 		FlxSprite_play((FlxSprite *)b, "spin", false);
 		AS3_NN(FlxSprite *, b)->width = 56;
 		AS3_NN(FlxSprite *, b)->height = 10;
@@ -447,7 +448,7 @@ void Sage_Boss_stage_1(Sage_Boss *self)
 	}
 	/* Check to destroy some bullets */
 	/* Dust or wall */
-	for (_l1 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->l_bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -465,7 +466,7 @@ void Sage_Boss_stage_1(Sage_Boss *self)
 		}
 	}
 	/* Check to hurt player */
-	for (_l2 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(AS3_NN(FlxGroup *, self->l_bullets)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		b = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
@@ -736,7 +737,7 @@ void Sage_Boss_stage_4(Sage_Boss *self)
 			FlxSprite_play((FlxSprite *)d, "shoot", false);
 		}
 	}
-	for (_l5 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+	for (_l5 = list_values(AS3_NN(FlxGroup *, self->s_bullets)->members), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 		if (!list_has_item(_l5, _i5))
 			continue;
 		d = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
@@ -909,7 +910,7 @@ void Sage_Boss_hit_hurt_logic(Sage_Boss *self)
 	if (AS3_NN(Player *, self->player)->state == AS3_NN(Player *, self->player)->S_AIR) {
 		return;
 	}
-	for (_l1 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->s_bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		s = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -919,7 +920,7 @@ void Sage_Boss_hit_hurt_logic(Sage_Boss *self)
 			}
 		}
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(AS3_NN(FlxGroup *, self->l_bullets)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		s = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
@@ -937,7 +938,7 @@ void Sage_Boss_poof_small(Sage_Boss *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = AS3_NN(FlxGroup *, self->s_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->s_bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		d = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -954,7 +955,7 @@ void Sage_Boss_poof_big(Sage_Boss *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = AS3_NN(FlxGroup *, self->l_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->l_bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		d = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);

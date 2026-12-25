@@ -51,6 +51,7 @@ const As3Class Cutscene_class = {
 	.gvt = &Cutscene_gvt,
 	.gcRefs = Cutscene_gcRefs,
 	.gcRefCount = 19,
+	.qualified = "helper::Cutscene",
 };
 
 Cutscene *Cutscene_new(Any v_parent)
@@ -79,8 +80,8 @@ Cutscene *Cutscene_new(Any v_parent)
 
 void Cutscene_ctor(Cutscene *self, Any v_parent)
 {
-	AS3_STORE_FIELD(As3List *, self, self->tran_in_args, LIST(any_num(1), any_num(2)));
-	AS3_STORE_FIELD(As3List *, self, self->tran_out_args, LIST(any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->tran_in_args, LIST_NUMS(1, 2));
+	AS3_STORE_FIELD(As3List *, self, self->tran_out_args, LIST_NUMS(3, 4));
 	SUPER(PushableFlxState_ctor((PushableFlxState *)self));
 	AS3_STORE_WB_ANY(self->_parent, v_parent);
 	V_FlxState_create(self);

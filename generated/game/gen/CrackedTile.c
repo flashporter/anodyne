@@ -59,6 +59,7 @@ const As3Class CrackedTile_class = {
 	.gvt = &CrackedTile_gvt,
 	.gcRefs = CrackedTile_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::CrackedTile",
 };
 
 CrackedTile *CrackedTile_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player)

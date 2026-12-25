@@ -73,6 +73,7 @@ const As3Class Gate_class = {
 	.gvt = &Gate_gvt,
 	.gcRefs = Gate_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::Gate",
 };
 
 Gate *Gate_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player)
@@ -142,19 +143,19 @@ void Gate_ctor(Gate *self, int32_t _x, int32_t _y, As3Xml *_xml, Player *_player
 	 addAnimation("close", [7,6,5,4], 4, false);*/
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BLANK")) {
 		self->CLOSED_FRAME = (FlxSprite_set_frame((FlxSprite *)self, 8), 8);
-		V_FlxSprite_addAnimation(self, "still", LIST(any_num(8)), 0, true);
-		V_FlxSprite_addAnimation(self, "rise", LIST(any_num(8), any_num(9), any_num(10), any_num(11)), 8, false);
-		V_FlxSprite_addAnimation(self, "close", LIST(any_num(11), any_num(10), any_num(9), any_num(8)), 4, false);
+		V_FlxSprite_addAnimation(self, "still", LIST_NUMS(8), 0, true);
+		V_FlxSprite_addAnimation(self, "rise", LIST_NUMS(8, 9, 10, 11), 8, false);
+		V_FlxSprite_addAnimation(self, "close", LIST_NUMS(11, 10, 9, 8), 4, false);
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
 		self->CLOSED_FRAME = (FlxSprite_set_frame((FlxSprite *)self, 16), 16);
-		V_FlxSprite_addAnimation(self, "still", LIST(any_num(16)), 0, true);
-		V_FlxSprite_addAnimation(self, "close", LIST(any_num(19), any_num(18), any_num(17), any_num(16)), 8, false);
-		V_FlxSprite_addAnimation(self, "rise", LIST(any_num(16), any_num(17), any_num(18), any_num(19)), 4, false);
+		V_FlxSprite_addAnimation(self, "still", LIST_NUMS(16), 0, true);
+		V_FlxSprite_addAnimation(self, "close", LIST_NUMS(19, 18, 17, 16), 8, false);
+		V_FlxSprite_addAnimation(self, "rise", LIST_NUMS(16, 17, 18, 19), 4, false);
 	} else {
 		self->CLOSED_FRAME = (FlxSprite_set_frame((FlxSprite *)self, 0), 0);
-		V_FlxSprite_addAnimation(self, "still", LIST(any_num(0)), 0, true);
-		V_FlxSprite_addAnimation(self, "rise", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 10, false);
-		V_FlxSprite_addAnimation(self, "close", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 10, false);
+		V_FlxSprite_addAnimation(self, "still", LIST_NUMS(0), 0, true);
+		V_FlxSprite_addAnimation(self, "rise", LIST_NUMS(0, 1, 2, 3), 10, false);
+		V_FlxSprite_addAnimation(self, "close", LIST_NUMS(3, 2, 1, 0), 10, false);
 	}
 	self->behavior_type = AS3_INT(as3_str_num(Xml_attr(self->xml, "frame")));
 	/* if temporary we always revive this gate */

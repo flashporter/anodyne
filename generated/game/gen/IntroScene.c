@@ -28,6 +28,7 @@ const As3Class IntroScene_class = {
 	.gvt = &IntroScene_gvt,
 	.gcRefs = IntroScene_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "states::IntroScene",
 };
 
 IntroScene *IntroScene_new(void)

@@ -174,26 +174,38 @@ bool Intra_backwards = false;
 
 static const GameVT Intra_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
-	.FlxGame_update = (void *)Intra_update,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.FlxGame_update = (void *)Intra_update,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -210,21 +222,29 @@ static const As3GcRef Intra_gcRefs[] = {
 	{(uint16_t)offsetof(Intra, _parent), 0},
 	{(uint16_t)offsetof(Intra, loadedBy), 0},
 	{(uint16_t)offsetof(Intra, blendMode), 0},
-	{(uint16_t)offsetof(Intra, filters), 0},
+	{(uint16_t)offsetof(Intra, ownFilters), 0},
 	{(uint16_t)offsetof(Intra, scrollRect), 0},
 	{(uint16_t)offsetof(Intra, opaqueBackground), 1},
 	{(uint16_t)offsetof(Intra, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Intra, scale9Grid), 0},
 	{(uint16_t)offsetof(Intra, _clipBd), 0},
 	{(uint16_t)offsetof(Intra, _filterBd), 0},
+	{(uint16_t)offsetof(Intra, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Intra, _filterLocBd), 0},
 	{(uint16_t)offsetof(Intra, _cacheBd), 0},
 	{(uint16_t)offsetof(Intra, _ct), 0},
+	{(uint16_t)offsetof(Intra, _hitBox), 0},
+	{(uint16_t)offsetof(Intra, holder), 0},
 	{(uint16_t)offsetof(Intra, focusRect), 1},
 	{(uint16_t)offsetof(Intra, contextMenu), 1},
+	{(uint16_t)offsetof(Intra, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Intra, _children), 0},
+	{(uint16_t)offsetof(Intra, _outline), 0},
+	{(uint16_t)offsetof(Intra, _still), 0},
 	{(uint16_t)offsetof(Intra, hitArea), 0},
-	{(uint16_t)offsetof(Intra, soundTransform), 1},
+	{(uint16_t)offsetof(Intra, _soundTransform), 0},
 	{(uint16_t)offsetof(Intra, _graphics), 0},
+	{(uint16_t)offsetof(Intra, _dropTarget), 0},
 	{(uint16_t)offsetof(Intra, screen_fade), 0},
 	{(uint16_t)offsetof(Intra, _state), 0},
 	{(uint16_t)offsetof(Intra, _mouse), 0},
@@ -256,7 +276,7 @@ const As3Class Intra_class = {
 	"Intra", &FlxGame_class, (void *(*)(void))Intra_new,
 	.gvt = &Intra_gvt,
 	.gcRefs = Intra_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 57,
 };
 
 Intra *Intra_new(void)
@@ -323,7 +343,7 @@ void Intra_ctor(Intra *self)
 	Common_Sprites_init();
 	(DH_inited ? (void)0 : DH_static_init()), DH_init_dialogue_state(false);
 	_t5 = &Registry_class, Registry_CUR_HEALTH = (Registry_MAX_HEALTH = 6);
-	Multitouch_inputMode = MultitouchInputMode_TOUCH_POINT;
+	(Multitouch_inited ? (void)0 : Multitouch_static_init()), Multitouch_set_inputMode(MultitouchInputMode_TOUCH_POINT);
 	Intra_is_demo = true;
 	/* Lots of little flags of whether debug stuff works - set true for release */
 	/* is_release = true; // Prevents leaving FIELDS, make windmill red gate msg show up, makes "buy demo/greenlight" appear */
@@ -395,9 +415,9 @@ void Intra_update(Intra *self)
 	if (Intra_is_mobile && (Intra_icon_thumb != NULL)) {
 		if (self->thumb_icon_timer > 0) {
 			self->thumb_icon_timer -= FlxG_elapsed;
-			AS3_NN(Bitmap *, Intra_icon_thumb)->alpha = 0.9;
+			DisplayObject_set_alpha((DisplayObject *)Intra_icon_thumb, 0.9);
 		} else {
-			AS3_NN(Bitmap *, Intra_icon_thumb)->alpha = 0;
+			DisplayObject_set_alpha((DisplayObject *)Intra_icon_thumb, 0);
 		}
 	}
 	if (Registry_FUCK_IT_MODE_ON) {
@@ -486,7 +506,7 @@ void Intra_update(Intra *self)
 			AS3_STORE_WB(const char *, AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->systemIdleMode, SystemIdleMode_KEEP_AWAKE);
 			long_length = ((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth > AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight) ? AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth : AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight);
 			AS3_STORE_FIELD(Bitmap *, self, self->mobile_bg, Bitmap_new(BitmapData_new((int32_t)(uint32_t)(((int64_t)long_length + 100)), (int32_t)(uint32_t)(((int64_t)long_length + 100)), true, 0xff06101bu), "auto", false));
-			_t2 = self->mobile_bg, AS3_NN(Bitmap *, _t2)->x = (AS3_NN(Bitmap *, self->mobile_bg)->y = 0);
+			_t2 = self->mobile_bg, as3_shown_num(&AS3_NN(Bitmap *, _t2)->x, offsetof(Bitmap, x), (as3_shown_num(&AS3_NN(Bitmap *, self->mobile_bg)->y, offsetof(Bitmap, y), 0)));
 			DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)self->mobile_bg, 0);
 			Intra_position_ui((Intra *)self);
 			/* These don't need to be added to check for logical overlaps!! */
@@ -519,13 +539,13 @@ void Intra_update(Intra *self)
 		if (DisplayObject_get_stage((DisplayObject *)self) != NULL) {
 			if (self->oriented_landscape) {
 				if (self->x != (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x) {
-					self->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x;
-					self->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->y;
+					as3_shown_num(&self->x, offsetof(Intra, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x);
+					as3_shown_num(&self->y, offsetof(Intra, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->y);
 				}
 			} else {
 				if (self->x != (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x) {
-					self->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x;
-					self->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->y;
+					as3_shown_num(&self->x, offsetof(Intra, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x);
+					as3_shown_num(&self->y, offsetof(Intra, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->y);
 				}
 			}
 		}
@@ -595,7 +615,7 @@ void Intra_set_dpad_frame(int32_t frame)
 	yoff = AS3_INT((_t1 = w, ((Number)_t1 * (AS3_INT(((Number)frame / 3))))));
 	r = Rectangle_alloc(xoff, yoff, w, h);
 	p = Point_alloc(0, 0);
-	BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_icon_dpad)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, Intra_dpad_data)->bitmapData, (*r), (*p), false);
+	BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_icon_dpad)), (const BitmapData *)Bitmap_get_bitmapData(Intra_dpad_data), (*r), (*p), false);
 	Intra_icon_dpad_frame = frame;
 	r = NULL;
 	p = NULL;
@@ -642,7 +662,7 @@ void Intra_set_button_frame(int32_t id, bool UP)
 			xoff = 0;
 		}
 		r = Rectangle_alloc(xoff, 0, w, h);
-		BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_icon_x)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, Intra_x_data)->bitmapData, (*r), (*p), false);
+		BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_icon_x)), (const BitmapData *)Bitmap_get_bitmapData(Intra_x_data), (*r), (*p), false);
 		if (UP) {
 			Intra_icon_x_frame = 0;
 		} else {
@@ -655,7 +675,7 @@ void Intra_set_button_frame(int32_t id, bool UP)
 			xoff = 0;
 		}
 		r = Rectangle_alloc(xoff, 0, w, h);
-		BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_icon_c)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, Intra_c_data)->bitmapData, (*r), (*p), false);
+		BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_icon_c)), (const BitmapData *)Bitmap_get_bitmapData(Intra_c_data), (*r), (*p), false);
 		if (UP) {
 			Intra_icon_c_frame = 0;
 		} else {
@@ -668,7 +688,7 @@ void Intra_set_button_frame(int32_t id, bool UP)
 			xoff = 0;
 		}
 		r = Rectangle_alloc(xoff, 0, w, h);
-		BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_icon_pause)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, Intra_menu_data)->bitmapData, (*r), (*p), false);
+		BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_icon_pause)), (const BitmapData *)Bitmap_get_bitmapData(Intra_menu_data), (*r), (*p), false);
 		if (UP) {
 			Intra_icon_menu_frame = 0;
 		} else {
@@ -678,7 +698,7 @@ void Intra_set_button_frame(int32_t id, bool UP)
 		w = AS3_INT(V_DisplayObject_get_width(Intra_icon_thumb));
 		h = AS3_INT(V_DisplayObject_get_height(Intra_icon_thumb));
 		r = Rectangle_alloc(0, 0, w, h);
-		BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_icon_thumb)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, Intra_thumb_data)->bitmapData, (*r), (*p), false);
+		BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_icon_thumb)), (const BitmapData *)Bitmap_get_bitmapData(Intra_thumb_data), (*r), (*p), false);
 	}
 	r = NULL;
 	p = NULL;
@@ -755,7 +775,7 @@ void Intra_turn_on_touch_only_listeners(Intra *self, bool on)
 {
 	AS3_SELF(self);
 	if (on == true) {
-		Multitouch_inputMode = MultitouchInputMode_GESTURE;
+		(Multitouch_inited ? (void)0 : Multitouch_static_init()), Multitouch_set_inputMode(MultitouchInputMode_GESTURE);
 		V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), TouchEvent_TOUCH_MOVE, any_fn(self, (void *)Intra_handle_touch_move), false);
 		V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), TouchEvent_TOUCH_BEGIN, any_fn(self, (void *)Intra_handle_mouse_click), false);
 		V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), TouchEvent_TOUCH_END, any_fn(self, (void *)Intra_handle_mouse_click), false);
@@ -764,7 +784,7 @@ void Intra_turn_on_touch_only_listeners(Intra *self, bool on)
 		V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_UP, any_fn(self, (void *)Intra_handle_mouse_click), false, 0, false);
 		V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_DOWN, any_fn(self, (void *)Intra_handle_mouse_click), false, 0, false);
 	} else {
-		Multitouch_inputMode = MultitouchInputMode_TOUCH_POINT;
+		(Multitouch_inited ? (void)0 : Multitouch_static_init()), Multitouch_set_inputMode(MultitouchInputMode_TOUCH_POINT);
 		V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), TransformGestureEvent_GESTURE_SWIPE, any_fn(self, (void *)Intra_handle_swipe), false);
 		V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_MOVE, any_fn(self, (void *)Intra_handle_touch_move), false);
 		V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_UP, any_fn(self, (void *)Intra_handle_mouse_click), false);
@@ -876,8 +896,8 @@ void Intra_handle_touch_move(Intra *self, Any e)
 		_t3 = &Player_class, Player_Player_mobile_angle = Math_atan2((my - y), (x - mx));
 		Player_Player_mobile_timer = 1;
 		self->thumb_icon_timer = 0.25;
-		AS3_NN(Bitmap *, Intra_icon_thumb)->x = (x - ((Number)(V_DisplayObject_get_width(Intra_icon_thumb)) / 2));
-		AS3_NN(Bitmap *, Intra_icon_thumb)->y = (y - ((Number)(V_DisplayObject_get_height(Intra_icon_thumb)) / 2));
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_thumb)->x, offsetof(Bitmap, x), (x - ((Number)(V_DisplayObject_get_width(Intra_icon_thumb)) / 2)));
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_thumb)->y, offsetof(Bitmap, y), (y - ((Number)(V_DisplayObject_get_height(Intra_icon_thumb)) / 2)));
 	}
 	/* i guess this could be more straightforward if we change the image. */
 	switch (flags) {
@@ -1147,21 +1167,21 @@ void Intra_resize(Intra *self)
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_NORMAL);
 		_t1 = AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, dyn_set_site(&_dx100, &Intra_class, _t1, "width", any_num(((int64_t)(AS3_INT((480 * ratio))) + Intra_frame_x_px)));
 		_t2 = AS3_NN(NativeApplication *, ((NativeApplication_inited ? (void)0 : NativeApplication_static_init()), NativeApplication_get_nativeApplication()))->activeWindow, dyn_set_site(&_dx101, &Intra_class, _t2, "height", any_num(((int64_t)(AS3_INT((540 * ratio))) + Intra_frame_y_px)));
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = ratio;
-		AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio;
-		self->x = (self->y = 0);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), ratio);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), ratio);
+		as3_shown_num(&self->x, offsetof(Intra, x), (as3_shown_num(&self->y, offsetof(Intra, y), 0)));
 		break;
 	case 2:
 		/* Fullscreen integer scaling */
 		ratio = ((Number)Intra_scale_factor / 3);
 		/* Don't scale past the size of screen */
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->displayState, StageDisplayState_FULL_SCREEN_INTERACTIVE);
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = ratio;
-		AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio;
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), ratio);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), ratio);
 		ssp = AS3_INT(((Number)((Capabilities_screenResolutionX - ((480 * ratio)))) / 2));
-		self->x = ((Number)ssp / ratio);
+		as3_shown_num(&self->x, offsetof(Intra, x), ((Number)ssp / ratio));
 		ssp = AS3_INT(((Number)((Capabilities_screenResolutionY - ((540 * ratio)))) / 2));
-		self->y = ((Number)ssp / ratio);
+		as3_shown_num(&self->y, offsetof(Intra, y), ((Number)ssp / ratio));
 		self->full_scale_offset->x = self->x;
 		self->full_scale_offset->y = self->y;
 		break;
@@ -1171,19 +1191,19 @@ void Intra_resize(Intra *self)
 		if (AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight > AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth) {
 			ratio = ((Number)Capabilities_screenResolutionX / 480);
 			ssp = AS3_INT(((Number)((Capabilities_screenResolutionY - ((540 * ratio)))) / 2));
-			self->x = 0;
-			self->y = ((Number)ssp / ratio);
+			as3_shown_num(&self->x, offsetof(Intra, x), 0);
+			as3_shown_num(&self->y, offsetof(Intra, y), ((Number)ssp / ratio));
 			self->is_landscape = false;
 		} else {
 			ratio = ((Number)Capabilities_screenResolutionY / 540);
 			ssp = AS3_INT(((Number)((Capabilities_screenResolutionX - ((480 * ratio)))) / 2));
 			/* Screen-space pixels to move to the right */
-			self->x = ((Number)ssp / ratio);
+			as3_shown_num(&self->x, offsetof(Intra, x), ((Number)ssp / ratio));
 			/* In stage-space, only move by enough pixels that will make everything look okay when it's scaled to screen space */
-			self->y = 0;
+			as3_shown_num(&self->y, offsetof(Intra, y), 0);
 			self->is_landscape = true;
 		}
-		_t3 = Preloader_display, AS3_NN(DisplayObject *, _t3)->scaleX = (AS3_NN(DisplayObject *, Preloader_display)->scaleY = ratio);
+		_t3 = Preloader_display, as3_shown_num(&AS3_NN(DisplayObject *, _t3)->scaleX, offsetof(DisplayObject, scaleX), (as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), ratio)));
 		/* For some reason this scale value gets set or something if I do it earlier. oh well! */
 		self->full_scale_offset->x = self->x;
 		self->full_scale_offset->y = self->y;
@@ -1251,12 +1271,12 @@ void Intra_update_not_mobile(Intra *self)
 					maybe_y = ((Number)(AS3_INT((3 * (((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight) / 540.0))))) / 3.0);
 					self->ratio = ((maybe_x < maybe_y) ? maybe_x : maybe_y);
 				}
-				_t1 = Preloader_display, AS3_NN(DisplayObject *, _t1)->scaleX = (AS3_NN(DisplayObject *, Preloader_display)->scaleY = self->ratio);
+				_t1 = Preloader_display, as3_shown_num(&AS3_NN(DisplayObject *, _t1)->scaleX, offsetof(DisplayObject, scaleX), (as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), self->ratio)));
 				ssp = 0;
 				ssp = AS3_INT(((Number)((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenWidth - ((480 * self->ratio)))) / 2));
-				self->x = ((Number)ssp / self->ratio);
+				as3_shown_num(&self->x, offsetof(Intra, x), ((Number)ssp / self->ratio));
 				ssp = AS3_INT(((Number)((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->fullScreenHeight - ((540 * self->ratio)))) / 2));
-				self->y = ((Number)ssp / self->ratio);
+				as3_shown_num(&self->y, offsetof(Intra, y), ((Number)ssp / self->ratio));
 				self->did_mobile_setup = true;
 			}
 		}
@@ -1265,8 +1285,8 @@ void Intra_update_not_mobile(Intra *self)
 	if (!self->addedBG) {
 		self->addedBG = true;
 		_b = Bitmap_new(BitmapData_new(AS3_INT(((Number)Capabilities_screenResolutionX / 10)), AS3_INT(((Number)Capabilities_screenResolutionY / 10)), false, 0xFF000000u), "auto", false);
-		AS3_NN(Bitmap *, _b)->scaleX = 11;
-		AS3_NN(Bitmap *, _b)->scaleY = 11;
+		as3_shown_num(&AS3_NN(Bitmap *, _b)->scaleX, offsetof(Bitmap, scaleX), 11);
+		as3_shown_num(&AS3_NN(Bitmap *, _b)->scaleY, offsetof(Bitmap, scaleY), 11);
 		DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)_b, 0);
 	}
 	/* Hitting "ESC" windows the screen. Make sre the game resizes accordingly */
@@ -1283,12 +1303,12 @@ void Intra_update_not_mobile(Intra *self)
 		}
 	} else if (Intra_scale_ctr == 0) {
 		/* strethced fullscreen */
-		self->x = self->full_scale_offset->x;
-		self->y = self->full_scale_offset->y;
+		as3_shown_num(&self->x, offsetof(Intra, x), self->full_scale_offset->x);
+		as3_shown_num(&self->y, offsetof(Intra, y), self->full_scale_offset->y);
 	} else if (Intra_scale_ctr == 2) {
 		/* int scaled FS */
-		self->x = self->full_scale_offset->x;
-		self->y = self->full_scale_offset->y;
+		as3_shown_num(&self->x, offsetof(Intra, x), self->full_scale_offset->x);
+		as3_shown_num(&self->y, offsetof(Intra, y), self->full_scale_offset->y);
 	}
 	if ((Input_justPressed((Input *)FlxG_keys, "F4") || !self->did_init_fullscreening) || Intra_force_scale) {
 		Intra_force_scale = false;
@@ -1372,15 +1392,15 @@ void Intra_fit_game_zone(Intra *self)
 	smaller = ((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight < AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth) ? AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight : AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth);
 	if (self->oriented_landscape) {
 		self->ratio = ((Number)smaller / 540.0);
-		self->x = ((Number)((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth - (480 * self->ratio))) / 2);
+		as3_shown_num(&self->x, offsetof(Intra, x), ((Number)((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth - (480 * self->ratio))) / 2));
 	} else if (self->oriented_portrait) {
 		self->ratio = ((Number)smaller / 480.0);
-		self->x = 0;
+		as3_shown_num(&self->x, offsetof(Intra, x), 0);
 	}
-	self->x /= self->ratio;
+	as3_shown_num(&self->x, offsetof(Intra, x), ((Number)self->x / self->ratio));
 	/* cause the "unscaled coords" don't change with scaling */
-	AS3_NN(DisplayObject *, Preloader_display)->scaleY = self->ratio;
-	AS3_NN(DisplayObject *, Preloader_display)->scaleX = self->ratio;
+	as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), self->ratio);
+	as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), self->ratio);
 }
 
 void Intra_update_controller(Intra *self)
@@ -1491,14 +1511,14 @@ void Intra_resize_mobile_game(Intra *self)
 		}
 	}
 	if (self->oriented_portrait) {
-		AS3_NN(DisplayObject *, Preloader_display)->scaleY = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game;
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game;
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game);
 		(AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x = ((Number)((s - (480.0 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game))) / 2);
 		(AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->x /= AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game;
 		(AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_game)->y = 0;
 	} else {
-		AS3_NN(DisplayObject *, Preloader_display)->scaleY = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game;
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game;
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game);
 		(AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x = ((Number)((l - (480.0 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game))) / 2);
 		(AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_game)->x /= AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game;
 		/* ??? */
@@ -1539,52 +1559,52 @@ void Intra_position_ui(Intra *self)
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_icon_dpad);
 	}
 	if (self->oriented_landscape) {
-		AS3_NN(DisplayObject *, Preloader_display)->scaleY = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game;
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game;
-		Intra_dpad_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_dpad_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_dpad)}))), "auto", false);
-		Intra_c_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_c_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_c_a2)}))), "auto", false);
-		Intra_x_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_x_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_x_a1)}))), "auto", false);
-		Intra_menu_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_menu_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_pause)}))), "auto", false);
-		Intra_thumb_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_thumb_data)->bitmapData), any_num((AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_dpad * 1.5))}))), "auto", false);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_game);
+		Intra_dpad_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_dpad_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_dpad)}))), "auto", false);
+		Intra_c_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_c_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_c_a2)}))), "auto", false);
+		Intra_x_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_x_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_x_a1)}))), "auto", false);
+		Intra_menu_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_menu_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_pause)}))), "auto", false);
+		Intra_thumb_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_thumb_data)), any_num((AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_dpad * 1.5))}))), "auto", false);
 		Intra_icon_dpad = Bitmap_new(BitmapData_new(AS3_INT((144 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_dpad)), AS3_INT((144 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_dpad)), true, 4294967295), "auto", false);
 		Intra_icon_c = Bitmap_new(BitmapData_new(AS3_INT((48 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_c_a2)), AS3_INT((96 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_c_a2)), true, 4294967295), "auto", false);
 		Intra_icon_x = Bitmap_new(BitmapData_new(AS3_INT((48 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_x_a1)), AS3_INT((96 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_x_a1)), true, 4294967295), "auto", false);
 		Intra_icon_pause = Bitmap_new(BitmapData_new(AS3_INT((96 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_pause)), AS3_INT((48 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_landscape_pause)), true, 4294967295), "auto", false);
 		Intra_icon_thumb = Bitmap_new(BitmapData_new(AS3_INT(((Number)((V_DisplayObject_get_width(Intra_icon_dpad) * 1.5)) / 2)), AS3_INT(((Number)((V_DisplayObject_get_height(Intra_icon_dpad) * 1.5)) / 2)), true, 4294967295), "auto", false);
-		AS3_NN(Bitmap *, Intra_icon_dpad)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_dpad)->x;
-		AS3_NN(Bitmap *, Intra_icon_dpad)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_dpad)->y;
-		AS3_NN(Bitmap *, Intra_icon_c)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_c_a2)->x;
-		AS3_NN(Bitmap *, Intra_icon_c)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_c_a2)->y;
-		AS3_NN(Bitmap *, Intra_icon_x)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_x_a1)->x;
-		AS3_NN(Bitmap *, Intra_icon_x)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_x_a1)->y;
-		AS3_NN(Bitmap *, Intra_icon_pause)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_pause)->x;
-		AS3_NN(Bitmap *, Intra_icon_pause)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_pause)->y;
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_dpad)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_dpad)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_dpad)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_dpad)->y);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_c)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_c_a2)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_c)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_c_a2)->y);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_x)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_x_a1)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_x)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_x_a1)->y);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_pause)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_pause)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_pause)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->landscape_pause)->y);
 	} else {
-		AS3_NN(DisplayObject *, Preloader_display)->scaleY = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game;
-		AS3_NN(DisplayObject *, Preloader_display)->scaleX = AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game;
-		Intra_dpad_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_dpad_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_dpad)}))), "auto", false);
-		Intra_c_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_c_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_c_a2)}))), "auto", false);
-		Intra_x_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_x_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_x_a1)}))), "auto", false);
-		Intra_menu_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_menu_data)->bitmapData), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_pause)}))), "auto", false);
-		Intra_thumb_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(AS3_NN(Bitmap *, Intra_thumb_data)->bitmapData), any_num((AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_dpad * 1.5))}))), "auto", false);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleY, offsetof(DisplayObject, scaleY), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game);
+		as3_shown_num(&AS3_NN(DisplayObject *, Preloader_display)->scaleX, offsetof(DisplayObject, scaleX), AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_game);
+		Intra_dpad_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_dpad_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_dpad)}))), "auto", false);
+		Intra_c_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_c_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_c_a2)}))), "auto", false);
+		Intra_x_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_x_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_x_a1)}))), "auto", false);
+		Intra_menu_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_menu_data)), any_num(AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_pause)}))), "auto", false);
+		Intra_thumb_data = Bitmap_new(((BitmapData *)any_to_obj(any_callv(scaleBitmapData, 2, (Any[]){any_obj(Bitmap_get_bitmapData(Intra_thumb_data)), any_num((AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_dpad * 1.5))}))), "auto", false);
 		Intra_icon_dpad = Bitmap_new(BitmapData_new(AS3_INT((144 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_dpad)), AS3_INT((144 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_dpad)), true, 4294967295), "auto", false);
 		Intra_icon_c = Bitmap_new(BitmapData_new(AS3_INT((48 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_c_a2)), AS3_INT((96 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_c_a2)), true, 4294967295), "auto", false);
 		Intra_icon_x = Bitmap_new(BitmapData_new(AS3_INT((48 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_x_a1)), AS3_INT((96 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_x_a1)), true, 4294967295), "auto", false);
 		Intra_icon_pause = Bitmap_new(BitmapData_new(AS3_INT((96 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_pause)), AS3_INT((48 * AS3_NN(UI_Offsets *, Main_ui_offsets)->scale_portrait_pause)), true, 4294967295), "auto", false);
 		Intra_icon_thumb = Bitmap_new(BitmapData_new(AS3_INT(((Number)((V_DisplayObject_get_width(Intra_icon_dpad) * 1.5)) / 2)), AS3_INT(((Number)((V_DisplayObject_get_height(Intra_icon_dpad) * 1.5)) / 2)), true, 4294967295), "auto", false);
-		AS3_NN(Bitmap *, Intra_icon_dpad)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_dpad)->x;
-		AS3_NN(Bitmap *, Intra_icon_dpad)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_dpad)->y;
-		AS3_NN(Bitmap *, Intra_icon_c)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_c_a2)->x;
-		AS3_NN(Bitmap *, Intra_icon_c)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_c_a2)->y;
-		AS3_NN(Bitmap *, Intra_icon_x)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_x_a1)->x;
-		AS3_NN(Bitmap *, Intra_icon_x)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_x_a1)->y;
-		AS3_NN(Bitmap *, Intra_icon_pause)->x = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_pause)->x;
-		AS3_NN(Bitmap *, Intra_icon_pause)->y = (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_pause)->y;
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_dpad)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_dpad)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_dpad)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_dpad)->y);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_c)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_c_a2)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_c)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_c_a2)->y);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_x)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_x_a1)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_x)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_x_a1)->y);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_pause)->x, offsetof(Bitmap, x), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_pause)->x);
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_pause)->y, offsetof(Bitmap, y), (AS3_NN(UI_Offsets *, Main_ui_offsets)->portrait_pause)->y);
 	}
 	/* okay fuck me */
 	if ((AS3_NN(Bitmap *, Intra_icon_pause)->y + V_DisplayObject_get_height(Intra_icon_pause)) > AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight) {
 		diffffff = AS3_INT((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight - ((AS3_NN(Bitmap *, Intra_icon_pause)->y + V_DisplayObject_get_height(Intra_icon_pause)))));
-		AS3_NN(Bitmap *, Intra_icon_pause)->y += diffffff;
+		as3_shown_num(&AS3_NN(Bitmap *, Intra_icon_pause)->y, offsetof(Bitmap, y), (AS3_NN(Bitmap *, Intra_icon_pause)->y + diffffff));
 	}
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_icon_c);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_icon_pause);
@@ -1592,10 +1612,10 @@ void Intra_position_ui(Intra *self)
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_icon_dpad);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_icon_thumb);
 	Intra_icon_c_frame = (Intra_icon_dpad_frame = (Intra_icon_x_frame = (Intra_icon_menu_frame = (-1))));
-	AS3_NN(Bitmap *, Intra_icon_dpad)->alpha = 0.5;
-	AS3_NN(Bitmap *, Intra_icon_c)->alpha = 0.5;
-	AS3_NN(Bitmap *, Intra_icon_x)->alpha = 0.5;
-	AS3_NN(Bitmap *, Intra_icon_pause)->alpha = 0.5;
+	DisplayObject_set_alpha((DisplayObject *)Intra_icon_dpad, 0.5);
+	DisplayObject_set_alpha((DisplayObject *)Intra_icon_c, 0.5);
+	DisplayObject_set_alpha((DisplayObject *)Intra_icon_x, 0.5);
+	DisplayObject_set_alpha((DisplayObject *)Intra_icon_pause, 0.5);
 	Intra_set_dpad_frame(4);
 	Intra_set_button_frame(0, true);
 	Intra_set_button_frame(1, true);
@@ -1671,8 +1691,8 @@ void Intra_config_on_touch_move(Intra *self, int32_t x, int32_t y)
 			return;
 		}
 	}
-	AS3_NN(Bitmap *, self->mc_moving_thing)->x = new_x;
-	AS3_NN(Bitmap *, self->mc_moving_thing)->y = new_y;
+	as3_shown_num(&AS3_NN(Bitmap *, self->mc_moving_thing)->x, offsetof(Bitmap, x), new_x);
+	as3_shown_num(&AS3_NN(Bitmap *, self->mc_moving_thing)->y, offsetof(Bitmap, y), new_y);
 }
 
 void Intra_config_on_touch_down(Intra *self, int32_t x, int32_t y)
@@ -1715,20 +1735,20 @@ void Intra_set_hit_zones(Intra *self)
 	AS3_STORE_FIELD(Bitmap *, self, self->a2_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_x)), AS3_INT(V_DisplayObject_get_height(Intra_icon_x)), true, 0xaaff0000u), "auto", false));
 	AS3_STORE_FIELD(Bitmap *, self, self->a1_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_c)), AS3_INT(V_DisplayObject_get_height(Intra_icon_c)), true, 0xaa00ff00u), "auto", false));
 	AS3_STORE_FIELD(Bitmap *, self, self->pause_sprite, Bitmap_new(BitmapData_new(AS3_INT(V_DisplayObject_get_width(Intra_icon_pause)), AS3_INT(V_DisplayObject_get_height(Intra_icon_pause)), true, 0xaa00ff00u), "auto", false));
-	AS3_NN(Bitmap *, self->a2_sprite)->x = AS3_NN(Bitmap *, Intra_icon_x)->x;
-	AS3_NN(Bitmap *, self->a2_sprite)->y = AS3_NN(Bitmap *, Intra_icon_x)->y;
-	AS3_NN(Bitmap *, self->a1_sprite)->x = AS3_NN(Bitmap *, Intra_icon_c)->x;
-	AS3_NN(Bitmap *, self->a1_sprite)->y = AS3_NN(Bitmap *, Intra_icon_c)->y;
-	AS3_NN(Bitmap *, self->pause_sprite)->x = AS3_NN(Bitmap *, Intra_icon_pause)->x;
-	AS3_NN(Bitmap *, self->pause_sprite)->y = AS3_NN(Bitmap *, Intra_icon_pause)->y;
-	AS3_NN(Bitmap *, self->left_sprite)->x = ((AS3_NN(Bitmap *, Intra_icon_dpad)->x - ((Number)(V_DisplayObject_get_width(self->left_sprite)) / 4)) - 2);
-	AS3_NN(Bitmap *, self->left_sprite)->y = AS3_NN(Bitmap *, Intra_icon_dpad)->y;
-	AS3_NN(Bitmap *, self->up_sprite)->x = AS3_NN(Bitmap *, Intra_icon_dpad)->x;
-	AS3_NN(Bitmap *, self->up_sprite)->y = ((AS3_NN(Bitmap *, Intra_icon_dpad)->y - 2) - ((Number)(V_DisplayObject_get_height(self->up_sprite)) / 2));
-	AS3_NN(Bitmap *, self->right_sprite)->x = (((AS3_NN(Bitmap *, Intra_icon_dpad)->x + 2) + V_DisplayObject_get_width(Intra_icon_dpad)) - (((Number)(3 * V_DisplayObject_get_width(self->right_sprite)) / 4)));
-	AS3_NN(Bitmap *, self->right_sprite)->y = AS3_NN(Bitmap *, Intra_icon_dpad)->y;
-	AS3_NN(Bitmap *, self->down_sprite)->x = AS3_NN(Bitmap *, Intra_icon_dpad)->x;
-	AS3_NN(Bitmap *, self->down_sprite)->y = (((AS3_NN(Bitmap *, Intra_icon_dpad)->y + 2) + V_DisplayObject_get_height(Intra_icon_dpad)) - ((Number)(V_DisplayObject_get_height(self->down_sprite)) / 2));
+	as3_shown_num(&AS3_NN(Bitmap *, self->a2_sprite)->x, offsetof(Bitmap, x), AS3_NN(Bitmap *, Intra_icon_x)->x);
+	as3_shown_num(&AS3_NN(Bitmap *, self->a2_sprite)->y, offsetof(Bitmap, y), AS3_NN(Bitmap *, Intra_icon_x)->y);
+	as3_shown_num(&AS3_NN(Bitmap *, self->a1_sprite)->x, offsetof(Bitmap, x), AS3_NN(Bitmap *, Intra_icon_c)->x);
+	as3_shown_num(&AS3_NN(Bitmap *, self->a1_sprite)->y, offsetof(Bitmap, y), AS3_NN(Bitmap *, Intra_icon_c)->y);
+	as3_shown_num(&AS3_NN(Bitmap *, self->pause_sprite)->x, offsetof(Bitmap, x), AS3_NN(Bitmap *, Intra_icon_pause)->x);
+	as3_shown_num(&AS3_NN(Bitmap *, self->pause_sprite)->y, offsetof(Bitmap, y), AS3_NN(Bitmap *, Intra_icon_pause)->y);
+	as3_shown_num(&AS3_NN(Bitmap *, self->left_sprite)->x, offsetof(Bitmap, x), ((AS3_NN(Bitmap *, Intra_icon_dpad)->x - ((Number)(V_DisplayObject_get_width(self->left_sprite)) / 4)) - 2));
+	as3_shown_num(&AS3_NN(Bitmap *, self->left_sprite)->y, offsetof(Bitmap, y), AS3_NN(Bitmap *, Intra_icon_dpad)->y);
+	as3_shown_num(&AS3_NN(Bitmap *, self->up_sprite)->x, offsetof(Bitmap, x), AS3_NN(Bitmap *, Intra_icon_dpad)->x);
+	as3_shown_num(&AS3_NN(Bitmap *, self->up_sprite)->y, offsetof(Bitmap, y), ((AS3_NN(Bitmap *, Intra_icon_dpad)->y - 2) - ((Number)(V_DisplayObject_get_height(self->up_sprite)) / 2)));
+	as3_shown_num(&AS3_NN(Bitmap *, self->right_sprite)->x, offsetof(Bitmap, x), (((AS3_NN(Bitmap *, Intra_icon_dpad)->x + 2) + V_DisplayObject_get_width(Intra_icon_dpad)) - (((Number)(3 * V_DisplayObject_get_width(self->right_sprite)) / 4))));
+	as3_shown_num(&AS3_NN(Bitmap *, self->right_sprite)->y, offsetof(Bitmap, y), AS3_NN(Bitmap *, Intra_icon_dpad)->y);
+	as3_shown_num(&AS3_NN(Bitmap *, self->down_sprite)->x, offsetof(Bitmap, x), AS3_NN(Bitmap *, Intra_icon_dpad)->x);
+	as3_shown_num(&AS3_NN(Bitmap *, self->down_sprite)->y, offsetof(Bitmap, y), (((AS3_NN(Bitmap *, Intra_icon_dpad)->y + 2) + V_DisplayObject_get_height(Intra_icon_dpad)) - ((Number)(V_DisplayObject_get_height(self->down_sprite)) / 2)));
 }
 
 void Intra_position_bars(Intra *self)
@@ -1752,17 +1772,17 @@ void Intra_position_bars(Intra *self)
 	r = Rectangle_alloc(0, 0, 4, 2);
 	p = Point_alloc(0, 0);
 	while ((p->y + 2) <= V_DisplayObject_get_height(Intra_left_bar)) {
-		BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_left_bar)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, left_bar_data)->bitmapData, (*r), (*p), false);
+		BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_left_bar)), (const BitmapData *)Bitmap_get_bitmapData(left_bar_data), (*r), (*p), false);
 		p->y += 2;
 	}
 	p->y = 0;
 	while ((p->y + 2) <= V_DisplayObject_get_height(Intra_right_bar)) {
-		BitmapData_copyPixels((BitmapData *)(AS3_NN(Bitmap *, Intra_right_bar)->bitmapData), (const BitmapData *)AS3_NN(Bitmap *, right_bar_data)->bitmapData, (*r), (*p), false);
+		BitmapData_copyPixels((BitmapData *)(Bitmap_get_bitmapData(Intra_right_bar)), (const BitmapData *)Bitmap_get_bitmapData(right_bar_data), (*r), (*p), false);
 		p->y += 2;
 	}
-	AS3_NN(Bitmap *, Intra_left_bar)->x = (self->no_zone->x - 4);
-	_t1 = Intra_left_bar, AS3_NN(Bitmap *, _t1)->y = (AS3_NN(Bitmap *, Intra_right_bar)->y = self->no_zone->y);
-	AS3_NN(Bitmap *, Intra_right_bar)->x = ((self->no_zone->x + self->no_zone->width));
+	as3_shown_num(&AS3_NN(Bitmap *, Intra_left_bar)->x, offsetof(Bitmap, x), (self->no_zone->x - 4));
+	_t1 = Intra_left_bar, as3_shown_num(&AS3_NN(Bitmap *, _t1)->y, offsetof(Bitmap, y), (as3_shown_num(&AS3_NN(Bitmap *, Intra_right_bar)->y, offsetof(Bitmap, y), self->no_zone->y)));
+	as3_shown_num(&AS3_NN(Bitmap *, Intra_right_bar)->x, offsetof(Bitmap, x), ((self->no_zone->x + self->no_zone->width)));
 	DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_left_bar, 1);
 	DisplayObjectContainer_addChildAt((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)Intra_right_bar, 2);
 }

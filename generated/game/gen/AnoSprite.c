@@ -58,6 +58,7 @@ const As3Class AnoSprite_class = {
 	.gvt = &AnoSprite_gvt,
 	.gcRefs = AnoSprite_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "org.flixel::AnoSprite",
 };
 
 AnoSprite *AnoSprite_new(As3List *args)

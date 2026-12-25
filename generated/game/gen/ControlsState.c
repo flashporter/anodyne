@@ -31,6 +31,7 @@ const As3Class ControlsState_class = {
 	.gvt = &ControlsState_gvt,
 	.gcRefs = ControlsState_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "states::ControlsState",
 };
 
 ControlsState *ControlsState_new(void)

@@ -60,6 +60,7 @@ const As3Class Forest_NPC_class = {
 	.gvt = &Forest_NPC_gvt,
 	.gcRefs = Forest_NPC_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.interactive.npc::Forest_NPC",
 };
 
 Forest_NPC *Forest_NPC_new(As3List *a)
@@ -115,17 +116,17 @@ void Forest_NPC_ctor(Forest_NPC *self, As3List *a)
 	case 0:
 		/* Lorax */
 		self->type = self->T_LORAX;
-		V_FlxSprite_addAnimation(self, "move", LIST(any_num(0), any_num(1)), 4, true);
-		V_FlxSprite_addAnimation(self, "stand", LIST(any_num(1)), 0, true);
-		V_FlxSprite_addAnimation(self, "squat", LIST(any_num(0)), 0, true);
+		V_FlxSprite_addAnimation(self, "move", LIST_NUMS(0, 1), 4, true);
+		V_FlxSprite_addAnimation(self, "stand", LIST_NUMS(1), 0, true);
+		V_FlxSprite_addAnimation(self, "squat", LIST_NUMS(0), 0, true);
 		FlxSprite_play((FlxSprite *)self, "move", false);
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 		break;
 	case 1:
 		/* mushroom */
 		self->type = self->T_MUSHROOM;
-		V_FlxSprite_addAnimation(self, "idle", LIST(any_num(20)), 4, true);
-		V_FlxSprite_addAnimation(self, "move", LIST(any_num(20), any_num(21), any_num(20), any_num(22), any_num(20), any_num(21), any_num(20), any_num(22), any_num(20)), 8, false);
+		V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(20), 4, true);
+		V_FlxSprite_addAnimation(self, "move", LIST_NUMS(20, 21, 20, 22, 20, 21, 20, 22, 20), 8, false);
 		FlxSprite_play((FlxSprite *)self, "idle", false);
 		break;
 	case 2:
@@ -233,10 +234,10 @@ void Forest_NPC_wait_to_talk(Forest_NPC *self, const char *name, const char *sce
 void Forest_NPC_add_bunny_anims(Forest_NPC *self, FlxSprite *s)
 {
 	AS3_SELF(self);
-	V_FlxSprite_addAnimation(s, "walk_d", LIST(any_num(30), any_num(31)), 4, true);
-	V_FlxSprite_addAnimation(s, "walk_r", LIST(any_num(32), any_num(33)), 4, true);
-	V_FlxSprite_addAnimation(s, "walk_u", LIST(any_num(34), any_num(35)), 4, true);
-	V_FlxSprite_addAnimation(s, "walk_l", LIST(any_num(36), any_num(37)), 4, true);
+	V_FlxSprite_addAnimation(s, "walk_d", LIST_NUMS(30, 31), 4, true);
+	V_FlxSprite_addAnimation(s, "walk_r", LIST_NUMS(32, 33), 4, true);
+	V_FlxSprite_addAnimation(s, "walk_u", LIST_NUMS(34, 35), 4, true);
+	V_FlxSprite_addAnimation(s, "walk_l", LIST_NUMS(36, 37), 4, true);
 	FlxSprite_play((FlxSprite *)s, "walk_d", false);
 }
 

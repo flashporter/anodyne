@@ -75,6 +75,7 @@ const As3Class Dog_class = {
 	.gvt = &Dog_gvt,
 	.gcRefs = Dog_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "entity.enemy.crowd::Dog",
 };
 
 Dog *Dog_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -140,7 +141,7 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxPoint *_t6;
 	self->cid = CLASS_ID_DOG;
 	AS3_STORE_FIELD(As3List *, self, self->attack_pts, (_t1 = any_point(Point_alloc(0, 0)), _t2 = any_point(Point_alloc(0, 0)), _t3 = any_point(Point_alloc(0, 0)), _t4 = any_point(Point_alloc(0, 0)), LIST(_t1, _t2, _t3, _t4, any_point(Point_alloc(0, 0)))));
-	AS3_STORE_FIELD(As3List *, self, self->attack_speeds, LIST(any_num(1.1), any_num(1.4), any_num(1.4), any_num(1.6), any_num(1.7)));
+	AS3_STORE_FIELD(As3List *, self, self->attack_speeds, LIST_NUMS(1.1, 1.4, 1.4, 1.6, 1.7));
 	AS3_STORE_FIELD(FlxObject *, self, self->active_region, FlxObject_new(0, 0, 96, 96));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
@@ -151,15 +152,15 @@ void Dog_ctor(Dog *self, As3Xml *_xml, Player *_player, Any _parent)
 	self->width = (self->height = 12);
 	_t6 = self->offset, AS3_NN(FlxPoint *, _t6)->y = (AS3_NN(FlxPoint *, self->offset)->x = 2);
 	AS3_NN(FlxPoint *, self->drag)->x = 20;
-	V_FlxSprite_addAnimation(self, "stop_d", LIST(any_num(0)), 0, true);
+	V_FlxSprite_addAnimation(self, "stop_d", LIST_NUMS(0), 0, true);
 	/* walk_l is walk_r reflected */
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(2), any_num(3)), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-	V_FlxSprite_addAnimation(self, "alert", LIST(any_num(4), any_num(5)), 5, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(2, 3), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 4, true);
+	V_FlxSprite_addAnimation(self, "alert", LIST_NUMS(4, 5), 5, true);
 	/* attack_l is attack_r reflected */
-	V_FlxSprite_addAnimation(self, "attack_r", LIST(any_num(6), any_num(7)), 6, true);
-	V_FlxSprite_addAnimation(self, "attack_l", LIST(any_num(6), any_num(7)), 6, true);
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(4), any_num(3), any_num(1), any_num(3), any_num(2), any_num(1), any_num(7)), 15, false);
+	V_FlxSprite_addAnimation(self, "attack_r", LIST_NUMS(6, 7), 6, true);
+	V_FlxSprite_addAnimation(self, "attack_l", LIST_NUMS(6, 7), 6, true);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS(1, 2, 3, 4, 4, 3, 1, 3, 2, 1, 7), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Dog_set_scale));
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		Registry_GRID_ENEMIES_DEAD++;
@@ -210,7 +211,7 @@ void Dog_update(Dog *self)
 			(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_prevent_leaving_map(AS3_ANY_TO(PlayState *, self->parent, &PlayState_class), (FlxSprite *)self);
 		}
 	}
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Switch_Pillar_class);
@@ -221,7 +222,7 @@ void Dog_update(Dog *self)
 	if (((AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR) && V_FlxObject_overlaps(self->player, (FlxBasic *)self, false, NULL)) && (!as3_streq(Xml_attr(self->xml, "alive"), "false"))) {
 		Player_touchDamage((Player *)self->player, 1, " ");
 	}
-	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gates)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gates))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		g = AS3_ITEM_TO(Gate *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Gate_class);
@@ -292,7 +293,7 @@ void Dog_update(Dog *self)
 			_t9 = List_get(self->attack_pts, 2), dyn_set_site(&_dx8, &Dog_class, _t9, "x", any_num((_t10 = (AS3_NN(Player *, self->player)->x - 50), (_t10 + (12 * Math_random())))));
 			dyn_set_site(&_dx9, &Dog_class, List_get(self->attack_pts, 2), "y", any_num((AS3_NN(Player *, self->player)->y - 8)));
 			/* DOWN */
-			_t11 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t11, List_get(self->attack_pts, 0), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, 0)))));
+			_t11 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t11, List_get(self->attack_pts, 0), any_obj(self->velocity), (self->vel_base_attack * List_getNum(self->attack_speeds, 0))));
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
 				FlxSprite_play((FlxSprite *)self, "attack_r", false);
 			} else {
@@ -325,7 +326,7 @@ void Dog_update(Dog *self)
 			}
 			/* change the velocity if the dog doesn't need to stop */
 			if (self->s_attack_phase < 5) {
-				_t13 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t13, List_get(self->attack_pts, self->s_attack_phase), any_obj(self->velocity), (self->vel_base_attack * any_to_num(List_get(self->attack_speeds, self->s_attack_phase)))));
+				_t13 = any_point(Point_alloc(self->x, self->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t13, List_get(self->attack_pts, self->s_attack_phase), any_obj(self->velocity), (self->vel_base_attack * List_getNum(self->attack_speeds, self->s_attack_phase))));
 			}
 			/* Set the correct attacking anim*/
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {

@@ -21,6 +21,7 @@ const As3Class S_NPC_class = {
 	"S_NPC", NULL, (void *(*)(void))S_NPC_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "helper::S_NPC",
 };
 
 S_NPC *S_NPC_new(void)
@@ -127,21 +128,21 @@ bool S_NPC_update(int32_t idx)
 	As3List *_t1;
 	int32_t _t2;
 	int32_t _t3;
-	if ((AS3_INT(any_to_num(List_get(S_NPC_states, idx))) & (int32_t)(S_NPC_BIT_DIRTY)) != 0) {
-		s_new = AS3_UINT(((int32_t)(S_NPC_get_current_states()) | AS3_INT(any_to_num(List_get(S_NPC_states, idx)))));
+	if ((AS3_INT(List_getNum(S_NPC_states, idx)) & (int32_t)(S_NPC_BIT_DIRTY)) != 0) {
+		s_new = AS3_UINT(((int32_t)(S_NPC_get_current_states()) | AS3_INT(List_getNum(S_NPC_states, idx))));
 		/* i.e., if we've done all the events and talked to the NPC once, then play its second dialogue set */
 		/* OR if the new state is newer then try to play the 2nd */
 		/* or if we've tried to play the 2nd. */
-		sidx = AS3_UINT(any_to_num(List_get(S_NPC_states, idx)));
+		sidx = AS3_UINT(List_getNum(S_NPC_states, idx));
 		/* trace("S_NPC.update: New: ", s_new, " Old: ", states[idx]); */
 		if ((((int64_t)(((int32_t)(sidx) & (int32_t)(S_NPC_MAX_STATE))) == (int64_t)S_NPC_MAX_STATE) || (s_new > sidx)) || (((int32_t)(s_new) & (int32_t)(S_NPC_BIT_SECOND_PLAYED)) != 0)) {
-			List_set(S_NPC_states, idx, any_num(s_new));
-			List_set(S_NPC_states, idx, any_num((AS3_INT(any_to_num(List_get(S_NPC_states, idx))) | (int32_t)(S_NPC_BIT_SECOND_PLAYED))));
+			List_setNum(S_NPC_states, idx, (Number)(s_new));
+			List_set(S_NPC_states, idx, any_num((AS3_INT(List_getNum(S_NPC_states, idx)) | (int32_t)(S_NPC_BIT_SECOND_PLAYED))));
 			return true;
 		}
 	} else {
-		List_set(S_NPC_states, idx, any_num((AS3_INT(any_to_num(List_get(S_NPC_states, idx))) | (int32_t)(S_NPC_BIT_DIRTY))));
-		_t1 = S_NPC_states, _t2 = idx, _t3 = (AS3_INT(any_to_num(List_get(S_NPC_states, idx))) | (int32_t)(S_NPC_get_current_states())), List_set(_t1, _t2, any_num(_t3));
+		List_set(S_NPC_states, idx, any_num((AS3_INT(List_getNum(S_NPC_states, idx)) | (int32_t)(S_NPC_BIT_DIRTY))));
+		_t1 = S_NPC_states, _t2 = idx, _t3 = (AS3_INT(List_getNum(S_NPC_states, idx)) | (int32_t)(S_NPC_get_current_states())), List_setNum(_t1, _t2, _t3);
 		return false;
 	}
 	return false;
@@ -175,7 +176,7 @@ void S_NPC_static_init(void)
 	if (S_NPC_inited)
 		return;
 	S_NPC_inited = true;
-	S_NPC_states = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	S_NPC_states = LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 	S_NPC_BIT_DIRTY = AS3_UINT(((int32_t)((uint32_t)1 << (9 & 31))));
 	S_NPC_BIT_SECOND_PLAYED = AS3_UINT(((int32_t)((uint32_t)1 << (8 & 31))));
 	S_NPC_BIT_BEDROOM_BOSS = AS3_UINT(((int32_t)((uint32_t)1 << (7 & 31))));

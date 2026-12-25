@@ -67,6 +67,7 @@ const As3Class Frog_class = {
 	.gvt = &Frog_gvt,
 	.gcRefs = Frog_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.crowd::Frog",
 };
 
 Frog *Frog_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -135,19 +136,19 @@ void Frog_ctor(Frog *self, As3Xml *_xml, Player *_player, Any _parent)
 	/* Frog animations */
 	FlxSprite_loadGraphic((FlxSprite *)self, Frog_frog_sprite, true, false, 16, 16, false);
 	if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-		V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(6), any_num(7)), 2, true);
-		V_FlxSprite_addAnimation(self, "shoot_d", LIST(any_num(8)), 3, false);
-		V_FlxSprite_addAnimation(self, "shoot_r", LIST(any_num(8)), 3, false);
+		V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(6, 7), 2, true);
+		V_FlxSprite_addAnimation(self, "shoot_d", LIST_NUMS(8), 3, false);
+		V_FlxSprite_addAnimation(self, "shoot_r", LIST_NUMS(8), 3, false);
 		/* DEFAULT: R */
-		V_FlxSprite_addAnimation(self, "shoot_l", LIST(any_num(8)), 3, false);
-		V_FlxSprite_addAnimation(self, "shoot_u", LIST(any_num(8)), 3, false);
+		V_FlxSprite_addAnimation(self, "shoot_l", LIST_NUMS(8), 3, false);
+		V_FlxSprite_addAnimation(self, "shoot_u", LIST_NUMS(8), 3, false);
 	} else {
-		V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(0), any_num(1)), 2, true);
-		V_FlxSprite_addAnimation(self, "shoot_d", LIST(any_num(3)), 3, false);
-		V_FlxSprite_addAnimation(self, "shoot_r", LIST(any_num(4)), 3, false);
+		V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(0, 1), 2, true);
+		V_FlxSprite_addAnimation(self, "shoot_d", LIST_NUMS(3), 3, false);
+		V_FlxSprite_addAnimation(self, "shoot_r", LIST_NUMS(4), 3, false);
 		/* DEFAULT: R */
-		V_FlxSprite_addAnimation(self, "shoot_l", LIST(any_num(4)), 3, false);
-		V_FlxSprite_addAnimation(self, "shoot_u", LIST(any_num(5)), 3, false);
+		V_FlxSprite_addAnimation(self, "shoot_l", LIST_NUMS(4), 3, false);
+		V_FlxSprite_addAnimation(self, "shoot_u", LIST_NUMS(5), 3, false);
 	}
 	FlxSprite_play((FlxSprite *)self, "idle_d", false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Frog_on_anim_change));
@@ -166,11 +167,11 @@ void Frog_ctor(Frog *self, As3Xml *_xml, Player *_player, Any _parent)
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_big", false);
 		/* Add bullet animations */
 		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-			V_FlxSprite_addAnimation(b, "bullet_move", LIST(any_num(4), any_num(5)), 12, true);
-			V_FlxSprite_addAnimation(b, "bullet_explode", LIST(any_num(2), any_num(3), any_num(3)), 8, false);
+			V_FlxSprite_addAnimation(b, "bullet_move", LIST_NUMS(4, 5), 12, true);
+			V_FlxSprite_addAnimation(b, "bullet_explode", LIST_NUMS(2, 3, 3), 8, false);
 		} else {
-			V_FlxSprite_addAnimation(b, "bullet_move", LIST(any_num(0), any_num(1)), 12, true);
-			V_FlxSprite_addAnimation(b, "bullet_explode", LIST(any_num(2), any_num(3), any_num(3)), 8, false);
+			V_FlxSprite_addAnimation(b, "bullet_move", LIST_NUMS(0, 1), 12, true);
+			V_FlxSprite_addAnimation(b, "bullet_explode", LIST_NUMS(2, 3, 3), 8, false);
 		}
 		self->BULLET_EMPTY_FRAME = 3;
 		FlxSprite_play((FlxSprite *)b, "bullet_move", false);
@@ -239,7 +240,7 @@ void Frog_update(Frog *self)
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
 		/* get draw order right later */
-		for (_l1 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(AS3_NN(FlxGroup *, self->y_bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -294,7 +295,7 @@ void Frog_update(Frog *self)
 				FlxSprite_play((FlxSprite *)self, "shoot_u", false);
 			}
 			self->did_shoot_anim = true;
-			for (_l3 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			for (_l3 = list_values(AS3_NN(FlxGroup *, self->y_bullets)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 				if (!list_has_item(_l3, _i3))
 					continue;
 				b = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
@@ -314,7 +315,7 @@ void Frog_update(Frog *self)
 			FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
 		} else {
 			nr_done = 0;
-			for (_l11 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
+			for (_l11 = list_values(AS3_NN(FlxGroup *, self->y_bullets)->members), _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
 				if (!list_has_item(_l11, _i11))
 					continue;
 				b = AS3_ITEM_TO(FlxSprite *, List_get(_l11, _i11), List_getObj(_l11, _i11), &FlxSprite_class);
@@ -370,7 +371,7 @@ void Frog_update(Frog *self)
 		FlxObject_set_solid((FlxObject *)self, false);
 		self->visible = false;
 	} else if (self->state == self->s_dead) {
-		for (_l14 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i14 = 0; _l14 != NULL && _i14 < _l14->length; _i14++) {
+		for (_l14 = list_values(AS3_NN(FlxGroup *, self->y_bullets)->members), _i14 = 0; _l14 != NULL && _i14 < _l14->length; _i14++) {
 			if (!list_has_item(_l14, _i14))
 				continue;
 			b = AS3_ITEM_TO(FlxSprite *, List_get(_l14, _i14), List_getObj(_l14, _i14), &FlxSprite_class);
@@ -405,7 +406,7 @@ void Frog_destroy(Frog *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = AS3_NN(FlxGroup *, self->y_bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->y_bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);

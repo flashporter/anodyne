@@ -68,6 +68,7 @@ const As3Class Happy_NPC_class = {
 	.gvt = &Happy_NPC_gvt,
 	.gcRefs = Happy_NPC_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.interactive.npc::Happy_NPC",
 };
 
 Happy_NPC *Happy_NPC_new(As3List *a)
@@ -116,14 +117,14 @@ void Happy_NPC_ctor(Happy_NPC *self, As3List *a)
 	self->type = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	if ((self->type == 2) || (self->type == 4)) {
 		/* woman */
-		V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(0)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(2)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(4)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(6)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(6, 7), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(0), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(2), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(4), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(6), 4, true);
 	} else if (self->type == 18) {
 		/* dam like hoover dam DAMN */
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
@@ -131,21 +132,21 @@ void Happy_NPC_ctor(Happy_NPC *self, As3List *a)
 		}
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "BLUE")) {
 			FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_blue_npcs, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "fall", LIST(any_num(10), any_num(11), any_num(12), any_num(13), any_num(14)), 7, false);
+			V_FlxSprite_addAnimation(self, "fall", LIST_NUMS(10, 11, 12, 13, 14), 7, false);
 			FlxSprite_set_frame((FlxSprite *)self, 10);
 		} else {
-			V_FlxSprite_addAnimation(self, "fall", LIST(any_num(18), any_num(19), any_num(20), any_num(21), any_num(22)), 7, false);
+			V_FlxSprite_addAnimation(self, "fall", LIST_NUMS(18, 19, 20, 21, 22), 7, false);
 			FlxSprite_set_frame((FlxSprite *)self, 18);
 		}
 	} else {
-		V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(9), any_num(10)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(11), any_num(12)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(13), any_num(14)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(15), any_num(16)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(9)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(11)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(13)), 4, true);
-		V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(15)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(9, 10), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(11, 12), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(13, 14), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(15, 16), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(9), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(11), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(13), 4, true);
+		V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(15), 4, true);
 	}
 	if (self->type != 18) {
 		FlxSprite_play((FlxSprite *)self, "idle_d", false);

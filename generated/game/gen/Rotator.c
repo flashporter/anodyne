@@ -62,6 +62,7 @@ const As3Class Rotator_class = {
 	.gvt = &Rotator_gvt,
 	.gcRefs = Rotator_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.crowd::Rotator",
 };
 
 Rotator *Rotator_new(As3Xml *_xml, Player *_player)
@@ -119,7 +120,7 @@ void Rotator_ctor(Rotator *self, As3Xml *_xml, Player *_player)
 	AS3_STORE_FIELD(FlxSprite *, self, self->sprite_ball, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->sprite_ball, Rotator_rotator_ball_sprite, true, false, 8, 8, false);
 	AS3_NN(FlxSprite *, self->sprite_ball)->rotate_angle = 0;
-	V_FlxSprite_addAnimation(self->sprite_ball, "ball_move", LIST(any_num(0), any_num(1)), 10, true);
+	V_FlxSprite_addAnimation(self->sprite_ball, "ball_move", LIST_NUMS(0, 1), 10, true);
 	FlxSprite_play((FlxSprite *)self->sprite_ball, "ball_move", false);
 	_t2 = self->sprite_ball, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, self->sprite_ball)->height = 4);
 	_t3 = AS3_NN(FlxSprite *, self->sprite_ball)->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sprite_ball)->offset)->y = 2);
@@ -132,7 +133,7 @@ void Rotator_ctor(Rotator *self, As3Xml *_xml, Player *_player)
 	AS3_NN(FlxPoint *, self->offset)->y = 2;
 	self->x += 5;
 	self->y += 2;
-	V_FlxSprite_addAnimation(self, "tower_pulsate", LIST(any_num(0), any_num(1)), 10, true);
+	V_FlxSprite_addAnimation(self, "tower_pulsate", LIST_NUMS(0, 1), 10, true);
 	FlxSprite_play((FlxSprite *)self, "tower_pulsate", false);
 	self->immovable = true;
 }

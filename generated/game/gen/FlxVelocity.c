@@ -5,6 +5,7 @@ const As3Class FlxVelocity_class = {
 	"FlxVelocity", NULL, (void *(*)(void))FlxVelocity_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel.plugin.photonstorm::FlxVelocity",
 };
 
 FlxVelocity *FlxVelocity_new(void)

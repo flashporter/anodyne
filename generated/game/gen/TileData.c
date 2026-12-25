@@ -255,6 +255,7 @@ const As3Class TileData_class = {
 	"TileData", NULL, (void *(*)(void))TileData_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "data::TileData",
 };
 
 TileData *TileData_new(void)
@@ -355,28 +356,28 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 251:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2, 3, 4, 5), 4, true);
 			break;
 		case 261:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(6, 7, 8, 9, 10, 11), 4, true);
 			break;
 		case 252:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(30, 31, 32, 33, 34, 35), 4, true);
 			break;
 		case 262:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(36), any_num(37), any_num(38), any_num(39), any_num(40), any_num(41)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(36, 37, 38, 39, 40, 41), 4, true);
 			break;
 		case 272:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(42, 43, 44, 45, 46, 47), 4, true);
 			break;
 		case 250:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(12, 13, 14, 15, 16, 17), 4, true);
 			break;
 		case 260:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(18), any_num(19), any_num(20), any_num(21), any_num(22), any_num(23)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(18, 19, 20, 21, 22, 23), 4, true);
 			break;
 		case 270:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(24), any_num(25), any_num(26), any_num(27), any_num(28), any_num(29)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(24, 25, 26, 27, 28, 29), 4, true);
 			break;
 			;
 		}
@@ -385,55 +386,55 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 109:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1), 4, true);
 			break;
 		case 116:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(2), any_num(3)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(2, 3), 4, true);
 			break;
 		case 117:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(4), any_num(5)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(4, 5), 4, true);
 			break;
 		case 118:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(6), any_num(7)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(6, 7), 4, true);
 			break;
 		case 119:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(8), any_num(9)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(8, 9), 4, true);
 			break;
 		case 141:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(10), any_num(11)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(10, 11), 4, true);
 			break;
 		case 142:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(12), any_num(13)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(12, 13), 4, true);
 			break;
 		case 143:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(14), any_num(15)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(14, 15), 4, true);
 			break;
 		case 144:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(16), any_num(17)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(16, 17), 4, true);
 			break;
 		case 145:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(18), any_num(19)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(18, 19), 4, true);
 			break;
 		case 150:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(20), any_num(21)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(20, 21), 4, true);
 			break;
 		case 151:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(22), any_num(23)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(22, 23), 4, true);
 			break;
 		case 253:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(24), any_num(25)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(24, 25), 4, true);
 			break;
 		case 254:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(26), any_num(27)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(26, 27), 4, true);
 			break;
 		case 255:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(28), any_num(29)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(28, 29), 4, true);
 			break;
 		case 256:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(30), any_num(31)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(30, 31), 4, true);
 			break;
 		case 257:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(32), any_num(33)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(32, 33), 4, true);
 			break;
 			;
 		}
@@ -446,19 +447,19 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 16:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(4)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 4), 4, true);
 			break;
 		case 17:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(1), any_num(5)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(1, 5), 4, true);
 			break;
 		case 18:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(2), any_num(6)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(2, 6), 4, true);
 			break;
 		case 19:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(3), any_num(7)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(3, 7), 4, true);
 			break;
 		case 20:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(8), any_num(9)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(8, 9), 4, true);
 			break;
 			;
 		}
@@ -469,16 +470,16 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 16:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(16), any_num(17), any_num(18)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(16, 17, 18), 4, true);
 			break;
 		case 17:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(20), any_num(21), any_num(22)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(20, 21, 22), 4, true);
 			break;
 		case 18:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(24), any_num(25), any_num(26)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(24, 25, 26), 4, true);
 			break;
 		case 19:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(28), any_num(29), any_num(30)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(28, 29, 30), 4, true);
 			break;
 			;
 		}
@@ -488,7 +489,7 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		switch (tileType) {
 		case 30:
 		case 32:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 6, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 6, true);
 			break;
 			;
 		}
@@ -497,25 +498,25 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 70:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(10), any_num(11)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(10, 11), 4, true);
 			break;
 		case 71:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(12), any_num(13)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(12, 13), 4, true);
 			break;
 		case 72:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(14), any_num(15)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(14, 15), 4, true);
 			break;
 		case 73:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(16), any_num(17)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(16, 17), 4, true);
 			break;
 		case 74:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(18), any_num(19)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(18, 19), 4, true);
 			break;
 		case 75:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(20), any_num(21)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(20, 21), 4, true);
 			break;
 		case 76:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(22), any_num(23)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(22, 23), 4, true);
 			break;
 			;
 		}
@@ -526,7 +527,7 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 130:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 10, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2, 3, 4, 5), 10, true);
 			break;
 			;
 		}
@@ -537,7 +538,7 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 110:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 3, true);
 			break;
 			;
 		}
@@ -548,30 +549,30 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 50:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(60), any_num(61)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(60, 61), 3, true);
 			break;
 		case 130:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(54), any_num(55), any_num(56)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(54, 55, 56), 4, true);
 			break;
 		case 190:
 			/* red right */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 4, true);
 			break;
 		case 191:
 			/* red up */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(18), any_num(19), any_num(20)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(18, 19, 20), 4, true);
 			break;
 		case 192:
 			/* blue left */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(36), any_num(37), any_num(38)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(36, 37, 38), 4, true);
 			break;
 		case 193:
 			/* blue up */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(42), any_num(43), any_num(44)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(42, 43, 44), 4, true);
 			break;
 		case 194:
 			/* mix up */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(48), any_num(49), any_num(50)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(48, 49, 50), 4, true);
 			break;
 			;
 		}
@@ -582,7 +583,7 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 3:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1), 3, true);
 			break;
 			;
 		}
@@ -593,10 +594,10 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 246:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(10), any_num(11)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(10, 11), 3, true);
 			break;
 		case 250:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 3, true);
 			break;
 			;
 		}
@@ -605,16 +606,16 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 270:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(48), any_num(49), any_num(50)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(48, 49, 50), 4, true);
 			break;
 		case 271:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(52), any_num(53), any_num(54)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(52, 53, 54), 4, true);
 			break;
 		case 272:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(56), any_num(57), any_num(58)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(56, 57, 58), 4, true);
 			break;
 		case 273:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(60), any_num(61), any_num(62)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(60, 61, 62), 4, true);
 			break;
 			;
 		}
@@ -625,16 +626,16 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 68:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(2)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 2), 4, true);
 			break;
 		case 69:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(1), any_num(3)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(1, 3), 4, true);
 			break;
 		case 78:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(4), any_num(6)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(4, 6), 4, true);
 			break;
 		case 79:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(5), any_num(7)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(5, 7), 4, true);
 			break;
 			;
 		}
@@ -645,10 +646,10 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 41:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(3), any_num(4), any_num(5)), 7, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(3, 4, 5), 7, true);
 			break;
 		case 46:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 7, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 7, true);
 			break;
 			;
 		}
@@ -657,16 +658,16 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 111:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(32), any_num(33), any_num(34)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(32, 33, 34), 4, true);
 			break;
 		case 112:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(36), any_num(37), any_num(38)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(36, 37, 38), 4, true);
 			break;
 		case 113:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(40), any_num(41), any_num(42)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(40, 41, 42), 4, true);
 			break;
 		case 114:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(44), any_num(45), any_num(46)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(44, 45, 46), 4, true);
 			break;
 			;
 		}
@@ -690,16 +691,16 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 180:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(32), any_num(33), any_num(34)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(32, 33, 34), 4, true);
 			break;
 		case 181:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(36), any_num(37), any_num(38)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(36, 37, 38), 4, true);
 			break;
 		case 182:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(40), any_num(41), any_num(42)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(40, 41, 42), 4, true);
 			break;
 		case 183:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(44), any_num(45), any_num(46)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(44, 45, 46), 4, true);
 			break;
 			;
 		}
@@ -708,19 +709,19 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 190:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1), 4, true);
 			break;
 		case 191:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(2), any_num(3)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(2, 3), 4, true);
 			break;
 		case 192:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(4), any_num(5)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(4, 5), 4, true);
 			break;
 		case 193:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(6), any_num(7)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(6, 7), 4, true);
 			break;
 		case 194:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(8), any_num(9)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(8, 9), 4, true);
 			break;
 			;
 		}
@@ -731,25 +732,25 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		}
 		switch (tileType) {
 		case 20:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(12), any_num(13), any_num(14)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(12, 13, 14), 3, true);
 			break;
 		case 21:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(15), any_num(16), any_num(17)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(15, 16, 17), 3, true);
 			break;
 		case 22:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(18), any_num(19), any_num(20)), 3, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(18, 19, 20), 3, true);
 			break;
 		case 150:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 4, true);
 			break;
 		case 151:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(3), any_num(4), any_num(5)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(3, 4, 5), 4, true);
 			break;
 		case 152:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(6), any_num(7), any_num(8)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(6, 7, 8), 4, true);
 			break;
 		case 153:
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(9), any_num(10), any_num(11)), 4, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(9, 10, 11), 4, true);
 			break;
 			;
 		}
@@ -759,7 +760,7 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		switch (tileType) {
 		case 21:
 			/* burning tree single */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(10), any_num(11), any_num(12)), 7, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(10, 11, 12), 7, true);
 			break;
 		case 20:
 		case 30:
@@ -768,15 +769,15 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Happy_Started))) {
 				if ((Registry_CURRENT_GRID_X == 4) && (Registry_CURRENT_GRID_Y == 1)) {
 					if (tileType == 20) {
-						V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(10), any_num(11), any_num(12)), 7, true);
+						V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(10, 11, 12), 7, true);
 					} else {
-						V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 7, true);
+						V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 7, true);
 					}
 				} else if ((Registry_CURRENT_GRID_X == 1) && (Registry_CURRENT_GRID_Y == 2)) {
 					if (tileType == 20) {
-						V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(10), any_num(11), any_num(12)), 7, true);
+						V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(10, 11, 12), 7, true);
 					} else {
-						V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 7, true);
+						V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 7, true);
 					}
 				} else {
 					anim_tile = NULL;
@@ -787,16 +788,16 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 			break;
 		case 31:
 			/* burning tree multiple */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1), any_num(2)), 7, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1, 2), 7, true);
 			break;
 		case 40:
 			/* right */
 			FlxSprite_loadGraphic((FlxSprite *)anim_tile, TileData_Go_Anims, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(0), any_num(1)), 5, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(0, 1), 5, true);
 			break;
 		case 41:
 			FlxSprite_loadGraphic((FlxSprite *)anim_tile, TileData_Go_Anims, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(6), any_num(7)), 5, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(6, 7), 5, true);
 			break;
 			;
 		}
@@ -808,11 +809,11 @@ int32_t TileData_make_anim_tile(FlxGroup *anim_tile_group, const char *MapName, 
 		switch (tileType) {
 		case 30:
 			/* left */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(36), any_num(37), any_num(38)), 6, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(36, 37, 38), 6, true);
 			break;
 		case 31:
 			/* down */
-			V_FlxSprite_addAnimation(anim_tile, "a", LIST(any_num(30), any_num(31), any_num(32)), 6, true);
+			V_FlxSprite_addAnimation(anim_tile, "a", LIST_NUMS(30, 31, 32), 6, true);
 			break;
 			;
 		}
@@ -1635,5 +1636,5 @@ void TileData_static_init(void)
 	Any _t12;
 	Any _t13;
 	TileData_HOLE_INDICES = List_new();
-	TileData_animtiles_indices_dict = (_t1 = any_obj(LIST(any_num(109), any_num(116), any_num(117), any_num(118), any_num(119), any_num(141), any_num(142), any_num(143), any_num(144), any_num(145), any_num(150), any_num(151), any_num(250), any_num(251), any_num(252), any_num(253), any_num(254), any_num(255), any_num(256), any_num(257), any_num(260), any_num(261), any_num(262), any_num(270), any_num(272))), _t2 = any_obj(LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(20))), _t3 = any_obj(LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(30), any_num(32), any_num(70), any_num(71), any_num(72), any_num(73), any_num(74), any_num(75), any_num(76))), _t4 = any_obj(LIST(any_num(130), any_num(130))), _t5 = any_obj(LIST(any_num(41), any_num(46), any_num(111), any_num(112), any_num(113), any_num(114))), _t6 = any_obj(LIST(any_num(180), any_num(181), any_num(182), any_num(183), any_num(190), any_num(191), any_num(192), any_num(193), any_num(194))), _t7 = any_obj(LIST(any_num(20), any_num(21), any_num(22), any_num(150), any_num(151), any_num(152), any_num(153))), _t8 = any_obj(LIST(any_num(20), any_num(21), any_num(30), any_num(31), any_num(40), any_num(41))), _t9 = any_obj(LIST(any_num(30), any_num(31), any_num(35))), _t10 = any_obj(LIST(any_num(50), any_num(130), any_num(190), any_num(191), any_num(192), any_num(193), any_num(194))), _t11 = any_obj(LIST(any_num(110), any_num(110))), _t12 = any_obj(LIST(any_num(68), any_num(69), any_num(78), any_num(79))), _t13 = any_obj(LIST(any_num(246), any_num(250), any_num(270), any_num(271), any_num(272), any_num(273))), any_obj(Dict_of(14, "BEACH", _t1, "DEBUG", _t2, "REDCAVE", _t3, "WINDMILL", _t4, "CIRCUS", _t5, "HOTEL", _t6, "TERMINAL", _t7, "HAPPY", _t8, "BLUE", _t9, "GO", _t10, "FOREST", _t11, "SUBURB", _t12, "FIELDS", _t13, "TRAIN", any_obj(LIST(any_num(3), any_num(3))))));
+	TileData_animtiles_indices_dict = (_t1 = any_obj(LIST_NUMS(109, 116, 117, 118, 119, 141, 142, 143, 144, 145, 150, 151, 250, 251, 252, 253, 254, 255, 256, 257, 260, 261, 262, 270, 272)), _t2 = any_obj(LIST_NUMS(16, 17, 18, 19, 20)), _t3 = any_obj(LIST_NUMS(16, 17, 18, 19, 30, 32, 70, 71, 72, 73, 74, 75, 76)), _t4 = any_obj(LIST_NUMS(130, 130)), _t5 = any_obj(LIST_NUMS(41, 46, 111, 112, 113, 114)), _t6 = any_obj(LIST_NUMS(180, 181, 182, 183, 190, 191, 192, 193, 194)), _t7 = any_obj(LIST_NUMS(20, 21, 22, 150, 151, 152, 153)), _t8 = any_obj(LIST_NUMS(20, 21, 30, 31, 40, 41)), _t9 = any_obj(LIST_NUMS(30, 31, 35)), _t10 = any_obj(LIST_NUMS(50, 130, 190, 191, 192, 193, 194)), _t11 = any_obj(LIST_NUMS(110, 110)), _t12 = any_obj(LIST_NUMS(68, 69, 78, 79)), _t13 = any_obj(LIST_NUMS(246, 250, 270, 271, 272, 273)), any_obj(Dict_of(14, "BEACH", _t1, "DEBUG", _t2, "REDCAVE", _t3, "WINDMILL", _t4, "CIRCUS", _t5, "HOTEL", _t6, "TERMINAL", _t7, "HAPPY", _t8, "BLUE", _t9, "GO", _t10, "FOREST", _t11, "SUBURB", _t12, "FIELDS", _t13, "TRAIN", any_obj(LIST_NUMS(3, 3)))));
 }

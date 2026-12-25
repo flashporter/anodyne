@@ -58,6 +58,7 @@ const As3Class Pillar_Switch_class = {
 	.gvt = &Pillar_Switch_gvt,
 	.gcRefs = Pillar_Switch_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.gadget::Pillar_Switch",
 };
 
 Pillar_Switch *Pillar_Switch_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -106,9 +107,9 @@ void Pillar_Switch_ctor(Pillar_Switch *self, As3Xml *_xml, Player *_player, Any 
 	AS3_STORE_WB_ANY(self->parent, _parent);
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Pillar_Switch_pillar_switch_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 0, true);
-	V_FlxSprite_addAnimation(self, "b", LIST(any_num(1)), 0, true);
-	V_FlxSprite_addAnimation(self, "hit", LIST(any_num(2), any_num(3)), 12, true);
+	V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0), 0, true);
+	V_FlxSprite_addAnimation(self, "b", LIST_NUMS(1), 0, true);
+	V_FlxSprite_addAnimation(self, "hit", LIST_NUMS(2, 3), 12, true);
 	self->immovable = true;
 	if (Registry_pillar_switch_state) {
 		FlxSprite_play((FlxSprite *)self, "a", false);

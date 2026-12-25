@@ -61,6 +61,7 @@ const As3Class Mover_class = {
 	.gvt = &Mover_gvt,
 	.gcRefs = Mover_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.redcave::Mover",
 };
 
 Mover *Mover_new(int32_t _x, int32_t _y, FlxSprite *_target, Number _move_timer, As3Xml *_xml, Player *_p, Any _parent)
@@ -106,9 +107,9 @@ void Mover_ctor(Mover *self, int32_t _x, int32_t _y, FlxSprite *_target, Number 
 	self->cid = CLASS_ID_MOVER;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, _x, _y, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Mover_mover_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "foom", LIST(any_num(0), any_num(1)), 4, false);
-	V_FlxSprite_addAnimation(self, "still", LIST(any_num(1)), 0, true);
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(0), any_num(1), any_num(2), any_num(1), any_num(2), any_num(1), any_num(2)), 12, false);
+	V_FlxSprite_addAnimation(self, "foom", LIST_NUMS(0, 1), 4, false);
+	V_FlxSprite_addAnimation(self, "still", LIST_NUMS(1), 0, true);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS(0, 1, 2, 1, 2, 1, 2), 12, false);
 	FlxSprite_play((FlxSprite *)self, "foom", false);
 	self->move_timer = _move_timer;
 	self->move_timer_init = self->move_timer;
@@ -177,7 +178,7 @@ void Mover_update(Mover *self)
 		if (as3_streq(AS3_NN(FlxAnim *, self->_curAnim)->name, "die") && (((int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1) == (int64_t)self->_curFrame))) {
 			self->visible = false;
 		}
-		for (_l7 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers)), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
+		for (_l7 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_on_off_lasers))), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
 			if (!list_has_item(_l7, _i7))
 				continue;
 			l = AS3_ITEM_TO(On_Off_Laser *, List_get(_l7, _i7), List_getObj(_l7, _i7), &On_Off_Laser_class);

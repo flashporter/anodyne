@@ -228,6 +228,7 @@ const As3Class Registry_class = {
 	"Registry", NULL, (void *(*)(void))Registry_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "global::Registry",
 };
 
 Registry *Registry_new(void)
@@ -252,7 +253,7 @@ bool Registry_all_bosses_dead(void)
 {
 	As3List *indices = NULL;
 	int32_t i = 0;
-	indices = LIST(any_num(Registry_GE_Apartment_Boss_Dead_Idx), any_num(Registry_GE_Bedroom_Boss_Dead_Idx), any_num(Registry_GE_Circus_Boss_Dead_Idx), any_num(Registry_GE_Crowd_Boss_Dead_Idx), any_num(Registry_GE_Hotel_Boss_Dead_Idx), any_num(Registry_GE_Redcave_Boss_Dead_Idx));
+	indices = LIST_NUMS(Registry_GE_Apartment_Boss_Dead_Idx, Registry_GE_Bedroom_Boss_Dead_Idx, Registry_GE_Circus_Boss_Dead_Idx, Registry_GE_Crowd_Boss_Dead_Idx, Registry_GE_Hotel_Boss_Dead_Idx, Registry_GE_Redcave_Boss_Dead_Idx);
 	for (i = 0; i < 6; i++) {
 		if (!(any_to_bool(List_index_in(&Registry_class, Registry_GE_States, List_get(indices, i))))) {
 			return false;
@@ -267,7 +268,7 @@ void Registry_set_all_bosses_dead(void)
 	As3List *indices = NULL;
 	int32_t i = 0;
 	As3_traceOn ? as3_trace("Registry.as : set_all_bosses_dead") : (void)0;
-	indices = LIST(any_num(Registry_GE_Apartment_Boss_Dead_Idx), any_num(Registry_GE_Bedroom_Boss_Dead_Idx), any_num(Registry_GE_Circus_Boss_Dead_Idx), any_num(Registry_GE_Crowd_Boss_Dead_Idx), any_num(Registry_GE_Hotel_Boss_Dead_Idx), any_num(Registry_GE_Redcave_Boss_Dead_Idx));
+	indices = LIST_NUMS(Registry_GE_Apartment_Boss_Dead_Idx, Registry_GE_Bedroom_Boss_Dead_Idx, Registry_GE_Circus_Boss_Dead_Idx, Registry_GE_Crowd_Boss_Dead_Idx, Registry_GE_Hotel_Boss_Dead_Idx, Registry_GE_Redcave_Boss_Dead_Idx);
 	for (i = 0; i < 6; i++) {
 		dyn_index_set_in(&Registry_class, any_obj(Registry_GE_States), List_get(indices, i), any_bool(true));
 	}
@@ -279,19 +280,19 @@ int32_t Registry_get_nr_keys(void)
 		return 0;
 	}
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "BEDROOM")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 0)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 0));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "STREET")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 1)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 1));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 2)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 2));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "CROWD")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 3)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 3));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "APARTMENT")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 4)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 4));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "HOTEL")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 5)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 5));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "CIRCUS")) {
-		return AS3_INT(any_to_num(List_get(Registry_nr_keys, 6)));
+		return AS3_INT(List_getNum(Registry_nr_keys, 6));
 	} else {
 		return 0;
 	}
@@ -847,20 +848,20 @@ void Registry_static_init(void)
 	Registry_subgroup_spike_rollers = List_new();
 	Registry_subgroup_destroyems = List_new();
 	Registry_GAMESTATE = any_obj(NULL);
-	Registry_GFX_WAVE_TABLE = LIST(any_num((-3)), any_num((-2)), any_num((-1)), any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1), any_num(0), any_num((-1)), any_num((-2)));
+	Registry_GFX_WAVE_TABLE = LIST_NUMS((-3), (-2), (-1), 0, 1, 2, 3, 2, 1, 0, (-1), (-2));
 	Registry_GFX_BUFFER = BitmapData_new(160, 180, true, 4294967295);
 	Registry_item_names = LIST(any_str("BROOM"), any_str("JUMP"), any_str("TRANSFORMER"), any_str("BAR"), any_str("WIDEN"), any_str("LENGTHEN"), any_str("keyg"), any_str("keyr"), any_str("keyb"), any_str("box"), any_str("bikeshoes"), any_str("poo"), any_str("spam"), any_str("missingno"), any_str("ausheart"), any_str("electric"), any_str("kitty"));
 	Registry_default_controls = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("C"), any_str("X"), any_str("Z"), any_str("ENTER"));
 	Registry_controls = LIST(any_str("UP"), any_str("DOWN"), any_str("LEFT"), any_str("RIGHT"), any_str("C"), any_str("X"), any_str("Z"), any_str("ENTER"));
-	Registry_joybinds = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	Registry_joybinds = LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0);
 	Registry_inventory = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 	Registry_achivement_state = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 	Registry_card_states = List_ofNums(_table21, 49);
-	Registry_nr_keys = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
-	Registry_CUTSCENES_PLAYED = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	Registry_nr_keys = LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0);
+	Registry_CUTSCENES_PLAYED = LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 	Registry_Big_Door_State = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 	Registry_Nexus_Door_State = LIST(any_bool(false), any_bool(true), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
-	Registry_Big_Door_Reqs = LIST(any_num(1), any_num(3), any_num(10), any_num(15), any_num(20), any_num(25), any_num(32));
+	Registry_Big_Door_Reqs = LIST_NUMS(1, 3, 10, 15, 20, 25, 32);
 	Registry_GE_States = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 }
 

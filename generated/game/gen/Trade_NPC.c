@@ -155,6 +155,7 @@ const As3Class Trade_NPC_class = {
 	.gvt = &Trade_NPC_gvt,
 	.gcRefs = Trade_NPC_gcRefs,
 	.gcRefCount = 43,
+	.qualified = "entity.interactive.npc::Trade_NPC",
 };
 
 Trade_NPC *Trade_NPC_new(As3List *args)
@@ -233,10 +234,10 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 	case 0:
 		if (Trade_NPC_cat_ref == NULL) {
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(6, 7), 4, true);
 			self->width = (self->height = 12);
 			_t3 = self->offset, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
@@ -245,8 +246,8 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			AS3_STORE_WB_ANY(self->do_update, any_fn(self, (void *)Trade_NPC_u_cat));
 			Trade_NPC_cat_dust_ref = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)Trade_NPC_cat_dust_ref, Dust_DUST_SPRITE, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(Trade_NPC_cat_dust_ref, "poof", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 13, false);
-			V_FlxSprite_addAnimation(Trade_NPC_cat_dust_ref, "unpoof", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 13, false);
+			V_FlxSprite_addAnimation(Trade_NPC_cat_dust_ref, "poof", LIST_NUMS(0, 1, 2, 3, 4), 13, false);
+			V_FlxSprite_addAnimation(Trade_NPC_cat_dust_ref, "unpoof", LIST_NUMS(3, 2, 1, 0), 13, false);
 			AS3_NN(FlxSprite *, Trade_NPC_cat_dust_ref)->visible = false;
 			dyn_callv_site(&_dx4, &Trade_NPC_class, dyn_get_site(&_dx3, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(Trade_NPC_cat_dust_ref)});
 			FlxSprite_set_frame(Trade_NPC_cat_dust_ref, AS3_UINT(Dust_EMPTY_FRAME));
@@ -259,17 +260,17 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			/* Box is not taken, and not given to shop guy yet. */
 			AS3_STORE_FIELD(FlxSprite *, self, self->monster_box, FlxSprite_new(self->x, (self->y - 20), NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->monster_box, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self->monster_box, "closed", LIST(any_num(31)), 1, true);
-			V_FlxSprite_addAnimation(self->monster_box, "open", LIST(any_num(32)), 1, true);
+			V_FlxSprite_addAnimation(self->monster_box, "closed", LIST_NUMS(31), 1, true);
+			V_FlxSprite_addAnimation(self->monster_box, "open", LIST_NUMS(32), 1, true);
 			FlxSprite_play((FlxSprite *)self->monster_box, "closed", false);
 			AS3_NN(FlxSprite *, self->monster_box)->immovable = true;
 			AS3_STORE_FIELD(FlxSprite *, self, self->monster_box_ar, FlxSprite_new(self->x, self->y, NULL));
 			AS3_STORE_FIELD(FlxSprite *, self, self->other_cat, FlxSprite_new(self->x, (self->y - 30), NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->other_cat, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self->other_cat, "walk_d", LIST(any_num(10), any_num(11)), 4, true);
-			V_FlxSprite_addAnimation(self->other_cat, "walk_r", LIST(any_num(12), any_num(13)), 4, true);
-			V_FlxSprite_addAnimation(self->other_cat, "walk_u", LIST(any_num(14), any_num(15)), 4, true);
-			V_FlxSprite_addAnimation(self->other_cat, "walk_l", LIST(any_num(16), any_num(17)), 4, true);
+			V_FlxSprite_addAnimation(self->other_cat, "walk_d", LIST_NUMS(10, 11), 4, true);
+			V_FlxSprite_addAnimation(self->other_cat, "walk_r", LIST_NUMS(12, 13), 4, true);
+			V_FlxSprite_addAnimation(self->other_cat, "walk_u", LIST_NUMS(14, 15), 4, true);
+			V_FlxSprite_addAnimation(self->other_cat, "walk_l", LIST_NUMS(16, 17), 4, true);
 			FlxSprite_play((FlxSprite *)self->other_cat, "walk_d", false);
 			AS3_NN(FlxSprite *, self->other_cat)->visible = false;
 			dyn_callv_site(&_dx6, &Trade_NPC_class, dyn_get_site(&_dx5, &Trade_NPC_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->monster_box)});
@@ -287,10 +288,10 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 		} else {
 			/* not spooked */
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(20), any_num(21)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(22), any_num(23)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(24), any_num(25)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(26), any_num(27)), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(20, 21), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(22, 23), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(24, 25), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(26, 27), 4, true);
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
 			self->state = self->s_monst_out_present;
 		}
@@ -299,10 +300,10 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 	case 2:
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequestspookedmonster))) {
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(20), any_num(21)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(22), any_num(23)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(24), any_num(25)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(26), any_num(27)), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(20, 21), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(22, 23), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(24, 25), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(26, 27), 4, true);
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequesthelpedmonster))) {
 				self->state = self->s_monst_in_helped;
@@ -324,7 +325,7 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 		break;
 	case 3:
 		FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "a", LIST(any_num(50), any_num(51)), 4, true);
+		V_FlxSprite_addAnimation(self, "a", LIST_NUMS(50, 51), 4, true);
 		FlxSprite_play((FlxSprite *)self, "a", false);
 		if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_tradequesthelpedshopkeeper))) {
 			self->state = self->s_shop_helped;
@@ -361,10 +362,10 @@ void Trade_NPC_ctor(Trade_NPC *self, As3List *args)
 			self->exists = false;
 		}
 		FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(10), any_num(11)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(12), any_num(13)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(14), any_num(15)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(16), any_num(17)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(10, 11), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(12, 13), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(14, 15), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(16, 17), 4, true);
 		FlxSprite_play((FlxSprite *)self, "walk_d", false);
 		AS3_STORE_WB_ANY(self->do_update, any_fn(self, (void *)Trade_NPC_u_icky));
 		break;
@@ -752,7 +753,7 @@ void Trade_NPC_u_monster_in(Trade_NPC *self)
 	}
 	if (self->state == self->s_monst_in_unhelped) {
 		exists_ct = 0;
-		for (_l1 = AS3_NN(FlxGroup *, self->dusts)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(AS3_NN(FlxGroup *, self->dusts)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			dust = AS3_ITEM_TO(Dust *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Dust_class);
@@ -760,7 +761,7 @@ void Trade_NPC_u_monster_in(Trade_NPC *self)
 				exists_ct++;
 			}
 		}
-		for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_l2 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
 			dust = AS3_ITEM_TO(Dust *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Dust_class);
@@ -890,7 +891,7 @@ void Trade_NPC_u_shop(Trade_NPC *self)
 			}
 		}
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->items)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(AS3_NN(FlxGroup *, self->items)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		item = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);

@@ -59,6 +59,7 @@ const As3Class Hole_class = {
 	.gvt = &Hole_gvt,
 	.gcRefs = Hole_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::Hole",
 };
 
 Hole *Hole_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_player, int32_t _frame)

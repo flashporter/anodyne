@@ -111,6 +111,7 @@ const As3Class Pew_Laser_class = {
 	.gvt = &Pew_Laser_gvt,
 	.gcRefs = Pew_Laser_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.bedroom::Pew_Laser",
 };
 
 Pew_Laser *Pew_Laser_new(Number X, Number Y, As3Xml *_xml, PlayState *_parent)
@@ -182,8 +183,8 @@ void Pew_Laser_ctor(Pew_Laser *self, Number X, Number Y, As3Xml *_xml, PlayState
 		AS3_NN(FlxSprite *, bullet)->width = 12;
 		AS3_NN(FlxSprite *, bullet)->height = 8;
 		V_FlxGroup_add(self->bullets, (FlxBasic *)bullet);
-		V_FlxSprite_addAnimation(bullet, "a", LIST(any_num(0), any_num(1)), 8, true);
-		V_FlxSprite_addAnimation(bullet, "b", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 8, false);
+		V_FlxSprite_addAnimation(bullet, "a", LIST_NUMS(0, 1), 8, true);
+		V_FlxSprite_addAnimation(bullet, "b", LIST_NUMS(4, 5, 6, 7), 8, false);
 		FlxSprite_play((FlxSprite *)bullet, "a", false);
 	}
 	V_FlxGroup_add(AS3_NN(PlayState *, self->parent)->fg_sprites, (FlxBasic *)self->bullets);

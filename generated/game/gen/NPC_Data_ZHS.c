@@ -75,6 +75,7 @@ const As3Class NPC_Data_ZHS_class = {
 	"NPC_Data_ZHS", NULL, (void *(*)(void))NPC_Data_ZHS_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "data::NPC_Data_ZHS",
 };
 
 NPC_Data_ZHS *NPC_Data_ZHS_new(void)

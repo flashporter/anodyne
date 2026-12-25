@@ -73,6 +73,7 @@ const As3Class Water_Anim_class = {
 	.gvt = &Water_Anim_gvt,
 	.gcRefs = Water_Anim_gcRefs,
 	.gcRefCount = 38,
+	.qualified = "entity.decoration::Water_Anim",
 };
 
 Water_Anim *Water_Anim_new(As3List *args)
@@ -136,18 +137,18 @@ void Water_Anim_ctor(Water_Anim *self, As3List *args)
 	_s1 = as3_streq(_t2, "DEBUG") ? 0 : as3_streq(_t2, "BLUE") ? 1 : as3_streq(_t2, "HAPPY") ? 2 : as3_streq(_t2, "GO") ? 3 : 4;
 	switch (_s1) {
 	case 0:
-		AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(10), any_num(11), any_num(12), any_num(13), any_num(14)));
-		AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(19)));
+		AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(10, 11, 12, 13, 14));
+		AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(16, 17, 18, 19, 19));
 		self->latency = 0.3;
 		break;
 	case 1:
-		AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(3), any_num(13), any_num(23), any_num(33), any_num(32), any_num(31), any_num(30)));
-		AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(31), any_num(31), any_num(31), any_num(30), any_num(30), any_num(30), any_num(30)));
+		AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(3, 13, 23, 33, 32, 31, 30));
+		AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(31, 31, 31, 30, 30, 30, 30));
 		self->latency = 0.3;
 		break;
 	case 2:
-		AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(6), any_num(16), any_num(26), any_num(36), any_num(37), any_num(38), any_num(39)));
-		AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(41), any_num(41), any_num(41), any_num(40), any_num(40), any_num(40), any_num(40)));
+		AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(6, 16, 26, 36, 37, 38, 39));
+		AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(41, 41, 41, 40, 40, 40, 40));
 		self->latency = 0.3;
 		break;
 	case 3:
@@ -157,30 +158,30 @@ void Water_Anim_ctor(Water_Anim *self, As3List *args)
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Briar_Happy_Done))) {
 				Xml_setAttr(self->xml, "alive", "true");
 			}
-			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37), any_num(38), any_num(39)));
-			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190)));
+			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(30, 31, 32, 33, 34, 35, 36, 37, 38, 39));
+			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(190, 190, 190, 190, 190, 190, 190, 190, 190, 190));
 		} else if ((gx == 1) && (gy == 2)) {
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Briar_Happy_Done))) {
 				Xml_setAttr(self->xml, "alive", "true");
 			}
-			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37), any_num(27), any_num(17), any_num(7)));
-			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(190), any_num(191), any_num(191), any_num(191), any_num(191)));
+			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(30, 31, 32, 33, 34, 35, 36, 37, 27, 17, 7));
+			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(190, 190, 190, 190, 190, 190, 190, 191, 191, 191, 191));
 		} else if ((gx == 2) && (gy == 1)) {
 			self->latency = 0.2;
-			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(40), any_num(41), any_num(31), any_num(21), any_num(22), any_num(12), any_num(13), any_num(49), any_num(48), any_num(38), any_num(28), any_num(27), any_num(17), any_num(16), any_num(15), any_num(5), any_num(14), any_num(4)));
-			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(190), any_num(191), any_num(191), any_num(190), any_num(191), any_num(190), any_num(190), any_num(192), any_num(193), any_num(193), any_num(192), any_num(193), any_num(192), any_num(192), any_num(194), any_num(194), any_num(194), any_num(194)));
+			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(40, 41, 31, 21, 22, 12, 13, 49, 48, 38, 28, 27, 17, 16, 15, 5, 14, 4));
+			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(190, 191, 191, 190, 191, 190, 190, 192, 193, 193, 192, 193, 192, 192, 194, 194, 194, 194));
 		} else if ((gx == 3) && (gy == 2)) {
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Briar_Blue_Done))) {
 				Xml_setAttr(self->xml, "alive", "true");
 			}
-			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(2), any_num(12), any_num(22), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37), any_num(38), any_num(39)));
-			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(193), any_num(193), any_num(193), any_num(193), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192)));
+			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(2, 12, 22, 32, 33, 34, 35, 36, 37, 38, 39));
+			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(193, 193, 193, 193, 192, 192, 192, 192, 192, 192, 192));
 		} else if ((gx == 4) && (gy == 2)) {
 			if (any_to_bool(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_Briar_Blue_Done))) {
 				Xml_setAttr(self->xml, "alive", "true");
 			}
-			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST(any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37), any_num(38), any_num(39)));
-			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST(any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192), any_num(192)));
+			AS3_STORE_FIELD(As3List *, self, self->target_tiles, LIST_NUMS(30, 31, 32, 33, 34, 35, 36, 37, 38, 39));
+			AS3_STORE_FIELD(As3List *, self, self->target_tile_types, LIST_NUMS(192, 192, 192, 192, 192, 192, 192, 192, 192, 192));
 		}
 		break;
 	case 4:
@@ -193,7 +194,7 @@ void Water_Anim_ctor(Water_Anim *self, As3List *args)
 	/* set up group and indices */
 	/* TileData.make_anim_tile(anim_tiles,map_name,., */
 	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->target_tiles))); i++) {
-		_t3 = self->anim_tiles, _t4 = self->map_name, _t5 = AS3_INT(any_to_num(List_get(self->target_tile_types, i))), _t6 = AS3_INT((self->tl->x + (16 * (as3_mod(any_to_num(List_get(self->target_tiles, i)), 10))))), ((TileData_inited ? (void)0 : TileData_static_init()), TileData_make_anim_tile(_t3, _t4, _t5, _t6, AS3_INT((_t7 = self->tl->y, (_t7 + ((Number)16 * (AS3_INT(((Number)(any_to_num(List_get(self->target_tiles, i))) / 10)))))))));
+		_t3 = self->anim_tiles, _t4 = self->map_name, _t5 = AS3_INT(List_getNum(self->target_tile_types, i)), _t6 = AS3_INT((self->tl->x + (16 * (as3_mod(List_getNum(self->target_tiles, i), 10))))), ((TileData_inited ? (void)0 : TileData_static_init()), TileData_make_anim_tile(_t3, _t4, _t5, _t6, AS3_INT((_t7 = self->tl->y, (_t7 + ((Number)16 * (AS3_INT(((Number)(List_getNum(self->target_tiles, i)) / 10)))))))));
 	}
 	FlxGroup_setAll((FlxGroup *)self->anim_tiles, "visible", any_bool(false), true);
 	dyn_callv_site(&_dx2, &Water_Anim_class, dyn_get_site(&_dx1, &Water_Anim_class, self->parent, "anim_tiles_group"), "add", 1, (Any[]){any_obj(self->anim_tiles)});

@@ -12,6 +12,7 @@ static const GameVT MacJoystickManager_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -30,6 +31,7 @@ const As3Class MacJoystickManager_class = {
 	.gvt = &MacJoystickManager_gvt,
 	.gcRefs = MacJoystickManager_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "ca.wegetsignal.nativeextensions::MacJoystickManager",
 };
 
 MacJoystickManager *MacJoystickManager_new(void)
@@ -94,35 +96,35 @@ void MacJoystickManager_onStatus(MacJoystickManager *self, StatusEvent *event)
 	switch (_s1) {
 	case 0:
 		/* level is joystickID,numAxes,numButtons */
-		affectedJoystick = (_t3 = AS3_INT(any_to_num(List_get(params, 0))), _t4 = AS3_INT(any_to_num(List_get(params, 1))), MacJoystick_new(_t3, _t4, AS3_INT(any_to_num(List_get(params, 2)))));
-		_t5 = self->joysticks, _t6 = AS3_INT(any_to_num(List_get(params, 0))), _t7 = affectedJoystick, List_set(_t5, _t6, any_obj(_t7));
+		affectedJoystick = (_t3 = AS3_INT(List_getNum(params, 0)), _t4 = AS3_INT(List_getNum(params, 1)), MacJoystick_new(_t3, _t4, AS3_INT(List_getNum(params, 2))));
+		_t5 = self->joysticks, _t6 = AS3_INT(List_getNum(params, 0)), _t7 = affectedJoystick, List_set(_t5, _t6, any_obj(_t7));
 		self->numJoysticks++;
 		break;
 	case 1:
-		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t8 = self->joysticks, _t9 = AS3_INT(any_to_num(List_get(params, 0))), List_get(_t8, _t9)), (_t8 = self->joysticks, _t9 = AS3_INT(any_to_num(List_get(params, 0))), List_getObj(_t8, _t9)), &MacJoystick_class);
-		_t10 = self->joysticks, _t11 = AS3_INT(any_to_num(List_get(params, 0))), List_set(_t10, _t11, any_obj(NULL));
+		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t8 = self->joysticks, _t9 = AS3_INT(List_getNum(params, 0)), List_get(_t8, _t9)), (_t8 = self->joysticks, _t9 = AS3_INT(List_getNum(params, 0)), List_getObj(_t8, _t9)), &MacJoystick_class);
+		_t10 = self->joysticks, _t11 = AS3_INT(List_getNum(params, 0)), List_set(_t10, _t11, any_obj(NULL));
 		self->numJoysticks--;
 		break;
 	case 2:
 		/* level is joystickID,buttonIndex */
-		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t12 = self->joysticks, _t13 = AS3_INT(any_to_num(List_get(params, 0))), List_get(_t12, _t13)), (_t12 = self->joysticks, _t13 = AS3_INT(any_to_num(List_get(params, 0))), List_getObj(_t12, _t13)), &MacJoystick_class);
-		_t14 = AS3_NN(MacJoystick *, affectedJoystick)->buttons, _t15 = AS3_INT(any_to_num(List_get(params, 1))), List_set(_t14, _t15, any_bool(true));
-		elementIndex = AS3_INT(any_to_num(List_get(params, 1)));
+		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t12 = self->joysticks, _t13 = AS3_INT(List_getNum(params, 0)), List_get(_t12, _t13)), (_t12 = self->joysticks, _t13 = AS3_INT(List_getNum(params, 0)), List_getObj(_t12, _t13)), &MacJoystick_class);
+		_t14 = AS3_NN(MacJoystick *, affectedJoystick)->buttons, _t15 = AS3_INT(List_getNum(params, 1)), List_set(_t14, _t15, any_bool(true));
+		elementIndex = AS3_INT(List_getNum(params, 1));
 		break;
 	case 3:
 		/* level is joystickID,buttonIndex */
-		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t16 = self->joysticks, _t17 = AS3_INT(any_to_num(List_get(params, 0))), List_get(_t16, _t17)), (_t16 = self->joysticks, _t17 = AS3_INT(any_to_num(List_get(params, 0))), List_getObj(_t16, _t17)), &MacJoystick_class);
-		_t18 = AS3_NN(MacJoystick *, affectedJoystick)->buttons, _t19 = AS3_INT(any_to_num(List_get(params, 1))), List_set(_t18, _t19, any_bool(false));
-		elementIndex = AS3_INT(any_to_num(List_get(params, 1)));
+		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t16 = self->joysticks, _t17 = AS3_INT(List_getNum(params, 0)), List_get(_t16, _t17)), (_t16 = self->joysticks, _t17 = AS3_INT(List_getNum(params, 0)), List_getObj(_t16, _t17)), &MacJoystick_class);
+		_t18 = AS3_NN(MacJoystick *, affectedJoystick)->buttons, _t19 = AS3_INT(List_getNum(params, 1)), List_set(_t18, _t19, any_bool(false));
+		elementIndex = AS3_INT(List_getNum(params, 1));
 		break;
 	case 4:
 		/* level is joystickID,[axes] */
-		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t20 = self->joysticks, _t21 = AS3_INT(any_to_num(List_get(params, 0))), List_get(_t20, _t21)), (_t20 = self->joysticks, _t21 = AS3_INT(any_to_num(List_get(params, 0))), List_getObj(_t20, _t21)), &MacJoystick_class);
+		affectedJoystick = AS3_ITEM_TO(MacJoystick *, (_t20 = self->joysticks, _t21 = AS3_INT(List_getNum(params, 0)), List_get(_t20, _t21)), (_t20 = self->joysticks, _t21 = AS3_INT(List_getNum(params, 0)), List_getObj(_t20, _t21)), &MacJoystick_class);
 		MacJoystick_updateAxes((MacJoystick *)affectedJoystick, params);
 		break;
 		;
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)MacJoystickEvent_new(AS3_NN(StatusEvent *, event)->code, affectedJoystick, elementIndex));
+	V_EventDispatcher_dispatchEvent(self, (Event *)MacJoystickEvent_new(AS3_NN(StatusEvent *, event)->code, affectedJoystick, elementIndex));
 }
 
 bool MacJoystickManager_inited;

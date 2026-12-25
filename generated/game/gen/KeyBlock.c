@@ -72,6 +72,7 @@ const As3Class KeyBlock_class = {
 	.gvt = &KeyBlock_gvt,
 	.gcRefs = KeyBlock_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.gadget::KeyBlock",
 };
 
 KeyBlock *KeyBlock_new(int32_t _x, int32_t _y, int32_t _frame, Player *_player, As3Xml *_xml)
@@ -138,7 +139,7 @@ void KeyBlock_ctor(KeyBlock *self, int32_t _x, int32_t _y, int32_t _frame, Playe
 	}
 	if (((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) == (int64_t)2) && as3_streq(Registry_CURRENT_MAP_NAME, "OVERWORLD")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
-		V_FlxSprite_addAnimation(self, "open", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+		V_FlxSprite_addAnimation(self, "open", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, false);
 		self->is_big = true;
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 			self->exists = false;
@@ -147,19 +148,19 @@ void KeyBlock_ctor(KeyBlock *self, int32_t _x, int32_t _y, int32_t _frame, Playe
 		switch (FlxSprite_get_frame((FlxSprite *)self)) {
 		case 1:
 			FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(7), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(7, 1, 2, 3, 4, 5), 12, false);
 			FlxSprite_set_frame((FlxSprite *)self, 7);
 			break;
 		case 2:
 			/* blue */
 			FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, false);
 			break;
 		case 3:
 			/* green */
 			FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
 			FlxSprite_set_frame((FlxSprite *)self, 6);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(6), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(6, 1, 2, 3, 4, 5), 12, false);
 			break;
 			;
 		}
@@ -178,50 +179,50 @@ void KeyBlock_ctor(KeyBlock *self, int32_t _x, int32_t _y, int32_t _frame, Playe
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "OVERWORLD")) {
 			FlxSprite_set_frame((FlxSprite *)self, 8);
 			/* 5 card door */
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(8), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(8, 1, 2, 3, 4, 5), 12, false);
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "TERMINAL")) {
 			FlxSprite_set_frame((FlxSprite *)self, 14);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(14), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(14, 1, 2, 3, 4, 5), 12, false);
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "BEACH")) {
 			FlxSprite_set_frame((FlxSprite *)self, 9);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(9), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(9, 1, 2, 3, 4, 5), 12, false);
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "SUBURB")) {
 			FlxSprite_set_frame((FlxSprite *)self, 10);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(10), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(10, 1, 2, 3, 4, 5), 12, false);
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
 			FlxSprite_set_frame((FlxSprite *)self, 13);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(13), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(13, 1, 2, 3, 4, 5), 12, false);
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "BLANK")) {
 			if ((Registry_CURRENT_GRID_Y > 3) && (Registry_CURRENT_GRID_Y < 7)) {
 				/* 48 */
 				/* frame = 12;' */
 				FlxSprite_set_frame((FlxSprite *)self, 11);
 				/* Changed so you cn get to the debug area with 47 */
-				V_FlxSprite_addAnimation(self, "open", LIST(any_num(12), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+				V_FlxSprite_addAnimation(self, "open", LIST_NUMS(12, 1, 2, 3, 4, 5), 12, false);
 			} else if (Registry_CURRENT_GRID_Y >= 7) {
 				FlxSprite_set_frame((FlxSprite *)self, 16);
-				V_FlxSprite_addAnimation(self, "open", LIST(any_num(16), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+				V_FlxSprite_addAnimation(self, "open", LIST_NUMS(16, 1, 2, 3, 4, 5), 12, false);
 			} else {
 				/* 47 */
 				FlxSprite_set_frame((FlxSprite *)self, 11);
-				V_FlxSprite_addAnimation(self, "open", LIST(any_num(11), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+				V_FlxSprite_addAnimation(self, "open", LIST_NUMS(11, 1, 2, 3, 4, 5), 12, false);
 			}
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "NEXUS")) {
 			FlxSprite_set_frame((FlxSprite *)self, 15);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(15), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(15, 1, 2, 3, 4, 5), 12, false);
 		}
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, self->sentinel);
 		List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), any_obj(self));
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "FIELDS")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, KeyBlock_green_gate_embed, true, false, 32, 16, false);
 		FlxSprite_set_frame((FlxSprite *)self, 6);
-		V_FlxSprite_addAnimation(self, "open", LIST(any_num(6), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+		V_FlxSprite_addAnimation(self, "open", LIST_NUMS(6, 1, 2, 3, 4, 5), 12, false);
 		self->is_big = true;
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 			self->exists = false;
 		}
 	} else {
-		V_FlxSprite_addAnimation(self, "open", LIST(any_num(self->O), any_num(((int64_t)self->O + 1)), any_num(((int64_t)self->O + 2)), any_num(((int64_t)self->O + 3)), any_num(((int64_t)self->O + 4))), 10, false);
+		V_FlxSprite_addAnimation(self, "open", LIST_NUMS(self->O, (Number)(((int64_t)self->O + 1)), (Number)(((int64_t)self->O + 2)), (Number)(((int64_t)self->O + 3)), (Number)(((int64_t)self->O + 4))), 10, false);
 		self->tm = 0.2;
 	}
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
@@ -269,7 +270,7 @@ void KeyBlock_update(KeyBlock *self)
 		AS3_NN(FlxSprite *, self->explosion)->x = (self->x + 4);
 		AS3_NN(FlxSprite *, self->explosion)->y = (self->y - 4);
 		dyn_callv_site(&_dx4, &KeyBlock_class, dyn_get_site(&_dx3, &KeyBlock_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "fg_sprites"), "add", 1, (Any[]){any_obj(self->explosion)});
-		V_FlxSprite_addAnimation(self->explosion, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
+		V_FlxSprite_addAnimation(self->explosion, "explode", LIST_NUMS(0, 1, 2, 3, 4), 12, false);
 		SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->enemy_explode_1_group, 1);
 		FlxSprite_play((FlxSprite *)self->explosion, "explode", false);
 		KeyBlock_sig_change = false;

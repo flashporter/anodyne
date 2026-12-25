@@ -88,6 +88,7 @@ const As3Class Big_Door_class = {
 	.gvt = &Big_Door_gvt,
 	.gcRefs = Big_Door_gcRefs,
 	.gcRefCount = 37,
+	.qualified = "entity.gadget::Big_Door",
 };
 
 Big_Door *Big_Door_new(As3Xml *_xml, Player *_player)
@@ -202,15 +203,19 @@ void Big_Door_update(Big_Door *self)
 	As3List *_l10;
 	FlxPoint *_t11;
 	FlxPoint *_t12;
-	int32_t _t13;
-	int32_t _t14;
-	FlxSprite *_t15;
-	uint32_t _i16;
-	As3List *_l16;
-	Any _t17;
-	Number _t18;
-	Any _t19;
-	Number _t20;
+	FlxSprite *_t13;
+	Number _t14;
+	int32_t _t15;
+	FlxSprite *_t16;
+	Number _t17;
+	int32_t _t18;
+	FlxSprite *_t19;
+	uint32_t _i20;
+	As3List *_l20;
+	Any _t21;
+	Number _t22;
+	Any _t23;
+	Number _t24;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self->player, (FlxBasic *)self, any_obj(NULL));
 	/* If the player overlaps the active region set off the event to open door. */
@@ -361,14 +366,14 @@ void Big_Door_update(Big_Door *self)
 			FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) + 0.04));
 			if (FlxSprite_get_alpha(self->white_flash) > 0.99) {
 				self->s_open_anim_ctr++;
-				for (_l10 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+				for (_l10 = list_values(AS3_NN(FlxGroup *, self->locked_squares)->members), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 					if (!list_has_item(_l10, _i10))
 						continue;
 					square = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
 					_t11 = AS3_NN(FlxSprite *, square)->scale, AS3_NN(FlxPoint *, _t11)->y = ((_t12 = AS3_NN(FlxSprite *, square)->scale, AS3_NN(FlxPoint *, _t12)->x = (0.5 + (2 * Math_random()))));
-					AS3_NN(FlxSprite *, square)->x += ((_t13 = (-80), (_t13 + (160 * Math_random()))));
-					AS3_NN(FlxSprite *, square)->y += ((_t14 = (-80), (_t14 + (160 * Math_random()))));
-					_t15 = square, AS3_NN(FlxSprite *, _t15)->angularVelocity = (400 - (800 * Math_random()));
+					_t13 = square, AS3_NN(FlxSprite *, _t13)->x = (_t14 = AS3_NN(FlxSprite *, square)->x, (_t14 + ((_t15 = (-80), (_t15 + (160 * Math_random()))))));
+					_t16 = square, AS3_NN(FlxSprite *, _t16)->y = (_t17 = AS3_NN(FlxSprite *, square)->y, (_t17 + ((_t18 = (-80), (_t18 + (160 * Math_random()))))));
+					_t19 = square, AS3_NN(FlxSprite *, _t19)->angularVelocity = (400 - (800 * Math_random()));
 				}
 			}
 		} else if (self->s_open_anim_ctr == 5) {
@@ -382,10 +387,10 @@ void Big_Door_update(Big_Door *self)
 			ctr_ctr = 0;
 			nr_done = 0;
 			FlxSprite_set_alpha(self->white_flash, (FlxSprite_get_alpha(self->white_flash) - 0.1));
-			for (_l16 = AS3_NN(FlxGroup *, self->locked_squares)->members, _i16 = 0; _l16 != NULL && _i16 < _l16->length; _i16++) {
-				if (!list_has_item(_l16, _i16))
+			for (_l20 = list_values(AS3_NN(FlxGroup *, self->locked_squares)->members), _i20 = 0; _l20 != NULL && _i20 < _l20->length; _i20++) {
+				if (!list_has_item(_l20, _i20))
 					continue;
-				square = AS3_ITEM_TO(FlxSprite *, List_get(_l16, _i16), List_getObj(_l16, _i16), &FlxSprite_class);
+				square = AS3_ITEM_TO(FlxSprite *, List_get(_l20, _i20), List_getObj(_l20, _i20), &FlxSprite_class);
 				if (FlxSprite_get_alpha(square) == 0) {
 					nr_done++;
 					if ((int64_t)nr_done == (int64_t)(FlxGroup_get_maxSize(self->locked_squares))) {
@@ -397,10 +402,10 @@ void Big_Door_update(Big_Door *self)
 					}
 					continue;
 				}
-				if (_t17 = any_obj(square), _t18 = (AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->x + ((Number)self->width / 2)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t17, "x", _t18, 1))) {
+				if (_t21 = any_obj(square), _t22 = (AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->x + ((Number)self->width / 2)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t21, "x", _t22, 1))) {
 					ctr_ctr++;
 				}
-				if (_t19 = any_obj(square), _t20 = AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->y, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t19, "y", _t20, 1))) {
+				if (_t23 = any_obj(square), _t24 = AS3_NN(FlxPoint *, FlxObject_getScreenXY((FlxObject *)self, NULL, NULL))->y, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(_t23, "y", _t24, 1))) {
 					ctr_ctr++;
 				}
 				if (ctr_ctr == 2) {

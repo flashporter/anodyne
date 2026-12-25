@@ -9,6 +9,7 @@ const As3Class StageDisplayState_class = {
 	"StageDisplayState", NULL, (void *(*)(void))StageDisplayState_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::StageDisplayState",
 };
 
 StageDisplayState *StageDisplayState_new(void)

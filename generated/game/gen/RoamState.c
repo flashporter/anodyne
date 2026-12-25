@@ -59,6 +59,7 @@ const As3Class RoamState_class = {
 	.gvt = &RoamState_gvt,
 	.gcRefs = RoamState_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "states::RoamState",
 };
 
 RoamState *RoamState_new(void)

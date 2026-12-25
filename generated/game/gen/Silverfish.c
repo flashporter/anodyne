@@ -60,6 +60,7 @@ const As3Class Silverfish_class = {
 	.gvt = &Silverfish_gvt,
 	.gcRefs = Silverfish_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.apartment::Silverfish",
 };
 
 Silverfish *Silverfish_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -121,16 +122,16 @@ void Silverfish_ctor(Silverfish *self, As3Xml *_xml, Player *_player, Any _paren
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Add silverifsh adnimations*/
 	FlxSprite_loadGraphic((FlxSprite *)self, Silverfish_silverfish_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "move_l", LIST(any_num(6), any_num(7)), 7, true);
-	V_FlxSprite_addAnimation(self, "move_d", LIST(any_num(4), any_num(5)), 7, true);
-	V_FlxSprite_addAnimation(self, "move_r", LIST(any_num(6), any_num(7)), 7, true);
+	V_FlxSprite_addAnimation(self, "move_l", LIST_NUMS(6, 7), 7, true);
+	V_FlxSprite_addAnimation(self, "move_d", LIST_NUMS(4, 5), 7, true);
+	V_FlxSprite_addAnimation(self, "move_r", LIST_NUMS(6, 7), 7, true);
 	/* DEFAULT: RIGHT */
-	V_FlxSprite_addAnimation(self, "move_u", LIST(any_num(8), any_num(9)), 7, true);
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(4)), 12, true);
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(8)), 12, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(6)), 12, true);
+	V_FlxSprite_addAnimation(self, "move_u", LIST_NUMS(8, 9), 7, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(4), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(8), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(6), 12, true);
 	/* DEFAULT: RIGHT */
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(6)), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(6), 12, true);
 	/* addAnimation("die", [4, 5], 30, true); */
 	/* LDRU */
 	_t3 = parseInt(Xml_attr(self->xml, "frame"));
@@ -167,7 +168,7 @@ void Silverfish_preUpdate(Silverfish *self)
 	if (FlxG_collide((FlxBasic *)self, AS3_ANY_TO(FlxBasic *, dyn_get_site(&_dx1, &Silverfish_class, self->parent, "curMapBuf"), &FlxBasic_class), any_obj(NULL)) && (self->state == self->s_seen)) {
 		self->state = self->s_turning;
 	}
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gates)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gates))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		gate = AS3_ITEM_TO(Gate *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Gate_class);
@@ -213,7 +214,7 @@ void Silverfish_update(Silverfish *self)
 	}
 	/* get gased maybe */
 	if (self->state != self->s_gas) {
-		for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			gas = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -300,7 +301,7 @@ void Silverfish_update(Silverfish *self)
 		}
 	}
 	/* stop at switch pillars */
-	for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+	for (_l4 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars))), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
 		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Switch_Pillar_class);

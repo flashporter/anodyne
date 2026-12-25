@@ -346,6 +346,7 @@ const As3Class PauseState_class = {
 	.gvt = &PauseState_gvt,
 	.gcRefs = PauseState_gcRefs,
 	.gcRefCount = 38,
+	.qualified = "states::PauseState",
 };
 
 PauseState *PauseState_new(void)
@@ -407,7 +408,7 @@ void PauseState_ctor(PauseState *self)
 	V_FlxState_create(self);
 }
 
-FlxBasic *PauseState_add(PauseState *self, FlxBasic *Object)
+FlxBasic *PauseState_add(PauseState *self, FlxBasic *Object_)
 {
 	int32_t val = 0;
 	int32_t i = 0;
@@ -426,10 +427,10 @@ FlxBasic *PauseState_add(PauseState *self, FlxBasic *Object)
 		dyn_callv_site(&_dx3, &PauseState_class, dyn_get_site(&_dx2, &PauseState_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GAMESTATE)), "dialogue_state"), "set_dialogue_box", 0, NULL);
 	}
 	Registry_nr_growths = 0;
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		val = AS3_INT(any_to_num(List_get(_l1, _i1)));
+		val = AS3_INT(List_getNum(_l1, _i1));
 		if (val == 1) {
 			Registry_nr_growths += 1;
 		}
@@ -451,7 +452,7 @@ FlxBasic *PauseState_add(PauseState *self, FlxBasic *Object)
 		}
 	}
 	_t8 = self->text_info, FlxBitmapFont_set_text(_t8, (_t9 = AS3_CAT(as3_any_add_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_1), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", 13))), " ", any_to_str(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), Keys_IDX_ACTION_2)), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("secrets", 14)))));
-	return SUPER(FlxGroup_add((FlxGroup *)self, Object));
+	return SUPER(FlxGroup_add((FlxGroup *)self, Object_));
 	return NULL;
 }
 
@@ -544,7 +545,7 @@ void PauseState_create(PauseState *self)
 	AS3_STORE_FIELD(FlxSprite *, self, self->menu_select_inactive, FlxSprite_new(0, 30, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->menu_select_active, FlxSprite_new(0, 30, NULL));
 	_t2 = self->menu_select_active, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->scrollFactor, (AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->menu_select_inactive)->scrollFactor, self->no_scroll_point)));
-	V_FlxSprite_addAnimation(self->menu_select_active, "flash", LIST(any_num(0), any_num(1)), 4, true);
+	V_FlxSprite_addAnimation(self->menu_select_active, "flash", LIST_NUMS(0, 1), 4, true);
 	FlxSprite_play((FlxSprite *)self->menu_select_active, "flash", false);
 	FlxSprite_loadGraphic((FlxSprite *)self->menu_select_inactive, PauseState_men_sel_act, true, false, 61, 15, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->menu_select_active, PauseState_men_sel_act, true, false, 61, 15, false);
@@ -553,8 +554,8 @@ void PauseState_create(PauseState *self)
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->selectors)); i++) {
 		selector = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)selector, PauseState_arrows_sprite, true, false, 7, 7, false);
-		V_FlxSprite_addAnimation(selector, "disabled", LIST(any_num(2)), 0, true);
-		V_FlxSprite_addAnimation(selector, "enabled", LIST(any_num(2), any_num(3)), 6, true);
+		V_FlxSprite_addAnimation(selector, "disabled", LIST_NUMS(2), 0, true);
+		V_FlxSprite_addAnimation(selector, "enabled", LIST_NUMS(2, 3), 6, true);
 		FlxSprite_play((FlxSprite *)selector, "disabled", false);
 		AS3_NN(FlxSprite *, selector)->visible = false;
 		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, selector), AS3_NN(FlxSprite *, selector)->scrollFactor, self->no_scroll_point);

@@ -62,6 +62,7 @@ const As3Class SpriteFactory_class = {
 	"SpriteFactory", NULL, (void *(*)(void))SpriteFactory_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "helper::SpriteFactory",
 };
 
 SpriteFactory *SpriteFactory_new(void)

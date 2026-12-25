@@ -25,6 +25,7 @@ const As3Class PushableFlxState_class = {
 	.gvt = &PushableFlxState_gvt,
 	.gcRefs = PushableFlxState_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "states::PushableFlxState",
 };
 
 PushableFlxState *PushableFlxState_new(void)

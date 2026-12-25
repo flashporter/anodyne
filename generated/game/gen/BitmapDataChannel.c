@@ -10,6 +10,7 @@ const As3Class BitmapDataChannel_class = {
 	"BitmapDataChannel", NULL, (void *(*)(void))BitmapDataChannel_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::BitmapDataChannel",
 };
 
 BitmapDataChannel *BitmapDataChannel_new(void)

@@ -66,6 +66,7 @@ const As3Class Red_Pillar_class = {
 	.gvt = &Red_Pillar_gvt,
 	.gcRefs = Red_Pillar_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.interactive::Red_Pillar",
 };
 
 Red_Pillar *Red_Pillar_new(As3Xml *_xml, Player *_p, Any _parent)
@@ -118,14 +119,14 @@ void Red_Pillar_ctor(Red_Pillar *self, As3Xml *_xml, Player *_p, Any _parent)
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	/* AD DANIMS */
 	FlxSprite_loadGraphic((FlxSprite *)self, Red_Pillar_red_pillar_sprite, true, false, 16, 80, false);
-	V_FlxSprite_addAnimation(self, "move", LIST(any_num(1), any_num(2)), 8, true);
-	V_FlxSprite_addAnimation(self, "stuck", LIST(any_num(0)), 0, true);
+	V_FlxSprite_addAnimation(self, "move", LIST_NUMS(1, 2), 8, true);
+	V_FlxSprite_addAnimation(self, "stuck", LIST_NUMS(0), 0, true);
 	self->retract_speed = 0.7;
 	FlxSprite_play((FlxSprite *)self, "stuck", false);
 	/* need to add */
 	AS3_STORE_FIELD(FlxSprite *, self, self->ripple, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->ripple, Red_Pillar_red_pillar_ripple_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->ripple, "move", LIST(any_num(0), any_num(1)), 8, true);
+	V_FlxSprite_addAnimation(self->ripple, "move", LIST_NUMS(0, 1), 8, true);
 	FlxSprite_play((FlxSprite *)self->ripple, "move", false);
 	AS3_NN(FlxSprite *, self->ripple)->visible = false;
 	AS3_NN(FlxSprite *, self->ripple)->x = self->x;

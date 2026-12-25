@@ -5,6 +5,7 @@ const char *SteamEvent_STEAM_RESPONSE = "steamResponse";
 
 static const GameVT SteamEvent_gvt = {
 	.Event_clone = (void *)SteamEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef SteamEvent_gcRefs[] = {
 	{(uint16_t)offsetof(SteamEvent, type), 0},
@@ -17,6 +18,7 @@ const As3Class SteamEvent_class = {
 	.gvt = &SteamEvent_gvt,
 	.gcRefs = SteamEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.amanitadesign.steam::SteamEvent",
 };
 
 SteamEvent *SteamEvent_new(const char *type, int32_t req_type, int32_t response, bool bubbles, bool cancelable)

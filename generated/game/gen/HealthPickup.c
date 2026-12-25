@@ -72,6 +72,7 @@ const As3Class HealthPickup_class = {
 	.gvt = &HealthPickup_gvt,
 	.gcRefs = HealthPickup_gcRefs,
 	.gcRefCount = 31,
+	.qualified = "entity.player::HealthPickup",
 };
 
 HealthPickup *HealthPickup_new(int32_t x, int32_t y, int32_t _pickup_type, Any _parent, As3Xml *_xml)
@@ -124,12 +125,12 @@ void HealthPickup_ctor(HealthPickup *self, int32_t x, int32_t y, int32_t _pickup
 	switch (_s1) {
 	case 0:
 		FlxSprite_loadGraphic((FlxSprite *)self, HealthPickup_S_SMALL_HEALTH, true, false, 10, 16, false);
-		V_FlxSprite_addAnimation(self, "float", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
+		V_FlxSprite_addAnimation(self, "float", LIST_NUMS(0, 1, 2, 3), 5, true);
 		FlxSprite_play((FlxSprite *)self, "float", false);
 		break;
 	case 1:
 		FlxSprite_loadGraphic((FlxSprite *)self, HealthPickup_embed_Big_health, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "float", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, true);
+		V_FlxSprite_addAnimation(self, "float", LIST_NUMS(0, 1, 2, 3), 5, true);
 		FlxSprite_play((FlxSprite *)self, "float", false);
 		break;
 	case 2:

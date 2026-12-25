@@ -178,6 +178,7 @@ const As3Class NPC_class = {
 	.gvt = &NPC_gvt,
 	.gcRefs = NPC_gcRefs,
 	.gcRefCount = 40,
+	.qualified = "entity.interactive::NPC",
 };
 
 NPC *NPC_new(As3Xml *_xml, Any _parent, Player *_player)
@@ -301,10 +302,10 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx2, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
 			FlxSprite_loadGraphic((FlxSprite *)self, Suburb_Walker_embed_suburb_folk, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
-			V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 4, true);
+			V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(6, 7), 4, true);
 			FlxSprite_play((FlxSprite *)self, "walk_d", false);
 			if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 				self->exists = false;
@@ -332,11 +333,11 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_NN(FlxPoint *, self->offset)->x = 8;
 			self->x += 8;
 			if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
-				V_FlxSprite_addAnimation(self, "on", LIST(any_num(3)), 12, true);
-				V_FlxSprite_addAnimation(self, "off", LIST(any_num(2)), 12, true);
+				V_FlxSprite_addAnimation(self, "on", LIST_NUMS(3), 12, true);
+				V_FlxSprite_addAnimation(self, "off", LIST_NUMS(2), 12, true);
 			} else {
-				V_FlxSprite_addAnimation(self, "on", LIST(any_num(1)), 12, true);
-				V_FlxSprite_addAnimation(self, "off", LIST(any_num(0)), 12, true);
+				V_FlxSprite_addAnimation(self, "on", LIST_NUMS(1), 12, true);
+				V_FlxSprite_addAnimation(self, "off", LIST_NUMS(0), 12, true);
 			}
 			FlxSprite_play((FlxSprite *)self, "off", false);
 			break;
@@ -352,20 +353,20 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 				case 1:
 					V_FlxSprite_addAnimation(blade, "rotate", List_ofNums(_table18, 32), 20, true);
 					FlxSprite_play((FlxSprite *)blade, "rotate", false);
-					AS3_NN(FlxSprite *, blade)->_curFrame = AS3_UINT(any_to_num(List_get(NPC_windmill_info, 2)));
-					AS3_NN(FlxSprite *, blade)->angle = any_to_num(List_get(NPC_windmill_info, 3));
+					AS3_NN(FlxSprite *, blade)->_curFrame = AS3_UINT(List_getNum(NPC_windmill_info, 2));
+					AS3_NN(FlxSprite *, blade)->angle = List_getNum(NPC_windmill_info, 3);
 					break;
 				case 0:
 					V_FlxSprite_addAnimation(blade, "rotate", List_ofNums(_table19, 32), 20, true);
 					FlxSprite_play((FlxSprite *)blade, "rotate", false);
-					AS3_NN(FlxSprite *, blade)->_curFrame = AS3_UINT(any_to_num(List_get(NPC_windmill_info, 0)));
-					AS3_NN(FlxSprite *, blade)->angle = any_to_num(List_get(NPC_windmill_info, 1));
+					AS3_NN(FlxSprite *, blade)->_curFrame = AS3_UINT(List_getNum(NPC_windmill_info, 0));
+					AS3_NN(FlxSprite *, blade)->angle = List_getNum(NPC_windmill_info, 1);
 					break;
 				case 2:
 					V_FlxSprite_addAnimation(blade, "rotate", List_ofNums(_table20, 32), 20, true);
 					FlxSprite_play((FlxSprite *)blade, "rotate", false);
-					AS3_NN(FlxSprite *, blade)->_curFrame = AS3_UINT(any_to_num(List_get(NPC_windmill_info, 4)));
-					AS3_NN(FlxSprite *, blade)->angle = any_to_num(List_get(NPC_windmill_info, 5));
+					AS3_NN(FlxSprite *, blade)->_curFrame = AS3_UINT(List_getNum(NPC_windmill_info, 4));
+					AS3_NN(FlxSprite *, blade)->angle = List_getNum(NPC_windmill_info, 5);
 					break;
 					;
 				}
@@ -400,13 +401,13 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			if (Registry_CURRENT_GRID_X < 5) {
 				/* "gray" */
 				FlxSprite_loadGraphic((FlxSprite *)self, Space_NPC_embed_space_npc, true, false, 32, 32, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(10), any_num(11)), 4, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(10, 11), 4, true);
 				FlxSprite_play((FlxSprite *)self, "a", false);
 				self->ctr = 0;
 			} else {
 				/* "color" */
 				FlxSprite_loadGraphic((FlxSprite *)self, Space_NPC_embed_space_npc, true, false, 32, 32, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(12), any_num(13)), 4, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(12, 13), 4, true);
 				FlxSprite_play((FlxSprite *)self, "a", false);
 				self->ctr = 1;
 			}
@@ -417,9 +418,9 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new(self->x, ((self->y + 30) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx17, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(32), any_num(3), any_num(0x0000ff00)});
 			FlxSprite_loadGraphic((FlxSprite *)self, Eye_Boss_eye_boss_water_sprite, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(self, "blink", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1), any_num(0)), 10, false);
-			V_FlxSprite_addAnimation(self, "open", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 5, true);
-			V_FlxSprite_addAnimation(self, "closed", LIST(any_num(3)), 0, true);
+			V_FlxSprite_addAnimation(self, "blink", LIST_NUMS(0, 1, 2, 3, 2, 1, 0), 10, false);
+			V_FlxSprite_addAnimation(self, "open", LIST_NUMS(3, 2, 1, 0), 5, true);
+			V_FlxSprite_addAnimation(self, "closed", LIST_NUMS(3), 0, true);
 			FlxSprite_play((FlxSprite *)self, "closed", false);
 			FlxSprite_set_alpha((FlxSprite *)self, 0);
 			FlxSprite_set_frame((FlxSprite *)self, 3);
@@ -439,8 +440,8 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx18, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
 			FlxSprite_loadGraphic((FlxSprite *)self, Dog_dog_sprite, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "walk", LIST(any_num(2), any_num(3)), 8, true);
-			V_FlxSprite_addAnimation(self, "stop", LIST(any_num(0)), 12, true);
+			V_FlxSprite_addAnimation(self, "walk", LIST_NUMS(2, 3), 8, true);
+			V_FlxSprite_addAnimation(self, "stop", LIST_NUMS(0), 12, true);
 			FlxSprite_play((FlxSprite *)self, "stop", false);
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_cliff_dog));
 			break;
@@ -457,21 +458,21 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			switch (_s6) {
 			case 0:
 				FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_cliff_npcs, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(1)), 2, true);
-				V_FlxSprite_addAnimation(self, "move", LIST(any_num(1), any_num(3), any_num(1), any_num(5), any_num(1), any_num(1), any_num(1), any_num(0), any_num(2), any_num(0), any_num(4), any_num(0), any_num(0), any_num(1), any_num(1)), 3, false);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(1), 2, true);
+				V_FlxSprite_addAnimation(self, "move", LIST_NUMS(1, 3, 1, 5, 1, 1, 1, 0, 2, 0, 4, 0, 0, 1, 1), 3, false);
 				break;
 			case 1:
 				FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_beach_npcs, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 2, true);
-				V_FlxSprite_addAnimation(self, "turn", LIST(any_num(1)), 2, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0), 2, true);
+				V_FlxSprite_addAnimation(self, "turn", LIST_NUMS(1), 2, true);
 				break;
 			case 2:
 				FlxSprite_loadGraphic((FlxSprite *)self, Forest_NPC_embed_forest_npcs, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(10), any_num(10), any_num(10), any_num(11), any_num(10), any_num(10), any_num(10), any_num(12)), 3, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(10, 10, 10, 11, 10, 10, 10, 12), 3, true);
 				break;
 			case 3:
 				FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 32, 32, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(16), any_num(17), any_num(17), any_num(18), any_num(18)), 18, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(15, 15, 15, 15, 15, 15, 15, 15, 16, 17, 17, 18, 18), 18, true);
 				AS3_STORE_FIELD(FlxSprite *, self, self->lonk_bush, FlxSprite_new((self->x + 16), (self->y + 32), NULL));
 				FlxSprite_loadGraphic((FlxSprite *)self->lonk_bush, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 				FlxSprite_set_frame(self->lonk_bush, 30);
@@ -483,24 +484,24 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			case 4:
 				/* CELLc */
 				FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_cell_bodies, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(8)), 0, true);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(8)), 0, true);
-				V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(9)), 0, true);
-				V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(10)), 0, true);
-				V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(11)), 0, true);
+				V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(8), 0, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(8), 0, true);
+				V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(9), 0, true);
+				V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(10), 0, true);
+				V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(11), 0, true);
 				FlxSprite_play((FlxSprite *)self, "idle_d", false);
 				break;
 			case 5:
 				FlxSprite_loadGraphic((FlxSprite *)self, Suburb_Walker_embed_suburb_folk, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(1)), 4, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0, 1), 4, true);
 				break;
 			case 6:
 				FlxSprite_loadGraphic((FlxSprite *)self, Space_NPC_embed_space_npc, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(10), any_num(1), any_num(11)), 10, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0, 10, 1, 11), 10, true);
 				break;
 			case 7:
 				FlxSprite_loadGraphic((FlxSprite *)self, NPC_note_rock, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 12, true);
+				V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0), 12, true);
 				break;
 				;
 			}
@@ -524,7 +525,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 				dyn_callv_site(&_dx23, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
 				AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_easter));
 				FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_randoms, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "APT", LIST(any_num(0)), 10, true);
+				V_FlxSprite_addAnimation(self, "APT", LIST_NUMS(0), 10, true);
 				FlxSprite_play((FlxSprite *)self, "APT", false);
 				break;
 			case 2:
@@ -533,8 +534,8 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 				AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 				dyn_callv_site(&_dx24, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
 				FlxSprite_loadGraphic((FlxSprite *)self, Forest_NPC_embed_forest_npcs, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(self, "idle", LIST(any_num(30)), 4, true);
-				V_FlxSprite_addAnimation(self, "hop", LIST(any_num(32), any_num(33), any_num(32), any_num(33)), 4, false);
+				V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(30), 4, true);
+				V_FlxSprite_addAnimation(self, "hop", LIST_NUMS(32, 33, 32, 33), 4, false);
 				break;
 				;
 			}
@@ -550,7 +551,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx26, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
 			FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_blue_npcs, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "melt", LIST(any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 8, false);
+			V_FlxSprite_addAnimation(self, "melt", LIST_NUMS(2, 3, 4, 5, 6), 8, false);
 			FlxSprite_set_frame((FlxSprite *)self, 0);
 			if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 				FlxSprite_set_frame((FlxSprite *)self, 6);
@@ -567,17 +568,17 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 				self->exists = false;
 			}
 			FlxSprite_loadGraphic((FlxSprite *)self, Briar_Boss_embed_ground_thorn, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(7), any_num(11)), 8, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(7, 11), 8, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			self->y += 8;
 			break;
 		case 12:
 			FlxSprite_loadGraphic((FlxSprite *)self, NPC_embed_hotel_npcs, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->generic_update, any_fn(self, (void *)NPC_gu_hotel_guy));
-			V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(0)), 8, true);
-			V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(1)), 8, true);
-			V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(2)), 8, true);
-			V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(3)), 8, true);
+			V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(0), 8, true);
+			V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(1), 8, true);
+			V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(2), 8, true);
+			V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(3), 8, true);
 			FlxSprite_play((FlxSprite *)self, "idle_u", false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx28, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
@@ -588,7 +589,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx29, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(80), any_num(81)), 4, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(80, 81), 4, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			break;
 		case 14:
@@ -597,7 +598,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx30, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(82), any_num(83)), 4, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(82, 83), 4, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			break;
 		case 15:
@@ -606,7 +607,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx31, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(84), any_num(85)), 4, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(84, 85), 4, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			break;
 		case 16:
@@ -615,7 +616,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			FlxSprite_loadGraphic((FlxSprite *)self, Trade_NPC_embed_dame_trade_npc, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx32, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(86), any_num(87)), 4, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(86, 87), 4, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			break;
 		case 17:
@@ -624,7 +625,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			FlxSprite_loadGraphic((FlxSprite *)self, EndingState_embed_dev_npcs, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx33, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(0)), 4, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0), 4, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			break;
 		case 18:
@@ -633,7 +634,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 			FlxSprite_loadGraphic((FlxSprite *)self, EndingState_embed_dev_npcs, true, false, 16, 16, false);
 			AS3_STORE_WB_ANY(self->active_region, any_obj(FlxSprite_new((self->x - 2), ((self->y - 2) + Registry_HEADER_HEIGHT), NULL)));
 			dyn_callv_site(&_dx34, &NPC_class, self->active_region, "makeGraphic", 3, (Any[]){any_num(20), any_num(20), any_num(0x0000ff00)});
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(10)), 4, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(10), 4, true);
 			FlxSprite_play((FlxSprite *)self, "a", false);
 			break;
 		case 19:
@@ -703,7 +704,7 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->sparkles)); i++) {
 			s = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)s, NPC_key_sparkle_embed, true, false, 7, 7, false);
-			V_FlxSprite_addAnimation(s, "sparkle", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 8, false);
+			V_FlxSprite_addAnimation(s, "sparkle", LIST_NUMS(3, 2, 1, 0), 8, false);
 			FlxSprite_play((FlxSprite *)s, "sparkle", false);
 			AS3_NN(FlxSprite *, s)->visible = false;
 			V_FlxGroup_add(self->sparkles, (FlxBasic *)s);
@@ -718,9 +719,9 @@ void NPC_ctor(NPC *self, As3Xml *_xml, Any _parent, Player *_player)
 	case 6:
 		FlxSprite_loadGraphic((FlxSprite *)self, NPC_npc_biofilm, true, false, 32, 32, false);
 		AS3_STORE_WB_ANY(self->active_region, any_obj(FlxObject_new(0, 0, 1, 1)));
-		V_FlxSprite_addAnimation(self, "move", LIST(any_num(0)), 8, true);
-		V_FlxSprite_addAnimation(self, "break", LIST(any_num(1)), 7, false);
-		V_FlxSprite_addAnimation(self, "broken", LIST(any_num(1)), 2, false);
+		V_FlxSprite_addAnimation(self, "move", LIST_NUMS(0), 8, true);
+		V_FlxSprite_addAnimation(self, "break", LIST_NUMS(1), 7, false);
+		V_FlxSprite_addAnimation(self, "broken", LIST_NUMS(1), 2, false);
 		if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 			FlxSprite_play((FlxSprite *)self, "broken", false);
 			Registry_Event_Biofilm_Broken = true;
@@ -1359,7 +1360,7 @@ void NPC_big_key_update(NPC *self)
 	/* Make sparkles */
 	self->t += FlxG_elapsed;
 	if (self->t > self->tm) {
-		for (_l1 = AS3_NN(FlxGroup *, self->sparkles)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(AS3_NN(FlxGroup *, self->sparkles)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			sparkle = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -1671,6 +1672,6 @@ void NPC_static_init(void)
 		return;
 	NPC_inited = true;
 	FlxSprite_static_init();
-	NPC_windmill_info = LIST(any_num(0), any_num(0), any_num(0), any_num(270), any_num(0), any_num(180));
+	NPC_windmill_info = LIST_NUMS(0, 0, 0, 270, 0, 180);
 }
 

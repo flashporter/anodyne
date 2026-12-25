@@ -8,6 +8,7 @@ const As3Class InterpolationMethod_class = {
 	"InterpolationMethod", NULL, (void *(*)(void))InterpolationMethod_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::InterpolationMethod",
 };
 
 InterpolationMethod *InterpolationMethod_new(void)

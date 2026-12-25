@@ -5,6 +5,7 @@ static const GameVT ExtensionContext_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -22,6 +23,7 @@ const As3Class ExtensionContext_class = {
 	.gvt = &ExtensionContext_gvt,
 	.gcRefs = ExtensionContext_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.external::ExtensionContext",
 };
 
 ExtensionContext *ExtensionContext_new(void)

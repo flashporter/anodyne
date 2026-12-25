@@ -72,6 +72,7 @@ const As3Class Shadow_Briar_class = {
 	.gvt = &Shadow_Briar_gvt,
 	.gcRefs = Shadow_Briar_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "entity.interactive.npc::Shadow_Briar",
 };
 
 Shadow_Briar *Shadow_Briar_new(As3List *args)
@@ -123,14 +124,14 @@ void Shadow_Briar_ctor(Shadow_Briar *self, As3List *args)
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	/* MARINA_ANIMS */
 	FlxSprite_loadGraphic((FlxSprite *)self, Shadow_Briar_embed_briar, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(20)), 12, true);
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(26)), 12, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(22)), 12, true);
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(24)), 12, true);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(20), any_num(21)), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(26), any_num(27)), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(22), any_num(23)), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(24), any_num(25)), 4, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(20), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(26), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(22), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(24), 12, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(20, 21), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(26, 27), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(22, 23), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(24, 25), 4, true);
 	FlxSprite_play((FlxSprite *)self, "idle_d", false);
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	self->ctr = 0;
@@ -142,9 +143,9 @@ void Shadow_Briar_ctor(Shadow_Briar *self, As3List *args)
 		if (self->exists) {
 			AS3_STORE_FIELD(FlxSprite *, self, self->mitra, FlxSprite_new((self->tl->x + 160), (self->tl->y + 76), NULL));
 			FlxSprite_loadGraphic((FlxSprite *)self->mitra, Mitra_mitra_on_bike_sprite, true, false, 20, 20, false);
-			V_FlxSprite_addAnimation(self->mitra, "bike_r", LIST(any_num(2), any_num(3)), 8, true);
-			V_FlxSprite_addAnimation(self->mitra, "bike_l", LIST(any_num(2), any_num(3)), 8, true);
-			V_FlxSprite_addAnimation(self->mitra, "idle", LIST(any_num(2)), 8, true);
+			V_FlxSprite_addAnimation(self->mitra, "bike_r", LIST_NUMS(2, 3), 8, true);
+			V_FlxSprite_addAnimation(self->mitra, "bike_l", LIST_NUMS(2, 3), 8, true);
+			V_FlxSprite_addAnimation(self->mitra, "idle", LIST_NUMS(2), 8, true);
 			FlxSprite_play((FlxSprite *)self->mitra, "bike_l", false);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->mitra)->scale)->x = (-1);
 			AS3_NN(FlxSprite *, self->mitra)->visible = false;

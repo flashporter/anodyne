@@ -12,6 +12,7 @@ const As3Class SteamConstants_class = {
 	"SteamConstants", NULL, (void *(*)(void))SteamConstants_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.amanitadesign.steam::SteamConstants",
 };
 
 SteamConstants *SteamConstants_new(void)

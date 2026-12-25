@@ -100,7 +100,6 @@ static As3DynSite _dx96; /* a dynamic access's site */
 static As3DynSite _dx97; /* a dynamic access's site */
 static As3DynSite _dx98; /* a dynamic access's site */
 static As3DynSite _dx99; /* a dynamic access's site */
-static As3DynSite _dx100; /* a dynamic access's site */
 
 static const Number _table22[48] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -314,7 +313,7 @@ bool Save_save(void)
 				if (setjmp(_try36.jb) == 0) {
 					f = File_new(AS3_CAT(AS3_NN(File *, ((File_inited ? (void)0 : File_static_init()), File_get_userDirectory()))->nativePath, File_separator, ".Anodyne", File_separator, "README.txt"));
 					FileStream_open((FileStream *)fs, f, FileMode_WRITE);
-					dyn_callv_site(&_dx47, &Save_class, any_obj(fs), "writeObject", 1, (Any[]){any_str("Hey, this is a backup save file because saves are loaded from temporary storage, possibly cleared by a browser. It gets copied to where saves are read from automatically, so you shouldn't have to worry about anything!")});
+					FileStream_writeObject((FileStream *)fs, any_str("Hey, this is a backup save file because saves are loaded from temporary storage, possibly cleared by a browser. It gets copied to where saves are read from automatically, so you shouldn't have to worry about anything!"));
 					FileStream_close((FileStream *)fs);
 					as3_try_leave();
 				}
@@ -436,19 +435,19 @@ bool Save_load(bool only_for_dirty)
 		Intra_scale_ctr = Intra_SCALE_TYPE_FIT;
 	}
 	/* Always called once on startup when game in release mode, if you have saved at least once */
-	if (as3_streq(any_to_str(dyn_get_site(&_dx48, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "dirty")), "y")) {
+	if (as3_streq(any_to_str(dyn_get_site(&_dx47, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "dirty")), "y")) {
 		Intra_did_window_config = true;
 		if (Intra_is_mobile) {
-			Intra_scale_ctr = AS3_INT(any_to_num(dyn_get_site(&_dx49, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_ctr")));
+			Intra_scale_ctr = AS3_INT(any_to_num(dyn_get_site(&_dx48, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_ctr")));
 		}
 		/* If game run once then the language would have been set to default (or what is changed in game) */
-		(DH_inited ? (void)0 : DH_static_init()), DH_set_language(any_coerce_str(dyn_get_site(&_dx50, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "curLang")));
+		(DH_inited ? (void)0 : DH_static_init()), DH_set_language(any_coerce_str(dyn_get_site(&_dx49, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "curLang")));
 		/* This is called after the initial dialogue is read into memory */
-		Intra_frame_x_px = AS3_INT(any_to_num(dyn_get_site(&_dx51, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "frame_x_px")));
-		Intra_frame_y_px = AS3_INT(any_to_num(dyn_get_site(&_dx52, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "frame_y_px")));
-		UI_Offsets_load_save_array((UI_Offsets *)Main_ui_offsets, ((As3List *)any_to_obj(dyn_get_site(&_dx53, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "ui_offsets"))));
-		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_MOBILE_IS_RHAND, dyn_index_in(&Save_class, dyn_get_site(&_dx54, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "hooooops"), any_num(Registry_GE_MOBILE_IS_RHAND)));
-		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_MOBILE_IS_XC, dyn_index_in(&Save_class, dyn_get_site(&_dx55, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "hooooops"), any_num(Registry_GE_MOBILE_IS_XC)));
+		Intra_frame_x_px = AS3_INT(any_to_num(dyn_get_site(&_dx50, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "frame_x_px")));
+		Intra_frame_y_px = AS3_INT(any_to_num(dyn_get_site(&_dx51, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "frame_y_px")));
+		UI_Offsets_load_save_array((UI_Offsets *)Main_ui_offsets, ((As3List *)any_to_obj(dyn_get_site(&_dx52, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "ui_offsets"))));
+		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_MOBILE_IS_RHAND, dyn_index_in(&Save_class, dyn_get_site(&_dx53, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "hooooops"), any_num(Registry_GE_MOBILE_IS_RHAND)));
+		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), Registry_GE_MOBILE_IS_XC, dyn_index_in(&Save_class, dyn_get_site(&_dx54, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "hooooops"), any_num(Registry_GE_MOBILE_IS_XC)));
 		if (only_for_dirty) {
 			return true;
 		}
@@ -468,72 +467,72 @@ bool Save_load(bool only_for_dirty)
 	/* _load.bind(Registry.SAVE_NAME); */
 	/* } */
 	/* } */
-	if (as3_streq(any_to_str(dyn_get_site(&_dx56, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "valid")), "yes")) {
+	if (as3_streq(any_to_str(dyn_get_site(&_dx55, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "valid")), "yes")) {
 		(Registry_inited ? (void)0 : Registry_static_init()), Registry_patch_xml(any_obj(Save__load));
-		Registry_death_count = AS3_INT(any_to_num(dyn_get_site(&_dx57, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "bowlofcereal")));
-		Registry_bound_effect = any_coerce_str(dyn_get_site(&_dx58, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "effect"));
-		Registry_modified_mobile_landscape = dyn_bool_site(&_dx59, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "mml");
-		Registry_modified_mobile_portrait = dyn_bool_site(&_dx60, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "mmp");
-		_t1 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_achivement_state)), (_t2 = List_new(), Save_duplicate_array(_t2, ((As3List *)any_to_obj(dyn_get_site(&_dx61, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "verynices"))), NULL)));
-		_t3 = &Registry_class, AS3_STORE_WB(As3Xml *, Registry_statefulXML, Xml_new(dyn_get_site(&_dx62, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "stateful")));
-		_t4 = &Registry_class, AS3_STORE_WB(As3Xml *, Registry_statelessXML, Xml_new(dyn_get_site(&_dx63, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "stateless")));
-		Registry_playtime = AS3_INT(any_to_num(dyn_get_site(&_dx64, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "playtime")));
-		_t5 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), (_t6 = List_new(), Save_duplicate_array(_t6, ((As3List *)any_to_obj(dyn_get_site(&_dx65, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "controls"))), NULL)));
-		Registry_nr_growths = AS3_INT(any_to_num(dyn_get_site(&_dx66, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "squirrel")));
-		_t7 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), (_t8 = List_new(), Save_duplicate_array(_t8, ((As3List *)any_to_obj(dyn_get_site(&_dx67, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "applegouda"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)))));
-		_t9 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_nr_keys)), (_t10 = List_new(), Save_duplicate_array(_t10, ((As3List *)any_to_obj(dyn_get_site(&_dx68, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "spam"))), NULL)));
-		_t11 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), (_t12 = List_new(), Save_duplicate_array(_t12, ((As3List *)any_to_obj(dyn_get_site(&_dx69, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "joybinds"))), NULL)));
-		Registry_bound_item_1 = any_coerce_str(dyn_get_site(&_dx70, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "fffeeffe"));
-		Registry_bound_item_2 = any_coerce_str(dyn_get_site(&_dx71, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "fkkekee"));
-		Registry_CUR_HEALTH = AS3_INT(any_to_num(dyn_get_site(&_dx72, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "conga")));
-		Registry_MAX_HEALTH = AS3_INT(any_to_num(dyn_get_site(&_dx73, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "booklesporf")));
-		_t13 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), (_t14 = List_new(), Save_duplicate_array(_t14, ((As3List *)any_to_obj(dyn_get_site(&_dx74, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "fjfjejfwe"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)))));
-		Registry_Event_Nr_Red_Pillars_Broken = AS3_INT(any_to_num(dyn_get_site(&_dx75, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "papertowel")));
-		_t15 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), (_t16 = List_new(), Save_duplicate_array(_t16, ((As3List *)any_to_obj(dyn_get_site(&_dx76, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "hooooops"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)))));
-		_t17 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), (_t18 = List_new(), Save_duplicate_array(_t18, ((As3List *)any_to_obj(dyn_get_site(&_dx77, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "Big_Door_State"))), NULL)));
-		_t19 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State)), (_t20 = List_new(), Save_duplicate_array(_t20, ((As3List *)any_to_obj(dyn_get_site(&_dx78, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "flamingo"))), NULL)));
+		Registry_death_count = AS3_INT(any_to_num(dyn_get_site(&_dx56, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "bowlofcereal")));
+		Registry_bound_effect = any_coerce_str(dyn_get_site(&_dx57, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "effect"));
+		Registry_modified_mobile_landscape = dyn_bool_site(&_dx58, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "mml");
+		Registry_modified_mobile_portrait = dyn_bool_site(&_dx59, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "mmp");
+		_t1 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_achivement_state)), (_t2 = List_new(), Save_duplicate_array(_t2, ((As3List *)any_to_obj(dyn_get_site(&_dx60, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "verynices"))), NULL)));
+		_t3 = &Registry_class, AS3_STORE_WB(As3Xml *, Registry_statefulXML, Xml_new(dyn_get_site(&_dx61, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "stateful")));
+		_t4 = &Registry_class, AS3_STORE_WB(As3Xml *, Registry_statelessXML, Xml_new(dyn_get_site(&_dx62, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "stateless")));
+		Registry_playtime = AS3_INT(any_to_num(dyn_get_site(&_dx63, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "playtime")));
+		_t5 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_controls)), (_t6 = List_new(), Save_duplicate_array(_t6, ((As3List *)any_to_obj(dyn_get_site(&_dx64, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "controls"))), NULL)));
+		Registry_nr_growths = AS3_INT(any_to_num(dyn_get_site(&_dx65, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "squirrel")));
+		_t7 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), (_t8 = List_new(), Save_duplicate_array(_t8, ((As3List *)any_to_obj(dyn_get_site(&_dx66, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "applegouda"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)))));
+		_t9 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_nr_keys)), (_t10 = List_new(), Save_duplicate_array(_t10, ((As3List *)any_to_obj(dyn_get_site(&_dx67, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "spam"))), NULL)));
+		_t11 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), (_t12 = List_new(), Save_duplicate_array(_t12, ((As3List *)any_to_obj(dyn_get_site(&_dx68, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "joybinds"))), NULL)));
+		Registry_bound_item_1 = any_coerce_str(dyn_get_site(&_dx69, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "fffeeffe"));
+		Registry_bound_item_2 = any_coerce_str(dyn_get_site(&_dx70, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "fkkekee"));
+		Registry_CUR_HEALTH = AS3_INT(any_to_num(dyn_get_site(&_dx71, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "conga")));
+		Registry_MAX_HEALTH = AS3_INT(any_to_num(dyn_get_site(&_dx72, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "booklesporf")));
+		_t13 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), (_t14 = List_new(), Save_duplicate_array(_t14, ((As3List *)any_to_obj(dyn_get_site(&_dx73, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "fjfjejfwe"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)))));
+		Registry_Event_Nr_Red_Pillars_Broken = AS3_INT(any_to_num(dyn_get_site(&_dx74, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "papertowel")));
+		_t15 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), (_t16 = List_new(), Save_duplicate_array(_t16, ((As3List *)any_to_obj(dyn_get_site(&_dx75, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "hooooops"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)))));
+		_t17 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), (_t18 = List_new(), Save_duplicate_array(_t18, ((As3List *)any_to_obj(dyn_get_site(&_dx76, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "Big_Door_State"))), NULL)));
+		_t19 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State)), (_t20 = List_new(), Save_duplicate_array(_t20, ((As3List *)any_to_obj(dyn_get_site(&_dx77, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "flamingo"))), NULL)));
 		List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Nexus_Door_State)), 1, any_bool(true));
-		Registry_autosave_on = dyn_bool_site(&_dx79, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "autosave_on");
-		_t21 = &S_NPC_class, AS3_STORE_WB(As3List *, (*((S_NPC_inited ? (void)0 : S_NPC_static_init()), &S_NPC_states)), (_t22 = List_new(), Save_duplicate_array(_t22, ((As3List *)any_to_obj(dyn_get_site(&_dx80, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "s_npc_states"))), (*((S_NPC_inited ? (void)0 : S_NPC_static_init()), &S_NPC_states)))));
-		if (any_is_null(dyn_get_site(&_dx81, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "gameonly"))) {
+		Registry_autosave_on = dyn_bool_site(&_dx78, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "autosave_on");
+		_t21 = &S_NPC_class, AS3_STORE_WB(As3List *, (*((S_NPC_inited ? (void)0 : S_NPC_static_init()), &S_NPC_states)), (_t22 = List_new(), Save_duplicate_array(_t22, ((As3List *)any_to_obj(dyn_get_site(&_dx79, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "s_npc_states"))), (*((S_NPC_inited ? (void)0 : S_NPC_static_init()), &S_NPC_states)))));
+		if (any_is_null(dyn_get_site(&_dx80, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "gameonly"))) {
 			Intra_allow_game_move = true;
 			Intra_allow_dpad_move = true;
 		} else {
-			Intra_allow_game_move = dyn_bool_site(&_dx82, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "gameonly");
-			Intra_allow_dpad_move = dyn_bool_site(&_dx83, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "dpadonly");
+			Intra_allow_game_move = dyn_bool_site(&_dx81, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "gameonly");
+			Intra_allow_dpad_move = dyn_bool_site(&_dx82, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "dpadonly");
 		}
 		if ((Intra_allow_dpad_move == false) && (Intra_allow_game_move == false)) {
 			_t23 = &Intra_class, Intra_allow_game_move = (Intra_allow_dpad_move = true);
 		}
-		_t24 = &MinimapState_class, AS3_STORE_WB(As3List *, (*((MinimapState_inited ? (void)0 : MinimapState_static_init()), &MinimapState_minimap_strings)), (_t25 = List_new(), Save_duplicate_array(_t25, ((As3List *)any_to_obj(dyn_get_site(&_dx84, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "minimap_strings"))), NULL)));
-		_t26 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (_t27 = List_new(), Save_duplicate_array(_t27, ((As3List *)any_to_obj(dyn_get_site(&_dx85, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "rosemary"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)))));
-		Intra_scale_ctr = AS3_INT(as3_mod(((any_to_num(dyn_get_site(&_dx86, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_ctr")) - 1)), 3));
+		_t24 = &MinimapState_class, AS3_STORE_WB(As3List *, (*((MinimapState_inited ? (void)0 : MinimapState_static_init()), &MinimapState_minimap_strings)), (_t25 = List_new(), Save_duplicate_array(_t25, ((As3List *)any_to_obj(dyn_get_site(&_dx83, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "minimap_strings"))), NULL)));
+		_t26 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), (_t27 = List_new(), Save_duplicate_array(_t27, ((As3List *)any_to_obj(dyn_get_site(&_dx84, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "rosemary"))), (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)))));
+		Intra_scale_ctr = AS3_INT(as3_mod(((any_to_num(dyn_get_site(&_dx85, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_ctr")) - 1)), 3));
 		if (Intra_scale_ctr == (-1)) {
 			Intra_scale_ctr = 2;
 		}
 		/* -_- */
-		Intra_scale_factor = AS3_INT(any_to_num(dyn_get_site(&_dx87, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_factor")));
+		Intra_scale_factor = AS3_INT(any_to_num(dyn_get_site(&_dx86, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_factor")));
 		if (Intra_scale_factor <= 0) {
 			Intra_scale_factor = 3;
 		}
 		Intra_force_scale = true;
 		if (Intra_is_mobile) {
-			Intra_scale_ctr = AS3_INT(any_to_num(dyn_get_site(&_dx88, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_ctr")));
+			Intra_scale_ctr = AS3_INT(any_to_num(dyn_get_site(&_dx87, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "scale_ctr")));
 		}
-		if ((any_to_num(dyn_get_site(&_dx89, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "volume")) >= 0) && (any_to_num(dyn_get_site(&_dx90, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "volume")) <= 1)) {
-			FlxG_set_volume(any_to_num(dyn_get_site(&_dx91, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "volume")));
+		if ((any_to_num(dyn_get_site(&_dx88, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "volume")) >= 0) && (any_to_num(dyn_get_site(&_dx89, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "volume")) <= 1)) {
+			FlxG_set_volume(any_to_num(dyn_get_site(&_dx90, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "volume")));
 		}
 		/* copy(_load.data.checkpoint, Registry.checkpoint); */
 		/* var o1:Object = _load.data.checkpoint; */
 		/* var o:Object = Registry.checkpoint; */
 		/* Copy dialogue from save file into current dialogue state */
 		ba = As3Bytes_new();
-		As3Bytes_writeObject(ba, dyn_get_site(&_dx92, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "aaaaaaaaaaa"));
+		As3Bytes_writeObject(ba, dyn_get_site(&_dx91, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "aaaaaaaaaaa"));
 		AS3_NN(As3Bytes *, ba)->position = 0;
 		_t28 = &Registry_class, AS3_STORE_WB_ANY((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), As3Bytes_readObject(ba));
-		_t29 = any_to_str(dyn_get_site(&_dx93, &Save_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), _t30 = any_to_str(dyn_get_site(&_dx94, &Save_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")), _t31 = any_to_str(dyn_get_site(&_dx95, &Save_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), (As3_traceOn ? as3_trace(AS3_CAT("Loading checkpoint from disk:", " ", _t29, " ", _t30, " ", _t31)) : (void)0);
+		_t29 = any_to_str(dyn_get_site(&_dx92, &Save_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "x")), _t30 = any_to_str(dyn_get_site(&_dx93, &Save_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "y")), _t31 = any_to_str(dyn_get_site(&_dx94, &Save_class, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_checkpoint)), "area")), (As3_traceOn ? as3_trace(AS3_CAT("Loading checkpoint from disk:", " ", _t29, " ", _t30, " ", _t31)) : (void)0);
 		As3Bytes_clear(ba);
-		As3Bytes_writeObject(ba, dyn_get_site(&_dx96, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "aaaaaaaaaaaaaaaaaaaa"));
+		As3Bytes_writeObject(ba, dyn_get_site(&_dx95, &Save_class, AS3_NN(FlxSave *, Save__load)->data, "aaaaaaaaaaaaaaaaaaaa"));
 		AS3_NN(As3Bytes *, ba)->position = 0;
 		_t32 = &Registry_class, AS3_STORE_WB_ANY(Registry_DIALOGUE_STATE, As3Bytes_readObject(ba));
 		/* If the game has new dialogue states, add them to the save file's. */
@@ -570,11 +569,11 @@ bool Save_delete_save(void)
 	canDelete = FlxSave_bind((FlxSave *)Save__save, Registry_SAVE_NAME);
 	if (canDelete) {
 		As3_traceOn ? as3_trace("Deleting data") : (void)0;
-		dyn_set_site(&_dx97, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "valid", any_str("no"));
-		dyn_set_site(&_dx98, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "scale_factor", any_num(0));
-		dyn_set_site(&_dx99, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "scale_ctr", any_num(0));
+		dyn_set_site(&_dx96, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "valid", any_str("no"));
+		dyn_set_site(&_dx97, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "scale_factor", any_num(0));
+		dyn_set_site(&_dx98, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "scale_ctr", any_num(0));
 		if (Intra_is_mobile) {
-			dyn_set_site(&_dx100, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "scale_ctr", any_num(Intra_SCALE_TYPE_FIT));
+			dyn_set_site(&_dx99, &Save_class, AS3_NN(FlxSave *, Save__save)->data, "scale_ctr", any_num(Intra_SCALE_TYPE_FIT));
 			Intra_scale_ctr = Intra_SCALE_TYPE_FIT;
 			UI_Offsets_set_defaults((UI_Offsets *)Main_ui_offsets, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)FlxG__game))->stageWidth, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)FlxG__game))->stageHeight, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)FlxG__game))->fullScreenWidth, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)FlxG__game))->fullScreenHeight, false, false);
 			i = AS3_AS((void *)FlxG__game, Intra);
@@ -591,10 +590,10 @@ bool Save_delete_save(void)
 		Registry_bound_item_2 = "";
 		Registry_playtime = 0;
 		_t1 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_achivement_state)), LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
-		_t2 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_nr_keys)), LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
+		_t2 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_nr_keys)), LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0));
 		_t3 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_inventory)), LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
 		_t4 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_GE_States)), LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
-		_t5 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
+		_t5 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_CUTSCENES_PLAYED)), LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 		Registry_Event_Nr_Red_Pillars_Broken = 0;
 		_t6 = &Registry_class, Registry_CUR_HEALTH = (Registry_MAX_HEALTH = 6);
 		_t7 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_Big_Door_State)), LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
@@ -602,7 +601,7 @@ bool Save_delete_save(void)
 		Registry_autosave_on = true;
 		_t9 = &Registry_class, AS3_STORE_WB(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_card_states)), List_ofNums(_table22, 48));
 		_t10 = &Registry_class, Registry_modified_mobile_portrait = (Registry_modified_mobile_landscape = false);
-		_t11 = &S_NPC_class, AS3_STORE_WB(As3List *, (*((S_NPC_inited ? (void)0 : S_NPC_static_init()), &S_NPC_states)), LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
+		_t11 = &S_NPC_class, AS3_STORE_WB(As3List *, (*((S_NPC_inited ? (void)0 : S_NPC_static_init()), &S_NPC_states)), LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 		/* Reset the current dialogue state */
 		(DH_inited ? (void)0 : DH_static_init()), DH_init_dialogue_state(false);
 		/* Delete visited array and current minimap state */

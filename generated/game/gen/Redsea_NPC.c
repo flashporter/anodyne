@@ -63,6 +63,7 @@ const As3Class Redsea_NPC_class = {
 	.gvt = &Redsea_NPC_gvt,
 	.gcRefs = Redsea_NPC_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.interactive.npc::Redsea_NPC",
 };
 
 Redsea_NPC *Redsea_NPC_new(As3List *a)
@@ -118,10 +119,10 @@ void Redsea_NPC_ctor(Redsea_NPC *self, As3List *a)
 		/* ... */
 		/* hair */
 		self->type = Redsea_NPC_T_HAIR;
-		V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(6, 7), 4, true);
 		FlxSprite_play((FlxSprite *)self, "walk_d", false);
 		break;
 	case 1:
@@ -131,7 +132,7 @@ void Redsea_NPC_ctor(Redsea_NPC *self, As3List *a)
 			self->exists = false;
 		}
 		self->type = Redsea_NPC_T_BOMB;
-		V_FlxSprite_addAnimation(self, "walk", LIST(any_num(10), any_num(11)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk", LIST_NUMS(10, 11), 4, true);
 		FlxSprite_play((FlxSprite *)self, "walk", false);
 		(DH_inited ? (void)0 : DH_static_init()), DH_set_scene_to_pos(DH_name_generic_npc, "bomb", 0);
 		break;

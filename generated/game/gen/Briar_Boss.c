@@ -174,6 +174,7 @@ const As3Class Briar_Boss_class = {
 	.gvt = &Briar_Boss_gvt,
 	.gcRefs = Briar_Boss_gcRefs,
 	.gcRefCount = 58,
+	.qualified = "entity.enemy.etc::Briar_Boss",
 };
 
 Briar_Boss *Briar_Boss_new(As3List *args)
@@ -253,20 +254,20 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 	AS3_STORE_FIELD(FlxGroup *, self, self->thorns, FlxGroup_new(10));
 	AS3_STORE_FIELD(FlxGroup *, self, self->bullet_thorns, FlxGroup_new(16));
 	AS3_STORE_FIELD(As3List *, self, self->old, List_newLength(100));
-	AS3_STORE_FIELD(As3List *, self, self->atk_big_max_atks, LIST(any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3)));
-	AS3_STORE_FIELD(As3List *, self, self->tm_atk_big, LIST(any_num(0.18), any_num(0.16), any_num(0.14), any_num(0.13), any_num(0.11), any_num(0.09), any_num(0.06)));
-	AS3_STORE_FIELD(As3List *, self, self->atk_big_fps, LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(17)));
-	AS3_STORE_FIELD(As3List *, self, self->tm_shoot_bullets, LIST(any_num(1.4), any_num(1.4), any_num(1.2), any_num(1.2), any_num(1), any_num(1), any_num(1)));
-	AS3_STORE_FIELD(As3List *, self, self->atk_blue_vels, LIST(any_num(50), any_num(70), any_num(90)));
+	AS3_STORE_FIELD(As3List *, self, self->atk_big_max_atks, LIST_NUMS(1, 1, 1, 2, 2, 3, 3));
+	AS3_STORE_FIELD(As3List *, self, self->tm_atk_big, LIST_NUMS(0.18, 0.16, 0.14, 0.13, 0.11, 0.09, 0.06));
+	AS3_STORE_FIELD(As3List *, self, self->atk_big_fps, LIST_NUMS(12, 13, 14, 15, 16, 17, 17));
+	AS3_STORE_FIELD(As3List *, self, self->tm_shoot_bullets, LIST_NUMS(1.4, 1.4, 1.2, 1.2, 1, 1, 1));
+	AS3_STORE_FIELD(As3List *, self, self->atk_blue_vels, LIST_NUMS(50, 70, 90));
 	SUPER(AnoSprite_ctor((AnoSprite *)self, args));
 	AS3_STORE_FIELD(FlxSprite *, self, self->overhang, FlxSprite_new(self->tl->x, self->tl->y, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->overhang, Briar_Boss_embed_overhang, true, false, 160, 48, false);
 	/* This is the "complete" (in flesh) briar */
 	AS3_STORE_FIELD(FlxSprite *, self, self->briar, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->briar, Shadow_Briar_embed_briar, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->briar, "idle_d", LIST(any_num(0)), 0, true);
-	V_FlxSprite_addAnimation(self->briar, "oh_no", LIST(any_num(10)), 2, true);
-	V_FlxSprite_addAnimation(self->briar, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
+	V_FlxSprite_addAnimation(self->briar, "idle_d", LIST_NUMS(0), 0, true);
+	V_FlxSprite_addAnimation(self->briar, "oh_no", LIST_NUMS(10), 2, true);
+	V_FlxSprite_addAnimation(self->briar, "walk_u", LIST_NUMS(4, 5), 4, true);
 	FlxSprite_play((FlxSprite *)self->briar, "idle_d", false);
 	AS3_NN(FlxSprite *, self->briar)->x = ((self->tl->x + 80) - ((Number)(AS3_NN(FlxSprite *, self->briar)->width) / 2));
 	AS3_NN(FlxSprite *, self->briar)->y = (self->tl->y + 32);
@@ -274,12 +275,12 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 	AS3_STORE_FIELD(FlxSprite *, self, self->happy_thorn, FlxSprite_new((self->tl->x + 16), (self->tl->y + 16), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->happy_thorn, Briar_Boss_embed_happy_thorn, true, false, 64, 80, false);
 	AS3_NN(FlxSprite *, self->happy_thorn)->immovable = true;
-	V_FlxSprite_addAnimation(self->happy_thorn, "hit", LIST(any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6)), 15, true);
-	V_FlxSprite_addAnimation(self->happy_thorn, "hurt", LIST(any_num(7), any_num(8)), 4, true);
+	V_FlxSprite_addAnimation(self->happy_thorn, "hit", LIST_NUMS(4, 6, 4, 6, 4, 6, 4, 6, 4, 6, 4, 6), 15, true);
+	V_FlxSprite_addAnimation(self->happy_thorn, "hurt", LIST_NUMS(7, 8), 4, true);
 	/* When it's been it and is vulnerable */
-	V_FlxSprite_addAnimation(self->happy_thorn, "active", LIST(any_num(4), any_num(5)), 5, true);
+	V_FlxSprite_addAnimation(self->happy_thorn, "active", LIST_NUMS(4, 5), 5, true);
 	/* When it is attacking. */
-	V_FlxSprite_addAnimation(self->happy_thorn, "off", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 4, true);
+	V_FlxSprite_addAnimation(self->happy_thorn, "off", LIST_NUMS(0, 1, 2, 3), 4, true);
 	/* When it's not doing anything. */
 	FlxSprite_play((FlxSprite *)self->happy_thorn, "off", false);
 	AS3_NN(FlxSprite *, self->happy_thorn)->height = 63;
@@ -288,12 +289,12 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 	AS3_STORE_FIELD(FlxSprite *, self, self->blue_thorn, FlxSprite_new((self->tl->x + ((Number)5 * 16)), (self->tl->y + 16), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->blue_thorn, Briar_Boss_embed_blue_thorn, true, false, 64, 80, false);
 	AS3_NN(FlxSprite *, self->blue_thorn)->immovable = true;
-	V_FlxSprite_addAnimation(self->blue_thorn, "hit", LIST(any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6), any_num(4), any_num(6)), 15, true);
-	V_FlxSprite_addAnimation(self->blue_thorn, "hurt", LIST(any_num(7), any_num(8)), 4, true);
+	V_FlxSprite_addAnimation(self->blue_thorn, "hit", LIST_NUMS(4, 6, 4, 6, 4, 6, 4, 6, 4, 6, 4, 6), 15, true);
+	V_FlxSprite_addAnimation(self->blue_thorn, "hurt", LIST_NUMS(7, 8), 4, true);
 	/* When it's been it and is vulnerable */
-	V_FlxSprite_addAnimation(self->blue_thorn, "active", LIST(any_num(4), any_num(5)), 5, true);
+	V_FlxSprite_addAnimation(self->blue_thorn, "active", LIST_NUMS(4, 5), 5, true);
 	/* When it is attacking. */
-	V_FlxSprite_addAnimation(self->blue_thorn, "off", LIST(any_num(1), any_num(2), any_num(3), any_num(0)), 4, true);
+	V_FlxSprite_addAnimation(self->blue_thorn, "off", LIST_NUMS(1, 2, 3, 0), 4, true);
 	/* When it's not doing anything. */
 	FlxSprite_play((FlxSprite *)self->blue_thorn, "off", false);
 	AS3_NN(FlxSprite *, self->blue_thorn)->height = 63;
@@ -303,20 +304,20 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 	/* The main body of the boss. */
 	AS3_STORE_FIELD(FlxSprite *, self, self->body, FlxSprite_new((self->tl->x + 16), self->tl->y, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->body, Briar_Boss_embed_body_thorn, true, false, 128, 80, false);
-	V_FlxSprite_addAnimation(self->body, "active", LIST(any_num(0)), 10, false);
-	V_FlxSprite_addAnimation(self->body, "idle", LIST(any_num(0)), 10, true);
+	V_FlxSprite_addAnimation(self->body, "active", LIST_NUMS(0), 10, false);
+	V_FlxSprite_addAnimation(self->body, "idle", LIST_NUMS(0), 10, true);
 	FlxSprite_play((FlxSprite *)self->body, "active", false);
 	AS3_NN(FlxSprite *, self->body)->height = 60;
 	AS3_STORE_FIELD(FlxSprite *, self, self->core, FlxSprite_new((self->tl->x + 64), (self->tl->y + 32), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->core, Briar_Boss_embed_briar_core, true, false, 32, 18, false);
-	V_FlxSprite_addAnimation(self->core, "glow", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 4, true);
-	V_FlxSprite_addAnimation(self->core, "flash", LIST(any_num(3), any_num(4)), 12, true);
+	V_FlxSprite_addAnimation(self->core, "glow", LIST_NUMS(0, 1, 2, 1), 4, true);
+	V_FlxSprite_addAnimation(self->core, "flash", LIST_NUMS(3, 4), 12, true);
 	FlxSprite_play((FlxSprite *)self->core, "glow", false);
 	/* The Ice crystal the blue thorn shoots. */
 	/* MARINA_ANIMS_ICE_CRYSTAL */
 	AS3_STORE_FIELD(FlxSprite *, self, self->ice_crystal, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->ice_crystal, Briar_Boss_embed_ice_crystal, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->ice_crystal, "move", LIST(any_num(0), any_num(1)), 6, true);
+	V_FlxSprite_addAnimation(self->ice_crystal, "move", LIST_NUMS(0, 1), 6, true);
 	FlxSprite_play((FlxSprite *)self->ice_crystal, "move", false);
 	/* Initialize the little thorn barrier that is either */
 	/* on the top or bottom of the screen */
@@ -334,7 +335,7 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, thorn)->offset)->x = 5;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, thorn)->offset)->y = 4;
 		/* Thorn anim, sparkle, rise from the ground. */
-		V_FlxSprite_addAnimation(thorn, "attack", LIST(any_num(0), any_num(1), any_num(2), any_num(0), any_num(3), any_num(3), any_num(3), any_num(8), any_num(9), any_num(10), any_num(11), any_num(7), any_num(11), any_num(7), any_num(11), any_num(7), any_num(10), any_num(9), any_num(8), any_num(5)), 8, false);
+		V_FlxSprite_addAnimation(thorn, "attack", LIST_NUMS(0, 1, 2, 0, 3, 3, 3, 8, 9, 10, 11, 7, 11, 7, 11, 7, 10, 9, 8, 5), 8, false);
 		V_FlxGroup_add(self->thorns, (FlxBasic *)thorn);
 		AS3_NN(FlxSprite *, thorn)->exists = false;
 	}
@@ -344,7 +345,7 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 	for (iter = 0; (int64_t)iter < (int64_t)(FlxGroup_get_maxSize(self->bullet_thorns)); iter++) {
 		bthorn = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)bthorn, Briar_Boss_embed_thorn_bullet, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(bthorn, "move", LIST(any_num(0), any_num(1)), 10, true);
+		V_FlxSprite_addAnimation(bthorn, "move", LIST_NUMS(0, 1), 10, true);
 		_t1 = bthorn, AS3_NN(FlxSprite *, _t1)->width = (AS3_NN(FlxSprite *, bthorn)->height = 6);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bthorn)->offset)->y = 5;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, bthorn)->offset)->x = 5;
@@ -356,7 +357,7 @@ void Briar_Boss_ctor(Briar_Boss *self, As3List *args)
 	for (iter = 0; (int64_t)iter < (int64_t)(FlxGroup_get_maxSize(self->ice_exs)); iter++) {
 		ice_ex = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)ice_ex, Briar_Boss_embed_ice_explosion, true, false, 24, 24, false);
-		V_FlxSprite_addAnimation(ice_ex, "move", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 15, false);
+		V_FlxSprite_addAnimation(ice_ex, "move", LIST_NUMS(0, 1, 2, 3), 15, false);
 		AS3_NN(FlxSprite *, ice_ex)->exists = false;
 		V_FlxGroup_add(self->ice_exs, (FlxBasic *)ice_ex);
 	}
@@ -543,7 +544,7 @@ void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 	if (self->saved_old == false) {
 		self->saved_old = true;
 		for (j = 0; j < 100; j++) {
-			_t1 = self->old, _t2 = j, _t3 = FlxTilemap_getTileByIndex((FlxTilemap *)t, AS3_UINT(j)), List_set(_t1, _t2, any_num(_t3));
+			_t1 = self->old, _t2 = j, _t3 = FlxTilemap_getTileByIndex((FlxTilemap *)t, AS3_UINT(j)), List_setNum(_t1, _t2, (Number)(_t3));
 		}
 	}
 	p = AS3_ANY_TO(PlayState *, self->parent, &PlayState_class);
@@ -551,12 +552,12 @@ void Briar_Boss_update_parent_map(Briar_Boss *self, bool done)
 		dyn_set_site(&_dx49, &Briar_Boss_class, dyn_get_site(&_dx48, &Briar_Boss_class, self->parent, "map_bg_2"), "visible", any_bool(false));
 		FlxGroup_setAll((FlxGroup *)(AS3_NN(PlayState *, p)->anim_tiles_group), "visible", any_bool(false), true);
 		for (i = 0; i < 100; i++) {
-			FlxTilemap_setTileByIndex((FlxTilemap *)t, AS3_UINT(i), AS3_UINT(any_to_num(List_get(during, i))), true);
+			FlxTilemap_setTileByIndex((FlxTilemap *)t, AS3_UINT(i), AS3_UINT(List_getNum(during, i)), true);
 		}
 	} else {
 		FlxGroup_setAll((FlxGroup *)(AS3_NN(PlayState *, p)->anim_tiles_group), "visible", any_bool(true), true);
 		for (i = 0; i < 100; i++) {
-			FlxTilemap_setTileByIndex((FlxTilemap *)t, AS3_UINT(i), AS3_UINT(any_to_num(List_get(self->old, i))), true);
+			FlxTilemap_setTileByIndex((FlxTilemap *)t, AS3_UINT(i), AS3_UINT(List_getNum(self->old, i)), true);
 		}
 	}
 }
@@ -691,7 +692,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 	AS3_SELF(self);
 	/* Ground thorn attack - gives a warning then they sort of */
 	/* poke out from the ground. */
-	for (_l1 = AS3_NN(FlxGroup *, self->thorns)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->thorns)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class));
@@ -708,7 +709,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 		self->t_shoot_bullets = 0;
 		Briar_Boss_atk_big_shoot_bullets((Briar_Boss *)self, (int32_t)(uint32_t)(((int64_t)self->blue_health + self->happy_health)));
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->bullet_thorns)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(AS3_NN(FlxGroup *, self->bullet_thorns)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class));
@@ -766,7 +767,7 @@ void Briar_Boss_state_atk_big(Briar_Boss *self)
 		break;
 	case 1:
 		/* when all thorns are done, either do it again or transition */
-		for (_l3 = AS3_NN(FlxGroup *, self->thorns)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_l3 = list_values(AS3_NN(FlxGroup *, self->thorns)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
 			AS3_STORE_FIELD(FlxSprite *, self, self->thorn_ref, AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class));
@@ -813,7 +814,7 @@ void Briar_Boss_state_atk_blue(Briar_Boss *self)
 		AS3_STORE_FIELD(Point *, self, self->atk_blue_pt, Point_alloc((AS3_NN(FlxSprite *, self->happy_thorn)->x + 6), (AS3_NN(FlxSprite *, self->happy_thorn)->y + 52)));
 		AS3_STORE_FIELD(Point *, self, self->atk_blue_init_pt, Point_alloc(AS3_NN(FlxSprite *, self->blue_thorn)->x, (AS3_NN(FlxSprite *, self->blue_thorn)->y + 52)));
 	}
-	for (_l1 = AS3_NN(FlxGroup *, self->ice_exs)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->ice_exs)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		ex_ref = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -972,9 +973,9 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		/* Fire-eye init MARINA_ANIMS_FIRE_EYE */
 		AS3_STORE_FIELD(FlxSprite *, self, self->fire_eye, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->fire_eye, Briar_Boss_embed_fire_eye, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self->fire_eye, "shoot", LIST(any_num(6), any_num(7), any_num(8), any_num(9)), 10, true);
-		V_FlxSprite_addAnimation(self->fire_eye, "grow", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 10, false);
-		V_FlxSprite_addAnimation(self->fire_eye, "ungrow", LIST(any_num(5), any_num(4), any_num(3), any_num(2), any_num(1), any_num(0)), 10, false);
+		V_FlxSprite_addAnimation(self->fire_eye, "shoot", LIST_NUMS(6, 7, 8, 9), 10, true);
+		V_FlxSprite_addAnimation(self->fire_eye, "grow", LIST_NUMS(0, 1, 2, 3, 4, 5), 10, false);
+		V_FlxSprite_addAnimation(self->fire_eye, "ungrow", LIST_NUMS(5, 4, 3, 2, 1, 0), 10, false);
 		FlxSprite_play((FlxSprite *)self->fire_eye, "shoot", false);
 		dyn_callv_site(&_dx55, &Briar_Boss_class, dyn_get_site(&_dx54, &Briar_Boss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->fire_eye)});
 		/* Fireballs init MARINA_ANIMS_FIREBALLS */
@@ -982,7 +983,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->fireballs)); i++) {
 			fireball = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)fireball, Briar_Boss_embed_fire_eye, true, false, 16, 16, false);
-			V_FlxSprite_addAnimation(fireball, "move", LIST(any_num(12), any_num(13)), 12, true);
+			V_FlxSprite_addAnimation(fireball, "move", LIST_NUMS(12, 13), 12, true);
 			FlxSprite_play((FlxSprite *)fireball, "move", false);
 			AS3_NN(FlxSprite *, fireball)->exists = false;
 			_t1 = fireball, AS3_NN(FlxSprite *, _t1)->width = (AS3_NN(FlxSprite *, fireball)->height = 6);
@@ -1003,7 +1004,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->dust_explosions)); i++) {
 			dust_explos = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)dust_explos, Briar_Boss_embed_dust_explosion, true, false, 48, 48, false);
-			V_FlxSprite_addAnimation(dust_explos, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+			V_FlxSprite_addAnimation(dust_explos, "explode", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, false);
 			V_FlxGroup_add(self->dust_explosions, (FlxBasic *)dust_explos);
 			AS3_NN(FlxSprite *, dust_explos)->exists = false;
 		}
@@ -1013,14 +1014,14 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->mists)); i++) {
 			mist = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)mist, Briar_Boss_embed_mist, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(mist, "a", LIST(any_num(0), any_num(1)), 5, true);
+			V_FlxSprite_addAnimation(mist, "a", LIST_NUMS(0, 1), 5, true);
 			FlxSprite_play((FlxSprite *)mist, "a", false);
 			AS3_NN(FlxSprite *, mist)->exists = false;
 			V_FlxGroup_add(self->mists, (FlxBasic *)mist);
 		}
 		dyn_callv_site(&_dx63, &Briar_Boss_class, dyn_get_site(&_dx62, &Briar_Boss_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->mists)});
 	}
-	for (_l3 = AS3_NN(FlxGroup *, self->fireballs)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_l3 = list_values(AS3_NN(FlxGroup *, self->fireballs)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
 		fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
@@ -1028,7 +1029,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			if ((((AS3_NN(FlxSprite *, fireball)->x < self->tl->x) || (AS3_NN(FlxSprite *, fireball)->x > (self->tl->x + 160))) || (AS3_NN(FlxSprite *, fireball)->y < self->tl->y)) || (AS3_NN(FlxSprite *, fireball)->y > (self->tl->y + 160))) {
 				AS3_NN(FlxSprite *, fireball)->exists = false;
 			}
-			for (_l4 = AS3_NN(FlxGroup *, self->mists)->members, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+			for (_l4 = list_values(AS3_NN(FlxGroup *, self->mists)->members), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 				if (!list_has_item(_l4, _i4))
 					continue;
 				mist = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
@@ -1037,7 +1038,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 				}
 			}
 			/* Check for dust overlap, cause an explosion */
-			for (_l5 = AS3_NN(FlxGroup *, self->dusts)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+			for (_l5 = list_values(AS3_NN(FlxGroup *, self->dusts)->members), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 				if (!list_has_item(_l5, _i5))
 					continue;
 				dust = AS3_ITEM_TO(Dust *, List_get(_l5, _i5), List_getObj(_l5, _i5), &Dust_class);
@@ -1176,7 +1177,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		AS3_NN(Dust *, dust_ref)->y = (self->tl->y + ((Number)16 * 5));
 		FlxGroup_setAll((FlxGroup *)self->dusts, "frame", any_num(Dust_EMPTY_FRAME), true);
 		FlxGroup_setAll((FlxGroup *)self->dusts, "exists", any_bool(true), true);
-		for (_l8 = AS3_NN(FlxGroup *, self->dusts)->members, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
+		for (_l8 = list_values(AS3_NN(FlxGroup *, self->dusts)->members), _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
 			if (!list_has_item(_l8, _i8))
 				continue;
 			dust = AS3_ITEM_TO(Dust *, List_get(_l8, _i8), List_getObj(_l8, _i8), &Dust_class);
@@ -1199,7 +1200,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_obj(fireball), any_obj(self->player), any_obj(AS3_NN(FlxSprite *, fireball)->velocity), 45);
 			}
 		}
-		for (_l9 = AS3_NN(FlxGroup *, self->dust_explosions)->members, _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
+		for (_l9 = list_values(AS3_NN(FlxGroup *, self->dust_explosions)->members), _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
 			if (!list_has_item(_l9, _i9))
 				continue;
 			dust_explos = AS3_ITEM_TO(FlxSprite *, List_get(_l9, _i9), List_getObj(_l9, _i9), &FlxSprite_class);
@@ -1253,7 +1254,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 		}
 		break;
 	case 7:
-		for (_l10 = AS3_NN(FlxGroup *, self->dusts)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+		for (_l10 = list_values(AS3_NN(FlxGroup *, self->dusts)->members), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 			if (!list_has_item(_l10, _i10))
 				continue;
 			dust = AS3_ITEM_TO(Dust *, List_get(_l10, _i10), List_getObj(_l10, _i10), &Dust_class);
@@ -1262,7 +1263,7 @@ void Briar_Boss_state_atk_happy(Briar_Boss *self)
 			}
 		}
 		FlxSprite_play((FlxSprite *)self->fire_eye, "ungrow", false);
-		for (_l11 = AS3_NN(FlxGroup *, self->mists)->members, _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
+		for (_l11 = list_values(AS3_NN(FlxGroup *, self->mists)->members), _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
 			if (!list_has_item(_l11, _i11))
 				continue;
 			mist = AS3_ITEM_TO(FlxSprite *, List_get(_l11, _i11), List_getObj(_l11, _i11), &FlxSprite_class);
@@ -1440,7 +1441,7 @@ void Briar_Boss_init_pre_thorn(Briar_Boss *self, int32_t x, int32_t y)
 	AS3_SELF(self);
 	AS3_STORE_FIELD(FlxSprite *, self, self->pre_thorn, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->pre_thorn, Briar_Boss_embed_ground_thorn, false, false, 32, 16, false);
-	V_FlxSprite_addAnimation(self->pre_thorn, "move", LIST(any_num(6), any_num(7), any_num(8)), 6, true);
+	V_FlxSprite_addAnimation(self->pre_thorn, "move", LIST_NUMS(6, 7, 8), 6, true);
 	FlxSprite_play((FlxSprite *)self->pre_thorn, "move", false);
 	AS3_NN(FlxSprite *, self->pre_thorn)->x = (self->tl->x + x);
 	AS3_NN(FlxSprite *, self->pre_thorn)->y = (self->tl->y + y);

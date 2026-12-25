@@ -75,6 +75,7 @@ const As3Class NPC_Data_EN_class = {
 	"NPC_Data_EN", NULL, (void *(*)(void))NPC_Data_EN_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "data::NPC_Data_EN",
 };
 
 NPC_Data_EN *NPC_Data_EN_new(void)

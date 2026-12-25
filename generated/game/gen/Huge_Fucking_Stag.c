@@ -59,6 +59,7 @@ const As3Class Huge_Fucking_Stag_class = {
 	.gvt = &Huge_Fucking_Stag_gvt,
 	.gcRefs = Huge_Fucking_Stag_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.interactive.npc::Huge_Fucking_Stag",
 };
 
 Huge_Fucking_Stag *Huge_Fucking_Stag_new(As3List *a)
@@ -101,7 +102,7 @@ void Huge_Fucking_Stag_ctor(Huge_Fucking_Stag *self, As3List *a)
 {
 	SUPER(AnoSprite_ctor((AnoSprite *)self, a));
 	FlxSprite_loadGraphic((FlxSprite *)self, Huge_Fucking_Stag_embed_stag, true, false, 64, 80, false);
-	V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(1), any_num(2)), 4, true);
+	V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0, 1, 2), 4, true);
 	FlxSprite_play((FlxSprite *)self, "a", false);
 	if ((Math_random() < 0.01) || (((AS3_NN(Keyboard *, FlxG_keys)->Q && AS3_NN(Keyboard *, FlxG_keys)->W) && AS3_NN(Keyboard *, FlxG_keys)->E))) {
 	} else {

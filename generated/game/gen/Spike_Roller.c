@@ -82,6 +82,7 @@ const As3Class Spike_Roller_class = {
 	.gvt = &Spike_Roller_gvt,
 	.gcRefs = Spike_Roller_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.crowd::Spike_Roller",
 };
 
 Spike_Roller *Spike_Roller_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -184,17 +185,17 @@ void Spike_Roller_ctor(Spike_Roller *self, As3Xml *_xml, Player *_player, Any _p
 		;
 	}
 	/* ADd spike roller animations */
-	V_FlxSprite_addAnimation(self, "roll_l", LIST(any_num(0), any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self, "roll_r", LIST(any_num(0), any_num(1)), 5, true);
+	V_FlxSprite_addAnimation(self, "roll_l", LIST_NUMS(0, 1), 5, true);
+	V_FlxSprite_addAnimation(self, "roll_r", LIST_NUMS(0, 1), 5, true);
 	/* DEFAULT RIGHT */
-	V_FlxSprite_addAnimation(self, "roll_d", LIST(any_num(0), any_num(1)), 5, true);
+	V_FlxSprite_addAnimation(self, "roll_d", LIST_NUMS(0, 1), 5, true);
 	/* DEFAULT DOWN */
-	V_FlxSprite_addAnimation(self, "roll_u", LIST(any_num(0), any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self, "idle", LIST(any_num(0)), 0, true);
+	V_FlxSprite_addAnimation(self, "roll_u", LIST_NUMS(0, 1), 5, true);
+	V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	/* add shadow animations */
-	V_FlxSprite_addAnimation(self->my_shadow, "hiding", LIST(any_num(0)), 0, true);
-	V_FlxSprite_addAnimation(self->my_shadow, "fall", LIST(any_num(0)), 2, true);
+	V_FlxSprite_addAnimation(self->my_shadow, "hiding", LIST_NUMS(0), 0, true);
+	V_FlxSprite_addAnimation(self->my_shadow, "fall", LIST_NUMS(0), 2, true);
 	FlxSprite_play((FlxSprite *)self->my_shadow, "hiding", false);
 	FlxObject_flicker((FlxObject *)self->my_shadow, (-1));
 	self->visible = (AS3_NN(FlxSprite *, self->my_shadow)->visible = false);

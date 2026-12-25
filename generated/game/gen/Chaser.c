@@ -62,6 +62,7 @@ const As3Class Chaser_class = {
 	.gvt = &Chaser_gvt,
 	.gcRefs = Chaser_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.enemy.etc::Chaser",
 };
 
 Chaser *Chaser_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -127,10 +128,10 @@ void Chaser_ctor(Chaser *self, As3Xml *_xml, Player *_player, Any _parent)
 	} else {
 		FlxSprite_set_frame((FlxSprite *)self, 4);
 	}
-	V_FlxSprite_addAnimation(self, "d", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(self, "r", LIST(any_num(6), any_num(7)), 8, true);
-	V_FlxSprite_addAnimation(self, "u", LIST(any_num(8), any_num(9)), 8, true);
-	V_FlxSprite_addAnimation(self, "l", LIST(any_num(10), any_num(11)), 8, true);
+	V_FlxSprite_addAnimation(self, "d", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(self, "r", LIST_NUMS(6, 7), 8, true);
+	V_FlxSprite_addAnimation(self, "u", LIST_NUMS(8, 9), 8, true);
+	V_FlxSprite_addAnimation(self, "l", LIST_NUMS(10, 11), 8, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Chaser_on_anim_change));
 }
 

@@ -11,6 +11,7 @@ const As3Class Parabola_Thing_class = {
 	"Parabola_Thing", NULL, NULL,
 	.gcRefs = Parabola_Thing_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "helper::Parabola_Thing",
 };
 
 Parabola_Thing *Parabola_Thing_new(FlxSprite *s, Number _height, Number _period, const char *_property, const char *_subprop)

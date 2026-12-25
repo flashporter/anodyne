@@ -9,6 +9,7 @@ const As3Class ObjectPool_class = {
 	"ObjectPool", NULL, NULL,
 	.gcRefs = ObjectPool_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.system::ObjectPool",
 };
 
 ObjectPool *ObjectPool_new(const void *ObjectClass)

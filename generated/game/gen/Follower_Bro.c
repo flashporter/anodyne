@@ -57,6 +57,7 @@ const As3Class Follower_Bro_class = {
 	.gvt = &Follower_Bro_gvt,
 	.gcRefs = Follower_Bro_gcRefs,
 	.gcRefCount = 31,
+	.qualified = "entity.enemy.etc::Follower_Bro",
 };
 
 Follower_Bro *Follower_Bro_new(As3Xml *_xml, Player *p)
@@ -107,7 +108,7 @@ void Follower_Bro_ctor(Follower_Bro *self, As3Xml *_xml, Player *p)
 	AS3_STORE_FIELD(Player *, self, self->player_ref, p);
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Follower_Bro_sprite_follower, true, false, 16, 24, false);
-	V_FlxSprite_addAnimation(self, "walk", LIST(any_num(1), any_num(2), any_num(1), any_num(0)), 4, true);
+	V_FlxSprite_addAnimation(self, "walk", LIST_NUMS(1, 2, 1, 0), 4, true);
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	self->immovable = true;
 	As3_traceOn ? as3_trace("makin bro") : (void)0;

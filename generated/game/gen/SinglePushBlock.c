@@ -60,6 +60,7 @@ const As3Class SinglePushBlock_class = {
 	.gvt = &SinglePushBlock_gvt,
 	.gcRefs = SinglePushBlock_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.gadget::SinglePushBlock",
 };
 
 SinglePushBlock *SinglePushBlock_new(int32_t _x, int32_t _y, As3Xml *_xml, Player *_p)

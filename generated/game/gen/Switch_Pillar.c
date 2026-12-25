@@ -58,6 +58,7 @@ const As3Class Switch_Pillar_class = {
 	.gvt = &Switch_Pillar_gvt,
 	.gcRefs = Switch_Pillar_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.gadget::Switch_Pillar",
 };
 
 Switch_Pillar *Switch_Pillar_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -123,8 +124,8 @@ void Switch_Pillar_ctor(Switch_Pillar *self, As3Xml *_xml, Player *_player, Any 
 			FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(self->up_frame));
 		}
 	}
-	V_FlxSprite_addAnimation(self, "dissolve", LIST(any_num(0), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(1)), 15, false);
-	V_FlxSprite_addAnimation(self, "solidify", LIST(any_num(1), any_num(14), any_num(13), any_num(12), any_num(11), any_num(10), any_num(9), any_num(8), any_num(7), any_num(6), any_num(5), any_num(4), any_num(0)), 15, false);
+	V_FlxSprite_addAnimation(self, "dissolve", LIST_NUMS(0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1), 15, false);
+	V_FlxSprite_addAnimation(self, "solidify", LIST_NUMS(1, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 0), 15, false);
 	self->original_state = Registry_pillar_switch_state;
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars))), any_obj(self));
 	self->immovable = true;

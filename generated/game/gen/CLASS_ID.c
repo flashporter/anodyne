@@ -62,6 +62,7 @@ const As3Class CLASS_ID_class = {
 	"CLASS_ID", NULL, (void *(*)(void))CLASS_ID_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "data::CLASS_ID",
 };
 
 CLASS_ID *CLASS_ID_new(void)

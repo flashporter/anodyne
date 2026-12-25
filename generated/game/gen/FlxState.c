@@ -23,6 +23,7 @@ const As3Class FlxState_class = {
 	.gvt = &FlxState_gvt,
 	.gcRefs = FlxState_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "org.flixel::FlxState",
 };
 
 FlxState *FlxState_new(void)

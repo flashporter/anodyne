@@ -5,6 +5,7 @@ const char *StatusEvent_STATUS = "status";
 
 static const GameVT StatusEvent_gvt = {
 	.Event_clone = (void *)StatusEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef StatusEvent_gcRefs[] = {
 	{(uint16_t)offsetof(StatusEvent, type), 0},
@@ -18,6 +19,7 @@ const As3Class StatusEvent_class = {
 	.gvt = &StatusEvent_gvt,
 	.gcRefs = StatusEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "flash.events::StatusEvent",
 };
 
 StatusEvent *StatusEvent_new(const char *type, bool bubbles, bool cancelable, const char *code, const char *level)

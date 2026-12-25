@@ -84,6 +84,7 @@ const As3Class Splitboss_class = {
 	.gvt = &Splitboss_gvt,
 	.gcRefs = Splitboss_gcRefs,
 	.gcRefCount = 48,
+	.qualified = "entity.enemy.apartment::Splitboss",
 };
 
 Splitboss *Splitboss_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -157,16 +158,16 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxSprite *_t2;
 	AS3_STORE_FIELD(FlxGroup *, self, self->DETHBALLZ, FlxGroup_new(12));
 	AS3_STORE_FIELD(FlxGroup *, self, self->copies, FlxGroup_new(2));
-	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_counts, LIST(any_num(2), any_num(1), any_num(4)));
-	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_shots, LIST(any_num(4), any_num(10), any_num(7)));
-	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_timeouts, LIST(any_num(0.7), any_num(0.2), any_num(0.8)));
+	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_counts, LIST_NUMS(2, 1, 4));
+	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_shots, LIST_NUMS(4, 10, 7));
+	AS3_STORE_FIELD(As3List *, self, self->h_dethballz_timeouts, LIST_NUMS(0.7, 0.2, 0.8));
 	AS3_STORE_FIELD(As3List *, self, self->dethball_queue, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->h_dash_vel, LIST(any_num(80), any_num(100), any_num(120)));
-	AS3_STORE_FIELD(As3List *, self, self->h_dash_ball_vel, LIST(any_num(80), any_num(100), any_num(120)));
-	AS3_STORE_FIELD(As3List *, self, self->nr_dashes, LIST(any_num(2), any_num(3), any_num(4)));
-	AS3_STORE_FIELD(As3List *, self, self->h_dash_ball_pos, LIST(any_num(1), any_num(4)));
-	AS3_STORE_FIELD(As3List *, self, self->nr_to_drop, LIST(any_num(2), any_num(3), any_num(4)));
-	AS3_STORE_FIELD(As3List *, self, self->split_vels, LIST(any_num(40), any_num(50), any_num(60)));
+	AS3_STORE_FIELD(As3List *, self, self->h_dash_vel, LIST_NUMS(80, 100, 120));
+	AS3_STORE_FIELD(As3List *, self, self->h_dash_ball_vel, LIST_NUMS(80, 100, 120));
+	AS3_STORE_FIELD(As3List *, self, self->nr_dashes, LIST_NUMS(2, 3, 4));
+	AS3_STORE_FIELD(As3List *, self, self->h_dash_ball_pos, LIST_NUMS(1, 4));
+	AS3_STORE_FIELD(As3List *, self, self->nr_to_drop, LIST_NUMS(2, 3, 4));
+	AS3_STORE_FIELD(As3List *, self, self->split_vels, LIST_NUMS(40, 50, 60));
 	AS3_STORE_FIELD(Point *, self, self->tl, Point_alloc(0, 0));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
@@ -185,11 +186,11 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 		_t2 = DETHBALL, AS3_NN(FlxSprite *, _t2)->height = (AS3_NN(FlxSprite *, DETHBALL)->width = 6);
 		FlxSprite_centerOffsets((FlxSprite *)DETHBALL, true);
 		V_FlxGroup_add(self->DETHBALLZ, (FlxBasic *)DETHBALL);
-		V_FlxSprite_addAnimation(DETHBALL, "pulsate", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
+		V_FlxSprite_addAnimation(DETHBALL, "pulsate", LIST_NUMS(0, 1, 2, 3), 12, true);
 		/* IDLE */
-		V_FlxSprite_addAnimation(DETHBALL, "shoot", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
+		V_FlxSprite_addAnimation(DETHBALL, "shoot", LIST_NUMS(0, 1, 2, 3), 12, true);
 		/* MOVING */
-		V_FlxSprite_addAnimation(DETHBALL, "fizzle", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 12, false);
+		V_FlxSprite_addAnimation(DETHBALL, "fizzle", LIST_NUMS(4, 5, 6, 7), 12, false);
 		/* DISAPEPARING */
 	}
 	FlxGroup_setAll((FlxGroup *)self->DETHBALLZ, "exists", any_bool(false), true);
@@ -198,12 +199,12 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 	self->width -= 8;
 	self->height -= 12;
 	FlxSprite_centerOffsets((FlxSprite *)self, true);
-	V_FlxSprite_addAnimation(self, "float", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 5, true);
+	V_FlxSprite_addAnimation(self, "float", LIST_NUMS(0, 1, 2, 1), 5, true);
 	/* facing downwards, idle */
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(4), any_num(5), any_num(6), any_num(5)), 5, true);
-	V_FlxSprite_addAnimation(self, "dash_r", LIST(any_num(10), any_num(11)), 8, true);
-	V_FlxSprite_addAnimation(self, "dash_d", LIST(any_num(8), any_num(9)), 8, true);
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(0), any_num(3)), 14, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(4, 5, 6, 5), 5, true);
+	V_FlxSprite_addAnimation(self, "dash_r", LIST_NUMS(10, 11), 8, true);
+	V_FlxSprite_addAnimation(self, "dash_d", LIST_NUMS(8, 9), 8, true);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS(0, 3), 14, true);
 	FlxSprite_play((FlxSprite *)self, "float", false);
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->copies)); i++) {
 		copy = FlxSprite_new(0, 0, NULL);
@@ -211,11 +212,11 @@ void Splitboss_ctor(Splitboss *self, As3Xml *_xml, Player *_player, Any _parent)
 		AS3_NN(FlxSprite *, copy)->width -= 8;
 		AS3_NN(FlxSprite *, copy)->height -= 12;
 		FlxSprite_centerOffsets((FlxSprite *)copy, true);
-		V_FlxSprite_addAnimation(copy, "float", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 5, true);
+		V_FlxSprite_addAnimation(copy, "float", LIST_NUMS(0, 1, 2, 1), 5, true);
 		/* copy.addAnimation("hurt", [0, 3], 14); */
-		V_FlxSprite_addAnimation(copy, "idle_r", LIST(any_num(4), any_num(5), any_num(6), any_num(5)), 5, true);
-		V_FlxSprite_addAnimation(copy, "dash_r", LIST(any_num(10), any_num(11)), 8, true);
-		V_FlxSprite_addAnimation(copy, "dash_d", LIST(any_num(8), any_num(9)), 8, true);
+		V_FlxSprite_addAnimation(copy, "idle_r", LIST_NUMS(4, 5, 6, 5), 5, true);
+		V_FlxSprite_addAnimation(copy, "dash_r", LIST_NUMS(10, 11), 8, true);
+		V_FlxSprite_addAnimation(copy, "dash_d", LIST_NUMS(8, 9), 8, true);
 		FlxSprite_play((FlxSprite *)copy, "float", false);
 		FlxSprite_set_alpha(copy, 0.5);
 		AS3_NN(FlxSprite *, copy)->visible = false;
@@ -251,8 +252,10 @@ void Splitboss_update(Splitboss *self)
 	FlxSprite *_t2;
 	Number _t3;
 	Number _t4;
-	uint32_t _i5;
-	As3List *_l5;
+	Number _t5;
+	Number _t6;
+	uint32_t _i7;
+	As3List *_l7;
 	AS3_SELF(self);
 	if (!self->added_to_parent) {
 		self->added_to_parent = true;
@@ -326,13 +329,13 @@ void Splitboss_update(Splitboss *self)
 			self->x = (self->tl->x + 40);
 			self->y = (self->tl->y + 40);
 			r = ((-65) * ((1 - (((Number)self->t_split / tm_split)))));
-			self->x += ((_t3 = r, (_t3 + ((Math_random() * (-2)) * r))));
-			self->y += ((_t4 = r, (_t4 + ((Math_random() * (-2)) * r))));
+			self->x = (_t3 = self->x, (_t3 + ((_t4 = r, (_t4 + ((Math_random() * (-2)) * r))))));
+			self->y = (_t5 = self->y, (_t5 + ((_t6 = r, (_t6 + ((Math_random() * (-2)) * r))))));
 			FlxSprite_set_alpha(self->white_overlay, ((1 - (((Number)self->t_split / tm_split)))));
-			for (_l5 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
-				if (!list_has_item(_l5, _i5))
+			for (_l7 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
+				if (!list_has_item(_l7, _i7))
 					continue;
-				dethball = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
+				dethball = AS3_ITEM_TO(FlxSprite *, List_get(_l7, _i7), List_getObj(_l7, _i7), &FlxSprite_class);
 				if (dethball == NULL) {
 					continue;
 				}
@@ -405,13 +408,13 @@ void Splitboss_do_h_dash(Splitboss *self)
 				self->ctr = 2;
 				FlxSprite_play((FlxSprite *)self, "dash_r", false);
 				FlxSprite_play_sfx((FlxSprite *)self, "dash", false);
-				AS3_NN(FlxPoint *, self->velocity)->x = any_to_num(List_get(self->h_dash_vel, self->phase));
+				AS3_NN(FlxPoint *, self->velocity)->x = List_getNum(self->h_dash_vel, self->phase);
 				self->next_drop = (_t1 = self->tl->x, (_t1 + (16 * Math_random())));
 			}
 		}
 	} else if (self->ctr == 2) {
 		AS3_NN(FlxPoint *, self->offset)->y = ((AS3_NN(FlxPoint *, AS3_NN(Player *, self->player)->offset)->y - AS3_NN(Player *, self->player)->DEFAULT_Y_OFFSET) + self->Y_OFF_R_DASH);
-		if (self->nr_dropped < any_to_num(List_get(self->nr_to_drop, self->phase))) {
+		if (self->nr_dropped < List_getNum(self->nr_to_drop, self->phase)) {
 			/* drop a ball when needed. */
 			if ((self->x > self->next_drop) && (((self->x > self->tl->x) && (self->x < (self->tl->x + 96))))) {
 				DETHBALL = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->DETHBALLZ, NULL), FlxSprite);
@@ -433,10 +436,10 @@ void Splitboss_do_h_dash(Splitboss *self)
 			if (FlxSprite_get_alpha((FlxSprite *)self) == 0) {
 				self->nr_dropped = 0;
 				self->h_dashes_done++;
-				if (self->h_dashes_done >= any_to_num(List_get(self->nr_dashes, self->phase))) {
+				if (self->h_dashes_done >= List_getNum(self->nr_dashes, self->phase)) {
 					self->ctr = 3;
 					self->h_dashes_done = 0;
-					for (_l3 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+					for (_l3 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 						if (!list_has_item(_l3, _i3))
 							continue;
 						DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
@@ -449,7 +452,7 @@ void Splitboss_do_h_dash(Splitboss *self)
 				}
 			}
 		}
-		for (_l4 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+		for (_l4 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 			if (!list_has_item(_l4, _i4))
 				continue;
 			DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
@@ -463,7 +466,7 @@ void Splitboss_do_h_dash(Splitboss *self)
 		/* wait a bit as a warning for the balls */
 		pt = Point_alloc(0, 0);
 		p_pt = Point_alloc(0, 0);
-		for (_l5 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+		for (_l5 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 			if (!list_has_item(_l5, _i5))
 				continue;
 			DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
@@ -473,13 +476,13 @@ void Splitboss_do_h_dash(Splitboss *self)
 				pt->y = AS3_NN(FlxSprite *, DETHBALL)->y;
 				_t6 = p_pt, _t6->x = (_t7 = (AS3_NN(Player *, self->player)->x - 10), (_t7 + (20 * Math_random())));
 				_t8 = p_pt, _t8->y = (_t9 = (AS3_NN(Player *, self->player)->y - 10), (_t9 + (20 * Math_random())));
-				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(pt), any_point(p_pt), any_obj(AS3_NN(FlxSprite *, DETHBALL)->velocity), any_to_num(List_get(self->h_dash_ball_vel, self->phase)));
+				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(any_point(pt), any_point(p_pt), any_obj(AS3_NN(FlxSprite *, DETHBALL)->velocity), List_getNum(self->h_dash_ball_vel, self->phase));
 			}
 		}
 		FlxSprite_play_sfx((FlxSprite *)self, "split", false);
 		self->ctr = 4;
 	} else if (self->ctr == 4) {
-		for (_l10 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+		for (_l10 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 			if (!list_has_item(_l10, _i10))
 				continue;
 			DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
@@ -491,7 +494,7 @@ void Splitboss_do_h_dash(Splitboss *self)
 				}
 				FlxSprite_set_alpha(DETHBALL, (FlxSprite_get_alpha(DETHBALL) - 0.005));
 				if (FlxSprite_get_alpha(DETHBALL) == 0) {
-					for (_l11 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
+					for (_l11 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
 						if (!list_has_item(_l11, _i11))
 							continue;
 						DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l11, _i11), List_getObj(_l11, _i11), &FlxSprite_class);
@@ -542,7 +545,7 @@ void Splitboss_do_h_dethballz(Splitboss *self)
 		/* Set number of balls to appear, and their positions.*/
 		tx = AS3_INT((6 * Math_random()));
 		FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
-		for (iter = 0; iter < any_to_num(List_get(self->h_dethballz_counts, self->phase)); iter++) {
+		for (iter = 0; iter < List_getNum(self->h_dethballz_counts, self->phase); iter++) {
 			DETHBALL = AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->DETHBALLZ, NULL), FlxSprite);
 			if (DETHBALL == NULL) {
 				break;
@@ -557,7 +560,7 @@ void Splitboss_do_h_dethballz(Splitboss *self)
 		/* After a charge period, move the balls. */
 	} else if (self->ctr == 1) {
 		self->t_dethballz += FlxG_elapsed;
-		if (self->t_dethballz > any_to_num(List_get(self->h_dethballz_timeouts, self->phase))) {
+		if (self->t_dethballz > List_getNum(self->h_dethballz_timeouts, self->phase)) {
 			/* sfx pew pew */
 			len = (int32_t)(List_length(AS3_NN(As3List *, self->dethball_queue)));
 			for (iter = 0; iter < len; iter++) {
@@ -569,7 +572,7 @@ void Splitboss_do_h_dethballz(Splitboss *self)
 			self->ctr = 0;
 			self->t_dethballz = 0;
 			self->s_dethballz_times_shot++;
-			if (self->s_dethballz_times_shot >= any_to_num(List_get(self->h_dethballz_shots, self->phase))) {
+			if (self->s_dethballz_times_shot >= List_getNum(self->h_dethballz_shots, self->phase)) {
 				self->ctr = 2;
 				self->s_dethballz_times_shot = 0;
 			}
@@ -589,7 +592,7 @@ void Splitboss_do_h_dethballz(Splitboss *self)
 	}
 	/* Boilerplate overlap with player code. */
 	if (!(AS3_NN(Player *, self->player)->invincible) && (AS3_NN(Player *, self->player)->state != AS3_NN(Player *, self->player)->S_AIR)) {
-		for (_l1 = AS3_NN(FlxGroup *, self->DETHBALLZ)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(AS3_NN(FlxGroup *, self->DETHBALLZ)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			DETHBALL = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -693,8 +696,8 @@ void Splitboss_do_split(Splitboss *self)
 		}
 	} else if (self->ctr == 4) {
 		/* dash the copies horizontally */
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->copy_1)->velocity)->x = (-(any_to_num(List_get(self->split_vels, self->phase))));
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->copy_2)->velocity)->x = any_to_num(List_get(self->split_vels, self->phase));
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->copy_1)->velocity)->x = (-(List_getNum(self->split_vels, self->phase)));
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->copy_2)->velocity)->x = List_getNum(self->split_vels, self->phase);
 		FlxSprite_play_sfx((FlxSprite *)self, "dash", false);
 		if (V_FlxObject_overlaps(self->player, (FlxBasic *)self->copy_1, false, NULL) || V_FlxObject_overlaps(self->player, (FlxBasic *)self->copy_2, false, NULL)) {
 			Player_touchDamage((Player *)self->player, 1, " ");
@@ -714,7 +717,7 @@ void Splitboss_do_split(Splitboss *self)
 		if (!(FlxObject_get_flickering((FlxObject *)self))) {
 			FlxSprite_play_sfx((FlxSprite *)self, "dash", false);
 			FlxSprite_play((FlxSprite *)self, "dash_d", false);
-			AS3_NN(FlxPoint *, self->velocity)->y = any_to_num(List_get(self->split_vels, self->phase));
+			AS3_NN(FlxPoint *, self->velocity)->y = List_getNum(self->split_vels, self->phase);
 			FlxSprite_set_alpha((FlxSprite *)self, (FlxSprite_get_alpha((FlxSprite *)self) - 0.02));
 			if (FlxSprite_get_alpha((FlxSprite *)self) == 0) {
 				FlxSprite_set_alpha((FlxSprite *)self, 1);

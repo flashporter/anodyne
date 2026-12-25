@@ -89,6 +89,7 @@ const As3Class Console_class = {
 	.gvt = &Console_gvt,
 	.gcRefs = Console_gcRefs,
 	.gcRefCount = 37,
+	.qualified = "entity.gadget::Console",
 };
 
 Console *Console_new(int32_t x, int32_t y, As3Xml *_xml, Player *_p)
@@ -144,27 +145,27 @@ void Console_ctor(Console *self, int32_t x, int32_t y, As3Xml *_xml, Player *_p)
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "WINDMILL")) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_embed_windmill_inside, true, false, 48, 48, false);
-		V_FlxSprite_addAnimation(self, "active", LIST(any_num(0), any_num(1)), 5, true);
-		V_FlxSprite_addAnimation(self, "green", LIST(any_num(1)), 3, true);
+		V_FlxSprite_addAnimation(self, "active", LIST_NUMS(0, 1), 5, true);
+		V_FlxSprite_addAnimation(self, "green", LIST_NUMS(1), 3, true);
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((Number)(((int64_t)x + 16)), (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 24, 20, AS3_UINT(0x00ffffff), false, NULL);
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "BLANK") && (Registry_CURRENT_GRID_Y >= 7)) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_sprite_console, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "spaz", LIST(any_num(0), any_num(1), any_num(2)), 20, true);
+		V_FlxSprite_addAnimation(self, "spaz", LIST_NUMS(0, 1, 2), 20, true);
 		FlxSprite_play((FlxSprite *)self, "spaz", false);
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 4, AS3_UINT(0x00ffffff), false, NULL);
 	} else if (as3_streq(Registry_CURRENT_MAP_NAME, "DEBUG") && (Registry_CURRENT_GRID_Y < 3)) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_sprite_console, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "spaz", LIST(any_num(0), any_num(1), any_num(2)), 20, true);
+		V_FlxSprite_addAnimation(self, "spaz", LIST_NUMS(0, 1, 2), 20, true);
 		FlxSprite_play((FlxSprite *)self, "spaz", false);
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, AS3_UINT(x), (uint32_t)(((int64_t)y + 16)), 0xffffffffu, false, NULL);
 		self->do_sound_test = true;
 	} else {
 		FlxSprite_loadGraphic((FlxSprite *)self, Console_sprite_console, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "active", LIST(any_num(0), any_num(1)), 5, true);
-		V_FlxSprite_addAnimation(self, "green", LIST(any_num(2)), 3, true);
+		V_FlxSprite_addAnimation(self, "active", LIST_NUMS(0, 1), 5, true);
+		V_FlxSprite_addAnimation(self, "green", LIST_NUMS(2), 3, true);
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new(x, (Number)(((int64_t)y + 16)), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 4, AS3_UINT(0x00ffffff), false, NULL);
 	}
@@ -247,7 +248,7 @@ void Console_sound_test(Console *self)
 		AS3_STORE_FIELD(FlxSprite *, self, self->sound_select_1, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sound_select_1, PauseState_arrows_sprite, true, false, 7, 7, false);
 		_t2 = self->sound_select_1, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->scrollFactor, FlxPoint_new(0, 0));
-		V_FlxSprite_addAnimation(self->sound_select_1, "flash", LIST(any_num(0), any_num(1)), 12, true);
+		V_FlxSprite_addAnimation(self->sound_select_1, "flash", LIST_NUMS(0, 1), 12, true);
 		FlxSprite_play((FlxSprite *)self->sound_select_1, "flash", false);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sound_select_1)->scale)->x = (-1);
 		AS3_NN(FlxSprite *, self->sound_select_1)->x = (AS3_NN(FlxBitmapFont *, self->sound_text)->x + 4);

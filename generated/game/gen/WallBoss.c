@@ -112,6 +112,7 @@ const As3Class WallBoss_class = {
 	.gvt = &WallBoss_gvt,
 	.gcRefs = WallBoss_gcRefs,
 	.gcRefCount = 49,
+	.qualified = "entity.enemy.crowd::WallBoss",
 };
 
 WallBoss *WallBoss_new(As3Xml *_x, Player *_p, Any _s)
@@ -222,16 +223,16 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	self->cid = CLASS_ID_WALLBOSS;
 	AS3_STORE_FIELD(FlxGroup *, self, self->death_explosions, FlxGroup_new(4));
 	AS3_STORE_FIELD(FlxGroup *, self, self->face_bullets, FlxGroup_new(8));
-	AS3_STORE_FIELD(As3List *, self, self->nr_bullets, LIST(any_num(5), any_num(6), any_num(8)));
+	AS3_STORE_FIELD(As3List *, self, self->nr_bullets, LIST_NUMS(5, 6, 8));
 	AS3_STORE_FIELD(Point *, self, self->lhand_init_pt, Point_alloc(0, 0));
 	AS3_STORE_FIELD(Point *, self, self->rhand_init_pt, Point_alloc(0, 0));
 	AS3_STORE_FIELD(FlxSprite *, self, self->lhand_poof, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->rhand_poof, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_FIELD(As3List *, self, self->max_nr_pushes, LIST(any_num(2), any_num(3), any_num(3)));
-	AS3_STORE_FIELD(As3List *, self, self->push_y_vel, LIST(any_num(60), any_num(90), any_num(120)));
-	AS3_STORE_FIELD(As3List *, self, self->p_double_push, LIST(any_num(0.5), any_num(0.7), any_num(0.8)));
+	AS3_STORE_FIELD(As3List *, self, self->max_nr_pushes, LIST_NUMS(2, 3, 3));
+	AS3_STORE_FIELD(As3List *, self, self->push_y_vel, LIST_NUMS(60, 90, 120));
+	AS3_STORE_FIELD(As3List *, self, self->p_double_push, LIST_NUMS(0.5, 0.7, 0.8));
 	self->s_hand_stomp_rhand = (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)));
-	AS3_STORE_FIELD(As3List *, self, self->max_nr_falls, LIST(any_num(2), any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->max_nr_falls, LIST_NUMS(2, 3, 4));
 	AS3_STORE_FIELD(FlxSprite *, self, self->h_laser, FlxSprite_new(0, 0, NULL));
 	/* boilerplate */
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _x);
@@ -248,14 +249,14 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	AS3_STORE_FIELD(FlxSprite *, self, self->rhand, FlxSprite_new((self->tl->x + ((Number)16 * 6)), (self->tl->y + 16), NULL));
 	/* init wall entities */
 	FlxSprite_loadGraphic((FlxSprite *)self->wall, WallBoss_wall_sprite, true, false, 160, 32, false);
-	V_FlxSprite_addAnimation(self->wall, "move", LIST(any_num(0), any_num(1)), 4, true);
+	V_FlxSprite_addAnimation(self->wall, "move", LIST_NUMS(0, 1), 4, true);
 	FlxSprite_play((FlxSprite *)self->wall, "move", false);
 	AS3_NN(FlxSprite *, self->wall)->immovable = true;
 	/* Death explosions */
 	for (ctr = 0; (int64_t)ctr < (int64_t)(FlxGroup_get_maxSize(self->death_explosions)); ctr++) {
 		de = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)de, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
-		V_FlxSprite_addAnimation(de, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(4)), 14, false);
+		V_FlxSprite_addAnimation(de, "explode", LIST_NUMS(0, 1, 2, 3, 4, 4), 14, false);
 		AS3_NN(FlxSprite *, de)->visible = false;
 		V_FlxGroup_add(self->death_explosions, (FlxBasic *)de);
 	}
@@ -264,22 +265,22 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	/* init face entities */
 	FlxSprite_loadGraphic((FlxSprite *)self->face, WallBoss_face_sprite, true, false, 64, 32, false);
 	AS3_NN(FlxSprite *, self->face)->immovable = true;
-	V_FlxSprite_addAnimation(self->face, "normal", LIST(any_num(0), any_num(2)), 5, true);
-	V_FlxSprite_addAnimation(self->face, "hurt", LIST(any_num(3), any_num(5)), 14, true);
-	V_FlxSprite_addAnimation(self->face, "charge", LIST(any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self->face, "shoot", LIST(any_num(4)), 10, true);
+	V_FlxSprite_addAnimation(self->face, "normal", LIST_NUMS(0, 2), 5, true);
+	V_FlxSprite_addAnimation(self->face, "hurt", LIST_NUMS(3, 5), 14, true);
+	V_FlxSprite_addAnimation(self->face, "charge", LIST_NUMS(1), 5, true);
+	V_FlxSprite_addAnimation(self->face, "shoot", LIST_NUMS(4), 10, true);
 	FlxSprite_play((FlxSprite *)self->face, "normal", false);
 	for (ctr = 0; (int64_t)ctr < (int64_t)(FlxGroup_get_maxSize(self->face_bullets)); ctr++) {
 		b = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)b, WallBoss_bullet_sprite, true, false, 8, 8, false);
-		V_FlxSprite_addAnimation(b, "move", LIST(any_num(0), any_num(1)), 12, true);
-		V_FlxSprite_addAnimation(b, "explode", LIST(any_num(2), any_num(3), any_num(4)), 10, false);
+		V_FlxSprite_addAnimation(b, "move", LIST_NUMS(0, 1), 12, true);
+		V_FlxSprite_addAnimation(b, "explode", LIST_NUMS(2, 3, 4), 10, false);
 		FlxSprite_play((FlxSprite *)b, "move", false);
 		_t2 = b, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->my_shadow, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_make_shadow("8_small", false, 8)));
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->visible = true;
 		AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, b)->my_shadow)->exists = false;
-		V_FlxSprite_addAnimation(b, "get_small", LIST(any_num(4), any_num(3), any_num(2), any_num(1), any_num(0)), 12, false);
-		V_FlxSprite_addAnimation(b, "get_big", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
+		V_FlxSprite_addAnimation(b, "get_small", LIST_NUMS(4, 3, 2, 1, 0), 12, false);
+		V_FlxSprite_addAnimation(b, "get_big", LIST_NUMS(0, 1, 2, 3, 4), 12, false);
 		FlxSprite_play((FlxSprite *)(AS3_NN(FlxSprite *, b)->my_shadow), "get_small", false);
 		dyn_callv_site(&_dx2, &WallBoss_class, dyn_get_site(&_dx1, &WallBoss_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(AS3_NN(FlxSprite *, b)->my_shadow)});
 		V_FlxGroup_add(self->face_bullets, (FlxBasic *)b);
@@ -290,15 +291,15 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	FlxSprite_loadGraphic((FlxSprite *)self->lhand, WallBoss_l_hand_sprite, true, false, 32, 32, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->rhand, WallBoss_r_hand_sprite, true, false, 32, 32, false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->scale)->x = (-1);
-	V_FlxSprite_addAnimation(self->lhand, "idle", LIST(any_num(0)), 0, true);
-	V_FlxSprite_addAnimation(self->lhand, "stomp", LIST(any_num(1)), 0, true);
-	V_FlxSprite_addAnimation(self->lhand, "push", LIST(any_num(3)), 0, true);
-	V_FlxSprite_addAnimation(self->lhand, "shoot", LIST(any_num(2)), 0, true);
+	V_FlxSprite_addAnimation(self->lhand, "idle", LIST_NUMS(0), 0, true);
+	V_FlxSprite_addAnimation(self->lhand, "stomp", LIST_NUMS(1), 0, true);
+	V_FlxSprite_addAnimation(self->lhand, "push", LIST_NUMS(3), 0, true);
+	V_FlxSprite_addAnimation(self->lhand, "shoot", LIST_NUMS(2), 0, true);
 	FlxSprite_play((FlxSprite *)self->lhand, "idle", false);
-	V_FlxSprite_addAnimation(self->rhand, "idle", LIST(any_num(0)), 0, true);
-	V_FlxSprite_addAnimation(self->rhand, "stomp", LIST(any_num(1)), 0, true);
-	V_FlxSprite_addAnimation(self->rhand, "push", LIST(any_num(3)), 0, true);
-	V_FlxSprite_addAnimation(self->rhand, "shoot", LIST(any_num(2)), 0, true);
+	V_FlxSprite_addAnimation(self->rhand, "idle", LIST_NUMS(0), 0, true);
+	V_FlxSprite_addAnimation(self->rhand, "stomp", LIST_NUMS(1), 0, true);
+	V_FlxSprite_addAnimation(self->rhand, "push", LIST_NUMS(3), 0, true);
+	V_FlxSprite_addAnimation(self->rhand, "shoot", LIST_NUMS(2), 0, true);
 	FlxSprite_play((FlxSprite *)self->rhand, "idle", false);
 	self->lhand_init_pt->y = AS3_NN(FlxSprite *, self->lhand)->y;
 	self->lhand_init_pt->x = AS3_NN(FlxSprite *, self->lhand)->x;
@@ -317,15 +318,15 @@ void WallBoss_ctor(WallBoss *self, As3Xml *_x, Player *_p, Any _s)
 	/* Hand poofs */
 	FlxSprite_loadGraphic((FlxSprite *)self->lhand_poof, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->rhand_poof, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
-	V_FlxSprite_addAnimation(self->lhand_poof, "poof", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(4)), 12, false);
+	V_FlxSprite_addAnimation(self->lhand_poof, "poof", LIST_NUMS(0, 1, 2, 3, 4, 4), 12, false);
 	/* Last frame should be empty */
-	V_FlxSprite_addAnimation(self->rhand_poof, "poof", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(4)), 12, false);
+	V_FlxSprite_addAnimation(self->rhand_poof, "poof", LIST_NUMS(0, 1, 2, 3, 4, 4), 12, false);
 	AS3_NN(FlxSprite *, self->lhand_poof)->exists = false;
 	AS3_NN(FlxSprite *, self->rhand_poof)->exists = false;
 	/* Load laser anims */
 	FlxSprite_loadGraphic((FlxSprite *)self->h_laser, WallBoss_laser_sprite, true, false, 64, 10, false);
-	V_FlxSprite_addAnimation(self->h_laser, "charge", LIST(any_num(0)), 12, true);
-	V_FlxSprite_addAnimation(self->h_laser, "move", LIST(any_num(1), any_num(2)), 12, true);
+	V_FlxSprite_addAnimation(self->h_laser, "charge", LIST_NUMS(0), 12, true);
+	V_FlxSprite_addAnimation(self->h_laser, "move", LIST_NUMS(1, 2), 12, true);
 	FlxSprite_play((FlxSprite *)self->h_laser, "charge", false);
 	AS3_NN(FlxSprite *, self->h_laser)->visible = false;
 	/* Add to parent draw group */
@@ -490,7 +491,7 @@ void WallBoss_update(WallBoss *self)
 			FlxSprite_play((FlxSprite *)self->face, "shoot", false);
 			FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
 			FlxGroup_setAll((FlxGroup *)self->face_bullets, "exists", any_bool(true), true);
-			for (_l6 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+			for (_l6 = list_values(AS3_NN(FlxGroup *, self->face_bullets)->members), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 				if (!list_has_item(_l6, _i6))
 					continue;
 				s = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
@@ -514,7 +515,7 @@ void WallBoss_update(WallBoss *self)
 		/* release bullets and chek for collisions. return to normal state */
 		/* when all bullets have hit the ground. */
 	} else if (self->s_face == self->s_face_shoot) {
-		for (_l13 = AS3_NN(FlxGroup *, self->face_bullets)->members, _i13 = 0; _l13 != NULL && _i13 < _l13->length; _i13++) {
+		for (_l13 = list_values(AS3_NN(FlxGroup *, self->face_bullets)->members), _i13 = 0; _l13 != NULL && _i13 < _l13->length; _i13++) {
 			if (!list_has_item(_l13, _i13))
 				continue;
 			s = AS3_ITEM_TO(FlxSprite *, List_get(_l13, _i13), List_getObj(_l13, _i13), &FlxSprite_class);
@@ -613,7 +614,7 @@ void WallBoss_update(WallBoss *self)
 			self->t_float = 0;
 			WallBoss_choose_attack((WallBoss *)self);
 			if (self->s_hand == self->s_hand_push) {
-				self->nr_pushes = AS3_INT(any_to_num(List_get(self->max_nr_pushes, self->cur_phase)));
+				self->nr_pushes = AS3_INT(List_getNum(self->max_nr_pushes, self->cur_phase));
 			}
 		}
 		_t15 = self->lhand, AS3_NN(FlxSprite *, _t15)->y = (_t16 = (self->lhand_init_pt->y + 4), (_t16 + (sin((self->t_float * 6.28)) * 8)));
@@ -648,13 +649,13 @@ void WallBoss_update(WallBoss *self)
 				if (self->push_type != 1) {
 					FlxSprite_play((FlxSprite *)self->rhand, "push", false);
 					FlxSprite_play_sfx((FlxSprite *)self, "push", false);
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = any_to_num(List_get(self->push_y_vel, self->cur_phase));
+					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->rhand)->velocity)->y = List_getNum(self->push_y_vel, self->cur_phase);
 					_t19 = AS3_NN(FlxSprite *, self->rhand)->velocity, AS3_NN(FlxPoint *, _t19)->x = (_t20 = (-20), (_t20 - (40 * Math_random())));
 				}
 				if (self->push_type != 0) {
 					FlxSprite_play((FlxSprite *)self->lhand, "push", false);
 					FlxSprite_play_sfx((FlxSprite *)self, "push", false);
-					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = any_to_num(List_get(self->push_y_vel, self->cur_phase));
+					AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->lhand)->velocity)->y = List_getNum(self->push_y_vel, self->cur_phase);
 					_t21 = AS3_NN(FlxSprite *, self->lhand)->velocity, AS3_NN(FlxPoint *, _t21)->x = (20 + (40 * Math_random()));
 				}
 				self->ctr_hand_push++;
@@ -705,7 +706,7 @@ void WallBoss_update(WallBoss *self)
 			FlxSprite_play((FlxSprite *)self->rhand, "stomp", false);
 			if ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self->rhand), "y", (self->tl->y + 16), 0.5)) {
 				self->ctr_hand_stomp++;
-				self->nr_falls = AS3_INT(any_to_num(List_get(self->max_nr_falls, self->cur_phase)));
+				self->nr_falls = AS3_INT(List_getNum(self->max_nr_falls, self->cur_phase));
 				_t24 = AS3_NN(FlxSprite *, self->lhand)->my_shadow, AS3_NN(FlxSprite *, _t24)->visible = (AS3_NN(FlxSprite *, AS3_NN(FlxSprite *, self->rhand)->my_shadow)->visible = true);
 			}
 			/* Stomp the rhand back and forth, have the lhand sort of follow the player */
@@ -894,7 +895,7 @@ void WallBoss_update(WallBoss *self)
 		FlxSprite_set_alpha(AS3_NN(FlxSprite *, self->lhand)->my_shadow, (FlxSprite_get_alpha(AS3_NN(FlxSprite *, self->lhand)->my_shadow) - self->fade_out_alpha_rate));
 		if (self->death_explosion_timer < 0) {
 			self->death_explosion_timer = self->tm_de;
-			for (_l34 = AS3_NN(FlxGroup *, self->death_explosions)->members, _i34 = 0; _l34 != NULL && _i34 < _l34->length; _i34++) {
+			for (_l34 = list_values(AS3_NN(FlxGroup *, self->death_explosions)->members), _i34 = 0; _l34 != NULL && _i34 < _l34->length; _i34++) {
 				if (!list_has_item(_l34, _i34))
 					continue;
 				de = AS3_ITEM_TO(FlxSprite *, List_get(_l34, _i34), List_getObj(_l34, _i34), &FlxSprite_class);
@@ -993,13 +994,13 @@ int32_t WallBoss_break_ground(WallBoss *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	tile_indices = LIST(any_num(62), any_num(63), any_num(64), any_num(65), any_num(66), any_num(67));
+	tile_indices = LIST_NUMS(62, 63, 64, 65, 66, 67);
 	cracked_index = 71;
 	is_broken = false;
-	for (_l1 = tile_indices, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(tile_indices), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		index_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
+		index_ = AS3_INT(List_getNum(_l1, _i1));
 		tm = AS3_ANY_TO(FlxTilemap *, dyn_get_site(&_dx25, &WallBoss_class, self->parent, "curMapBuf"), &FlxTilemap_class);
 		if ((int64_t)(FlxTilemap_getTileByIndex((FlxTilemap *)tm, AS3_UINT(index_))) != (int64_t)cracked_index) {
 			FlxTilemap_setTileByIndex((FlxTilemap *)tm, AS3_UINT(index_), AS3_UINT(cracked_index), true);
@@ -1018,7 +1019,7 @@ int32_t WallBoss_break_ground(WallBoss *self)
 void WallBoss_set_next_push(WallBoss *self)
 {
 	AS3_SELF(self);
-	if (Math_random() < any_to_num(List_get(self->p_double_push, self->cur_phase))) {
+	if (Math_random() < List_getNum(self->p_double_push, self->cur_phase)) {
 		self->push_type = 2;
 		/* Both hands */
 	} else {

@@ -58,6 +58,7 @@ const As3Class Red_Walker_class = {
 	.gvt = &Red_Walker_gvt,
 	.gcRefs = Red_Walker_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.etc::Red_Walker",
 };
 
 Red_Walker *Red_Walker_new(As3Xml *_xml, Player *_player)
@@ -103,7 +104,7 @@ void Red_Walker_ctor(Red_Walker *self, As3Xml *_xml, Player *_player)
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Red_Walker_sprite_redwalker, true, false, 32, 48, false);
-	V_FlxSprite_addAnimation(self, "walk", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 5, true);
+	V_FlxSprite_addAnimation(self, "walk", LIST_NUMS(0, 1, 2, 3, 4), 5, true);
 	FlxSprite_play((FlxSprite *)self, "walk", false);
 	_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (5 + (15 * Math_random()));
 	self->_curFrame = AS3_UINT(AS3_INT((5 * Math_random())));

@@ -17,6 +17,7 @@ const As3Class ScreenFade_class = {
 	"ScreenFade", NULL, NULL,
 	.gcRefs = ScreenFade_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "helper::ScreenFade",
 };
 
 ScreenFade *ScreenFade_new(int32_t width, int32_t height, FlxState *_parent, int32_t _type)
@@ -99,15 +100,15 @@ int32_t ScreenFade_do_effect(ScreenFade *self)
 			break;
 		case 1:
 			_t3 = as3_alloc(sizeof(Rectangle));
-			*_t3 = BitmapData_get_rect(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData);
-			BitmapData_copyPixels((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), (const BitmapData *)AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData, BitmapData_get_rect(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData), Rectangle_get_topLeft(_t3), false);
+			*_t3 = BitmapData_get_rect(Bitmap_get_bitmapData(self->thing_to_draw));
+			BitmapData_copyPixels((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), (const BitmapData *)Bitmap_get_bitmapData(self->thing_to_draw), BitmapData_get_rect(Bitmap_get_bitmapData(self->thing_to_draw)), Rectangle_get_topLeft(_t3), false);
 			self->cur++;
 			return ScreenFade_fx_downsample((ScreenFade *)self, self->cur, self->rate);
 			break;
 		case 2:
 			_t4 = as3_alloc(sizeof(Rectangle));
-			*_t4 = BitmapData_get_rect(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData);
-			BitmapData_copyPixels((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), (const BitmapData *)AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData, BitmapData_get_rect(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData), Rectangle_get_topLeft(_t4), false);
+			*_t4 = BitmapData_get_rect(Bitmap_get_bitmapData(self->thing_to_draw));
+			BitmapData_copyPixels((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), (const BitmapData *)Bitmap_get_bitmapData(self->thing_to_draw), BitmapData_get_rect(Bitmap_get_bitmapData(self->thing_to_draw)), Rectangle_get_topLeft(_t4), false);
 			self->cur--;
 			return ScreenFade_fx_downsample((ScreenFade *)self, self->cur, self->rate);
 			;
@@ -161,17 +162,17 @@ int32_t ScreenFade_fx_downsample(ScreenFade *self, int32_t stride, int32_t max)
 	/* prevent infinite loop */
 	for (y = 0; y < self->height; y += stride) {
 		for (x = 0; x < self->width; x += stride) {
-			next_color = BitmapData_getPixel32((BitmapData *)(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData), x, y);
+			next_color = BitmapData_getPixel32((BitmapData *)(Bitmap_get_bitmapData(self->thing_to_draw)), x, y);
 			for (_x = x; _x < ((int64_t)x + stride); _x++) {
 				for (_y = y; _y < ((int64_t)y + stride); _y++) {
-					BitmapData_setPixel32((BitmapData *)(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData), _x, _y, next_color);
+					BitmapData_setPixel32((BitmapData *)(Bitmap_get_bitmapData(self->thing_to_draw)), _x, _y, next_color);
 				}
 			}
 		}
 	}
 	_t1 = as3_alloc(sizeof(Rectangle));
-	*_t1 = BitmapData_get_rect(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData);
-	BitmapData_copyPixels((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), (const BitmapData *)AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData, BitmapData_get_rect(AS3_NN(Bitmap *, self->thing_to_draw)->bitmapData), Rectangle_get_topLeft(_t1), false);
+	*_t1 = BitmapData_get_rect(Bitmap_get_bitmapData(self->thing_to_draw));
+	BitmapData_copyPixels((BitmapData *)(AS3_NN(FlxCamera *, FlxG_camera)->buffer), (const BitmapData *)Bitmap_get_bitmapData(self->thing_to_draw), BitmapData_get_rect(Bitmap_get_bitmapData(self->thing_to_draw)), Rectangle_get_topLeft(_t1), false);
 	if (self->type == ScreenFade_T_DS) {
 		if (stride > max) {
 			return ScreenFade_DONE;

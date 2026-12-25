@@ -59,6 +59,7 @@ const As3Class Wall_Laser_class = {
 	.gvt = &Wall_Laser_gvt,
 	.gcRefs = Wall_Laser_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.etc::Wall_Laser",
 };
 
 Wall_Laser *Wall_Laser_new(int32_t _x, int32_t _y, const char *_type, int32_t _local_id)
@@ -113,8 +114,8 @@ void Wall_Laser_ctor(Wall_Laser *self, int32_t _x, int32_t _y, const char *_type
 	if (as3_str_indexOf(AS3_NN(const char *, _type), "left", 0) != (-1)) {
 		self->dir_type = (int32_t)((*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)));
 		/* loadGraphic(Wall_Laser_Sprite, true, false, 16, 16); */
-		V_FlxSprite_addAnimation(self, "blink", LIST(any_num(0), any_num(1)), 4, true);
-		V_FlxSprite_addAnimation(self, "charge", LIST(any_num(1), any_num(2), any_num(1), any_num(3)), 6, true);
+		V_FlxSprite_addAnimation(self, "blink", LIST_NUMS(0, 1), 4, true);
+		V_FlxSprite_addAnimation(self, "charge", LIST_NUMS(1, 2, 1, 3), 6, true);
 	}
 	AS3_STORE_FIELD(FlxSprite *, self, self->laser, FlxSprite_new((self->x - Registry_SCREEN_WIDTH_IN_PIXELS), self->y, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->laser, AS3_UINT(Registry_SCREEN_WIDTH_IN_PIXELS), 16, 0xffffffffu, false, NULL);

@@ -62,6 +62,7 @@ const As3Class Black_Thing_class = {
 	.gvt = &Black_Thing_gvt,
 	.gcRefs = Black_Thing_gcRefs,
 	.gcRefCount = 37,
+	.qualified = "entity.interactive::Black_Thing",
 };
 
 Black_Thing *Black_Thing_new(As3List *a)
@@ -124,7 +125,7 @@ void Black_Thing_ctor(Black_Thing *self, As3List *a)
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "FOREST")) {
 		self->is_green = true;
 		FlxSprite_loadGraphic((FlxSprite *)self, Forest_NPC_embed_forest_npcs, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "walk", LIST(any_num(32), any_num(33)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk", LIST_NUMS(32, 33), 4, true);
 		FlxSprite_play((FlxSprite *)self, "walk", false);
 		self->x = self->tl->x;
 	}
@@ -239,7 +240,7 @@ void Black_Thing_draw(Black_Thing *self)
 	if (self->t3 > self->t3_m) {
 		self->t3 = 0;
 	}
-	self->scale3 = ((any_to_num((_t4 = self->sin_table_180, _t5 = AS3_INT((180 * (((Number)self->t3 / self->t3_m)))), List_get(_t4, _t5))) * ((self->mm3->y - self->mm3->x))) + self->mm3->x);
+	self->scale3 = (((_t4 = self->sin_table_180, _t5 = AS3_INT((180 * (((Number)self->t3 / self->t3_m)))), List_getNum(_t4, _t5)) * ((self->mm3->y - self->mm3->x))) + self->mm3->x);
 	self->angle = Black_Thing_get_sin_table_180((Black_Thing *)self, self->t3, self->t3_m, (-90), 90);
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 	V_FlxSprite_set_color((FlxSprite *)self, AS3_UINT(0x000000));
@@ -254,7 +255,7 @@ Number Black_Thing_get_sin_table_180(Black_Thing *self, Number t, Number tm, Num
 	As3List *_t1;
 	int32_t _t2;
 	AS3_SELF(self);
-	return ((any_to_num((_t1 = self->sin_table_180, _t2 = AS3_INT((180 * (((Number)self->t3 / self->t3_m)))), List_get(_t1, _t2))) * ((max - min))) + min);
+	return (((_t1 = self->sin_table_180, _t2 = AS3_INT((180 * (((Number)self->t3 / self->t3_m)))), List_getNum(_t1, _t2)) * ((max - min))) + min);
 	return NAN;
 }
 

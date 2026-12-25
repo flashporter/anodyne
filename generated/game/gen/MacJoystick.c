@@ -9,6 +9,7 @@ const As3Class MacJoystick_class = {
 	"MacJoystick", NULL, NULL,
 	.gcRefs = MacJoystick_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "ca.wegetsignal.nativeextensions::MacJoystick",
 };
 
 MacJoystick *MacJoystick_new(int32_t id, int32_t numAxes, int32_t numButtons)
@@ -37,7 +38,7 @@ Number MacJoystick_getAxis(MacJoystick *self, int32_t index_)
 	if ((index_ < 0) || ((int64_t)index_ >= (int64_t)(AS3_NN(As3List *, self->axes)->length))) {
 		return 0;
 	}
-	return any_to_num(List_get(self->axes, index_));
+	return List_getNum(self->axes, index_);
 	return NAN;
 }
 
@@ -65,7 +66,7 @@ void MacJoystick_updateAxes(MacJoystick *self, As3List *params)
 		as3_throw(any_obj(Error_new("Invalid joystick ID for Axes update", 0)));
 	}
 	for (i = 1; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, params))); ++i) {
-		_t1 = self->axes, _t2 = ((int64_t)i - 1), _t3 = any_to_num(List_get(params, i)), List_set(_t1, (int32_t)(uint32_t)(_t2), any_num(_t3));
+		_t1 = self->axes, _t2 = ((int64_t)i - 1), _t3 = List_getNum(params, i), List_setNum(_t1, (int32_t)(uint32_t)(_t2), _t3);
 	}
 }
 

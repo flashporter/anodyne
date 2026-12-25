@@ -80,6 +80,7 @@ const As3Class Sun_Guy_class = {
 	.gvt = &Sun_Guy_gvt,
 	.gcRefs = Sun_Guy_gcRefs,
 	.gcRefCount = 44,
+	.qualified = "entity.enemy.bedroom::Sun_Guy",
 };
 
 Sun_Guy *Sun_Guy_new(int32_t _x, int32_t _y, FlxSprite *_darkness, PlayState *_parent, As3Xml *_xml, Player *_player)
@@ -189,8 +190,8 @@ void Sun_Guy_ctor(Sun_Guy *self, int32_t _x, int32_t _y, FlxSprite *_darkness, P
 	}
 	/* Animations for boss */
 	FlxSprite_loadGraphic((FlxSprite *)self, Sun_Guy_C_SUN_GUY, true, false, 16, 24, false);
-	V_FlxSprite_addAnimation(self, "foo", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 3, true);
-	V_FlxSprite_addAnimation(self, "death_fade", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19)), 6, false);
+	V_FlxSprite_addAnimation(self, "foo", LIST_NUMS(0, 1, 2, 3, 4), 3, true);
+	V_FlxSprite_addAnimation(self, "death_fade", LIST_NUMS(12, 13, 14, 15, 16, 17, 18, 19), 6, false);
 	FlxSprite_play((FlxSprite *)self, "foo", false);
 	if (self->STATE == self->S_DEAD) {
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(self->DEAD_FRAME));
@@ -200,9 +201,9 @@ void Sun_Guy_ctor(Sun_Guy *self, int32_t _x, int32_t _y, FlxSprite *_darkness, P
 	/* ANIMS FOR ORBS */
 	AS3_STORE_FIELD(FlxSprite *, self, self->light_orb_1, FlxSprite_new((self->x - 16), self->y, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->light_orb_2, FlxSprite_new((self->x + 32), self->y, NULL));
-	V_FlxSprite_addAnimation(self->light_orb_1, "glow", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 10, true);
+	V_FlxSprite_addAnimation(self->light_orb_1, "glow", LIST_NUMS(0, 1, 2, 3, 4), 10, true);
 	/*, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12*/
-	V_FlxSprite_addAnimation(self->light_orb_2, "glow", LIST(any_num(2), any_num(3), any_num(4), any_num(0), any_num(1)), 10, true);
+	V_FlxSprite_addAnimation(self->light_orb_2, "glow", LIST_NUMS(2, 3, 4, 0, 1), 10, true);
 	/*6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 5*/
 	FlxSprite_play((FlxSprite *)self->light_orb_1, "glow", false);
 	FlxSprite_play((FlxSprite *)self->light_orb_2, "glow", false);
@@ -214,15 +215,15 @@ void Sun_Guy_ctor(Sun_Guy *self, int32_t _x, int32_t _y, FlxSprite *_darkness, P
 	AS3_STORE_FIELD(Light *, self, self->orb_illum_1, Light_new(AS3_INT(self->x), AS3_INT(self->y), self->darkness, Light_T_FIVE_FRAME_GLOW, true, self->light_orb_1, 5, Light_L_SUN_GUY_ORBS));
 	AS3_STORE_FIELD(Light *, self, self->orb_illum_2, Light_new(AS3_INT(self->x), AS3_INT(self->y), self->darkness, Light_T_FIVE_FRAME_GLOW, true, self->light_orb_2, 5, Light_L_SUN_GUY_ORBS));
 	_t6 = self->orb_illum_1, AS3_NN(Light *, _t6)->base_x_scale = ((_t7 = self->orb_illum_1, AS3_NN(Light *, _t7)->base_y_scale = ((_t8 = self->orb_illum_2, AS3_NN(Light *, _t8)->base_y_scale = (AS3_NN(Light *, self->orb_illum_2)->base_x_scale = 0.8)))));
-	V_FlxSprite_addAnimation(self->orb_illum_1, "flicker", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1)), 6, true);
-	V_FlxSprite_addAnimation(self->orb_illum_2, "flicker", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1)), 6, true);
+	V_FlxSprite_addAnimation(self->orb_illum_1, "flicker", LIST_NUMS(0, 1, 2, 3, 4, 3, 2, 1), 6, true);
+	V_FlxSprite_addAnimation(self->orb_illum_2, "flicker", LIST_NUMS(0, 1, 2, 3, 4, 3, 2, 1), 6, true);
 	FlxSprite_play((FlxSprite *)self->orb_illum_1, "flicker", false);
 	FlxSprite_play((FlxSprite *)self->orb_illum_2, "flicker", false);
 	/* BIG WAVE ANIMS */
 	AS3_STORE_FIELD(FlxSprite *, self, self->sun_guy_wave, FlxSprite_new((self->base_pt->x - 50), (self->base_pt->y + 8), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->sun_guy_wave, Sun_Guy_C_SUN_GUY_WAVE, true, false, 128, 8, false);
-	V_FlxSprite_addAnimation(self->sun_guy_wave, "play", LIST(any_num(3), any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(self->sun_guy_wave, "evaporate", LIST(any_num(2), any_num(1), any_num(0)), 8, false);
+	V_FlxSprite_addAnimation(self->sun_guy_wave, "play", LIST_NUMS(3, 4, 5), 8, true);
+	V_FlxSprite_addAnimation(self->sun_guy_wave, "evaporate", LIST_NUMS(2, 1, 0), 8, false);
 	FlxSprite_play((FlxSprite *)self->sun_guy_wave, "play", false);
 	V_FlxGroup_add(self->parent, (FlxBasic *)self->sun_guy_wave);
 	AS3_NN(FlxSprite *, self->sun_guy_wave)->visible = false;

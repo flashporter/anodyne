@@ -40,6 +40,7 @@ const As3Class FlxQuadTree_class = {
 	"FlxQuadTree", &FlxRect_class, (void *(*)(void))FlxQuadTree_new,
 	.gcRefs = FlxQuadTree_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "org.flixel.system::FlxQuadTree",
 };
 
 FlxQuadTree *FlxQuadTree_new(void)

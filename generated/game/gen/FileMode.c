@@ -10,6 +10,7 @@ const As3Class FileMode_class = {
 	"FileMode", NULL, (void *(*)(void))FileMode_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.filesystem::FileMode",
 };
 
 FileMode *FileMode_new(void)

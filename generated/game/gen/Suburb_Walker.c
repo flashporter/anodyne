@@ -71,6 +71,7 @@ const As3Class Suburb_Walker_class = {
 	.gvt = &Suburb_Walker_gvt,
 	.gcRefs = Suburb_Walker_gcRefs,
 	.gcRefCount = 37,
+	.qualified = "entity.enemy.suburb::Suburb_Walker",
 };
 
 Suburb_Walker *Suburb_Walker_new(As3List *args)
@@ -146,7 +147,7 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 	}
 	AS3_STORE_FIELD(FlxSprite *, self, self->blood, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->blood, Suburb_Walker_embed_suburb_folk, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->blood, "a", LIST(any_num(63), any_num(64), any_num(65), any_num(66)), 3, false);
+	V_FlxSprite_addAnimation(self->blood, "a", LIST_NUMS(63, 64, 65, 66), 3, false);
 	AS3_NN(FlxSprite *, self->blood)->visible = false;
 	if (self->state == self->s_dead) {
 		_t1 = self->blood, AS3_NN(FlxSprite *, _t1)->x = (_t2 = (self->x - 3), (_t2 + (6 * Math_random())));
@@ -190,7 +191,7 @@ void Suburb_Walker_ctor(Suburb_Walker *self, As3List *args)
 				V_FlxGroup_add(self->ropes, (FlxBasic *)rope);
 			}
 			dyn_callv_site(&_dx4, &Suburb_Walker_class, dyn_get_site(&_dx3, &Suburb_Walker_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->ropes)});
-			V_FlxSprite_addAnimation(self, "hang", LIST(any_num(54)), 2, true);
+			V_FlxSprite_addAnimation(self, "hang", LIST_NUMS(54), 2, true);
 			off = 0;
 			first_anim = "hang";
 		} else if ((self->gx == 0) && (self->gy == 6)) {
@@ -393,12 +394,12 @@ void Suburb_Walker_on_anim_change(Suburb_Walker *self, const char *name, int32_t
 void Suburb_Walker_add_the_anims(Suburb_Walker *self, int32_t off, bool doeswalk)
 {
 	AS3_SELF(self);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(((int64_t)0 + off)), any_num(((int64_t)1 + off))), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(((int64_t)2 + off)), any_num(((int64_t)3 + off))), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(((int64_t)4 + off)), any_num(((int64_t)5 + off))), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(((int64_t)6 + off)), any_num(((int64_t)7 + off))), 4, true);
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(((int64_t)0 + off)), any_num(((int64_t)2 + off)), any_num(((int64_t)4 + off)), any_num(((int64_t)6 + off)), any_num(((int64_t)0 + off)), any_num(((int64_t)2 + off)), any_num(((int64_t)4 + off)), any_num(((int64_t)6 + off)), any_num(((int64_t)8 + off))), 8, false);
-	V_FlxSprite_addAnimation(self, "dead", LIST(any_num(((int64_t)8 + off))), 0, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS((Number)(((int64_t)0 + off)), (Number)(((int64_t)1 + off))), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS((Number)(((int64_t)2 + off)), (Number)(((int64_t)3 + off))), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS((Number)(((int64_t)4 + off)), (Number)(((int64_t)5 + off))), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS((Number)(((int64_t)6 + off)), (Number)(((int64_t)7 + off))), 4, true);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS((Number)(((int64_t)0 + off)), (Number)(((int64_t)2 + off)), (Number)(((int64_t)4 + off)), (Number)(((int64_t)6 + off)), (Number)(((int64_t)0 + off)), (Number)(((int64_t)2 + off)), (Number)(((int64_t)4 + off)), (Number)(((int64_t)6 + off)), (Number)(((int64_t)8 + off))), 8, false);
+	V_FlxSprite_addAnimation(self, "dead", LIST_NUMS((Number)(((int64_t)8 + off))), 0, true);
 	if (true == doeswalk) {
 		FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Suburb_Walker_on_anim_change));
 	}

@@ -109,6 +109,7 @@ const As3Class Treasure_class = {
 	.gvt = &Treasure_gvt,
 	.gcRefs = Treasure_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::Treasure",
 };
 
 Treasure *Treasure_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
@@ -299,7 +300,7 @@ int32_t Treasure_get_card_frame(Treasure *self)
 		_y = AS3_INT(parseInt(Xml_attr(self->xml, "y")));
 	}
 	a = ((As3List *)any_to_obj(dyn_index_in(&Treasure_class, (*((PauseState_inited ? (void)0 : PauseState_static_init()), &PauseState_card_data)), any_str(Registry_CURRENT_MAP_NAME))));
-	for (_l1 = a, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(a), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		o = List_get(_l1, _i1);

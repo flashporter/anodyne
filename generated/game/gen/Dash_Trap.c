@@ -74,6 +74,7 @@ const As3Class Dash_Trap_class = {
 	.gvt = &Dash_Trap_gvt,
 	.gcRefs = Dash_Trap_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.enemy.apartment::Dash_Trap",
 };
 
 Dash_Trap *Dash_Trap_new(As3Xml *_x, Player *_p, Any _pa)
@@ -139,18 +140,18 @@ void Dash_Trap_ctor(Dash_Trap *self, As3Xml *_x, Player *_p, Any _pa)
 	/* Dash Trap anims */
 	FlxSprite_makeGraphic((FlxSprite *)self, 16, 16, 0xff594312u, false, NULL);
 	if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-		V_FlxSprite_addAnimation(self, "idle", LIST(any_num(6)), 12, true);
+		V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(6), 12, true);
 		/* when still */
-		V_FlxSprite_addAnimation(self, "dash", LIST(any_num(6)), 12, false);
+		V_FlxSprite_addAnimation(self, "dash", LIST_NUMS(6), 12, false);
 		/* when beginning to move */
-		V_FlxSprite_addAnimation(self, "bounce", LIST(any_num(6)), 12, false);
+		V_FlxSprite_addAnimation(self, "bounce", LIST_NUMS(6), 12, false);
 		/* when hitting anything */
 	} else {
-		V_FlxSprite_addAnimation(self, "idle", LIST(any_num(4)), 12, true);
+		V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(4), 12, true);
 		/* when still */
-		V_FlxSprite_addAnimation(self, "dash", LIST(any_num(5)), 12, false);
+		V_FlxSprite_addAnimation(self, "dash", LIST_NUMS(5), 12, false);
 		/* when beginning to move */
-		V_FlxSprite_addAnimation(self, "bounce", LIST(any_num(4), any_num(5)), 12, false);
+		V_FlxSprite_addAnimation(self, "bounce", LIST_NUMS(4, 5), 12, false);
 		/* when hitting anything */
 	}
 	FlxSprite_play((FlxSprite *)self, "idle", false);
@@ -273,7 +274,7 @@ void Dash_Trap_update(Dash_Trap *self)
 			self->state = self->s_retracting;
 			FlxSprite_play_sfx((FlxSprite *)self, "hit", false);
 		}
-		for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+		for (_l4 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps))), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 			if (!list_has_item(_l4, _i4))
 				continue;
 			dashtrap = AS3_ITEM_TO(Dash_Trap *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Dash_Trap_class);
@@ -285,7 +286,7 @@ void Dash_Trap_update(Dash_Trap *self)
 				FlxSprite_play_sfx((FlxSprite *)self, "hit", false);
 			}
 		}
-		for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+		for (_l5 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 			if (!list_has_item(_l5, _i5))
 				continue;
 			dust = AS3_ITEM_TO(Dust *, List_get(_l5, _i5), List_getObj(_l5, _i5), &Dust_class);
@@ -297,7 +298,7 @@ void Dash_Trap_update(Dash_Trap *self)
 				self->state = self->s_retracting;
 			}
 		}
-		for (_l6 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+		for (_l6 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars))), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 			if (!list_has_item(_l6, _i6))
 				continue;
 			sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l6, _i6), List_getObj(_l6, _i6), &Switch_Pillar_class);

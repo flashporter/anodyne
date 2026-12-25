@@ -63,6 +63,7 @@ const As3Class FlxG_class = {
 	"FlxG", NULL, (void *(*)(void))FlxG_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel::FlxG",
 };
 
 FlxG *FlxG_new(void)
@@ -586,9 +587,9 @@ void FlxG_resumeSounds(void)
  *
  * @return	Whether or not this file can be found in the cache.
  */
-bool FlxG_checkBitmapCache(const char *Key)
+bool FlxG_checkBitmapCache(const char *Key_)
 {
-	return ((!any_eq(dyn_index_in(NULL, FlxG__cache, any_str(Key)), ANY_UNDEF)) && (!any_is_null(dyn_index_in(NULL, FlxG__cache, any_str(Key)))));
+	return ((!any_eq(dyn_index_in(NULL, FlxG__cache, any_str(Key_)), ANY_UNDEF)) && (!any_is_null(dyn_index_in(NULL, FlxG__cache, any_str(Key_)))));
 	return false;
 }
 
@@ -607,10 +608,15 @@ void FlxG_scramble_cache(void)
 	int32_t y = 0;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _t2;
 	keys = List_new();
 	refs = List_new();
-	for (_l1 = any_keys(FlxG__cache), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = FlxG__cache, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		key = any_coerce_str(List_get(_l1, _i1));
 		List_push(AS3_NN(As3List *, keys), any_str(key));
 		if (!any_is_null(dyn_index_in(NULL, FlxG__cache, any_str(key)))) {
@@ -650,27 +656,27 @@ void FlxG_scramble_cache(void)
  *
  * @return	The <code>BitmapData</code> we just created.
  */
-BitmapData *FlxG_createBitmap(uint32_t Width, uint32_t Height, uint32_t Color, bool Unique, const char *Key)
+BitmapData *FlxG_createBitmap(uint32_t Width, uint32_t Height, uint32_t Color, bool Unique, const char *Key_)
 {
 	uint32_t inc = 0;
 	const char *ukey = NULL;
 	Any _t1;
 	const char *_t2;
 	BitmapData *_t3;
-	if (Key == NULL) {
-		Key = AS3_CAT(as3_num_str(Width), "x", as3_num_str(Height), ":", as3_num_str(Color));
-		if (Unique && FlxG_checkBitmapCache(Key)) {
+	if (Key_ == NULL) {
+		Key_ = AS3_CAT(as3_num_str(Width), "x", as3_num_str(Height), ":", as3_num_str(Color));
+		if (Unique && FlxG_checkBitmapCache(Key_)) {
 			inc = 0;
 			do {
-				ukey = AS3_CAT(as3_str_or_empty(Key), as3_num_str(inc++));
+				ukey = AS3_CAT(as3_str_or_empty(Key_), as3_num_str(inc++));
 			} while (FlxG_checkBitmapCache(ukey));
-			Key = ukey;
+			Key_ = ukey;
 		}
 	}
-	if (!(FlxG_checkBitmapCache(Key))) {
-		_t1 = FlxG__cache, _t2 = Key, _t3 = BitmapData_new((int32_t)(Width), (int32_t)(Height), true, Color), dyn_index_set_in(NULL, _t1, any_str(_t2), any_obj(_t3));
+	if (!(FlxG_checkBitmapCache(Key_))) {
+		_t1 = FlxG__cache, _t2 = Key_, _t3 = BitmapData_new((int32_t)(Width), (int32_t)(Height), true, Color), dyn_index_set_in(NULL, _t1, any_str(_t2), any_obj(_t3));
 	}
-	return ((BitmapData *)any_to_obj(dyn_index_in(NULL, FlxG__cache, any_str(Key))));
+	return ((BitmapData *)any_to_obj(dyn_index_in(NULL, FlxG__cache, any_str(Key_))));
 	return NULL;
 }
 
@@ -684,7 +690,7 @@ BitmapData *FlxG_createBitmap(uint32_t Width, uint32_t Height, uint32_t Color, b
  *
  * @return	The <code>BitmapData</code> we just created.
  */
-BitmapData *FlxG_addBitmap(const void *Graphic, bool Reverse, bool Unique, const char *Key)
+BitmapData *FlxG_addBitmap(const void *Graphic, bool Reverse, bool Unique, const char *Key_)
 {
 	bool needReverse = false;
 	uint32_t inc = 0;
@@ -697,24 +703,24 @@ BitmapData *FlxG_addBitmap(const void *Graphic, bool Reverse, bool Unique, const
 	Any _t3;
 	int32_t _t4;
 	needReverse = false;
-	if (Key == NULL) {
-		Key = AS3_CAT(any_String(any_classref(Graphic)), ((Reverse ? "_REVERSE_" : "")));
-		if (Unique && FlxG_checkBitmapCache(Key)) {
+	if (Key_ == NULL) {
+		Key_ = AS3_CAT(any_String(any_classref(Graphic)), ((Reverse ? "_REVERSE_" : "")));
+		if (Unique && FlxG_checkBitmapCache(Key_)) {
 			inc = 0;
 			do {
-				ukey = AS3_CAT(as3_str_or_empty(Key), as3_num_str(inc++));
+				ukey = AS3_CAT(as3_str_or_empty(Key_), as3_num_str(inc++));
 			} while (FlxG_checkBitmapCache(ukey));
-			Key = ukey;
+			Key_ = ukey;
 		}
 	}
 	/* If there is no data for this key, generate the requested graphic */
-	if (!(FlxG_checkBitmapCache(Key))) {
-		_t1 = FlxG__cache, _t2 = Key, _t3 = dyn_get_site(&_dx6, NULL, (as3_newv(Graphic, 0, NULL)), "bitmapData"), dyn_index_set_in(NULL, _t1, any_str(_t2), _t3);
+	if (!(FlxG_checkBitmapCache(Key_))) {
+		_t1 = FlxG__cache, _t2 = Key_, _t3 = dyn_get_site(&_dx6, NULL, (as3_newv(Graphic, 0, NULL)), "bitmapData"), dyn_index_set_in(NULL, _t1, any_str(_t2), _t3);
 		if (Reverse) {
 			needReverse = true;
 		}
 	}
-	pixels = ((BitmapData *)any_to_obj(dyn_index_in(NULL, FlxG__cache, any_str(Key))));
+	pixels = ((BitmapData *)any_to_obj(dyn_index_in(NULL, FlxG__cache, any_str(Key_))));
 	if ((!needReverse && Reverse) && ((_t4 = pixels->width, any_eq(any_num(_t4), dyn_get_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, (as3_newv(Graphic, 0, NULL)), "bitmapData"), "width"))))) {
 		needReverse = true;
 	}
@@ -726,7 +732,7 @@ BitmapData *FlxG_addBitmap(const void *Graphic, bool Reverse, bool Unique, const
 		Matrix_translate((Matrix *)mtx, newPixels->width, 0);
 		BitmapData_draw((BitmapData *)newPixels, (const BitmapData *)pixels, (const Matrix *)mtx, NULL, NULL, NULL, false);
 		pixels = newPixels;
-		dyn_index_set_in(NULL, FlxG__cache, any_str(Key), any_obj(pixels));
+		dyn_index_set_in(NULL, FlxG__cache, any_str(Key_), any_obj(pixels));
 	}
 	return pixels;
 	return NULL;
@@ -815,14 +821,14 @@ FlxCamera *FlxG_addCamera(FlxCamera *NewCamera)
  * @param	Camera	The camera you want to remove.
  * @param	Destroy	Whether to call destroy() on the camera, default value is true.
  */
-void FlxG_removeCamera(FlxCamera *volatile Camera, bool volatile Destroy)
+void FlxG_removeCamera(FlxCamera *volatile Camera_, bool volatile Destroy)
 {
 	{
 		As3Try _try1;
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			DisplayObjectContainer_removeChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)AS3_NN(FlxCamera *, Camera)->_flashSprite);
+			DisplayObjectContainer_removeChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)AS3_NN(FlxCamera *, Camera_)->_flashSprite);
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -836,7 +842,7 @@ void FlxG_removeCamera(FlxCamera *volatile Camera, bool volatile Destroy)
 			as3_throw(_try1.error);
 	}
 	if (Destroy) {
-		V_FlxBasic_destroy(Camera);
+		V_FlxBasic_destroy(Camera_);
 	}
 }
 
@@ -1260,9 +1266,9 @@ void FlxG_updateCameras(void)
 			if (AS3_NN(FlxCamera *, cam)->active) {
 				V_FlxBasic_update(cam);
 			}
-			_t3 = AS3_NN(FlxCamera *, cam)->_flashSprite, AS3_NN(Sprite *, _t3)->x = AS3_INT((AS3_NN(FlxCamera *, cam)->x + AS3_NN(FlxCamera *, cam)->_flashOffsetX));
-			_t4 = AS3_NN(FlxCamera *, cam)->_flashSprite, AS3_NN(Sprite *, _t4)->y = AS3_INT((AS3_NN(FlxCamera *, cam)->y + AS3_NN(FlxCamera *, cam)->_flashOffsetY));
-			AS3_NN(Sprite *, AS3_NN(FlxCamera *, cam)->_flashSprite)->visible = AS3_NN(FlxCamera *, cam)->visible;
+			_t3 = AS3_NN(FlxCamera *, cam)->_flashSprite, as3_shown_num(&AS3_NN(Sprite *, _t3)->x, offsetof(Sprite, x), AS3_INT((AS3_NN(FlxCamera *, cam)->x + AS3_NN(FlxCamera *, cam)->_flashOffsetX)));
+			_t4 = AS3_NN(FlxCamera *, cam)->_flashSprite, as3_shown_num(&AS3_NN(Sprite *, _t4)->y, offsetof(Sprite, y), AS3_INT((AS3_NN(FlxCamera *, cam)->y + AS3_NN(FlxCamera *, cam)->_flashOffsetY)));
+			as3_shown_bool(&AS3_NN(Sprite *, AS3_NN(FlxCamera *, cam)->_flashSprite)->visible, offsetof(Sprite, visible), AS3_NN(FlxCamera *, cam)->visible);
 		}
 	}
 }

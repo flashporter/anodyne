@@ -120,6 +120,7 @@ const As3Class Dust_class = {
 	.gvt = &Dust_gvt,
 	.gcRefs = Dust_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.gadget::Dust",
 };
 
 Dust *Dust_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
@@ -178,8 +179,8 @@ void Dust_ctor(Dust *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 	}
 	FlxSprite_loadGraphic((FlxSprite *)self, Dust_DUST_SPRITE, true, false, 16, 16, false);
 	FlxSound_loadEmbedded((FlxSound *)Dust_dust_sound, Dust_S_DUST_POOF, false, 0, 0);
-	V_FlxSprite_addAnimation(self, "poof", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 13, false);
-	V_FlxSprite_addAnimation(self, "unpoof", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 13, false);
+	V_FlxSprite_addAnimation(self, "poof", LIST_NUMS(0, 1, 2, 3, 4), 13, false);
+	V_FlxSprite_addAnimation(self, "unpoof", LIST_NUMS(3, 2, 1, 0), 13, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Dust_on_anim_change));
 	List_push(AS3_NN(As3List *, (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), any_obj(self));
 	if (parseInt(Xml_attr(self->xml, "frame")) == 1) {
@@ -228,7 +229,7 @@ void Dust_update(Dust *self)
 	}
 	/* Check for overlap with a Propelled and if so,
 	 * don't fall in a hole. If just poofed, then propel the Propelled. o_o*/
-	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		propelled = AS3_ITEM_TO(Propelled *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Propelled_class);

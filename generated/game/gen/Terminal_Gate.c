@@ -78,6 +78,7 @@ const As3Class Terminal_Gate_class = {
 	.gvt = &Terminal_Gate_gvt,
 	.gcRefs = Terminal_Gate_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.interactive::Terminal_Gate",
 };
 
 Terminal_Gate *Terminal_Gate_new(As3Xml *_xml, Player *_p, Any _parent, bool is_cutscene)

@@ -6,6 +6,7 @@ const char *StageOrientationEvent_ORIENTATION_CHANGING = "orientationChanging";
 
 static const GameVT StageOrientationEvent_gvt = {
 	.Event_clone = (void *)StageOrientationEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef StageOrientationEvent_gcRefs[] = {
 	{(uint16_t)offsetof(StageOrientationEvent, type), 0},
@@ -19,6 +20,7 @@ const As3Class StageOrientationEvent_class = {
 	.gvt = &StageOrientationEvent_gvt,
 	.gcRefs = StageOrientationEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "flash.events::StageOrientationEvent",
 };
 
 StageOrientationEvent *StageOrientationEvent_new(const char *type, bool bubbles, bool cancelable, const char *beforeOrientation, const char *afterOrientation)

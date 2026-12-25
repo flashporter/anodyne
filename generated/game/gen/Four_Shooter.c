@@ -60,6 +60,7 @@ const As3Class Four_Shooter_class = {
 	.gvt = &Four_Shooter_gvt,
 	.gcRefs = Four_Shooter_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.redcave::Four_Shooter",
 };
 
 Four_Shooter *Four_Shooter_new(As3Xml *_xml, PlayState *_parent, Player *_player)
@@ -119,8 +120,8 @@ void Four_Shooter_ctor(Four_Shooter *self, As3Xml *_xml, PlayState *_parent, Pla
 		bullet = FlxSprite_new(0, 0, NULL);
 		/* Animations for bullets */
 		FlxSprite_loadGraphic((FlxSprite *)bullet, Four_Shooter_four_shooter_bullet_sprite, true, false, 8, 8, false);
-		V_FlxSprite_addAnimation(bullet, "move", LIST(any_num(0), any_num(1)), 12, true);
-		V_FlxSprite_addAnimation(bullet, "explode", LIST(any_num(2), any_num(3)), 10, false);
+		V_FlxSprite_addAnimation(bullet, "move", LIST_NUMS(0, 1), 12, true);
+		V_FlxSprite_addAnimation(bullet, "explode", LIST_NUMS(2, 3), 10, false);
 		FlxSprite_play((FlxSprite *)bullet, "move", false);
 		AS3_NN(FlxSprite *, bullet)->has_tile_callbacks = false;
 		V_FlxGroup_add(self->bullets, (FlxBasic *)bullet);
@@ -134,10 +135,10 @@ void Four_Shooter_ctor(Four_Shooter *self, As3Xml *_xml, PlayState *_parent, Pla
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
 	/* Animations for four_shooter */
 	FlxSprite_loadGraphic((FlxSprite *)self, Four_Shooter_four_shooter_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "nesw", LIST(any_num(0)), 0, true);
-	V_FlxSprite_addAnimation(self, "shoot_then_nesw_to_diag", LIST(any_num(0), any_num(1), any_num(2), any_num(2)), 3, false);
-	V_FlxSprite_addAnimation(self, "diag", LIST(any_num(2)), 0, true);
-	V_FlxSprite_addAnimation(self, "shoot_then_diag_to_nesw", LIST(any_num(2), any_num(1), any_num(0), any_num(0)), 3, false);
+	V_FlxSprite_addAnimation(self, "nesw", LIST_NUMS(0), 0, true);
+	V_FlxSprite_addAnimation(self, "shoot_then_nesw_to_diag", LIST_NUMS(0, 1, 2, 2), 3, false);
+	V_FlxSprite_addAnimation(self, "diag", LIST_NUMS(2), 0, true);
+	V_FlxSprite_addAnimation(self, "shoot_then_diag_to_nesw", LIST_NUMS(2, 1, 0, 0), 3, false);
 	FlxSprite_play((FlxSprite *)self, "nesw", false);
 	FlxSprite_add_sfx((FlxSprite *)self, "shoot", any_obj(AS3_NN(SoundData *, Registry_sound_data)->four_shooter_shoot_group));
 	FlxSprite_add_sfx((FlxSprite *)self, "pop", any_obj(AS3_NN(SoundData *, Registry_sound_data)->four_shooter_pop_group));
@@ -188,7 +189,7 @@ void Four_Shooter_check_overlap(Four_Shooter *self)
 	As3List *_l2;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self->bullets, (FlxBasic *)AS3_NN(PlayState *, self->parent)->curMapBuf, any_fn(self, (void *)Four_Shooter_reset_bullet));
-	for (_l1 = AS3_NN(FlxGroup *, self->bullets)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->bullets)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		b = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -199,7 +200,7 @@ void Four_Shooter_check_overlap(Four_Shooter *self)
 			}
 		}
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->bullets)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(AS3_NN(FlxGroup *, self->bullets)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		s = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);

@@ -61,6 +61,7 @@ const As3Class Suburb_Killer_class = {
 	.gvt = &Suburb_Killer_gvt,
 	.gcRefs = Suburb_Killer_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.suburb::Suburb_Killer",
 };
 
 Suburb_Killer *Suburb_Killer_new(As3List *args)
@@ -111,14 +112,14 @@ void Suburb_Killer_ctor(Suburb_Killer *self, As3List *args)
 	FlxSprite_loadGraphic((FlxSprite *)self, Suburb_Killer_embed_suburb_killer, true, false, 16, 16, false);
 	off = AS3_INT((Math_random() * 6));
 	off = AS3_INT(((Number)off * 9));
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(((int64_t)off + 0))), 1, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(((int64_t)off + 2))), 1, true);
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(((int64_t)off + 4))), 1, true);
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(((int64_t)off + 6))), 1, true);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(off), any_num(((int64_t)off + 1))), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(((int64_t)off + 2)), any_num(((int64_t)off + 3))), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(((int64_t)off + 4)), any_num(((int64_t)off + 5))), 4, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(((int64_t)off + 6)), any_num(((int64_t)off + 7))), 4, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS((Number)(((int64_t)off + 0))), 1, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS((Number)(((int64_t)off + 2))), 1, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS((Number)(((int64_t)off + 4))), 1, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS((Number)(((int64_t)off + 6))), 1, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(off, (Number)(((int64_t)off + 1))), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS((Number)(((int64_t)off + 2)), (Number)(((int64_t)off + 3))), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS((Number)(((int64_t)off + 4)), (Number)(((int64_t)off + 5))), 4, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS((Number)(((int64_t)off + 6)), (Number)(((int64_t)off + 7))), 4, true);
 	FlxSprite_play((FlxSprite *)self, "idle_d", false);
 	self->width = (self->height = 6);
 	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 5);

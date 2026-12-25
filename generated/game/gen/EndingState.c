@@ -66,6 +66,7 @@ const As3Class EndingState_class = {
 	.gvt = &EndingState_gvt,
 	.gcRefs = EndingState_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "states::EndingState",
 };
 
 EndingState *EndingState_new(void)
@@ -538,107 +539,107 @@ void EndingState_make_sprites(EndingState *self, int32_t pg, FlxBitmapFont *_tex
 	}
 	EndingState_pos_ctr = 0;
 	if (pg == self->PG_SPRITES_START) {
-		EndingState_mk((EndingState *)self, Slime_Slime_Sprite, 16, 16, LIST(any_num(0), any_num(1)), 5, 4, 20);
-		EndingState_mk((EndingState *)self, Annoyer_S_ANNOYER_SPRITE, 16, 16, LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, 130, 46);
-		EndingState_mk((EndingState *)self, Pew_Laser_PEW_LASER, 16, 16, LIST(any_num(0)), 2, 5, 66);
-		EndingState_mk((EndingState *)self, Shieldy_SPRITE_SHIELDY, 16, 16, LIST(any_num(1), any_num(2), any_num(1), any_num(0), any_num(1), any_num(2), any_num(1), any_num(0), any_num(16), any_num(17), any_num(18)), 5, 130, 92);
-		EndingState_mk((EndingState *)self, Pew_Laser_PEW_LASER_BULLET, 16, 8, LIST(any_num(0), any_num(1)), 8, 5, 84);
-		EndingState_mk((EndingState *)self, Sun_Guy_C_SUN_GUY, 16, 24, LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 3, 11, 110);
-		EndingState_mk((EndingState *)self, Sun_Guy_C_LIGHT_ORB, 16, 16, LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1)), 6, 125, 120);
-		EndingState_mk((EndingState *)self, Sun_Guy_C_SUN_GUY_WAVE, 128, 8, LIST(any_num(3), any_num(4), any_num(5)), 8, 8, 144);
+		EndingState_mk((EndingState *)self, Slime_Slime_Sprite, 16, 16, LIST_NUMS(0, 1), 5, 4, 20);
+		EndingState_mk((EndingState *)self, Annoyer_S_ANNOYER_SPRITE, 16, 16, LIST_NUMS(0, 1, 2, 3, 4, 5), 8, 130, 46);
+		EndingState_mk((EndingState *)self, Pew_Laser_PEW_LASER, 16, 16, LIST_NUMS(0), 2, 5, 66);
+		EndingState_mk((EndingState *)self, Shieldy_SPRITE_SHIELDY, 16, 16, LIST_NUMS(1, 2, 1, 0, 1, 2, 1, 0, 16, 17, 18), 5, 130, 92);
+		EndingState_mk((EndingState *)self, Pew_Laser_PEW_LASER_BULLET, 16, 8, LIST_NUMS(0, 1), 8, 5, 84);
+		EndingState_mk((EndingState *)self, Sun_Guy_C_SUN_GUY, 16, 24, LIST_NUMS(0, 1, 2, 3, 4), 3, 11, 110);
+		EndingState_mk((EndingState *)self, Sun_Guy_C_LIGHT_ORB, 16, 16, LIST_NUMS(0, 1, 2, 3, 4, 3, 2, 1), 6, 125, 120);
+		EndingState_mk((EndingState *)self, Sun_Guy_C_SUN_GUY_WAVE, 128, 8, LIST_NUMS(3, 4, 5), 8, 8, 144);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 1)) {
-		EndingState_mk((EndingState *)self, Mover_mover_sprite, 16, 16, LIST(any_num(0), any_num(1)), 4, 35, (-4));
-		EndingState_mk((EndingState *)self, On_Off_Laser_on_off_shooter_sprite, 16, 16, LIST(any_num(0), any_num(1), any_num(2), any_num(2), any_num(1), any_num(0)), 2, 108, 30);
-		EndingState_mk((EndingState *)self, Four_Shooter_four_shooter_sprite, 16, 16, LIST(any_num(0), any_num(1), any_num(2), any_num(2), any_num(1), any_num(0)), 3, 4, 20);
-		EndingState_mk((EndingState *)self, Slasher_slasher_sprite, 24, 24, LIST(any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1)), 3, 115, 68);
-		EndingState_mk((EndingState *)self, Red_Boss_red_boss_sprite, 32, 32, LIST(any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(2)), 3, 12, 110);
-		EndingState_mk((EndingState *)self, Red_Boss_ripple_sprite, 48, 8, LIST(any_num(0), any_num(1)), 12, 4, 138);
+		EndingState_mk((EndingState *)self, Mover_mover_sprite, 16, 16, LIST_NUMS(0, 1), 4, 35, (-4));
+		EndingState_mk((EndingState *)self, On_Off_Laser_on_off_shooter_sprite, 16, 16, LIST_NUMS(0, 1, 2, 2, 1, 0), 2, 108, 30);
+		EndingState_mk((EndingState *)self, Four_Shooter_four_shooter_sprite, 16, 16, LIST_NUMS(0, 1, 2, 2, 1, 0), 3, 4, 20);
+		EndingState_mk((EndingState *)self, Slasher_slasher_sprite, 24, 24, LIST_NUMS(0, 1, 0, 1, 0, 1), 3, 115, 68);
+		EndingState_mk((EndingState *)self, Red_Boss_red_boss_sprite, 32, 32, LIST_NUMS(0, 0, 1, 0, 0, 2), 3, 12, 110);
+		EndingState_mk((EndingState *)self, Red_Boss_ripple_sprite, 48, 8, LIST_NUMS(0, 1), 12, 4, 138);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 2)) {
-		EndingState_mk((EndingState *)self, Dog_dog_sprite, 16, 16, LIST(any_num(2), any_num(3), any_num(2), any_num(3), any_num(4), any_num(5), any_num(4), any_num(5), any_num(6), any_num(7), any_num(6), any_num(7), any_num(2), any_num(3)), 4, 22, (-3));
-		EndingState_mk((EndingState *)self, Frog_frog_sprite, 16, 16, LIST(any_num(0), any_num(1), any_num(0), any_num(1), any_num(3), any_num(3)), 2, 118, 20);
-		EndingState_mk((EndingState *)self, Rotator_rotator_sprite, 16, 16, LIST(any_num(0), any_num(1)), 10, 20, 42);
-		EndingState_mk((EndingState *)self, Person_person_sprite, 16, 16, LIST(any_num(0), any_num(1), any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(3), any_num(4), any_num(5), any_num(4), any_num(5), any_num(2), any_num(3), any_num(2), any_num(3)), 5, 120, 68);
-		EndingState_mk((EndingState *)self, WallBoss_wall_sprite, 160, 32, LIST(any_num(0), any_num(1)), 4, (-1), 120);
-		EndingState_mk((EndingState *)self, WallBoss_face_sprite, 64, 32, LIST(any_num(0), any_num(2), any_num(0), any_num(2), any_num(0), any_num(2), any_num(1), any_num(1), any_num(4), any_num(4)), 5, (int32_t)(uint32_t)(((int64_t)(-1) + 48)), 120);
-		EndingState_mk((EndingState *)self, WallBoss_r_hand_sprite, 32, 32, LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 1, 8, 150);
-		EndingState_mk((EndingState *)self, WallBoss_l_hand_sprite, 32, 32, LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 1, 128, 150);
+		EndingState_mk((EndingState *)self, Dog_dog_sprite, 16, 16, LIST_NUMS(2, 3, 2, 3, 4, 5, 4, 5, 6, 7, 6, 7, 2, 3), 4, 22, (-3));
+		EndingState_mk((EndingState *)self, Frog_frog_sprite, 16, 16, LIST_NUMS(0, 1, 0, 1, 3, 3), 2, 118, 20);
+		EndingState_mk((EndingState *)self, Rotator_rotator_sprite, 16, 16, LIST_NUMS(0, 1), 10, 20, 42);
+		EndingState_mk((EndingState *)self, Person_person_sprite, 16, 16, LIST_NUMS(0, 1, 0, 1, 2, 3, 2, 3, 4, 5, 4, 5, 2, 3, 2, 3), 5, 120, 68);
+		EndingState_mk((EndingState *)self, WallBoss_wall_sprite, 160, 32, LIST_NUMS(0, 1), 4, (-1), 120);
+		EndingState_mk((EndingState *)self, WallBoss_face_sprite, 64, 32, LIST_NUMS(0, 2, 0, 2, 0, 2, 1, 1, 4, 4), 5, (int32_t)(uint32_t)(((int64_t)(-1) + 48)), 120);
+		EndingState_mk((EndingState *)self, WallBoss_r_hand_sprite, 32, 32, LIST_NUMS(0, 1, 2, 3), 1, 8, 150);
+		EndingState_mk((EndingState *)self, WallBoss_l_hand_sprite, 32, 32, LIST_NUMS(0, 1, 2, 3), 1, 128, 150);
 		dyn_set_site(&_dx10, &EndingState_class, dyn_get_site(&_dx9, &EndingState_class, List_get(EndingState_cur_m, 7), "scale"), "x", any_num((-1)));
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 3)) {
-		EndingState_mk((EndingState *)self, Rat_rat_sprite, 16, 16, LIST(any_num(0), any_num(1)), 5, 16, 3);
-		EndingState_mk((EndingState *)self, Gasguy_gas_guy_sprite, 16, 24, LIST(any_num(0), any_num(1)), 4, 122, 20);
-		EndingState_mk((EndingState *)self, Gasguy_gas_guy_cloud_sprite, 24, 24, LIST(any_num(0), any_num(1)), 3, 137, 34);
-		EndingState_mk((EndingState *)self, Silverfish_silverfish_sprite, 16, 16, LIST(any_num(4), any_num(5)), 6, 5, 46);
-		EndingState_mk((EndingState *)self, Dash_Trap_dash_trap_sprite, 16, 16, LIST(any_num(4), any_num(5)), 12, 137, 66);
-		EndingState_mk((EndingState *)self, Spike_Roller_Spike_Roller_Sprite_H, 128, 16, LIST(any_num(0), any_num(1)), 5, 5, 78);
-		EndingState_mk((EndingState *)self, Splitboss_splitboss_sprite, 24, 32, LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 5, 70, 120);
+		EndingState_mk((EndingState *)self, Rat_rat_sprite, 16, 16, LIST_NUMS(0, 1), 5, 16, 3);
+		EndingState_mk((EndingState *)self, Gasguy_gas_guy_sprite, 16, 24, LIST_NUMS(0, 1), 4, 122, 20);
+		EndingState_mk((EndingState *)self, Gasguy_gas_guy_cloud_sprite, 24, 24, LIST_NUMS(0, 1), 3, 137, 34);
+		EndingState_mk((EndingState *)self, Silverfish_silverfish_sprite, 16, 16, LIST_NUMS(4, 5), 6, 5, 46);
+		EndingState_mk((EndingState *)self, Dash_Trap_dash_trap_sprite, 16, 16, LIST_NUMS(4, 5), 12, 137, 66);
+		EndingState_mk((EndingState *)self, Spike_Roller_Spike_Roller_Sprite_H, 128, 16, LIST_NUMS(0, 1), 5, 5, 78);
+		EndingState_mk((EndingState *)self, Splitboss_splitboss_sprite, 24, 32, LIST_NUMS(0, 1, 2, 1), 5, 70, 120);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 4)) {
-		EndingState_mk((EndingState *)self, Dustmaid_dustmaid_sprite, 16, 24, LIST(any_num(0), any_num(0), any_num(0), any_num(1), any_num(2), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(4)), 7, 5, (-3));
-		EndingState_mk((EndingState *)self, Burst_Plant_burst_plant_sprite, 16, 16, LIST(any_num(0), any_num(0), any_num(1), any_num(0), any_num(1), any_num(3), any_num(3), any_num(3), any_num(3), any_num(0)), 8, 140, 25);
-		EndingState_mk((EndingState *)self, Eye_Boss_eye_boss_water_sprite, 24, 24, LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1)), 10, 5, 70);
-		EndingState_mk((EndingState *)self, Eye_Boss_eye_boss_water_sprite, 24, 24, LIST(any_num(4), any_num(5), any_num(4), any_num(5), any_num(6), any_num(7), any_num(6)), 6, 120, 70);
+		EndingState_mk((EndingState *)self, Dustmaid_dustmaid_sprite, 16, 24, LIST_NUMS(0, 0, 0, 1, 2, 1, 2, 3, 4, 3, 4), 7, 5, (-3));
+		EndingState_mk((EndingState *)self, Burst_Plant_burst_plant_sprite, 16, 16, LIST_NUMS(0, 0, 1, 0, 1, 3, 3, 3, 3, 0), 8, 140, 25);
+		EndingState_mk((EndingState *)self, Eye_Boss_eye_boss_water_sprite, 24, 24, LIST_NUMS(0, 1, 2, 3, 2, 1), 10, 5, 70);
+		EndingState_mk((EndingState *)self, Eye_Boss_eye_boss_water_sprite, 24, 24, LIST_NUMS(4, 5, 4, 5, 6, 7, 6), 6, 120, 70);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 5)) {
-		EndingState_mk((EndingState *)self, Lion_lion_sprite, 32, 32, LIST(any_num(10), any_num(11), any_num(10), any_num(11), any_num(10), any_num(11), any_num(12), any_num(12)), 4, 10, (-5));
-		EndingState_mk((EndingState *)self, Contort_contort_big_sprite, 16, 32, LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 9, 140, 20);
-		EndingState_mk((EndingState *)self, Contort_contort_small_sprite, 16, 16, LIST(any_num(0), any_num(1)), 9, 140, 50);
-		EndingState_mk((EndingState *)self, Contort_contort_small_sprite, 16, 16, LIST(any_num(2), any_num(3)), 9, 118, 50);
-		EndingState_mk((EndingState *)self, Contort_contort_small_sprite, 16, 16, LIST(any_num(4), any_num(5)), 9, 126, 65);
-		EndingState_mk((EndingState *)self, Fire_Pillar_fire_pillar_base_sprite, 16, 16, LIST(any_num(0), any_num(1)), 8, 5, (int32_t)(uint32_t)(((int64_t)((int64_t)((int64_t)54 + 32) - 4) - 12)));
-		EndingState_mk((EndingState *)self, Fire_Pillar_fire_pillar_sprite, 16, 32, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(4), any_num(5), any_num(6), any_num(0)), 9, 5, 54);
-		EndingState_mk((EndingState *)self, Circus_Folks_both_sprite, 16, 32, LIST(any_num(0), any_num(1)), 8, 65, 94);
+		EndingState_mk((EndingState *)self, Lion_lion_sprite, 32, 32, LIST_NUMS(10, 11, 10, 11, 10, 11, 12, 12), 4, 10, (-5));
+		EndingState_mk((EndingState *)self, Contort_contort_big_sprite, 16, 32, LIST_NUMS(0, 1, 2, 1), 9, 140, 20);
+		EndingState_mk((EndingState *)self, Contort_contort_small_sprite, 16, 16, LIST_NUMS(0, 1), 9, 140, 50);
+		EndingState_mk((EndingState *)self, Contort_contort_small_sprite, 16, 16, LIST_NUMS(2, 3), 9, 118, 50);
+		EndingState_mk((EndingState *)self, Contort_contort_small_sprite, 16, 16, LIST_NUMS(4, 5), 9, 126, 65);
+		EndingState_mk((EndingState *)self, Fire_Pillar_fire_pillar_base_sprite, 16, 16, LIST_NUMS(0, 1), 8, 5, (int32_t)(uint32_t)(((int64_t)((int64_t)((int64_t)54 + 32) - 4) - 12)));
+		EndingState_mk((EndingState *)self, Fire_Pillar_fire_pillar_sprite, 16, 32, LIST_NUMS(0, 0, 0, 0, 1, 2, 3, 4, 3, 4, 5, 6, 0), 9, 5, 54);
+		EndingState_mk((EndingState *)self, Circus_Folks_both_sprite, 16, 32, LIST_NUMS(0, 1), 8, 65, 94);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 6)) {
 		/* follower */
-		EndingState_mk((EndingState *)self, Follower_Bro_sprite_follower, 16, 24, LIST(any_num(1), any_num(2), any_num(1), any_num(0)), 4, 14, (-5));
+		EndingState_mk((EndingState *)self, Follower_Bro_sprite_follower, 16, 24, LIST_NUMS(1, 2, 1, 0), 4, 14, (-5));
 		/* edward */
-		EndingState_mk((EndingState *)self, Sadbro_sadman_sprite, 16, 16, LIST(any_num(0), any_num(1)), 2, 120, 20);
+		EndingState_mk((EndingState *)self, Sadbro_sadman_sprite, 16, 16, LIST_NUMS(0, 1), 2, 120, 20);
 		/* fisherman */
-		EndingState_mk((EndingState *)self, NPC_embed_beach_npcs, 16, 16, LIST(any_num(10), any_num(11)), 3, 6, 52);
+		EndingState_mk((EndingState *)self, NPC_embed_beach_npcs, 16, 16, LIST_NUMS(10, 11), 3, 6, 52);
 		/* walker */
-		EndingState_mk((EndingState *)self, Red_Walker_sprite_redwalker, 32, 48, LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 6, 130, 50);
+		EndingState_mk((EndingState *)self, Red_Walker_sprite_redwalker, 32, 48, LIST_NUMS(0, 1, 2, 3, 4), 6, 130, 50);
 		/* lobster */
-		EndingState_mk((EndingState *)self, NPC_embed_beach_npcs, 16, 16, LIST(any_num(0)), 2, 6, 80);
+		EndingState_mk((EndingState *)self, NPC_embed_beach_npcs, 16, 16, LIST_NUMS(0), 2, 6, 80);
 		/* hairs */
 		/* bombs */
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 7)) {
 		/* Miao, Icky, Goldman, Shopguy, Rank */
-		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST(any_num(0), any_num(1)), 4, 140, 49);
-		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST(any_num(10), any_num(11)), 4, 2, 15);
-		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST(any_num(20), any_num(21)), 4, 124, 91);
-		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST(any_num(50), any_num(51)), 4, 2, 45);
-		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST(any_num(30), any_num(31)), 4, 129, 15);
-		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 32, 32, LIST(any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(15), any_num(16), any_num(17), any_num(17), any_num(18), any_num(18)), 18, 2, 80);
+		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST_NUMS(0, 1), 4, 140, 49);
+		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST_NUMS(10, 11), 4, 2, 15);
+		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST_NUMS(20, 21), 4, 124, 91);
+		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 16, 16, LIST_NUMS(50, 51), 4, 2, 45);
+		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST_NUMS(30, 31), 4, 129, 15);
+		EndingState_mk((EndingState *)self, Trade_NPC_embed_dame_trade_npc, 32, 32, LIST_NUMS(15, 15, 15, 15, 15, 15, 15, 15, 16, 17, 17, 18, 18), 18, 2, 80);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 8)) {
 		/* James, Thorax, Rabbit, Golem */
-		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST(any_num(0), any_num(1)), 4, 4, 0);
-		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST(any_num(10), any_num(10), any_num(11), any_num(10), any_num(10), any_num(12)), 4, 130, 0);
-		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST(any_num(20), any_num(21), any_num(20), any_num(22)), 4, 4, 20);
-		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST(any_num(30), any_num(31)), 4, 130, 20);
-		EndingState_mk((EndingState *)self, NPC_embed_cliff_npcs, 16, 16, LIST(any_num(1), any_num(3), any_num(1), any_num(5), any_num(1), any_num(1), any_num(1), any_num(0), any_num(2), any_num(0), any_num(4), any_num(0), any_num(0), any_num(1), any_num(1)), 4, 4, 40);
+		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST_NUMS(0, 1), 4, 4, 0);
+		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST_NUMS(10, 10, 11, 10, 10, 12), 4, 130, 0);
+		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST_NUMS(20, 21, 20, 22), 4, 4, 20);
+		EndingState_mk((EndingState *)self, Forest_NPC_embed_forest_npcs, 16, 16, LIST_NUMS(30, 31), 4, 130, 20);
+		EndingState_mk((EndingState *)self, NPC_embed_cliff_npcs, 16, 16, LIST_NUMS(1, 3, 1, 5, 1, 1, 1, 0, 2, 0, 4, 0, 0, 1, 1), 4, 4, 40);
 		/* More ? */
 		/* folks */
-		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST(any_num(0), any_num(1)), 4, 3, 83);
-		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST(any_num(9), any_num(10)), 4, 140, 80);
-		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST(any_num(18), any_num(19)), 4, 3, 103);
-		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST(any_num(27), any_num(28)), 4, 140, 103);
-		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST(any_num(36), any_num(37)), 4, 3, 123);
-		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST(any_num(45), any_num(46)), 4, 140, 123);
+		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST_NUMS(0, 1), 4, 3, 83);
+		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST_NUMS(9, 10), 4, 140, 80);
+		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST_NUMS(18, 19), 4, 3, 103);
+		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST_NUMS(27, 28), 4, 140, 103);
+		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST_NUMS(36, 37), 4, 3, 123);
+		EndingState_mk((EndingState *)self, Suburb_Walker_embed_suburb_folk, 16, 16, LIST_NUMS(45, 46), 4, 140, 123);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 9)) {
-		EndingState_mk((EndingState *)self, Chaser_embed_chaser_sprite, 16, 32, LIST(any_num(8), any_num(9)), 4, 2, 4);
-		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 32, 32, LIST(any_num(10), any_num(11)), 4, 120, 106);
-		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 32, 32, LIST(any_num(12), any_num(13)), 4, 3, 106);
-		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST(any_num(0), any_num(1)), 4, 20, 40);
-		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST(any_num(20), any_num(21)), 4, 20, 70);
-		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST(any_num(22), any_num(23)), 4, 20, 70);
-		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST(any_num(10), any_num(11)), 4, 120, 40);
+		EndingState_mk((EndingState *)self, Chaser_embed_chaser_sprite, 16, 32, LIST_NUMS(8, 9), 4, 2, 4);
+		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 32, 32, LIST_NUMS(10, 11), 4, 120, 106);
+		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 32, 32, LIST_NUMS(12, 13), 4, 3, 106);
+		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST_NUMS(0, 1), 4, 20, 40);
+		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST_NUMS(20, 21), 4, 20, 70);
+		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST_NUMS(22, 23), 4, 20, 70);
+		EndingState_mk((EndingState *)self, Space_NPC_embed_space_npc, 16, 16, LIST_NUMS(10, 11), 4, 120, 40);
 		/* entities */
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 10)) {
-		EndingState_mk((EndingState *)self, Player_Player_Sprite, 16, 16, LIST(any_num(1), any_num(0), any_num(1), any_num(0)), 6, 39, (-5));
-		EndingState_mk((EndingState *)self, Mitra_mitra_sprite, 16, 16, LIST(any_num(0), any_num(1), any_num(0), any_num(1)), 6, 110, 17);
-		EndingState_mk((EndingState *)self, Sage_sage_sprite, 16, 16, LIST(any_num(0), any_num(1)), 6, 20, 44);
-		EndingState_mk((EndingState *)self, Shadow_Briar_embed_briar, 16, 16, LIST(any_num(0), any_num(1)), 6, 125, 67);
+		EndingState_mk((EndingState *)self, Player_Player_Sprite, 16, 16, LIST_NUMS(1, 0, 1, 0), 6, 39, (-5));
+		EndingState_mk((EndingState *)self, Mitra_mitra_sprite, 16, 16, LIST_NUMS(0, 1, 0, 1), 6, 110, 17);
+		EndingState_mk((EndingState *)self, Sage_sage_sprite, 16, 16, LIST_NUMS(0, 1), 6, 20, 44);
+		EndingState_mk((EndingState *)self, Shadow_Briar_embed_briar, 16, 16, LIST_NUMS(0, 1), 6, 125, 67);
 	} else if (pg == ((int64_t)self->PG_SPRITES_START + 11)) {
 		/* us??? */
-		EndingState_mk((EndingState *)self, EndingState_embed_dev_npcs, 16, 16, LIST(any_num(0)), 1, 6, 28);
-		EndingState_mk((EndingState *)self, EndingState_embed_dev_npcs, 16, 16, LIST(any_num(10)), 1, 140, 28);
+		EndingState_mk((EndingState *)self, EndingState_embed_dev_npcs, 16, 16, LIST_NUMS(0), 1, 6, 28);
+		EndingState_mk((EndingState *)self, EndingState_embed_dev_npcs, 16, 16, LIST_NUMS(10), 1, 140, 28);
 	}
 }
 
@@ -674,7 +675,7 @@ void EndingState_poopy_save_stuff(EndingState *self)
 	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 	_t3 = self->save_dialog_selector, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t3), AS3_NN(FlxSprite *, _t3)->scrollFactor, FlxPoint_new(0, 0));
-	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);
+	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST_NUMS(0, 1), 8, true);
 	FlxSprite_play((FlxSprite *)self->save_dialog_selector, "flash", false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scale)->x = (-1);
 	AS3_NN(FlxSprite *, self->save_dialog_selector)->x = (AS3_NN(FlxBitmapFont *, self->save_dialog_text)->x + 4);

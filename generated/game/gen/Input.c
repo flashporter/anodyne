@@ -31,6 +31,7 @@ const As3Class Input_class = {
 	"Input", NULL, (void *(*)(void))Input_new,
 	.gcRefs = Input_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.system.input::Input",
 };
 
 Input *Input_new(void)
@@ -106,10 +107,10 @@ void Input_reset(Input *self)
  *
  * @return	Whether the key is pressed
  */
-bool Input_pressed(Input *self, const char *Key)
+bool Input_pressed(Input *self, const char *Key_)
 {
 	AS3_SELF(self);
-	return any_to_bool(dyn_index_in(NULL, any_obj(self), any_str(Key)));
+	return any_to_bool(dyn_index_in(NULL, any_obj(self), any_str(Key_)));
 	return false;
 }
 
@@ -120,10 +121,10 @@ bool Input_pressed(Input *self, const char *Key)
  *
  * @return	Whether the key was just pressed
  */
-bool Input_justPressed(Input *self, const char *Key)
+bool Input_justPressed(Input *self, const char *Key_)
 {
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_dx12, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(Key))), "current"), any_num(2));
+	return any_eq(dyn_get_site(&_dx12, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(Key_))), "current"), any_num(2));
 	return false;
 }
 
@@ -134,10 +135,10 @@ bool Input_justPressed(Input *self, const char *Key)
  *
  * @return	Whether the key is just released.
  */
-bool Input_justReleased(Input *self, const char *Key)
+bool Input_justReleased(Input *self, const char *Key_)
 {
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_dx13, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(Key))), "current"), any_num((-1)));
+	return any_eq(dyn_get_site(&_dx13, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(Key_))), "current"), any_num((-1)));
 	return false;
 }
 

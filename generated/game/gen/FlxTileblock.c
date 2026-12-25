@@ -54,6 +54,7 @@ const As3Class FlxTileblock_class = {
 	.gvt = &FlxTileblock_gvt,
 	.gcRefs = FlxTileblock_gcRefs,
 	.gcRefCount = 29,
+	.qualified = "org.flixel::FlxTileblock",
 };
 
 FlxTileblock *FlxTileblock_new(int32_t X, int32_t Y, uint32_t Width, uint32_t Height)

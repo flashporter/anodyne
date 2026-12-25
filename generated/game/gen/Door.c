@@ -226,6 +226,7 @@ const As3Class Door_class = {
 	.gvt = &Door_gvt,
 	.gcRefs = Door_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.gadget::Door",
 };
 
 Door *Door_new(int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
@@ -308,8 +309,8 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 		doorPair = ((As3List *)List_getObj((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_DOOR_INFO)), self->index_));
 		FlxSprite_loadGraphic((FlxSprite *)self, Door_Sprite_nexus_door, true, false, 32, 32, false);
 		self->visible = false;
-		V_FlxSprite_addAnimation(self, "locked", LIST(any_num(0), any_num(1)), 12, true);
-		V_FlxSprite_addAnimation(self, "open", LIST(any_num(2)), 0, true);
+		V_FlxSprite_addAnimation(self, "locked", LIST_NUMS(0, 1), 12, true);
+		V_FlxSprite_addAnimation(self, "open", LIST_NUMS(2), 0, true);
 		self->is_nexus_door = true;
 		self->inactive = !(Door_is_active((Door *)self, self->index_));
 		if (self->inactive) {
@@ -358,9 +359,9 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 		FlxSprite_loadGraphic((FlxSprite *)self, Door_White_Portal_Sprite, true, false, 16, 16, false);
 		self->width = (self->height = 2);
 		if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(4), any_num(5)), 8, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(4, 5), 8, true);
 		} else {
-			V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(1), any_num(2)), 10, true);
+			V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0, 1, 2), 10, true);
 		}
 		FlxSprite_play((FlxSprite *)self, "a", false);
 		FlxSprite_centerOffsets((FlxSprite *)self, true);
@@ -380,9 +381,9 @@ void Door_ctor(Door *self, int32_t _x, int32_t _y, As3Xml *_xml, Any _parent)
 		}
 	} else if (self->type == Door_WHIRLPOOL) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Door_Whirlpool_Door_Sprite, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "whirl", LIST(any_num(0), any_num(1)), 6, true);
-		V_FlxSprite_addAnimation(self, "transition", LIST(any_num(3), any_num(4), any_num(4)), 6, false);
-		V_FlxSprite_addAnimation(self, "whirl_red", LIST(any_num(4), any_num(5)), 6, true);
+		V_FlxSprite_addAnimation(self, "whirl", LIST_NUMS(0, 1), 6, true);
+		V_FlxSprite_addAnimation(self, "transition", LIST_NUMS(3, 4, 4), 6, false);
+		V_FlxSprite_addAnimation(self, "whirl_red", LIST_NUMS(4, 5), 6, true);
 		if (Fisherman_fisherman_dead) {
 			FlxSprite_play((FlxSprite *)self, "whirl_red", false);
 		} else {
@@ -837,12 +838,12 @@ void Door_load_nexus_preview_graphics(Door *self, int32_t key)
 	FlxSprite_loadGraphic((FlxSprite *)self->preview, Door_Nexus_door_previews_embed, true, false, 32, 32, false);
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, Door_Nexus_Graphic_Hash, any_num(key))) {
 		i = AS3_INT(any_to_num(dyn_index_in(&Door_class, Door_Nexus_Graphic_Hash, any_num(key))));
-		V_FlxSprite_addAnimation(self->preview, "a", LIST(any_num(i), any_num(((int64_t)i + 1)), any_num(((int64_t)i + 2)), any_num(((int64_t)i + 3))), 10, true);
-		V_FlxSprite_addAnimation(self->preview, "stop", LIST(any_num(i)), 1, true);
+		V_FlxSprite_addAnimation(self->preview, "a", LIST_NUMS(i, (Number)(((int64_t)i + 1)), (Number)(((int64_t)i + 2)), (Number)(((int64_t)i + 3))), 10, true);
+		V_FlxSprite_addAnimation(self->preview, "stop", LIST_NUMS(i), 1, true);
 		FlxSprite_play((FlxSprite *)self->preview, "a", false);
 	} else {
-		V_FlxSprite_addAnimation(self->preview, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 10, true);
-		V_FlxSprite_addAnimation(self->preview, "stop", LIST(any_num(0)), 1, true);
+		V_FlxSprite_addAnimation(self->preview, "a", LIST_NUMS(0, 1, 2, 3), 10, true);
+		V_FlxSprite_addAnimation(self->preview, "stop", LIST_NUMS(0), 1, true);
 		FlxSprite_play((FlxSprite *)self->preview, "a", false);
 	}
 	_t1 = self->preview_fade, AS3_NN(FlxSprite *, _t1)->x = (AS3_NN(FlxSprite *, self->preview)->x = self->x);
@@ -907,7 +908,7 @@ void Door_static_init(void)
 		return;
 	Door_inited = true;
 	FlxSprite_static_init();
-	Door_Nexus_Door_Keys = LIST(any_num(4), any_num(13), any_num(45), any_num(46), any_num(47), any_num(48), any_num(49), any_num(50), any_num(51), any_num(52), any_num(53), any_num(54), any_num(55), any_num(56), any_num(57), any_num(58), any_num(59), any_num(60), any_num(61), any_num(62), any_num(63), any_num(64));
+	Door_Nexus_Door_Keys = LIST_NUMS(4, 13, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64);
 	Door_Nexus_Graphic_Hash = any_obj(Dict_of(21, "13", any_num(0), "49", any_num(4), "62", any_num(8), "61", any_num(12), "60", any_num(16), "59", any_num(20), "58", any_num(24), "54", any_num(28), "50", any_num(32), "64", any_num(36), "53", any_num(40), "55", any_num(44), "63", any_num(48), "48", any_num(52), "52", any_num(56), "51", any_num(60), "57", any_num(64), "47", any_num(68), "45", any_num(72), "46", any_num(76), "56", any_num(80)));
 	Door_Nexus_Key_Hash = any_obj(Dict_of(22, "4", any_num(0), "13", any_num(1), "45", any_num(2), "46", any_num(3), "47", any_num(4), "48", any_num(5), "49", any_num(6), "50", any_num(7), "51", any_num(8), "52", any_num(9), "53", any_num(10), "54", any_num(11), "55", any_num(12), "56", any_num(13), "57", any_num(14), "58", any_num(15), "59", any_num(16), "60", any_num(17), "61", any_num(18), "62", any_num(19), "63", any_num(20), "64", any_num(21)));
 }

@@ -9,6 +9,7 @@ const As3Class MobileConfig_class = {
 	"MobileConfig", NULL, (void *(*)(void))MobileConfig_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "states::MobileConfig",
 };
 
 MobileConfig *MobileConfig_new(void)

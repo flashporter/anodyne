@@ -5,6 +5,7 @@ const As3Class FlxGridOverlay_class = {
 	"FlxGridOverlay", NULL, (void *(*)(void))FlxGridOverlay_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel.plugin.photonstorm::FlxGridOverlay",
 };
 
 FlxGridOverlay *FlxGridOverlay_new(void)

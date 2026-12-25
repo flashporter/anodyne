@@ -60,6 +60,7 @@ const As3Class On_Off_Laser_class = {
 	.gvt = &On_Off_Laser_gvt,
 	.gcRefs = On_Off_Laser_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.redcave::On_Off_Laser",
 };
 
 On_Off_Laser *On_Off_Laser_new(As3Xml *_xml, Player *_player)
@@ -176,8 +177,8 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 	switch (dame_frame) {
 	case 2:
 		/* If pointing down */
-		V_FlxSprite_addAnimation(self, "shooter_closed", LIST(any_num(0), any_num(1)), 2, true);
-		V_FlxSprite_addAnimation(self, "shooter_open", LIST(any_num(2)), 0, true);
+		V_FlxSprite_addAnimation(self, "shooter_closed", LIST_NUMS(0, 1), 2, true);
+		V_FlxSprite_addAnimation(self, "shooter_open", LIST_NUMS(2), 0, true);
 		break;
 	case 1:
 	case 0:
@@ -190,19 +191,19 @@ void On_Off_Laser_ctor(On_Off_Laser *self, As3Xml *_xml, Player *_player)
 		} else if (dame_frame == 3) {
 			self->angle = (-90);
 		}
-		V_FlxSprite_addAnimation(self, "shooter_closed", LIST(any_num(3), any_num(4)), 2, true);
-		V_FlxSprite_addAnimation(self, "shooter_open", LIST(any_num(5)), 0, true);
+		V_FlxSprite_addAnimation(self, "shooter_closed", LIST_NUMS(3, 4), 2, true);
+		V_FlxSprite_addAnimation(self, "shooter_open", LIST_NUMS(5), 0, true);
 		break;
 		;
 	}
 	FlxSprite_play((FlxSprite *)self, "shooter_closed", false);
 	/* Steam's animations */
-	V_FlxSprite_addAnimation(self->laser, "steam_is_harmful", LIST(any_num(3), any_num(4), any_num(5), any_num(6)), 15, true);
+	V_FlxSprite_addAnimation(self->laser, "steam_is_harmful", LIST_NUMS(3, 4, 5, 6), 15, true);
 	/* for these non-looping anims, keep the extra frame index at the end because I use the animation
 	 * index to tell the steam to change to the next state */
-	V_FlxSprite_addAnimation(self->laser, "recede", LIST(any_num(0), any_num(1), any_num(2), any_num(2)), 5, false);
-	V_FlxSprite_addAnimation(self->laser, "emerge", LIST(any_num(2), any_num(1), any_num(0), any_num(0)), 5, false);
-	V_FlxSprite_addAnimation(self->laser, "idle_invisible", LIST(any_num(0)), 2, true);
+	V_FlxSprite_addAnimation(self->laser, "recede", LIST_NUMS(0, 1, 2, 2), 5, false);
+	V_FlxSprite_addAnimation(self->laser, "emerge", LIST_NUMS(2, 1, 0, 0), 5, false);
+	V_FlxSprite_addAnimation(self->laser, "idle_invisible", LIST_NUMS(0), 2, true);
 	AS3_NN(FlxSprite *, self->laser)->visible = false;
 	_t3 = parseInt(Xml_attr(self->xml, "frame"));
 	_s2 = (_t3 == 0) ? 0 : (_t3 == 1) ? 1 : (_t3 == 2) ? 2 : (_t3 == 3) ? 3 : -1;

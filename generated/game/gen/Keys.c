@@ -100,6 +100,7 @@ const As3Class Keys_class = {
 	.gvt = &Keys_gvt,
 	.gcRefs = Keys_gcRefs,
 	.gcRefCount = 29,
+	.qualified = "global::Keys",
 };
 
 Keys *Keys_new(void)
@@ -202,7 +203,7 @@ bool Keys_get_joy_state(int32_t idx)
 		}
 		/* axes first (one state for each dir), then buttons */
 		/* ID is an axis state */
-		id = AS3_INT(any_to_num(List_get((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), idx)));
+		id = AS3_INT(List_getNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), idx));
 		if ((Math_abs(id) - 1) < ((Number)2 * Keys_nr_axes)) {
 			new_id = AS3_INT((Math_abs(id) - 1));
 			if (Intra_IS_WINDOWS) {

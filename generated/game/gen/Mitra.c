@@ -96,6 +96,7 @@ const As3Class Mitra_class = {
 	.gvt = &Mitra_gvt,
 	.gcRefs = Mitra_gcRefs,
 	.gcRefCount = 39,
+	.qualified = "entity.interactive.npc::Mitra",
 };
 
 Mitra *Mitra_new(Player *_player, Any _parent, As3Xml *_xml)
@@ -165,26 +166,26 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 	self->tl->x = ((Number)Registry_CURRENT_GRID_X * 160);
 	self->tl->y = (20 + ((Number)Registry_CURRENT_GRID_Y * 160));
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
-	V_FlxSprite_addAnimation(self, "bike_d", LIST(any_num(0), any_num(1)), 8, true);
-	V_FlxSprite_addAnimation(self, "bike_u", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(self, "bike_idle_u", LIST(any_num(4)), 8, true);
-	V_FlxSprite_addAnimation(self, "bike_r", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(self, "bike_l", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 8, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(6)), 8, true);
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(8)), 8, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(7)), 8, true);
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(7)), 8, true);
+	V_FlxSprite_addAnimation(self, "bike_d", LIST_NUMS(0, 1), 8, true);
+	V_FlxSprite_addAnimation(self, "bike_u", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(self, "bike_idle_u", LIST_NUMS(4), 8, true);
+	V_FlxSprite_addAnimation(self, "bike_r", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(self, "bike_l", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 8, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(6), 8, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(8), 8, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(7), 8, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(7), 8, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Mitra_on_anim_change));
 	FlxSprite_play((FlxSprite *)self, "idle_d", false);
 	AS3_STORE_FIELD(FlxSprite *, self, self->bike, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->bike, Mitra_bike_sprite, true, false, 20, 20, false);
-	V_FlxSprite_addAnimation(self->bike, "r", LIST(any_num(1)), 2, true);
-	V_FlxSprite_addAnimation(self->bike, "d", LIST(any_num(0)), 2, true);
-	V_FlxSprite_addAnimation(self->bike, "u", LIST(any_num(2)), 2, true);
+	V_FlxSprite_addAnimation(self->bike, "r", LIST_NUMS(1), 2, true);
+	V_FlxSprite_addAnimation(self->bike, "d", LIST_NUMS(0), 2, true);
+	V_FlxSprite_addAnimation(self->bike, "u", LIST_NUMS(2), 2, true);
 	AS3_NN(FlxSprite *, self->bike)->visible = false;
 	FlxSprite_play((FlxSprite *)self->bike, "r", false);
 	AS3_NN(FlxSprite *, self->bike)->width = 16;
@@ -243,19 +244,19 @@ void Mitra_ctor(Mitra *self, Player *_player, Any _parent, As3Xml *_xml)
 		self->visible = false;
 		AS3_STORE_FIELD(FlxSprite *, self, self->sage, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->sage, Sage_sage_sprite, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self->sage, "walk_d", LIST(any_num(0), any_num(1)), 6, true);
-		V_FlxSprite_addAnimation(self->sage, "walk_r", LIST(any_num(2), any_num(3)), 6, true);
-		V_FlxSprite_addAnimation(self->sage, "walk_l", LIST(any_num(2), any_num(3)), 6, true);
-		V_FlxSprite_addAnimation(self->sage, "walk_u", LIST(any_num(4), any_num(5)), 6, true);
-		V_FlxSprite_addAnimation(self->sage, "idle_d", LIST(any_num(6)), 0, true);
-		V_FlxSprite_addAnimation(self->sage, "idle_r", LIST(any_num(7)), 0, true);
-		V_FlxSprite_addAnimation(self->sage, "idle_l", LIST(any_num(7)), 0, true);
-		V_FlxSprite_addAnimation(self->sage, "idle_u", LIST(any_num(8)), 0, true);
+		V_FlxSprite_addAnimation(self->sage, "walk_d", LIST_NUMS(0, 1), 6, true);
+		V_FlxSprite_addAnimation(self->sage, "walk_r", LIST_NUMS(2, 3), 6, true);
+		V_FlxSprite_addAnimation(self->sage, "walk_l", LIST_NUMS(2, 3), 6, true);
+		V_FlxSprite_addAnimation(self->sage, "walk_u", LIST_NUMS(4, 5), 6, true);
+		V_FlxSprite_addAnimation(self->sage, "idle_d", LIST_NUMS(6), 0, true);
+		V_FlxSprite_addAnimation(self->sage, "idle_r", LIST_NUMS(7), 0, true);
+		V_FlxSprite_addAnimation(self->sage, "idle_l", LIST_NUMS(7), 0, true);
+		V_FlxSprite_addAnimation(self->sage, "idle_u", LIST_NUMS(8), 0, true);
 		AS3_NN(FlxSprite *, self->sage)->visible = false;
 		dyn_callv_site(&_dx4, &Mitra_class, dyn_get_site(&_dx3, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->sage)});
 		AS3_STORE_FIELD(FlxSprite *, self, self->bullet, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->bullet, Sage_Boss_embed_sage_attacks, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self->bullet, "a", LIST(any_num(0), any_num(1)), 8, true);
+		V_FlxSprite_addAnimation(self->bullet, "a", LIST_NUMS(0, 1), 8, true);
 		FlxSprite_play((FlxSprite *)self->bullet, "a", false);
 		dyn_callv_site(&_dx6, &Mitra_class, dyn_get_site(&_dx5, &Mitra_class, self->parent, "sortables"), "add", 1, (Any[]){any_obj(self->bullet)});
 		AS3_STORE_WB_ANY(self->logic, any_fn(self, (void *)Mitra_go_logic));

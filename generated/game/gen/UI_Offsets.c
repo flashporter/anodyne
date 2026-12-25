@@ -18,6 +18,7 @@ const As3Class UI_Offsets_class = {
 	"UI_Offsets", NULL, (void *(*)(void))UI_Offsets_new,
 	.gcRefs = UI_Offsets_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "helper::UI_Offsets",
 };
 
 UI_Offsets *UI_Offsets_new(void)
@@ -57,7 +58,7 @@ As3List *UI_Offsets_get_save_array(UI_Offsets *self)
 {
 	As3List *a = NULL;
 	AS3_SELF(self);
-	a = LIST(any_num(self->portrait_dpad->x), any_num(self->portrait_dpad->y), any_num(self->scale_portrait_dpad), any_num(self->portrait_x_a1->x), any_num(self->portrait_x_a1->y), any_num(self->scale_portrait_x_a1), any_num(self->portrait_c_a2->x), any_num(self->portrait_c_a2->y), any_num(self->scale_portrait_c_a2), any_num(self->portrait_pause->x), any_num(self->portrait_pause->y), any_num(self->scale_portrait_pause), any_num(self->portrait_game->x), any_num(self->portrait_game->y), any_num(self->scale_portrait_game), any_num(self->landscape_dpad->x), any_num(self->landscape_dpad->y), any_num(self->scale_landscape_dpad), any_num(self->landscape_x_a1->x), any_num(self->landscape_x_a1->y), any_num(self->scale_landscape_x_a1), any_num(self->landscape_c_a2->x), any_num(self->landscape_c_a2->y), any_num(self->scale_landscape_c_a2), any_num(self->landscape_pause->x), any_num(self->landscape_pause->y), any_num(self->scale_landscape_pause), any_num(self->landscape_game->x), any_num(self->landscape_game->y), any_num(self->scale_landscape_game));
+	a = LIST_NUMS(self->portrait_dpad->x, self->portrait_dpad->y, self->scale_portrait_dpad, self->portrait_x_a1->x, self->portrait_x_a1->y, self->scale_portrait_x_a1, self->portrait_c_a2->x, self->portrait_c_a2->y, self->scale_portrait_c_a2, self->portrait_pause->x, self->portrait_pause->y, self->scale_portrait_pause, self->portrait_game->x, self->portrait_game->y, self->scale_portrait_game, self->landscape_dpad->x, self->landscape_dpad->y, self->scale_landscape_dpad, self->landscape_x_a1->x, self->landscape_x_a1->y, self->scale_landscape_x_a1, self->landscape_c_a2->x, self->landscape_c_a2->y, self->scale_landscape_c_a2, self->landscape_pause->x, self->landscape_pause->y, self->scale_landscape_pause, self->landscape_game->x, self->landscape_game->y, self->scale_landscape_game);
 	return a;
 	return NULL;
 }
@@ -69,36 +70,36 @@ void UI_Offsets_load_save_array(UI_Offsets *self, As3List *a)
 		return;
 	}
 	AS3_STORE_FIELD(As3List *, self, self->save_array, a);
-	self->portrait_dpad->x = any_to_num(List_get(a, 0));
-	self->portrait_dpad->y = any_to_num(List_get(a, 1));
-	self->scale_portrait_dpad = any_to_num(List_get(a, 2));
-	self->portrait_x_a1->x = any_to_num(List_get(a, 3));
-	self->portrait_x_a1->y = any_to_num(List_get(a, 4));
-	self->scale_portrait_x_a1 = any_to_num(List_get(a, 5));
-	self->portrait_c_a2->x = any_to_num(List_get(a, 6));
-	self->portrait_c_a2->y = any_to_num(List_get(a, 7));
-	self->scale_portrait_c_a2 = any_to_num(List_get(a, 8));
-	self->portrait_pause->x = any_to_num(List_get(a, 9));
-	self->portrait_pause->y = any_to_num(List_get(a, 10));
-	self->scale_portrait_pause = any_to_num(List_get(a, 11));
-	self->portrait_game->x = any_to_num(List_get(a, 12));
-	self->portrait_game->y = any_to_num(List_get(a, 13));
-	self->scale_portrait_game = any_to_num(List_get(a, 14));
-	self->landscape_dpad->x = any_to_num(List_get(a, 15));
-	self->landscape_dpad->y = any_to_num(List_get(a, 16));
-	self->scale_landscape_dpad = any_to_num(List_get(a, 17));
-	self->landscape_x_a1->x = any_to_num(List_get(a, 18));
-	self->landscape_x_a1->y = any_to_num(List_get(a, 19));
-	self->scale_landscape_x_a1 = any_to_num(List_get(a, 20));
-	self->landscape_c_a2->x = any_to_num(List_get(a, 21));
-	self->landscape_c_a2->y = any_to_num(List_get(a, 22));
-	self->scale_landscape_c_a2 = any_to_num(List_get(a, 23));
-	self->landscape_pause->x = any_to_num(List_get(a, 24));
-	self->landscape_pause->y = any_to_num(List_get(a, 25));
-	self->scale_landscape_pause = any_to_num(List_get(a, 26));
-	self->landscape_game->x = any_to_num(List_get(a, 27));
-	self->landscape_game->y = any_to_num(List_get(a, 28));
-	self->scale_landscape_game = any_to_num(List_get(a, 29));
+	self->portrait_dpad->x = List_getNum(a, 0);
+	self->portrait_dpad->y = List_getNum(a, 1);
+	self->scale_portrait_dpad = List_getNum(a, 2);
+	self->portrait_x_a1->x = List_getNum(a, 3);
+	self->portrait_x_a1->y = List_getNum(a, 4);
+	self->scale_portrait_x_a1 = List_getNum(a, 5);
+	self->portrait_c_a2->x = List_getNum(a, 6);
+	self->portrait_c_a2->y = List_getNum(a, 7);
+	self->scale_portrait_c_a2 = List_getNum(a, 8);
+	self->portrait_pause->x = List_getNum(a, 9);
+	self->portrait_pause->y = List_getNum(a, 10);
+	self->scale_portrait_pause = List_getNum(a, 11);
+	self->portrait_game->x = List_getNum(a, 12);
+	self->portrait_game->y = List_getNum(a, 13);
+	self->scale_portrait_game = List_getNum(a, 14);
+	self->landscape_dpad->x = List_getNum(a, 15);
+	self->landscape_dpad->y = List_getNum(a, 16);
+	self->scale_landscape_dpad = List_getNum(a, 17);
+	self->landscape_x_a1->x = List_getNum(a, 18);
+	self->landscape_x_a1->y = List_getNum(a, 19);
+	self->scale_landscape_x_a1 = List_getNum(a, 20);
+	self->landscape_c_a2->x = List_getNum(a, 21);
+	self->landscape_c_a2->y = List_getNum(a, 22);
+	self->scale_landscape_c_a2 = List_getNum(a, 23);
+	self->landscape_pause->x = List_getNum(a, 24);
+	self->landscape_pause->y = List_getNum(a, 25);
+	self->scale_landscape_pause = List_getNum(a, 26);
+	self->landscape_game->x = List_getNum(a, 27);
+	self->landscape_game->y = List_getNum(a, 28);
+	self->scale_landscape_game = List_getNum(a, 29);
 }
 
 void UI_Offsets_set_defaults(UI_Offsets *self, int32_t sw, int32_t sh, int32_t fsw, int32_t fsh, bool only_land, bool only_portrait)

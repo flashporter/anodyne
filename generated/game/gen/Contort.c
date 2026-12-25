@@ -76,6 +76,7 @@ const As3Class Contort_class = {
 	.gvt = &Contort_gvt,
 	.gcRefs = Contort_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.enemy.circus::Contort",
 };
 
 Contort *Contort_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -149,7 +150,7 @@ void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 	self->width = 12;
 	AS3_NN(FlxPoint *, self->offset)->x = 2;
 	AS3_NN(FlxPoint *, self->offset)->y = 20;
-	V_FlxSprite_addAnimation(self, "move", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 9, true);
+	V_FlxSprite_addAnimation(self, "move", LIST_NUMS(0, 1, 2, 1), 9, true);
 	FlxSprite_play((FlxSprite *)self, "move", false);
 	self->health = self->BIG_HEALTH;
 	self->tl->x = ((Number)Registry_CURRENT_GRID_X * 160);
@@ -160,16 +161,16 @@ void Contort_ctor(Contort *self, As3Xml *_xml, Player *_player, Any _parent)
 		/* yellow purple blue */
 		switch (i) {
 		case 0:
-			V_FlxSprite_addAnimation(ss, "move", LIST(any_num(0), any_num(1)), 9, true);
+			V_FlxSprite_addAnimation(ss, "move", LIST_NUMS(0, 1), 9, true);
 			/* b */
 			break;
 		case 1:
-			V_FlxSprite_addAnimation(ss, "move", LIST(any_num(4), any_num(5)), 9, true);
+			V_FlxSprite_addAnimation(ss, "move", LIST_NUMS(4, 5), 9, true);
 			/* p */
 			break;
 		case 2:
 			/* y */
-			V_FlxSprite_addAnimation(ss, "move", LIST(any_num(2), any_num(3)), 9, true);
+			V_FlxSprite_addAnimation(ss, "move", LIST_NUMS(2, 3), 9, true);
 			/* y */
 			break;
 			;
@@ -311,7 +312,7 @@ void Contort_big_logic(Contort *self)
 			FlxGroup_setAll((FlxGroup *)self->small_sprites, "visible", any_bool(true), true);
 			FlxGroup_setAll((FlxGroup *)self->small_sprites, "x", any_num((self->x + 2)), true);
 			FlxGroup_setAll((FlxGroup *)self->small_sprites, "y", any_num((self->y + 2)), true);
-			for (_l7 = AS3_NN(FlxGroup *, self->small_sprites)->members, _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
+			for (_l7 = list_values(AS3_NN(FlxGroup *, self->small_sprites)->members), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
 				if (!list_has_item(_l7, _i7))
 					continue;
 				ss = AS3_ITEM_TO(FlxSprite *, List_get(_l7, _i7), List_getObj(_l7, _i7), &FlxSprite_class);
@@ -328,7 +329,7 @@ void Contort_big_logic(Contort *self)
 		}
 	} else if (self->state == self->s_big_dead) {
 		sub_ctr = 0;
-		for (_l14 = AS3_NN(FlxGroup *, self->small_sprites)->members, _i14 = 0; _l14 != NULL && _i14 < _l14->length; _i14++) {
+		for (_l14 = list_values(AS3_NN(FlxGroup *, self->small_sprites)->members), _i14 = 0; _l14 != NULL && _i14 < _l14->length; _i14++) {
 			if (!list_has_item(_l14, _i14))
 				continue;
 			_ss = AS3_ITEM_TO(FlxSprite *, List_get(_l14, _i14), List_getObj(_l14, _i14), &FlxSprite_class);

@@ -58,6 +58,7 @@ const As3Class Fisherman_class = {
 	.gvt = &Fisherman_gvt,
 	.gcRefs = Fisherman_gcRefs,
 	.gcRefCount = 31,
+	.qualified = "entity.interactive::Fisherman",
 };
 
 Fisherman *Fisherman_new(As3Xml *_xml, Player *_player)
@@ -109,8 +110,8 @@ void Fisherman_ctor(Fisherman *self, As3Xml *_xml, Player *_player)
 	self->immovable = true;
 	self->health = 2;
 	AS3_STORE_FIELD(Player *, self, self->player, _player);
-	V_FlxSprite_addAnimation(self, "idle", LIST(any_num(10), any_num(11)), 3, true);
-	V_FlxSprite_addAnimation(self, "dead", LIST(any_num(12)), 3, true);
+	V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(10, 11), 3, true);
+	V_FlxSprite_addAnimation(self, "dead", LIST_NUMS(12), 3, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		Fisherman_fisherman_dead = true;

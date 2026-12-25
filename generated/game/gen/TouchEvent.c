@@ -12,6 +12,7 @@ const char *TouchEvent_TOUCH_TAP = "touchTap";
 
 static const GameVT TouchEvent_gvt = {
 	.Event_clone = (void *)TouchEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef TouchEvent_gcRefs[] = {
 	{(uint16_t)offsetof(TouchEvent, type), 0},
@@ -24,6 +25,7 @@ const As3Class TouchEvent_class = {
 	.gvt = &TouchEvent_gvt,
 	.gcRefs = TouchEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::TouchEvent",
 };
 
 TouchEvent *TouchEvent_new(const char *type, bool bubbles, bool cancelable, int32_t touchPointID, bool isPrimaryTouchPoint, Number localX, Number localY, Number sizeX, Number sizeY, Number pressure, Any relatedObject, bool ctrlKey, bool altKey, bool shiftKey)

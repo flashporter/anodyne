@@ -59,6 +59,7 @@ const As3Class Dungeon_Statue_class = {
 	.gvt = &Dungeon_Statue_gvt,
 	.gcRefs = Dungeon_Statue_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.interactive::Dungeon_Statue",
 };
 
 Dungeon_Statue *Dungeon_Statue_new(Player *_p, Any _pa, As3Xml *_xml)

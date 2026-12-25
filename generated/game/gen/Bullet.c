@@ -57,6 +57,7 @@ const As3Class Bullet_class = {
 	.gvt = &Bullet_gvt,
 	.gcRefs = Bullet_gcRefs,
 	.gcRefCount = 30,
+	.qualified = "org.flixel.plugin.photonstorm.BaseTypes::Bullet",
 };
 
 Bullet *Bullet_new(FlxWeapon *weapon, uint32_t id)

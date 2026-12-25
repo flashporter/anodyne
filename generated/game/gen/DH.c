@@ -169,6 +169,7 @@ const As3Class DH_class = {
 	"DH", NULL, (void *(*)(void))DH_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "helper::DH",
 };
 
 DH *DH_new(void)
@@ -534,10 +535,16 @@ void DH_patch_dialogue_state(void)
 	const char *scene = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	const char *_t4;
 	debug = false;
 	npc_ctr = 0;
@@ -546,13 +553,19 @@ void DH_patch_dialogue_state(void)
 	if (debug) {
 		As3_traceOn ? as3_trace("Patching dialogue state.") : (void)0;
 	}
-	for (_l1 = any_keys(DH_RAW_DIALOGUE_STATE), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = DH_RAW_DIALOGUE_STATE, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		npc = any_coerce_str(List_get(_l1, _i1));
 		npc_ctr++;
 		/* If the save file already has this NPC then we need to check its areas */
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, Registry_DIALOGUE_STATE, any_str(npc))) {
 			/* Check the NPC's areas. */
-			for (_l2 = any_keys(dyn_index_in(&DH_class, DH_RAW_DIALOGUE_STATE, any_str(npc))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			for (_o2 = dyn_index_in(&DH_class, DH_RAW_DIALOGUE_STATE, any_str(npc)), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				if (any_key_gone(_o2, _l2, _i2, _d2)) {
+					continue;
+				}
 				area = any_coerce_str(List_get(_l2, _i2));
 				area_ctr++;
 				if (as3_streq(area, "does_reset")) {
@@ -560,7 +573,10 @@ void DH_patch_dialogue_state(void)
 				}
 				/* Check its scenes. */
 				if (dyn_has_in(AS3_SCOPE_PUBLIC, dyn_index_in(&DH_class, Registry_DIALOGUE_STATE, any_str(npc)), any_str(area))) {
-					for (_l3 = any_keys(dyn_index_in(&DH_class, dyn_index_in(&DH_class, DH_RAW_DIALOGUE_STATE, any_str(npc)), any_str(area))), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+					for (_o3 = dyn_index_in(&DH_class, dyn_index_in(&DH_class, DH_RAW_DIALOGUE_STATE, any_str(npc)), any_str(area)), _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+						if (any_key_gone(_o3, _l3, _i3, _d3)) {
+							continue;
+						}
 						scene = any_coerce_str(List_get(_l3, _i3));
 						scene_ctr++;
 						/* If this scene exists, just update its loop property */

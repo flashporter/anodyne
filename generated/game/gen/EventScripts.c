@@ -124,6 +124,7 @@ const As3Class EventScripts_class = {
 	.gvt = &EventScripts_gvt,
 	.gcRefs = EventScripts_gcRefs,
 	.gcRefCount = 30,
+	.qualified = "helper::EventScripts",
 };
 
 EventScripts *EventScripts_new(void)
@@ -305,12 +306,24 @@ void EventScripts_make_explosion_and_sound(FlxSprite *enemy, int32_t ignore, int
 	FlxSprite *explosion = NULL;
 	int _s1;
 	const char *_t2;
-	Number _t3;
+	FlxSprite *_t3;
 	Number _t4;
 	Number _t5;
-	Number _t6;
+	FlxSprite *_t6;
 	Number _t7;
 	Number _t8;
+	FlxSprite *_t9;
+	Number _t10;
+	Number _t11;
+	FlxSprite *_t12;
+	Number _t13;
+	Number _t14;
+	FlxSprite *_t15;
+	Number _t16;
+	Number _t17;
+	FlxSprite *_t18;
+	Number _t19;
+	Number _t20;
 	class_name = FlxU_getClassName(any_obj(enemy), true);
 	explosion = FlxSprite_new(AS3_NN(FlxSprite *, enemy)->x, AS3_NN(FlxSprite *, enemy)->y, NULL);
 	/* Make the explosion */
@@ -326,27 +339,27 @@ void EventScripts_make_explosion_and_sound(FlxSprite *enemy, int32_t ignore, int
 		/* Executed when there is no case statement for the enemy */
 		if (ignore == 1) {
 			FlxSprite_loadGraphic((FlxSprite *)explosion, Briar_Boss_embed_dust_explosion, true, false, 48, 48, false);
-			V_FlxSprite_addAnimation(explosion, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
-			AS3_NN(FlxSprite *, explosion)->x += (_t3 = AS3_NN(FlxSprite *, enemy)->width, (_t3 * Math_random()));
-			AS3_NN(FlxSprite *, explosion)->y += (_t4 = AS3_NN(FlxSprite *, enemy)->height, (_t4 * Math_random()));
+			V_FlxSprite_addAnimation(explosion, "explode", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, false);
+			_t3 = explosion, AS3_NN(FlxSprite *, _t3)->x = (_t4 = AS3_NN(FlxSprite *, explosion)->x, (_t4 + (_t5 = AS3_NN(FlxSprite *, enemy)->width, (_t5 * Math_random()))));
+			_t6 = explosion, AS3_NN(FlxSprite *, _t6)->y = (_t7 = AS3_NN(FlxSprite *, explosion)->y, (_t7 + (_t8 = AS3_NN(FlxSprite *, enemy)->height, (_t8 * Math_random()))));
 		} else if (ignore == 2) {
 			FlxSprite_loadGraphic((FlxSprite *)explosion, Briar_Boss_embed_ice_explosion, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(explosion, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 15, false);
-			AS3_NN(FlxSprite *, explosion)->x += (_t5 = AS3_NN(FlxSprite *, enemy)->width, (_t5 * Math_random()));
-			AS3_NN(FlxSprite *, explosion)->y += (_t6 = AS3_NN(FlxSprite *, enemy)->height, (_t6 * Math_random()));
+			V_FlxSprite_addAnimation(explosion, "explode", LIST_NUMS(0, 1, 2, 3, 4), 15, false);
+			_t9 = explosion, AS3_NN(FlxSprite *, _t9)->x = (_t10 = AS3_NN(FlxSprite *, explosion)->x, (_t10 + (_t11 = AS3_NN(FlxSprite *, enemy)->width, (_t11 * Math_random()))));
+			_t12 = explosion, AS3_NN(FlxSprite *, _t12)->y = (_t13 = AS3_NN(FlxSprite *, explosion)->y, (_t13 + (_t14 = AS3_NN(FlxSprite *, enemy)->height, (_t14 * Math_random()))));
 		} else if (ignore == 3) {
 			FlxSprite_loadGraphic((FlxSprite *)explosion, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(explosion, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
-			AS3_NN(FlxSprite *, explosion)->x += (_t7 = AS3_NN(FlxSprite *, enemy)->width, (_t7 * Math_random()));
-			AS3_NN(FlxSprite *, explosion)->y += (_t8 = AS3_NN(FlxSprite *, enemy)->height, (_t8 * Math_random()));
+			V_FlxSprite_addAnimation(explosion, "explode", LIST_NUMS(0, 1, 2, 3, 4), 12, false);
+			_t15 = explosion, AS3_NN(FlxSprite *, _t15)->x = (_t16 = AS3_NN(FlxSprite *, explosion)->x, (_t16 + (_t17 = AS3_NN(FlxSprite *, enemy)->width, (_t17 * Math_random()))));
+			_t18 = explosion, AS3_NN(FlxSprite *, _t18)->y = (_t19 = AS3_NN(FlxSprite *, explosion)->y, (_t19 + (_t20 = AS3_NN(FlxSprite *, enemy)->height, (_t20 * Math_random()))));
 		} else if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
 			FlxSprite_loadGraphic((FlxSprite *)explosion, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(explosion, "explode", LIST(any_num(5), any_num(6), any_num(7), any_num(8), any_num(9)), 10, false);
+			V_FlxSprite_addAnimation(explosion, "explode", LIST_NUMS(5, 6, 7, 8, 9), 10, false);
 			AS3_NN(FlxSprite *, explosion)->x -= 4;
 			AS3_NN(FlxSprite *, explosion)->y -= 4;
 		} else {
 			FlxSprite_loadGraphic((FlxSprite *)explosion, EventScripts_small_explosion_sprite, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(explosion, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
+			V_FlxSprite_addAnimation(explosion, "explode", LIST_NUMS(0, 1, 2, 3, 4), 12, false);
 			AS3_NN(FlxSprite *, explosion)->x -= 4;
 			AS3_NN(FlxSprite *, explosion)->y -= 4;
 		}
@@ -738,8 +751,8 @@ FlxSprite *EventScripts_make_shadow(const char *name, bool visible, int32_t fps)
 	case 0:
 	case 1:
 		FlxSprite_loadGraphic((FlxSprite *)shadow, Common_Sprites_shadow_sprite_8_8, true, false, 8, 8, false);
-		V_FlxSprite_addAnimation(shadow, "get_big", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), fps, false);
-		V_FlxSprite_addAnimation(shadow, "get_small", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), fps, false);
+		V_FlxSprite_addAnimation(shadow, "get_big", LIST_NUMS(0, 1, 2, 3), fps, false);
+		V_FlxSprite_addAnimation(shadow, "get_small", LIST_NUMS(3, 2, 1, 0), fps, false);
 		FlxSprite_play((FlxSprite *)shadow, "get_big", false);
 		AS3_NN(FlxSprite *, shadow)->visible = visible;
 		break;
@@ -763,7 +776,7 @@ FlxSprite *EventScripts_init_autosave_icon(FlxSprite *autosave_icon, const void 
 	/* (160 - 2 - 64, 20 + 160 - 2 - 64); */
 	FlxSprite_loadGraphic((FlxSprite *)autosave_icon, autosave_icon_embed, true, false, 64, 16, false);
 	AS3_NN(FlxSprite *, autosave_icon)->visible = false;
-	V_FlxSprite_addAnimation(autosave_icon, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, true);
+	V_FlxSprite_addAnimation(autosave_icon, "a", LIST_NUMS(0, 1, 2, 3, 4, 5), 8, true);
 	FlxSprite_play((FlxSprite *)autosave_icon, "a", false);
 	_t1 = AS3_NN(FlxSprite *, autosave_icon)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, autosave_icon)->scrollFactor)->y = 0);
 	return autosave_icon;

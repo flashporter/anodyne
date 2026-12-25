@@ -86,6 +86,7 @@ const As3Class Slime_class = {
 	.gvt = &Slime_gvt,
 	.gcRefs = Slime_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "entity.enemy.bedroom::Slime",
 };
 
 Slime *Slime_new(int32_t x, int32_t y, int32_t _local_id, int32_t frame_type, As3Xml *_xml, Player *_p, Any _parent)
@@ -168,15 +169,15 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 	self->health = 2;
 	FlxSprite_loadGraphic((FlxSprite *)self, Slime_Slime_Sprite, true, false, 16, 16, false);
 	if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-		V_FlxSprite_addAnimation(self, "Move", LIST(any_num(2), any_num(3)), 3, true);
-		V_FlxSprite_addAnimation(self, "Hurt", LIST(any_num(2), any_num(8)), 15, true);
-		V_FlxSprite_addAnimation(self, "Dead", LIST(any_num(2), any_num(8), any_num(2), any_num(8), any_num(15), any_num(9), any_num(9)), 12, false);
+		V_FlxSprite_addAnimation(self, "Move", LIST_NUMS(2, 3), 3, true);
+		V_FlxSprite_addAnimation(self, "Hurt", LIST_NUMS(2, 8), 15, true);
+		V_FlxSprite_addAnimation(self, "Dead", LIST_NUMS(2, 8, 2, 8, 15, 9, 9), 12, false);
 	} else {
-		V_FlxSprite_addAnimation(self, "Move", LIST(any_num(0), any_num(1)), 3, true);
-		V_FlxSprite_addAnimation(self, "Hurt", LIST(any_num(0), any_num(8)), 15, true);
-		V_FlxSprite_addAnimation(self, "Dead", LIST(any_num(0), any_num(8), any_num(0), any_num(8), any_num(15), any_num(9), any_num(9)), 12, false);
+		V_FlxSprite_addAnimation(self, "Move", LIST_NUMS(0, 1), 3, true);
+		V_FlxSprite_addAnimation(self, "Hurt", LIST_NUMS(0, 8), 15, true);
+		V_FlxSprite_addAnimation(self, "Dead", LIST_NUMS(0, 8, 0, 8, 15, 9, 9), 12, false);
 	}
-	V_FlxSprite_addAnimation(self, "Rise", LIST(any_num(7), any_num(7), any_num(6), any_num(6), any_num(5), any_num(5), any_num(4), any_num(4), any_num(8), any_num(0), any_num(8), any_num(0)), 15, false);
+	V_FlxSprite_addAnimation(self, "Rise", LIST_NUMS(7, 7, 6, 6, 5, 5, 4, 4, 8, 0, 8, 0), 15, false);
 	self->width = (self->height = 12);
 	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 2);
 	if (frame_type != Slime_RISE_T) {
@@ -199,9 +200,9 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 		goo = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)goo, Slime_Slime_Goo_Sprite, true, false, 6, 6, false);
 		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-			_t2 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t2, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t2 = LIST_NUMS(4, 5, 6, 7, 5, 7, 5, 6, 5, 4), V_FlxSprite_addAnimation(goo, "move", _t2, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		} else {
-			_t3 = LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(1), any_num(3), any_num(1), any_num(2), any_num(1), any_num(0)), V_FlxSprite_addAnimation(goo, "move", _t3, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t3 = LIST_NUMS(0, 1, 2, 3, 1, 3, 1, 2, 1, 0), V_FlxSprite_addAnimation(goo, "move", _t3, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		}
 		FlxSprite_play((FlxSprite *)goo, "move", false);
 		_t4 = goo, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxSprite *, _t4), AS3_NN(FlxSprite *, _t4)->my_shadow, FlxSprite_new(0, 0, NULL));
@@ -217,10 +218,10 @@ void Slime_ctor(Slime *self, int32_t x, int32_t y, int32_t _local_id, int32_t fr
 		goo = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)goo, Slime_Slime_Goo_Sprite, true, false, 6, 6, false);
 		if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-			_t13 = LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(5), any_num(7), any_num(5), any_num(6), any_num(5), any_num(4)), V_FlxSprite_addAnimation(goo, "move", _t13, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t13 = LIST_NUMS(4, 5, 6, 7, 5, 7, 5, 6, 5, 4), V_FlxSprite_addAnimation(goo, "move", _t13, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		} else {
 			FlxSprite_loadGraphic((FlxSprite *)goo, Slime_embed_slime_bullet, true, false, 8, 8, false);
-			_t14 = LIST(any_num(0), any_num(1)), V_FlxSprite_addAnimation(goo, "move", _t14, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
+			_t14 = LIST_NUMS(0, 1), V_FlxSprite_addAnimation(goo, "move", _t14, (Number)(((int64_t)5 + (AS3_INT((5 * Math_random()))))), true);
 		}
 		FlxSprite_play((FlxSprite *)goo, "move", false);
 		AS3_NN(FlxSprite *, goo)->exists = false;
@@ -349,7 +350,7 @@ void Slime_update(Slime *self)
 		}
 	}
 	/* update goo effect */
-	for (_l6 = AS3_NN(FlxGroup *, self->goo_group)->members, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+	for (_l6 = list_values(AS3_NN(FlxGroup *, self->goo_group)->members), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
 		if (!list_has_item(_l6, _i6))
 			continue;
 		goo = AS3_ITEM_TO(FlxSprite *, List_get(_l6, _i6), List_getObj(_l6, _i6), &FlxSprite_class);
@@ -386,7 +387,7 @@ void Slime_update(Slime *self)
 				_t8 = any_point(Point_alloc(self->x, self->y)), _t9 = any_point(Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y)), ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_scale_vector(_t8, _t9, any_obj(AS3_NN(FlxSprite *, goo)->velocity), self->BULLET_VEL));
 			}
 		}
-		for (_l10 = AS3_NN(FlxGroup *, self->goo_bullets)->members, _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+		for (_l10 = list_values(AS3_NN(FlxGroup *, self->goo_bullets)->members), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
 			if (!list_has_item(_l10, _i10))
 				continue;
 			goo = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);

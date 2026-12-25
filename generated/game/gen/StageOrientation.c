@@ -11,6 +11,7 @@ const As3Class StageOrientation_class = {
 	"StageOrientation", NULL, (void *(*)(void))StageOrientation_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::StageOrientation",
 };
 
 StageOrientation *StageOrientation_new(void)

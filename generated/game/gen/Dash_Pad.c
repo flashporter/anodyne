@@ -59,6 +59,7 @@ const As3Class Dash_Pad_class = {
 	.gvt = &Dash_Pad_gvt,
 	.gcRefs = Dash_Pad_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::Dash_Pad",
 };
 
 Dash_Pad *Dash_Pad_new(As3Xml *_xml, Player *_player, Any _parent)

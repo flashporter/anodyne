@@ -100,6 +100,7 @@ const As3Class Circus_Folks_class = {
 	.gvt = &Circus_Folks_gvt,
 	.gcRefs = Circus_Folks_gcRefs,
 	.gcRefCount = 40,
+	.qualified = "entity.enemy.circus::Circus_Folks",
 };
 
 Circus_Folks *Circus_Folks_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -236,17 +237,17 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 			FlxSprite_loadGraphic((FlxSprite *)self, Circus_Folks_both_sprite, true, false, 16, 32, false);
 			self->height = 16;
 			AS3_NN(FlxPoint *, self->offset)->y = 16;
-			V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 8, true);
-			V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(2), any_num(3)), 12, true);
-			V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(4), any_num(5)), 12, true);
-			V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(4), any_num(5)), 12, true);
-			V_FlxSprite_addAnimation(self, "switch", LIST(any_num(6), any_num(7)), 6, false);
-			V_FlxSprite_addAnimation(self, "throw_d", LIST(any_num(8), any_num(8)), 1, false);
+			V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 8, true);
+			V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(2, 3), 12, true);
+			V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(4, 5), 12, true);
+			V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(4, 5), 12, true);
+			V_FlxSprite_addAnimation(self, "switch", LIST_NUMS(6, 7), 6, false);
+			V_FlxSprite_addAnimation(self, "throw_d", LIST_NUMS(8, 8), 1, false);
 			/* The length of all frames minus last is how long the warning lasts. */
-			V_FlxSprite_addAnimation(self, "throw_r", LIST(any_num(10), any_num(8)), 1, false);
-			V_FlxSprite_addAnimation(self, "throw_u", LIST(any_num(9), any_num(8)), 1, false);
-			V_FlxSprite_addAnimation(self, "throw_l", LIST(any_num(10), any_num(8)), 1, false);
-			V_FlxSprite_addAnimation(self, "dying", LIST(any_num(10), any_num(10), any_num(10)), 1, false);
+			V_FlxSprite_addAnimation(self, "throw_r", LIST_NUMS(10, 8), 1, false);
+			V_FlxSprite_addAnimation(self, "throw_u", LIST_NUMS(9, 8), 1, false);
+			V_FlxSprite_addAnimation(self, "throw_l", LIST_NUMS(10, 8), 1, false);
+			V_FlxSprite_addAnimation(self, "dying", LIST_NUMS(10, 10, 10), 1, false);
 			FlxSprite_play((FlxSprite *)self, "walk_l", false);
 			self->visible = false;
 			/* Init shadow and parabola. */
@@ -259,10 +260,10 @@ void Circus_Folks_ctor(Circus_Folks *self, As3Xml *_xml, Player *_player, Any _p
 			for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->shockwaves)); i++) {
 				shockwave = FlxSprite_new(0, 0, NULL);
 				FlxSprite_loadGraphic((FlxSprite *)shockwave, Circus_Folks_shockwave_sprite, true, false, 16, 16, false);
-				V_FlxSprite_addAnimation(shockwave, "move", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 8, true);
+				V_FlxSprite_addAnimation(shockwave, "move", LIST_NUMS(0, 1, 2, 1), 8, true);
 				/* Remove if we make directional moving shockwaves */
-				V_FlxSprite_addAnimation(shockwave, "move_d", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 8, true);
-				V_FlxSprite_addAnimation(shockwave, "evaporate", LIST(any_num(3), any_num(4), any_num(5), any_num(6), any_num(6)), 8, false);
+				V_FlxSprite_addAnimation(shockwave, "move_d", LIST_NUMS(0, 1, 2, 1), 8, true);
+				V_FlxSprite_addAnimation(shockwave, "evaporate", LIST_NUMS(3, 4, 5, 6, 6), 8, false);
 				FlxSprite_play((FlxSprite *)shockwave, "move_d", false);
 				V_FlxGroup_add(self->shockwaves, (FlxBasic *)shockwave);
 			}
@@ -997,7 +998,7 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 	FlxPoint *_t5;
 	AS3_SELF(self);
 	if ((self->state == self->s_dying) || (self->state == self->s_dead)) {
-		for (_l1 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(AS3_NN(FlxGroup *, self->shockwaves)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			shockwave = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -1010,7 +1011,7 @@ void Circus_Folks_shockwave_logic(Circus_Folks *self)
 		}
 		return;
 	}
-	for (_l3 = AS3_NN(FlxGroup *, self->shockwaves)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_l3 = list_values(AS3_NN(FlxGroup *, self->shockwaves)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
 		sw = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
@@ -1060,12 +1061,12 @@ void Circus_Folks_load_javiera(Circus_Folks *self, FlxSprite *javiera_ref)
 {
 	AS3_SELF(self);
 	FlxSprite_loadGraphic((FlxSprite *)javiera_ref, Circus_Folks_javiera_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(javiera_ref, "walk_d", LIST(any_num(0), any_num(1)), 8, true);
-	V_FlxSprite_addAnimation(javiera_ref, "walk_l", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(javiera_ref, "walk_u", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(javiera_ref, "walk_r", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(javiera_ref, "juggle", LIST(any_num(0), any_num(1)), 8, true);
-	V_FlxSprite_addAnimation(javiera_ref, "fall", LIST(any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12)), 2, false);
+	V_FlxSprite_addAnimation(javiera_ref, "walk_d", LIST_NUMS(0, 1), 8, true);
+	V_FlxSprite_addAnimation(javiera_ref, "walk_l", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(javiera_ref, "walk_u", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(javiera_ref, "walk_r", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(javiera_ref, "juggle", LIST_NUMS(0, 1), 8, true);
+	V_FlxSprite_addAnimation(javiera_ref, "fall", LIST_NUMS(6, 7, 8, 9, 10, 11, 12), 2, false);
 	/* Should end on an empty frame */
 	FlxSprite_play((FlxSprite *)javiera_ref, "juggle", false);
 }
@@ -1076,16 +1077,16 @@ void Circus_Folks_load_arthur(Circus_Folks *self, FlxSprite *arthur_ref)
 	FlxSprite *_t2;
 	AS3_SELF(self);
 	FlxSprite_loadGraphic((FlxSprite *)arthur_ref, Circus_Folks_arthur_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(arthur_ref, "walk_d", LIST(any_num(0), any_num(1)), 8, true);
-	V_FlxSprite_addAnimation(arthur_ref, "walk_l", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(arthur_ref, "walk_u", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(arthur_ref, "walk_r", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(arthur_ref, "roll", LIST(any_num(6)), 6, true);
+	V_FlxSprite_addAnimation(arthur_ref, "walk_d", LIST_NUMS(0, 1), 8, true);
+	V_FlxSprite_addAnimation(arthur_ref, "walk_l", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(arthur_ref, "walk_u", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(arthur_ref, "walk_r", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(arthur_ref, "roll", LIST_NUMS(6), 6, true);
 	/* For flying through the air */
-	V_FlxSprite_addAnimation(arthur_ref, "stunned", LIST(any_num(8), any_num(9)), 6, true);
-	V_FlxSprite_addAnimation(arthur_ref, "wobble", LIST(any_num(16), any_num(17)), 8, true);
-	V_FlxSprite_addAnimation(arthur_ref, "fall_1", LIST(any_num(10)), 8, true);
-	V_FlxSprite_addAnimation(arthur_ref, "fall", LIST(any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(6)), 2, false);
+	V_FlxSprite_addAnimation(arthur_ref, "stunned", LIST_NUMS(8, 9), 6, true);
+	V_FlxSprite_addAnimation(arthur_ref, "wobble", LIST_NUMS(16, 17), 8, true);
+	V_FlxSprite_addAnimation(arthur_ref, "fall_1", LIST_NUMS(10), 8, true);
+	V_FlxSprite_addAnimation(arthur_ref, "fall", LIST_NUMS(10, 11, 12, 13, 14, 15, 6), 2, false);
 	/* Should end on an empty frame */
 	_t1 = arthur_ref, AS3_STORE_FIELD(Parabola_Thing *, AS3_NN(FlxSprite *, _t1), AS3_NN(FlxSprite *, _t1)->parabola_thing, Parabola_Thing_new((FlxSprite *)self, 32, 1, "offset", "y"));
 	Parabola_Thing_set_shadow_fall_animation((Parabola_Thing *)(AS3_NN(FlxSprite *, arthur_ref)->parabola_thing), "get_big");

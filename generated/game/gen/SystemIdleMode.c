@@ -8,6 +8,7 @@ const As3Class SystemIdleMode_class = {
 	"SystemIdleMode", NULL, (void *(*)(void))SystemIdleMode_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.desktop::SystemIdleMode",
 };
 
 SystemIdleMode *SystemIdleMode_new(void)

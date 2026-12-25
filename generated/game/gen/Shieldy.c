@@ -73,6 +73,7 @@ const As3Class Shieldy_class = {
 	.gvt = &Shieldy_gvt,
 	.gcRefs = Shieldy_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.enemy.bedroom::Shieldy",
 };
 
 Shieldy *Shieldy_new(int32_t x, int32_t y, As3Xml *_xml, PlayState *_parent)
@@ -123,10 +124,10 @@ void Shieldy_ctor(Shieldy *self, int32_t x, int32_t y, As3Xml *_xml, PlayState *
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	AS3_STORE_FIELD(PlayState *, self, self->parent, _parent);
 	FlxSprite_loadGraphic((FlxSprite *)self, Shieldy_SPRITE_SHIELDY, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "float", LIST(any_num(1), any_num(2), any_num(1), any_num(0)), 5, true);
+	V_FlxSprite_addAnimation(self, "float", LIST_NUMS(1, 2, 1, 0), 5, true);
 	/* addAnimation("unhurt", [4], 7, true); */
-	V_FlxSprite_addAnimation(self, "front_hit", LIST(any_num(16), any_num(17), any_num(18), any_num(1)), 12, false);
-	V_FlxSprite_addAnimation(self, "back_hit", LIST(any_num(13), any_num(1)), 12, true);
+	V_FlxSprite_addAnimation(self, "front_hit", LIST_NUMS(16, 17, 18, 1), 12, false);
+	V_FlxSprite_addAnimation(self, "back_hit", LIST_NUMS(13, 1), 12, true);
 	/* addAnimation("die", [8, 9, 10, 11,14], 10, false); */
 	FlxSprite_play((FlxSprite *)self, "float", false);
 	self->immovable = true;
@@ -255,7 +256,7 @@ bool Shieldy_touches_something(Shieldy *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Switch_Pillar_class);

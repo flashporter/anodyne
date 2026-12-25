@@ -2,17 +2,23 @@
 #include "../game.h"
 
 static const GameVT BlurFilter_gvt = {
+	.BitmapFilter_shadowAlone = (void *)BitmapFilter_shadowAlone,
+	.BitmapFilter_aloneAt = (void *)BitmapFilter_aloneAt,
 	.BitmapFilter_clone = (void *)BlurFilter_clone,
+	.BitmapFilter_isNoOp = (void *)BlurFilter_isNoOp,
 	.BitmapFilter_applyTo = (void *)BlurFilter_applyTo,
 	.BitmapFilter_padX = (void *)BlurFilter_padX,
 	.BitmapFilter_padY = (void *)BlurFilter_padY,
 	.BitmapFilter_filterKey = (void *)BlurFilter_filterKey,
+	.BitmapFilter_sigKey = (void *)BlurFilter_sigKey,
+	.BitmapFilter_gpuScratch = (void *)BlurFilter_gpuScratch,
 };
 const As3Class BlurFilter_class = {
 	"BlurFilter", &BitmapFilter_class, NULL,
 	.gvt = &BlurFilter_gvt,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.filters::BlurFilter",
 };
 
 BlurFilter *BlurFilter_new(Number blurX, Number blurY, int32_t quality)
@@ -50,7 +56,7 @@ int32_t BlurFilter_padX(BlurFilter *self)
 {
 	Number _t1;
 	AS3_SELF(self);
-	return AS3_INT(((self->blurX > 0) ? Math_min(64, (_t1 = ceil((self->blurX * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality))))) : 0));
+	return AS3_INT(((self->blurX > 0) ? Math_min(BitmapFilter_REACH_MOST, (_t1 = ceil((self->blurX * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality))))) : 0));
 	return 0;
 }
 
@@ -58,15 +64,43 @@ int32_t BlurFilter_padY(BlurFilter *self)
 {
 	Number _t1;
 	AS3_SELF(self);
-	return AS3_INT(((self->blurY > 0) ? Math_min(64, (_t1 = ceil((self->blurY * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality))))) : 0));
+	return AS3_INT(((self->blurY > 0) ? Math_min(BitmapFilter_REACH_MOST, (_t1 = ceil((self->blurY * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality))))) : 0));
 	return 0;
+}
+
+bool BlurFilter_isNoOp(BlurFilter *self)
+{
+	AS3_SELF(self);
+	return (!((self->blurX > 1)) && !((self->blurY > 1)));
+	return false;
 }
 
 Number BlurFilter_filterKey(BlurFilter *self, Number h)
 {
+	Number rx = NAN;
+	Number ry = NAN;
+	int32_t passes = 0;
 	AS3_SELF(self);
-	return (((((((((h * 0.97) + 2.0)) * 0.97) + (self->blurX * 3.1)) + (self->blurY * 5.3))) * 0.97) + (self->quality * 7.1));
+	rx = BitmapFilter_blurKey(self->blurX);
+	ry = BitmapFilter_blurKey(self->blurY);
+	passes = ((self->quality < 1) ? 1 : (((self->quality > 15) ? 15 : self->quality)));
+	return ((((((((((((h * 0.97) + 2.0)) * 0.97) + (rx * 3.1))) * 0.97) + (ry * 5.3))) * 0.97) + (passes * 7.1)));
 	return NAN;
+}
+
+/* a filter with a complete filterKey can stand inside a cached picture (DisplayObject.sigBase) */
+Number BlurFilter_sigKey(BlurFilter *self, Number h)
+{
+	AS3_SELF(self);
+	return ((V_BitmapFilter_filterKey(self, h) * 0.97) + 11.0);
+	return NAN;
+}
+
+int32_t BlurFilter_gpuScratch(BlurFilter *self)
+{
+	AS3_SELF(self);
+	return 1;
+	return 0;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

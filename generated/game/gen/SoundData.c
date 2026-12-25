@@ -287,6 +287,7 @@ const As3Class SoundData_class = {
 	"SoundData", NULL, (void *(*)(void))SoundData_new,
 	.gcRefs = SoundData_gcRefs,
 	.gcRefCount = 133,
+	.qualified = "data::SoundData",
 };
 
 SoundData *SoundData_new(void)
@@ -606,7 +607,7 @@ void SoundData_init_multi_sound_group(SoundData *self, FlxGroup *g, As3List *sou
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = sounds, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(sounds), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		sound = any_to_classref(List_get(_l1, _i1));
@@ -813,7 +814,7 @@ int32_t SoundData_play_sound_group(SoundData *self, FlxGroup *g, Number vol)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = AS3_NN(FlxGroup *, g)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, g)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		s = AS3_ITEM_TO(FlxSound *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSound_class);
@@ -842,7 +843,7 @@ int32_t SoundData_play_sound_group_randomly(SoundData *self, FlxGroup *g)
 	for (i = 0; i < AS3_NN(FlxGroup *, g)->length; i++) {
 		r = AS3_INT((_t1 = ((AS3_NN(FlxGroup *, g)->length - i)), (_t1 * Math_random())));
 		/* Get a random index into the the array of sound gruop indices to check */
-		v = AS3_INT(any_to_num(List_get(a, r)));
+		v = AS3_INT(List_getNum(a, r));
 		/* Store the sound group index to check */
 		List_spliceDrop(AS3_NN(As3List *, a), r, 1, NULL);
 		/* Remove the sound group index so we dont check again */

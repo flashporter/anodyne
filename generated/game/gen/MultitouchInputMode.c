@@ -9,6 +9,7 @@ const As3Class MultitouchInputMode_class = {
 	"MultitouchInputMode", NULL, (void *(*)(void))MultitouchInputMode_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.ui::MultitouchInputMode",
 };
 
 MultitouchInputMode *MultitouchInputMode_new(void)

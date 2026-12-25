@@ -59,6 +59,7 @@ const As3Class Teleguy_class = {
 	.gvt = &Teleguy_gvt,
 	.gcRefs = Teleguy_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.apartment::Teleguy",
 };
 
 Teleguy *Teleguy_new(As3Xml *_x, Player *_p, Any _pa)
@@ -118,14 +119,14 @@ void Teleguy_ctor(Teleguy *self, As3Xml *_x, Player *_p, Any _pa)
 	AS3_NN(FlxPoint *, self->offset)->y = 6;
 	self->height = 16;
 	/* Add animations */
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(0), any_num(1)), 3, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(2), any_num(3)), 3, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(0, 1), 3, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(2, 3), 3, true);
 	/* DEFAULT: RIGHT */
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(4), any_num(5)), 3, true);
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(2), any_num(3)), 3, true);
-	V_FlxSprite_addAnimation(self, "poof", LIST(any_num(6), any_num(7), any_num(8), any_num(9)), 12, false);
-	V_FlxSprite_addAnimation(self, "unpoof", LIST(any_num(8), any_num(7), any_num(6)), 12, false);
-	V_FlxSprite_addAnimation(self, "dying", LIST(any_num(0)), 0, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(4, 5), 3, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(2, 3), 3, true);
+	V_FlxSprite_addAnimation(self, "poof", LIST_NUMS(6, 7, 8, 9), 12, false);
+	V_FlxSprite_addAnimation(self, "unpoof", LIST_NUMS(8, 7, 6), 12, false);
+	V_FlxSprite_addAnimation(self, "dying", LIST_NUMS(0), 0, true);
 	if (as3_streq(Xml_attr(self->xml, "alive"), "false")) {
 		Registry_GRID_ENEMIES_DEAD++;
 		self->state = self->s_dead;

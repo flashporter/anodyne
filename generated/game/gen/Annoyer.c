@@ -74,6 +74,7 @@ const As3Class Annoyer_class = {
 	.gvt = &Annoyer_gvt,
 	.gcRefs = Annoyer_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.enemy.bedroom::Annoyer",
 };
 
 Annoyer *Annoyer_new(int32_t x, int32_t y, As3Xml *_xml, Player *_player, Any _parent)
@@ -149,13 +150,13 @@ void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_pl
 	AS3_STORE_FIELD(Player *, self, self->target, _player);
 	FlxSprite_loadGraphic((FlxSprite *)self, Annoyer_S_ANNOYER_SPRITE, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
-		V_FlxSprite_addAnimation(self, "flap", LIST(any_num(6), any_num(7)), 4, true);
+		V_FlxSprite_addAnimation(self, "flap", LIST_NUMS(6, 7), 4, true);
 	} else if (Registry_BOI && as3_streq(Registry_CURRENT_MAP_NAME, "REDCAVE")) {
-		V_FlxSprite_addAnimation(self, "flap", LIST(any_num(8), any_num(9)), 8, true);
+		V_FlxSprite_addAnimation(self, "flap", LIST_NUMS(8, 9), 8, true);
 	} else if (parseInt(Xml_attr(self->xml, "frame")) == self->T_SUPER) {
-		V_FlxSprite_addAnimation(self, "flap", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 8, true);
+		V_FlxSprite_addAnimation(self, "flap", LIST_NUMS(12, 13, 14, 15, 16, 17), 8, true);
 	} else {
-		V_FlxSprite_addAnimation(self, "flap", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, true);
+		V_FlxSprite_addAnimation(self, "flap", LIST_NUMS(0, 1, 2, 3, 4, 5), 8, true);
 	}
 	FlxSprite_play((FlxSprite *)self, "flap", false);
 	self->height = 7;
@@ -177,8 +178,8 @@ void Annoyer_ctor(Annoyer *self, int32_t x, int32_t y, As3Xml *_xml, Player *_pl
 			_t1 = fireball, AS3_NN(FlxSprite *, _t1)->width = (AS3_NN(FlxSprite *, fireball)->height = 8);
 			FlxSprite_centerOffsets((FlxSprite *)fireball, true);
 			V_FlxGroup_add(self->fireballs, (FlxBasic *)fireball);
-			V_FlxSprite_addAnimation(fireball, "shoot", LIST(any_num(0), any_num(1)), 8, true);
-			V_FlxSprite_addAnimation(fireball, "poof", LIST(any_num(2), any_num(3), any_num(4), any_num(5)), 8, false);
+			V_FlxSprite_addAnimation(fireball, "shoot", LIST_NUMS(0, 1), 8, true);
+			V_FlxSprite_addAnimation(fireball, "poof", LIST_NUMS(2, 3, 4, 5), 8, false);
 			FlxSprite_play((FlxSprite *)fireball, "shoot", false);
 		}
 		FlxGroup_setAll((FlxGroup *)self->fireballs, "visible", any_bool(false), true);
@@ -231,7 +232,7 @@ void Annoyer_update(Annoyer *self)
 			_t4 = fireball, AS3_NN(FlxSprite *, _t4)->visible = (AS3_NN(FlxSprite *, fireball)->alive = true);
 			FlxSprite_play((FlxSprite *)fireball, "shoot", false);
 		}
-		for (_l5 = AS3_NN(FlxGroup *, self->fireballs)->members, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+		for (_l5 = list_values(AS3_NN(FlxGroup *, self->fireballs)->members), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 			if (!list_has_item(_l5, _i5))
 				continue;
 			fireball = AS3_ITEM_TO(FlxSprite *, List_get(_l5, _i5), List_getObj(_l5, _i5), &FlxSprite_class);
@@ -325,7 +326,7 @@ void Annoyer_update(Annoyer *self)
 			SoundData_play_sound_group((SoundData *)Registry_sound_data, AS3_NN(SoundData *, Registry_sound_data)->enemy_explode_1_group, 1);
 			FlxObject_set_solid((FlxObject *)self, false);
 			FlxSprite_loadGraphic((FlxSprite *)self, SpriteFactory_SPRITE_ENEMY_EXPLODE_2, true, false, 24, 24, false);
-			V_FlxSprite_addAnimation(self, "explode", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
+			V_FlxSprite_addAnimation(self, "explode", LIST_NUMS(0, 1, 2, 3, 4), 12, false);
 			FlxSprite_play((FlxSprite *)self, "explode", false);
 			_t9 = self->velocity, AS3_NN(FlxPoint *, _t9)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 			self->state = self->S_DEAD;

@@ -56,6 +56,7 @@ const As3Class Stop_Marker_class = {
 	.gvt = &Stop_Marker_gvt,
 	.gcRefs = Stop_Marker_gcRefs,
 	.gcRefCount = 31,
+	.qualified = "entity.gadget::Stop_Marker",
 };
 
 Stop_Marker *Stop_Marker_new(As3Xml *_xml, Any _parent)
@@ -112,7 +113,7 @@ void Stop_Marker_update(Stop_Marker *self)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_propelled))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		propelled = AS3_ITEM_TO(Propelled *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Propelled_class);

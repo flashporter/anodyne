@@ -76,6 +76,7 @@ const As3Class CSV_Data_class = {
 	"CSV_Data", NULL, (void *(*)(void))CSV_Data_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "data::CSV_Data",
 };
 
 CSV_Data *CSV_Data_new(void)

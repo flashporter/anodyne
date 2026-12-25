@@ -39,6 +39,7 @@ const As3Class DialogueState_class = {
 	.gvt = &DialogueState_gvt,
 	.gcRefs = DialogueState_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "states::DialogueState",
 };
 
 DialogueState *DialogueState_new(void)
@@ -114,7 +115,7 @@ void DialogueState_create(DialogueState *self)
 	V_FlxGroup_add(self, (FlxBasic *)self->dialogue);
 	/* Blinky box for dialogue */
 	FlxSprite_loadGraphic((FlxSprite *)self->blinky_box, DialogueState_menu_dialogue_blinky_box, true, false, 8, 8, false);
-	V_FlxSprite_addAnimation(self->blinky_box, "a", LIST(any_num(0)), 10, true);
+	V_FlxSprite_addAnimation(self->blinky_box, "a", LIST_NUMS(0), 10, true);
 	FlxSprite_play((FlxSprite *)self->blinky_box, "a", false);
 	AS3_NN(FlxSprite *, self->blinky_box)->visible = false;
 	V_FlxGroup_add(self, (FlxBasic *)self->blinky_box);
@@ -329,7 +330,7 @@ As3List *DialogueState_get_chunks(DialogueState *self, const char *dialogue)
 	line = "";
 	cc = List_new();
 	/* chunk chunks <_> */
-	for (_l1 = punc_chunks, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(punc_chunks), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		chunk = any_coerce_str(List_get(_l1, _i1));
@@ -352,7 +353,7 @@ As3List *DialogueState_get_chunks(DialogueState *self, const char *dialogue)
 		/* Otherwise we gotta break it up */
 		cc = as3_str_split(AS3_NN(const char *, chunk), " ", 0x7fffffff);
 		cur_len = 0;
-		for (_l2 = cc, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_l2 = list_values(cc), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
 			c = any_coerce_str(List_get(_l2, _i2));

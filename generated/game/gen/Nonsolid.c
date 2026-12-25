@@ -59,6 +59,7 @@ const As3Class Nonsolid_class = {
 	.gvt = &Nonsolid_gvt,
 	.gcRefs = Nonsolid_gcRefs,
 	.gcRefCount = 29,
+	.qualified = "entity.decoration::Nonsolid",
 };
 
 Nonsolid *Nonsolid_new(As3Xml *_xml)
@@ -112,7 +113,7 @@ void Nonsolid_ctor(Nonsolid *self, As3Xml *_xml)
 	case 0:
 		/* The word after "case" will be whatever  you put in for "Type" in the DAME file. */
 		FlxSprite_loadGraphic((FlxSprite *)self, Nonsolid_grass_1_sprite, true, false, 16, 6, false);
-		V_FlxSprite_addAnimation(self, "whatever", LIST(any_num(0), any_num(1)), 10, true);
+		V_FlxSprite_addAnimation(self, "whatever", LIST_NUMS(0, 1), 10, true);
 		/* Add animations if you need to. */
 		FlxSprite_play((FlxSprite *)self, "whatever", false);
 		break;

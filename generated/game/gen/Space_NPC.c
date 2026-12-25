@@ -60,6 +60,7 @@ const As3Class Space_NPC_class = {
 	.gvt = &Space_NPC_gvt,
 	.gcRefs = Space_NPC_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.interactive.npc::Space_NPC",
 };
 
 Space_NPC *Space_NPC_new(As3List *a)
@@ -127,14 +128,14 @@ void Space_NPC_ctor(Space_NPC *self, As3List *a)
 		} else {
 			self->type = self->T_GRAY2;
 		}
-		V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(6, 7), 4, true);
 		FlxSprite_play((FlxSprite *)self, "walk_d", false);
 		break;
 	case 2:
-		V_FlxSprite_addAnimation(self, "spin", LIST(any_num(0), any_num(2), any_num(4), any_num(6)), 10, true);
+		V_FlxSprite_addAnimation(self, "spin", LIST_NUMS(0, 2, 4, 6), 10, true);
 		FlxSprite_play((FlxSprite *)self, "spin", false);
 		self->type = self->T_GREY_SPIN;
 		break;
@@ -142,7 +143,7 @@ void Space_NPC_ctor(Space_NPC *self, As3List *a)
 		/* sleeping/dead geom */
 		self->alive = false;
 		self->type = self->T_COLOR_DEAD;
-		V_FlxSprite_addAnimation(self, "dead", LIST(any_num(8)), 4, true);
+		V_FlxSprite_addAnimation(self, "dead", LIST_NUMS(8), 4, true);
 		FlxSprite_play((FlxSprite *)self, "dead", false);
 		break;
 	case 10:
@@ -156,17 +157,17 @@ void Space_NPC_ctor(Space_NPC *self, As3List *a)
 		} else if (f == 12) {
 			self->type = self->T_COLOR3;
 		}
-		V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(10), any_num(11)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(12), any_num(13)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(14), any_num(15)), 4, true);
-		V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(16), any_num(17)), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(10, 11), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(12, 13), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(14, 15), 4, true);
+		V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(16, 17), 4, true);
 		FlxSprite_play((FlxSprite *)self, "walk_d", false);
 		break;
 	case 18:
 		/* sleep color geom */
 		self->alive = false;
 		self->type = self->T_GREY_DEAD;
-		V_FlxSprite_addAnimation(self, "dead", LIST(any_num(18)), 4, true);
+		V_FlxSprite_addAnimation(self, "dead", LIST_NUMS(18), 4, true);
 		FlxSprite_play((FlxSprite *)self, "dead", false);
 		break;
 		;

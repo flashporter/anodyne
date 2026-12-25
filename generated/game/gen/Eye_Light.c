@@ -59,6 +59,7 @@ const As3Class Eye_Light_class = {
 	.gvt = &Eye_Light_gvt,
 	.gcRefs = Eye_Light_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.decoration::Eye_Light",
 };
 
 Eye_Light *Eye_Light_new(int32_t x, int32_t y, As3Xml *_xml, FlxSprite *_darkness)
@@ -104,11 +105,11 @@ void Eye_Light_ctor(Eye_Light *self, int32_t x, int32_t y, As3Xml *_xml, FlxSpri
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Eye_Light_Eye_Light_Sprite, true, false, 16, 16, false);
 	self->immovable = true;
-	V_FlxSprite_addAnimation(self, "glow", LIST(any_num(0), any_num(1), any_num(2)), 5, true);
+	V_FlxSprite_addAnimation(self, "glow", LIST_NUMS(0, 1, 2), 5, true);
 	FlxSprite_play((FlxSprite *)self, "glow", false);
 	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, _darkness);
 	AS3_STORE_FIELD(FlxSprite *, self, self->light, (FlxSprite *)Light_new((int32_t)(uint32_t)(((int64_t)x - 16)), (int32_t)(uint32_t)(((int64_t)y - 36)), self->darkness, Light_T_FIVE_FRAME_GLOW, false, NULL, 0, 0));
-	V_FlxSprite_addAnimation(self->light, "glow", LIST(any_num(0), any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(3), any_num(2), any_num(1), any_num(0), any_num(0), any_num(0)), 7, true);
+	V_FlxSprite_addAnimation(self->light, "glow", LIST_NUMS(0, 0, 1, 2, 3, 4, 3, 2, 1, 0, 0, 0), 7, true);
 	FlxSprite_play((FlxSprite *)self->light, "glow", false);
 }
 

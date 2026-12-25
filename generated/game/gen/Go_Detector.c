@@ -70,6 +70,7 @@ const As3Class Go_Detector_class = {
 	.gvt = &Go_Detector_gvt,
 	.gcRefs = Go_Detector_gcRefs,
 	.gcRefCount = 39,
+	.qualified = "entity.gadget::Go_Detector",
 };
 
 Go_Detector *Go_Detector_new(As3List *args)

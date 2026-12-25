@@ -65,6 +65,7 @@ const As3Class Gasguy_class = {
 	.gvt = &Gasguy_gvt,
 	.gcRefs = Gasguy_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.apartment::Gasguy",
 };
 
 Gasguy *Gasguy_new(As3Xml *_x, Player *_p, Any _pa)
@@ -131,14 +132,14 @@ void Gasguy_ctor(Gasguy *self, As3Xml *_x, Player *_p, Any _pa)
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* add gas guy anims */
 	FlxSprite_loadGraphic((FlxSprite *)self, Gasguy_gas_guy_sprite, true, false, 16, 24, false);
-	V_FlxSprite_addAnimation(self, "float", LIST(any_num(0), any_num(1)), 2, true);
-	V_FlxSprite_addAnimation(self, "release_gas", LIST(any_num(2)), 20, true);
+	V_FlxSprite_addAnimation(self, "float", LIST_NUMS(0, 1), 2, true);
+	V_FlxSprite_addAnimation(self, "release_gas", LIST_NUMS(2), 20, true);
 	FlxSprite_play((FlxSprite *)self, "float", false);
 	/* Make gas and add adnimations for gas*/
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->gas_group)); i++) {
 		gas = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)gas, Gasguy_gas_guy_cloud_sprite, true, false, 24, 24, false);
-		V_FlxSprite_addAnimation(gas, "gas_move", LIST(any_num(0), any_num(1)), 3, true);
+		V_FlxSprite_addAnimation(gas, "gas_move", LIST_NUMS(0, 1), 3, true);
 		_t2 = gas, AS3_NN(FlxSprite *, _t2)->width = (AS3_NN(FlxSprite *, gas)->height = 16);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->offset)->x = 4;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->offset)->y = 4;
@@ -172,8 +173,12 @@ void Gasguy_update(Gasguy *self)
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
-	int32_t _t3;
-	int32_t _t4;
+	FlxPoint *_t3;
+	Number _t4;
+	int32_t _t5;
+	FlxPoint *_t6;
+	Number _t7;
+	int32_t _t8;
 	AS3_SELF(self);
 	self->t_move_sound += FlxG_elapsed;
 	if ((self->t_move_sound > self->tm_move_sound) && self->visible) {
@@ -190,7 +195,7 @@ void Gasguy_update(Gasguy *self)
 		}
 	}
 	self->ticks += 1;
-	for (_l1 = AS3_NN(FlxGroup *, self->gas_group)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->gas_group)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		gas = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
@@ -243,7 +248,7 @@ void Gasguy_update(Gasguy *self)
 	} else if (self->state == self->s_shoot) {
 		p1 = Point_alloc(AS3_NN(Player *, self->player)->x, AS3_NN(Player *, self->player)->y);
 		_p1 = Point_alloc(self->x, self->y);
-		for (_l2 = AS3_NN(FlxGroup *, self->gas_group)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_l2 = list_values(AS3_NN(FlxGroup *, self->gas_group)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
 			gas = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
@@ -252,8 +257,8 @@ void Gasguy_update(Gasguy *self)
 			AS3_NN(FlxSprite *, gas)->x = self->x;
 			AS3_NN(FlxSprite *, gas)->y = self->y;
 			FlxSprite_play_sfx((FlxSprite *)self, "shoot", false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->velocity)->x += ((_t3 = (-10), (_t3 + (20 * Math_random()))));
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->velocity)->y += ((_t4 = (-10), (_t4 + (20 * Math_random()))));
+			_t3 = AS3_NN(FlxSprite *, gas)->velocity, AS3_NN(FlxPoint *, _t3)->x = (_t4 = AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->velocity)->x, (_t4 + ((_t5 = (-10), (_t5 + (20 * Math_random()))))));
+			_t6 = AS3_NN(FlxSprite *, gas)->velocity, AS3_NN(FlxPoint *, _t6)->y = (_t7 = AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, gas)->velocity)->y, (_t7 + ((_t8 = (-10), (_t8 + (20 * Math_random()))))));
 			FlxSprite_set_alpha(gas, 0.8);
 		}
 		self->state = self->s_normal;

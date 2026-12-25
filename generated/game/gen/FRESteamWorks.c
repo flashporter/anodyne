@@ -5,6 +5,7 @@ static const GameVT FRESteamWorks_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -22,6 +23,7 @@ const As3Class FRESteamWorks_class = {
 	.gvt = &FRESteamWorks_gvt,
 	.gcRefs = FRESteamWorks_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.amanitadesign.steam::FRESteamWorks",
 };
 
 FRESteamWorks *FRESteamWorks_new(void *target)
@@ -67,7 +69,7 @@ void FRESteamWorks_handleStatusEvent(FRESteamWorks *self, StatusEvent *event)
 		break;
 		;
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)sEvent);
+	V_EventDispatcher_dispatchEvent(self, (Event *)sEvent);
 }
 
 void FRESteamWorks_dispose(FRESteamWorks *self)

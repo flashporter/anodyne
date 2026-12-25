@@ -68,6 +68,7 @@ const As3Class Steam_Pipe_class = {
 	.gvt = &Steam_Pipe_gvt,
 	.gcRefs = Steam_Pipe_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.enemy.hotel::Steam_Pipe",
 };
 
 Steam_Pipe *Steam_Pipe_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -142,7 +143,7 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 		AS3_STORE_FIELD(Point *, self, self->eject_pt, Point_alloc((self->x + 14), ((self->y + 5) + Registry_HEADER_HEIGHT)));
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x + 16), ((self->y + Registry_HEADER_HEIGHT) + 3), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 10, 0xff123123u, false, NULL);
-		V_FlxSprite_addAnimation(self, "do_something", LIST(any_num(1)), 12, true);
+		V_FlxSprite_addAnimation(self, "do_something", LIST_NUMS(1), 12, true);
 		FlxSprite_set_frame((FlxSprite *)self, 1);
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)));
 		break;
@@ -152,7 +153,7 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_UP)));
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x + 3), ((self->y + Registry_HEADER_HEIGHT) - 16), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 10, 16, 0xff123123u, false, NULL);
-		V_FlxSprite_addAnimation(self, "do_something", LIST(any_num(2)), 12, true);
+		V_FlxSprite_addAnimation(self, "do_something", LIST_NUMS(2), 12, true);
 		break;
 	case 3:
 		AS3_STORE_FIELD(Point *, self, self->eject_pt, Point_alloc((self->x - 6), ((self->y + 3) + Registry_HEADER_HEIGHT)));
@@ -160,7 +161,7 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 		FlxSprite_set_facing((FlxSprite *)self, (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)));
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, FlxSprite_new((self->x - 16), ((self->y + Registry_HEADER_HEIGHT) + 3), NULL));
 		FlxSprite_makeGraphic((FlxSprite *)self->active_region, 16, 10, 0xff123123u, false, NULL);
-		V_FlxSprite_addAnimation(self, "do_something", LIST(any_num(3)), 12, true);
+		V_FlxSprite_addAnimation(self, "do_something", LIST_NUMS(3), 12, true);
 		break;
 		;
 	}
@@ -172,7 +173,7 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 	for (i = 0; (int64_t)i < (int64_t)(FlxGroup_get_maxSize(self->steam_clouds)); i++) {
 		steam_cloud = FlxSprite_new(0, 0, NULL);
 		FlxSprite_loadGraphic((FlxSprite *)steam_cloud, Steam_Pipe_steam_sprite, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(steam_cloud, "s", LIST(any_num(0), any_num(1)), 10, true);
+		V_FlxSprite_addAnimation(steam_cloud, "s", LIST_NUMS(0, 1), 10, true);
 		FlxSprite_play((FlxSprite *)steam_cloud, "s", false);
 		/* steam_cloud.flicker( -1); */
 		V_FlxGroup_add(self->steam_clouds, (FlxBasic *)steam_cloud);
@@ -181,7 +182,7 @@ void Steam_Pipe_ctor(Steam_Pipe *self, As3Xml *_xml, Player *_player, Any _paren
 		_t2 = AS3_NN(FlxSprite *, steam_cloud)->scale, AS3_NN(FlxPoint *, _t2)->x = ((_t3 = AS3_NN(FlxSprite *, steam_cloud)->scale, AS3_NN(FlxPoint *, _t3)->y = (0.8 + (0.2 * Math_random()))));
 		_t4 = steam_cloud, AS3_NN(FlxSprite *, _t4)->width = (AS3_NN(FlxSprite *, steam_cloud)->height = (self->width * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, steam_cloud)->scale)->x));
 		/* steam_cloud.angle = 360 * Math.random(); */
-		_t5 = self->timers, _t6 = i, _t7 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_set(_t5, _t6, any_num(_t7));
+		_t5 = self->timers, _t6 = i, _t7 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_setNum(_t5, _t6, (Number)(_t7));
 		/* Timeouts for steam clouds to reset */
 		Steam_Pipe_set_vel((Steam_Pipe *)self, steam_cloud);
 	}
@@ -218,7 +219,7 @@ void Steam_Pipe_update(Steam_Pipe *self)
 	}
 	/* dust on the active region disables the pushing effect */
 	self->disabled = false;
-	for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		dust = AS3_ITEM_TO(Dust *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Dust_class);
@@ -228,12 +229,12 @@ void Steam_Pipe_update(Steam_Pipe *self)
 			}
 		}
 	}
-	for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_gas))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		gas = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		if (gas != NULL) {
-			for (_l3 = AS3_NN(FlxGroup *, self->steam_clouds)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			for (_l3 = list_values(AS3_NN(FlxGroup *, self->steam_clouds)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 				if (!list_has_item(_l3, _i3))
 					continue;
 				steam_cloud = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
@@ -248,16 +249,16 @@ void Steam_Pipe_update(Steam_Pipe *self)
 	}
 	ctr = 0;
 	/* Change timers for the visual effect of steam spewing forth, or being held by the dust */
-	for (_l4 = AS3_NN(FlxGroup *, self->steam_clouds)->members, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+	for (_l4 = list_values(AS3_NN(FlxGroup *, self->steam_clouds)->members), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
 		steam = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
-		_t5 = any_to_num(List_get(self->timers, ctr)), List_set(self->timers, ctr, any_num(((+(any_to_num(List_get(self->timers, ctr)))) - 1))), _t5;
+		_t5 = List_getNum(self->timers, ctr), List_set(self->timers, ctr, any_num(((+(List_getNum(self->timers, ctr))) - 1))), _t5;
 		if (any_eq(List_get(self->timers, ctr), any_num(0))) {
 			if (!self->disabled) {
-				_t6 = self->timers, _t7 = ctr, _t8 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_set(_t6, _t7, any_num(_t8));
+				_t6 = self->timers, _t7 = ctr, _t8 = ((int64_t)30 + (AS3_INT((20 * Math_random())))), List_setNum(_t6, _t7, (Number)(_t8));
 			} else {
-				_t9 = self->timers, _t10 = ctr, _t11 = ((int64_t)3 + (AS3_INT((2 * Math_random())))), List_set(_t9, _t10, any_num(_t11));
+				_t9 = self->timers, _t10 = ctr, _t11 = ((int64_t)3 + (AS3_INT((2 * Math_random())))), List_setNum(_t9, _t10, (Number)(_t11));
 			}
 			AS3_NN(FlxSprite *, steam)->x = self->eject_pt->x;
 			AS3_NN(FlxSprite *, steam)->y = self->eject_pt->y;

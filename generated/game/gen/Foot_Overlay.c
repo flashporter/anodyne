@@ -73,6 +73,7 @@ const As3Class Foot_Overlay_class = {
 	.gvt = &Foot_Overlay_gvt,
 	.gcRefs = Foot_Overlay_gcRefs,
 	.gcRefCount = 41,
+	.qualified = "entity.player::Foot_Overlay",
 };
 
 Foot_Overlay *Foot_Overlay_new(Player *_player)
@@ -117,13 +118,13 @@ Foot_Overlay *Foot_Overlay_new(Player *_player)
 
 void Foot_Overlay_ctor(Foot_Overlay *self, Player *_player)
 {
-	AS3_STORE_FIELD(As3List *, self, self->debug_tiles, LIST(any_num(2), any_num((-1))));
-	AS3_STORE_FIELD(As3List *, self, self->fields_tiles, LIST(any_num(200), any_num(201), any_num(250), any_num(270), any_num(271), any_num(272), any_num(273), any_num((-1))));
-	AS3_STORE_FIELD(As3List *, self, self->apartment_tiles, LIST(any_num(206), any_num(231), any_num((-1))));
-	AS3_STORE_FIELD(As3List *, self, self->redcave_tiles, LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(28), any_num((-1))));
-	AS3_STORE_FIELD(As3List *, self, self->redsea_tiles, LIST(any_num(61), any_num(71), any_num((-1))));
-	AS3_STORE_FIELD(As3List *, self, self->circus_tiles, LIST(any_num(110), any_num(111), any_num(112), any_num(113), any_num(114), any_num((-1))));
-	AS3_STORE_FIELD(As3List *, self, self->windmill_tiles, LIST(any_num(130), any_num((-1))));
+	AS3_STORE_FIELD(As3List *, self, self->debug_tiles, LIST_NUMS(2, (-1)));
+	AS3_STORE_FIELD(As3List *, self, self->fields_tiles, LIST_NUMS(200, 201, 250, 270, 271, 272, 273, (-1)));
+	AS3_STORE_FIELD(As3List *, self, self->apartment_tiles, LIST_NUMS(206, 231, (-1)));
+	AS3_STORE_FIELD(As3List *, self, self->redcave_tiles, LIST_NUMS(16, 17, 18, 19, 28, (-1)));
+	AS3_STORE_FIELD(As3List *, self, self->redsea_tiles, LIST_NUMS(61, 71, (-1)));
+	AS3_STORE_FIELD(As3List *, self, self->circus_tiles, LIST_NUMS(110, 111, 112, 113, 114, (-1)));
+	AS3_STORE_FIELD(As3List *, self, self->windmill_tiles, LIST_NUMS(130, (-1)));
 	AS3_STORE_FIELD(As3List *, self, self->working_maps, LIST(any_str("DEBUG"), any_str("FOREST"), any_str("TERMINAL"), any_str("GO"), any_str("FIELDS"), any_str("APARTMENT"), any_str("REDCAVE"), any_str("CIRCUS"), any_str("HOTEL"), any_str("WINDMILL"), any_str("BEACH"), any_str("REDSEA")));
 	AS3_STORE_FIELD(FlxPoint *, self, self->player_midpoint, FlxPoint_new(0, 0));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
@@ -133,16 +134,16 @@ void Foot_Overlay_ctor(Foot_Overlay *self, Player *_player)
 		self->exists = false;
 	}
 	FlxSprite_loadGraphic((FlxSprite *)self, Foot_Overlay_foot_test, true, false, AS3_UINT(self->W), AS3_UINT(self->H), false);
-	V_FlxSprite_addAnimation(self, "foot_test", LIST(any_num(0), any_num(1)), 12, true);
+	V_FlxSprite_addAnimation(self, "foot_test", LIST_NUMS(0, 1), 12, true);
 	/* 200  - yello, 201 - green */
-	V_FlxSprite_addAnimation(self, "FIELDS_yellow_stop", LIST(any_num(3)), 20, true);
-	V_FlxSprite_addAnimation(self, "FIELDS_yellow_go", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(self, "FIELDS_green_stop", LIST(any_num(5)), 20, true);
-	V_FlxSprite_addAnimation(self, "FIELDS_green_go", LIST(any_num(4), any_num(5)), 8, true);
-	V_FlxSprite_addAnimation(self, "REDCAVE_water", LIST(any_num(0)), 1, true);
-	V_FlxSprite_addAnimation(self, "APARTMENT_water", LIST(any_num(0)), 5, true);
-	V_FlxSprite_addAnimation(self, "WINDMILL_water", LIST(any_num(0), any_num(1)), 5, true);
-	V_FlxSprite_addAnimation(self, "general_water", LIST(any_num(0)), 5, true);
+	V_FlxSprite_addAnimation(self, "FIELDS_yellow_stop", LIST_NUMS(3), 20, true);
+	V_FlxSprite_addAnimation(self, "FIELDS_yellow_go", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(self, "FIELDS_green_stop", LIST_NUMS(5), 20, true);
+	V_FlxSprite_addAnimation(self, "FIELDS_green_go", LIST_NUMS(4, 5), 8, true);
+	V_FlxSprite_addAnimation(self, "REDCAVE_water", LIST_NUMS(0), 1, true);
+	V_FlxSprite_addAnimation(self, "APARTMENT_water", LIST_NUMS(0), 5, true);
+	V_FlxSprite_addAnimation(self, "WINDMILL_water", LIST_NUMS(0, 1), 5, true);
+	V_FlxSprite_addAnimation(self, "general_water", LIST_NUMS(0), 5, true);
 	self->visible = false;
 	AS3_STORE_FIELD(const char *, self, self->map_name, Registry_CURRENT_MAP_NAME);
 }

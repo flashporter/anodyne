@@ -37,6 +37,7 @@ const As3Class ANEFix_class = {
 	"ANEFix", NULL, (void *(*)(void))ANEFix_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "helper::ANEFix",
 };
 
 ANEFix *ANEFix_new(void)
@@ -108,7 +109,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			ext_dir = AS3_ANY_TO(File *, ((ExtensionContext_inited ? (void)0 : ExtensionContext_static_init()), ExtensionContext_getExtensionDirectory(_env->extensionID)), &File_class);
+			ext_dir = ((File *)any_cast(((ExtensionContext_inited ? (void)0 : ExtensionContext_static_init()), ExtensionContext_getExtensionDirectory(_env->extensionID)), &File_class));
 			as3_try_leave();
 		}
 		else if (true) {
@@ -126,7 +127,7 @@ bool ANEFix_fixANE(const char *volatile extensionID, Any volatile onExit, bool v
 		if (_try1_pass)
 			as3_throw(_try1.error);
 	}
-	if (!(AS3_NN(File *, ext_dir)->isDirectory)) {
+	if (!(File_get_isDirectory(ext_dir))) {
 		if (!any_is_null(_env->onExit)) {
 			As3_traceOn ? as3_trace("Nope! 64") : (void)0;
 			any_callv(_env->onExit, 2, (Any[]){any_str(_env->extensionID), any_bool(false)});
@@ -223,7 +224,7 @@ static void ANEFix_fn3(ANEFix_fixANE_env *_penv, IOErrorEvent *event)
 {
 	(void)_penv;
 	const char *_t1;
-	_t1 = Event_toString((Event *)event), (As3_traceOn ? as3_trace(_t1) : (void)0);
+	_t1 = V_Event_toString(event), (As3_traceOn ? as3_trace(_t1) : (void)0);
 }
 
 static Any ANEFix_fn3_thunk(void *_penv, int argc, const Any *argv)

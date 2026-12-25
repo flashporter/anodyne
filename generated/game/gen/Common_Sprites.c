@@ -36,6 +36,7 @@ const As3Class Common_Sprites_class = {
 	"Common_Sprites", NULL, (void *(*)(void))Common_Sprites_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "data::Common_Sprites",
 };
 
 Common_Sprites *Common_Sprites_new(void)
@@ -68,7 +69,7 @@ void Common_Sprites_init(void)
 		for (j = 0; j < 320; j++) {
 			alpha = AS3_UINT((_t1 = maxalpha, (_t1 * Math_random())));
 			gray = AS3_UINT((_t2 = maxgray, (_t2 * Math_random())));
-			BitmapData_setPixel32((BitmapData *)(AS3_NN(Bitmap *, Common_Sprites_static_map)->bitmapData), j, i, AS3_UINT(((((((int32_t)((uint32_t)(int32_t)(alpha) << (24 & 31)))) | (int32_t)((gray))) | (((int32_t)((uint32_t)(int32_t)(gray) << (8 & 31))))) | (((int32_t)((uint32_t)(int32_t)(gray) << (16 & 31)))))));
+			BitmapData_setPixel32((BitmapData *)(Bitmap_get_bitmapData(Common_Sprites_static_map)), j, i, AS3_UINT(((((((int32_t)((uint32_t)(int32_t)(alpha) << (24 & 31)))) | (int32_t)((gray))) | (((int32_t)((uint32_t)(int32_t)(gray) << (8 & 31))))) | (((int32_t)((uint32_t)(int32_t)(gray) << (16 & 31)))))));
 		}
 	}
 }

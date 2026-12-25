@@ -62,6 +62,7 @@ const As3Class Sadbro_class = {
 	.gvt = &Sadbro_gvt,
 	.gcRefs = Sadbro_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "entity.enemy.etc::Sadbro",
 };
 
 Sadbro *Sadbro_new(As3Xml *_xml, Player *player)
@@ -105,7 +106,7 @@ void Sadbro_ctor(Sadbro *self, As3Xml *_xml, Player *player)
 	_t1 = parseInt(Xml_attr(_xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(_xml, "y")), NULL));
 	AS3_STORE_FIELD(As3Xml *, self, self->xml, _xml);
 	FlxSprite_loadGraphic((FlxSprite *)self, Sadbro_sadman_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "a", LIST(any_num(0), any_num(1)), 2, true);
+	V_FlxSprite_addAnimation(self, "a", LIST_NUMS(0, 1), 2, true);
 	FlxSprite_play((FlxSprite *)self, "a", false);
 	self->immovable = true;
 	AS3_STORE_FIELD(Player *, self, self->p, player);

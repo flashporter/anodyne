@@ -98,6 +98,7 @@ const As3Class Sage_class = {
 	.gvt = &Sage_gvt,
 	.gcRefs = Sage_gcRefs,
 	.gcRefCount = 38,
+	.qualified = "entity.interactive.npc::Sage",
 };
 
 Sage *Sage_new(Player *_player, Any _parent, As3Xml *_xml)
@@ -156,14 +157,14 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 	self->dame_frame = AS3_INT(parseInt(Xml_attr(self->xml, "frame")));
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Sage_sage_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(0), any_num(1)), 6, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 6, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(2), any_num(3)), 6, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 6, true);
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(6)), 0, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(7)), 0, true);
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(7)), 0, true);
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(8)), 0, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(0, 1), 6, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 6, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(2, 3), 6, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 6, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(6), 0, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(7), 0, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(7), 0, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(8), 0, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Sage_on_anim_change));
 	self->width = (self->height = 10);
 	AS3_NN(FlxPoint *, self->offset)->x = 3;
@@ -237,10 +238,10 @@ void Sage_ctor(Sage *self, Player *_player, Any _parent, As3Xml *_xml)
 		AS3_NN(Player *, self->player)->grid_entrance_y = AS3_INT((self->tl->y + 140));
 		AS3_STORE_FIELD(FlxSprite *, self, self->briar_ref, FlxSprite_new(0, 0, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->briar_ref, Shadow_Briar_embed_briar, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self->briar_ref, "walk_d", LIST(any_num(0), any_num(1)), 4, true);
-		V_FlxSprite_addAnimation(self->briar_ref, "walk_r", LIST(any_num(2), any_num(3)), 4, true);
-		V_FlxSprite_addAnimation(self->briar_ref, "walk_u", LIST(any_num(4), any_num(5)), 4, true);
-		V_FlxSprite_addAnimation(self->briar_ref, "walk_l", LIST(any_num(6), any_num(7)), 4, true);
+		V_FlxSprite_addAnimation(self->briar_ref, "walk_d", LIST_NUMS(0, 1), 4, true);
+		V_FlxSprite_addAnimation(self->briar_ref, "walk_r", LIST_NUMS(2, 3), 4, true);
+		V_FlxSprite_addAnimation(self->briar_ref, "walk_u", LIST_NUMS(4, 5), 4, true);
+		V_FlxSprite_addAnimation(self->briar_ref, "walk_l", LIST_NUMS(6, 7), 4, true);
 		FlxSprite_play((FlxSprite *)self->briar_ref, "walk_d", false);
 		AS3_NN(FlxSprite *, self->briar_ref)->x = (self->tl->x + ((Number)16 * 4));
 		AS3_NN(FlxSprite *, self->briar_ref)->y = (self->tl->y + 60);

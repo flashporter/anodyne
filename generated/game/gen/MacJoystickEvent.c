@@ -9,6 +9,7 @@ const char *MacJoystickEvent_JOYSTICK_AXES_UPDATED = "JOYSTICK_AXES_UPDATED";
 
 static const GameVT MacJoystickEvent_gvt = {
 	.Event_clone = (void *)Event_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef MacJoystickEvent_gcRefs[] = {
 	{(uint16_t)offsetof(MacJoystickEvent, type), 0},
@@ -21,6 +22,7 @@ const As3Class MacJoystickEvent_class = {
 	.gvt = &MacJoystickEvent_gvt,
 	.gcRefs = MacJoystickEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "ca.wegetsignal.nativeextensions::MacJoystickEvent",
 };
 
 MacJoystickEvent *MacJoystickEvent_new(const char *type, MacJoystick *joystick, int32_t elementIndex)

@@ -62,6 +62,7 @@ const As3Class Dustmaid_class = {
 	.gvt = &Dustmaid_gvt,
 	.gcRefs = Dustmaid_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.enemy.hotel::Dustmaid",
 };
 
 Dustmaid *Dustmaid_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -127,12 +128,12 @@ void Dustmaid_ctor(Dustmaid *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxSprite_centerOffsets((FlxSprite *)self, true);
 	AS3_NN(FlxPoint *, self->offset)->x += 1;
 	AS3_NN(FlxPoint *, self->offset)->y += 2;
-	V_FlxSprite_addAnimation(self, "idle", LIST(any_num(0)), 1, true);
-	V_FlxSprite_addAnimation(self, "turn_dark", LIST(any_num(1), any_num(2), any_num(1), any_num(2)), 12, false);
-	V_FlxSprite_addAnimation(self, "move_r", LIST(any_num(5), any_num(6)), 7, true);
-	V_FlxSprite_addAnimation(self, "move_l", LIST(any_num(5), any_num(6)), 7, true);
-	V_FlxSprite_addAnimation(self, "move_d", LIST(any_num(3), any_num(4)), 7, true);
-	V_FlxSprite_addAnimation(self, "move_u", LIST(any_num(7), any_num(8)), 7, true);
+	V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(0), 1, true);
+	V_FlxSprite_addAnimation(self, "turn_dark", LIST_NUMS(1, 2, 1, 2), 12, false);
+	V_FlxSprite_addAnimation(self, "move_r", LIST_NUMS(5, 6), 7, true);
+	V_FlxSprite_addAnimation(self, "move_l", LIST_NUMS(5, 6), 7, true);
+	V_FlxSprite_addAnimation(self, "move_d", LIST_NUMS(3, 4), 7, true);
+	V_FlxSprite_addAnimation(self, "move_u", LIST_NUMS(7, 8), 7, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxSprite_add_sfx((FlxSprite *)self, "alert", any_obj(AS3_NN(SoundData *, Registry_sound_data)->dustmaid_alert));
 }

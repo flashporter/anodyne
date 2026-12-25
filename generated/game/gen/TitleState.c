@@ -91,6 +91,7 @@ const As3Class TitleState_class = {
 	.gvt = &TitleState_gvt,
 	.gcRefs = TitleState_gcRefs,
 	.gcRefCount = 45,
+	.qualified = "states::TitleState",
 };
 
 TitleState *TitleState_new(void)
@@ -204,7 +205,7 @@ void TitleState_create(TitleState *self)
 	FlxSprite_set_frame(self->btn, 2);
 	AS3_STORE_FIELD(FlxSprite *, self, self->selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->selector, PauseState_arrows_sprite, true, false, 7, 7, false);
-	V_FlxSprite_addAnimation(self->selector, "enabled", LIST(any_num(2), any_num(3)), 6, true);
+	V_FlxSprite_addAnimation(self->selector, "enabled", LIST_NUMS(2, 3), 6, true);
 	FlxSprite_play((FlxSprite *)self->selector, "enabled", false);
 	/* ad_text = EventScripts.init_bitmap_font("Press 'G' to vote for\nAnodyne on\n Steam Greenlight.\nPress 'B' to purchase\n the full version!", "left", 2, 106, null, "apple_white"); */
 	AS3_STORE_FIELD(FlxBitmapFont *, self, self->ad_text, ((EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_init_bitmap_font("Yeah no", "left", 2, 106, NULL, "apple_white")));

@@ -44,6 +44,7 @@ const As3Class FlxWeapon_class = {
 	"FlxWeapon", NULL, NULL,
 	.gcRefs = FlxWeapon_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "org.flixel.plugin.photonstorm::FlxWeapon",
 };
 
 FlxWeapon *FlxWeapon_new(const char *name, Any parentRef, const char *xVariable, const char *yVariable)
@@ -539,7 +540,7 @@ Bullet *FlxWeapon_getFreeBullet(FlxWeapon *self)
 		as3_throw(any_obj(Error_new("Weapon.as cannot fire a bullet until one has been created via a call to makePixelBullet or makeImageBullet", 0)));
 		return NULL;
 	}
-	for (_l1 = AS3_NN(FlxGroup *, self->group)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->group)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		bullet = AS3_ITEM_TO(Bullet *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Bullet_class);

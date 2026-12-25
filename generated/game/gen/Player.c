@@ -149,6 +149,7 @@ const As3Class Player_class = {
 	.gvt = &Player_gvt,
 	.gcRefs = Player_gcRefs,
 	.gcRefCount = 48,
+	.qualified = "entity.player::Player",
 };
 
 Player *Player_new(int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprite *darkness, Any _parent)
@@ -374,29 +375,29 @@ void Player_ctor(Player *self, int32_t _x, int32_t _y, Keys *_keyWatch, FlxSprit
 	AS3_STORE_FIELD(Keys *, self, self->keyWatch, _keyWatch);
 	FlxSprite_loadGraphic((FlxSprite *)self, Player_Player_Sprite, true, false, 16, 16, false);
 	/* add anims */
-	V_FlxSprite_addAnimation(self, "walk_d", LIST(any_num(1), any_num(0)), 6, true);
-	V_FlxSprite_addAnimation(self, "walk_r", LIST(any_num(2), any_num(3)), 8, true);
-	V_FlxSprite_addAnimation(self, "walk_u", LIST(any_num(4), any_num(5)), 6, true);
-	V_FlxSprite_addAnimation(self, "walk_l", LIST(any_num(6), any_num(7)), 8, true);
-	V_FlxSprite_addAnimation(self, "attack_down", LIST(any_num(8), any_num(9)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_right", LIST(any_num(10), any_num(11)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_up", LIST(any_num(12), any_num(13)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_left", LIST(any_num(14), any_num(15)), 10, false);
-	V_FlxSprite_addAnimation(self, "fall", LIST(any_num(28), any_num(29), any_num(30), any_num(31)), 5, false);
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(25), any_num(26), any_num(27), any_num(24), any_num(25), any_num(26), any_num(27), any_num(24), any_num(25), any_num(26), any_num(27), any_num(32)), 6, false);
-	V_FlxSprite_addAnimation(self, "slumped", LIST(any_num(32)), 0, true);
+	V_FlxSprite_addAnimation(self, "walk_d", LIST_NUMS(1, 0), 6, true);
+	V_FlxSprite_addAnimation(self, "walk_r", LIST_NUMS(2, 3), 8, true);
+	V_FlxSprite_addAnimation(self, "walk_u", LIST_NUMS(4, 5), 6, true);
+	V_FlxSprite_addAnimation(self, "walk_l", LIST_NUMS(6, 7), 8, true);
+	V_FlxSprite_addAnimation(self, "attack_down", LIST_NUMS(8, 9), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_right", LIST_NUMS(10, 11), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_up", LIST_NUMS(12, 13), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_left", LIST_NUMS(14, 15), 10, false);
+	V_FlxSprite_addAnimation(self, "fall", LIST_NUMS(28, 29, 30, 31), 5, false);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS(25, 26, 27, 24, 25, 26, 27, 24, 25, 26, 27, 32), 6, false);
+	V_FlxSprite_addAnimation(self, "slumped", LIST_NUMS(32), 0, true);
 	self->DEATH_FRAME = 32;
-	V_FlxSprite_addAnimation(self, "whirl", LIST(any_num(25), any_num(26), any_num(27), any_num(24)), 12, true);
-	V_FlxSprite_addAnimation(self, "idle_d", LIST(any_num(24)), 4, true);
-	V_FlxSprite_addAnimation(self, "idle_r", LIST(any_num(25)), 4, true);
-	V_FlxSprite_addAnimation(self, "idle_u", LIST(any_num(26)), 4, true);
-	V_FlxSprite_addAnimation(self, "idle_l", LIST(any_num(27)), 4, true);
-	V_FlxSprite_addAnimation(self, "jump_d", LIST(any_num(16), any_num(17)), 4, true);
-	V_FlxSprite_addAnimation(self, "jump_r", LIST(any_num(18), any_num(19)), 4, true);
-	V_FlxSprite_addAnimation(self, "jump_u", LIST(any_num(20), any_num(21)), 4, true);
-	V_FlxSprite_addAnimation(self, "jump_l", LIST(any_num(22), any_num(23)), 4, true);
-	V_FlxSprite_addAnimation(self, "idle_climb", LIST(any_num(33)), 0, true);
-	V_FlxSprite_addAnimation(self, "climb", LIST(any_num(34), any_num(35)), 8, true);
+	V_FlxSprite_addAnimation(self, "whirl", LIST_NUMS(25, 26, 27, 24), 12, true);
+	V_FlxSprite_addAnimation(self, "idle_d", LIST_NUMS(24), 4, true);
+	V_FlxSprite_addAnimation(self, "idle_r", LIST_NUMS(25), 4, true);
+	V_FlxSprite_addAnimation(self, "idle_u", LIST_NUMS(26), 4, true);
+	V_FlxSprite_addAnimation(self, "idle_l", LIST_NUMS(27), 4, true);
+	V_FlxSprite_addAnimation(self, "jump_d", LIST_NUMS(16, 17), 4, true);
+	V_FlxSprite_addAnimation(self, "jump_r", LIST_NUMS(18, 19), 4, true);
+	V_FlxSprite_addAnimation(self, "jump_u", LIST_NUMS(20, 21), 4, true);
+	V_FlxSprite_addAnimation(self, "jump_l", LIST_NUMS(22, 23), 4, true);
+	V_FlxSprite_addAnimation(self, "idle_climb", LIST_NUMS(33), 0, true);
+	V_FlxSprite_addAnimation(self, "climb", LIST_NUMS(34, 35), 8, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Player_on_anim_change));
 	self->height = self->HITBOX_HEIGHT;
 	AS3_NN(FlxPoint *, self->offset)->y = self->DEFAULT_Y_OFFSET;
@@ -559,7 +560,7 @@ void Player_update(Player *self)
 		}
 		Player_falling_logic((Player *)self);
 		Player_update_sentinels((Player *)self);
-		for (_l9 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives)), _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
+		for (_l9 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_interactives))), _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
 			if (!list_has_item(_l9, _i9))
 				continue;
 			t = List_get(_l9, _i9);
@@ -1364,7 +1365,7 @@ void Player_update_actions(Player *self, bool action_is_down, bool just_pressed_
 					/* And then actually look up that tile's properties in the current map buffer to figure out
 					 * whether we can drop the dust. This is stupid but it works so who cares */
 					skip_if_dust_overlaps = false;
-					for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+					for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 						if (!list_has_item(_l1, _i1))
 							continue;
 						d = AS3_ITEM_TO(Dust *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Dust_class);

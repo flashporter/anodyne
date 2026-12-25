@@ -5,6 +5,7 @@ const As3Class Accessibility_class = {
 	"Accessibility", NULL, (void *(*)(void))Accessibility_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.accessibility::Accessibility",
 };
 
 Accessibility *Accessibility_new(void)

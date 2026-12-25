@@ -71,6 +71,7 @@ const As3Class Light_class = {
 	.gvt = &Light_gvt,
 	.gcRefs = Light_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.decoration::Light",
 };
 
 Light *Light_new(int32_t _x, int32_t _y, FlxSprite *_darkness, int32_t type, bool follows, FlxSprite *_followee, int32_t _flicker_rate, int32_t _special_type)
@@ -154,6 +155,10 @@ void Light_update(Light *self)
 	Number _t3;
 	FlxPoint *_t4;
 	Number _t5;
+	FlxPoint *_t6;
+	Number _t7;
+	FlxPoint *_t8;
+	Number _t9;
 	AS3_SELF(self);
 	if (self->followee != NULL) {
 		if (self->special_type == Light_L_PLAYER) {
@@ -195,8 +200,8 @@ void Light_update(Light *self)
 				(EventScripts_inited ? (void)0 : EventScripts_static_init()), EventScripts_send_property_to(any_obj(self), "y", _y, 0.5);
 			} else {
 				/* Randomize the velocity a bit */
-				AS3_NN(FlxPoint *, self->velocity)->x += (((Math_random() * 2) + (-1)));
-				AS3_NN(FlxPoint *, self->velocity)->y += (((Math_random() * 2) + (-1)));
+				_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (_t3 = AS3_NN(FlxPoint *, self->velocity)->x, (_t3 + (((Math_random() * 2) + (-1)))));
+				_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->y = (_t5 = AS3_NN(FlxPoint *, self->velocity)->y, (_t5 + (((Math_random() * 2) + (-1)))));
 			}
 			/* Unlock on room transition */
 			if ((Registry_CURRENT_GRID_X != self->current_room->x) || (Registry_CURRENT_GRID_Y != self->current_room->y)) {
@@ -214,8 +219,8 @@ void Light_update(Light *self)
 	}
 	self->flicker_timer--;
 	if ((self->flicker_timer < 0) && (self->flicker_rate != 0)) {
-		_t2 = self->scale, AS3_NN(FlxPoint *, _t2)->x = (_t3 = self->base_x_scale, (_t3 + (Math_random() * 0.2)));
-		_t4 = self->scale, AS3_NN(FlxPoint *, _t4)->y = (_t5 = self->base_y_scale, (_t5 + (Math_random() * 0.2)));
+		_t6 = self->scale, AS3_NN(FlxPoint *, _t6)->x = (_t7 = self->base_x_scale, (_t7 + (Math_random() * 0.2)));
+		_t8 = self->scale, AS3_NN(FlxPoint *, _t8)->y = (_t9 = self->base_y_scale, (_t9 + (Math_random() * 0.2)));
 		self->flicker_timer = self->flicker_rate;
 	} else {
 		AS3_NN(FlxPoint *, self->scale)->x = self->base_x_scale;

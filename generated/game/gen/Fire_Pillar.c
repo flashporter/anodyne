@@ -67,6 +67,7 @@ const As3Class Fire_Pillar_class = {
 	.gvt = &Fire_Pillar_gvt,
 	.gcRefs = Fire_Pillar_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "entity.enemy.circus::Fire_Pillar",
 };
 
 Fire_Pillar *Fire_Pillar_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -123,12 +124,12 @@ void Fire_Pillar_ctor(Fire_Pillar *self, As3Xml *_xml, Player *_player, Any _par
 	FlxSprite_loadGraphic((FlxSprite *)self, Fire_Pillar_fire_pillar_sprite, true, false, 16, 32, false);
 	FlxSprite_makeGraphic((FlxSprite *)self->hitbox, 16, 9, AS3_UINT(0x00112332), false, NULL);
 	FlxSprite_loadGraphic((FlxSprite *)self->base, Fire_Pillar_fire_pillar_base_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->base, "dormant", LIST(any_num(0), any_num(1)), 6, true);
+	V_FlxSprite_addAnimation(self->base, "dormant", LIST_NUMS(0, 1), 6, true);
 	FlxSprite_play((FlxSprite *)self->base, "dormant", false);
-	V_FlxSprite_addAnimation(self, "idle", LIST(any_num(0)), 15, true);
-	V_FlxSprite_addAnimation(self, "emerge", LIST(any_num(1), any_num(2), any_num(3), any_num(4)), 8, false);
-	V_FlxSprite_addAnimation(self, "flame", LIST(any_num(3), any_num(4)), 10, true);
-	V_FlxSprite_addAnimation(self, "recede", LIST(any_num(5), any_num(6), any_num(0)), 8, false);
+	V_FlxSprite_addAnimation(self, "idle", LIST_NUMS(0), 15, true);
+	V_FlxSprite_addAnimation(self, "emerge", LIST_NUMS(1, 2, 3, 4), 8, false);
+	V_FlxSprite_addAnimation(self, "flame", LIST_NUMS(3, 4), 10, true);
+	V_FlxSprite_addAnimation(self, "recede", LIST_NUMS(5, 6, 0), 8, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxSprite_add_sfx((FlxSprite *)self, "shoot", any_obj(AS3_NN(SoundData *, Registry_sound_data)->flame_pillar_group));
 }
@@ -153,7 +154,7 @@ void Fire_Pillar_update(Fire_Pillar *self)
 		dyn_callv_site(&_dx3, &Fire_Pillar_class, dyn_get_site(&_dx2, &Fire_Pillar_class, dyn_get_site(&_dx1, &Fire_Pillar_class, self->parent, "bg_sprites"), "members"), "splice", 3, (Any[]){any_num(0), any_num(0), any_obj(self->base)});
 		_t3 = any_to_num(dyn_get_site(&_dx5, &Fire_Pillar_class, dyn_get_site(&_dx4, &Fire_Pillar_class, self->parent, "bg_sprites"), "length")), dyn_set_site(&_dx5, &Fire_Pillar_class, dyn_get_site(&_dx4, &Fire_Pillar_class, self->parent, "bg_sprites"), "length", any_num(((+(any_to_num(dyn_get_site(&_dx5, &Fire_Pillar_class, dyn_get_site(&_dx4, &Fire_Pillar_class, self->parent, "bg_sprites"), "length")))) + 1))), _t3;
 	}
-	for (_l4 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+	for (_l4 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
 		dust = AS3_ITEM_TO(Dust *, List_get(_l4, _i4), List_getObj(_l4, _i4), &Dust_class);
@@ -165,7 +166,7 @@ void Fire_Pillar_update(Fire_Pillar *self)
 			FlxSprite_play((FlxSprite *)self, "idle", false);
 		}
 	}
-	for (_l5 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_spike_rollers)), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+	for (_l5 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_spike_rollers))), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 		if (!list_has_item(_l5, _i5))
 			continue;
 		spike_roller = AS3_ITEM_TO(Spike_Roller *, List_get(_l5, _i5), List_getObj(_l5, _i5), &Spike_Roller_class);

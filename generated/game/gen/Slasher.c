@@ -64,6 +64,7 @@ const As3Class Slasher_class = {
 	.gvt = &Slasher_gvt,
 	.gcRefs = Slasher_gcRefs,
 	.gcRefCount = 36,
+	.qualified = "entity.enemy.redcave::Slasher",
 };
 
 Slasher *Slasher_new(As3Xml *_xml, PlayState *_parent, Player *_player)
@@ -124,8 +125,8 @@ Slasher *Slasher_new(As3Xml *_xml, PlayState *_parent, Player *_player)
 void Slasher_ctor(Slasher *self, As3Xml *_xml, PlayState *_parent, Player *_player)
 {
 	Number _t1;
-	AS3_STORE_FIELD(As3List *, self, self->harmful_wide_atk_frames, LIST(any_num(0), any_num(1), any_num(2)));
-	AS3_STORE_FIELD(As3List *, self, self->harmful_long_atk_frames, LIST(any_num(3), any_num(4), any_num(5)));
+	AS3_STORE_FIELD(As3List *, self, self->harmful_wide_atk_frames, LIST_NUMS(0, 1, 2));
+	AS3_STORE_FIELD(As3List *, self, self->harmful_long_atk_frames, LIST_NUMS(3, 4, 5));
 	self->cid = CLASS_ID_SLASHER;
 	AS3_STORE_FIELD(FlxSprite *, self, self->long_sprite, FlxSprite_new(0, 0, NULL));
 	AS3_STORE_FIELD(FlxSprite *, self, self->wide_sprite, FlxSprite_new(0, 0, NULL));
@@ -143,16 +144,16 @@ void Slasher_ctor(Slasher *self, As3Xml *_xml, PlayState *_parent, Player *_play
 	 * i've programmed for are commented below */
 	/* Add attack animations */
 	FlxSprite_loadGraphic((FlxSprite *)self->long_sprite, Slasher_long_atk_sprite, true, false, 16, 48, false);
-	V_FlxSprite_addAnimation(self->long_sprite, "tall", LIST(any_num(3), any_num(4), any_num(5), any_num(6)), 12, false);
+	V_FlxSprite_addAnimation(self->long_sprite, "tall", LIST_NUMS(3, 4, 5, 6), 12, false);
 	/* Faces up, from the long sprite sheet */
-	V_FlxSprite_addAnimation(self->long_sprite, "wide", LIST(any_num(3), any_num(4), any_num(5), any_num(6)), 12, false);
+	V_FlxSprite_addAnimation(self->long_sprite, "wide", LIST_NUMS(3, 4, 5, 6), 12, false);
 	/* Faces right, from the wide spritesheet */
 	FlxSprite_play((FlxSprite *)self->long_sprite, "tall", false);
 	/* 10 x 36 */
 	FlxSprite_loadGraphic((FlxSprite *)self->wide_sprite, Slasher_wide_atk_sprite, true, false, 48, 16, false);
-	V_FlxSprite_addAnimation(self->wide_sprite, "tall", LIST(any_num(0), any_num(1), any_num(2), any_num(6)), 12, false);
+	V_FlxSprite_addAnimation(self->wide_sprite, "tall", LIST_NUMS(0, 1, 2, 6), 12, false);
 	/* Faces right, from the long spritesheet */
-	V_FlxSprite_addAnimation(self->wide_sprite, "wide", LIST(any_num(0), any_num(1), any_num(2), any_num(6)), 12, false);
+	V_FlxSprite_addAnimation(self->wide_sprite, "wide", LIST_NUMS(0, 1, 2, 6), 12, false);
 	/* faces down, from the wide spritesheet */
 	FlxSprite_play((FlxSprite *)self->wide_sprite, "wide", false);
 	List_push(AS3_NN(As3List *, AS3_NN(PlayState *, self->parent)->otherObjects), any_obj(self->long_sprite));
@@ -161,20 +162,20 @@ void Slasher_ctor(Slasher *self, As3Xml *_xml, PlayState *_parent, Player *_play
 	/* Add slasher's animations */
 	/* Spritesheet horizontal facing is RIGHT */
 	FlxSprite_loadGraphic((FlxSprite *)self, Slasher_slasher_sprite, true, false, 24, 24, false);
-	V_FlxSprite_addAnimation(self, "float_d", LIST(any_num(0), any_num(1)), 3, true);
-	V_FlxSprite_addAnimation(self, "float_l", LIST(any_num(2), any_num(3)), 3, true);
-	V_FlxSprite_addAnimation(self, "float_r", LIST(any_num(2), any_num(3)), 3, true);
-	V_FlxSprite_addAnimation(self, "float_u", LIST(any_num(4), any_num(5)), 3, true);
-	V_FlxSprite_addAnimation(self, "warning_d", LIST(any_num(6), any_num(6)), 10, false);
+	V_FlxSprite_addAnimation(self, "float_d", LIST_NUMS(0, 1), 3, true);
+	V_FlxSprite_addAnimation(self, "float_l", LIST_NUMS(2, 3), 3, true);
+	V_FlxSprite_addAnimation(self, "float_r", LIST_NUMS(2, 3), 3, true);
+	V_FlxSprite_addAnimation(self, "float_u", LIST_NUMS(4, 5), 3, true);
+	V_FlxSprite_addAnimation(self, "warning_d", LIST_NUMS(6, 6), 10, false);
 	/* Duplicate the last frame */
-	V_FlxSprite_addAnimation(self, "warning_l", LIST(any_num(7), any_num(7)), 10, false);
-	V_FlxSprite_addAnimation(self, "warning_r", LIST(any_num(7), any_num(7)), 10, false);
-	V_FlxSprite_addAnimation(self, "warning_u", LIST(any_num(8), any_num(8)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_d", LIST(any_num(9), any_num(9)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_l", LIST(any_num(10), any_num(10)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_r", LIST(any_num(10), any_num(10)), 10, false);
-	V_FlxSprite_addAnimation(self, "attack_u", LIST(any_num(11), any_num(11)), 10, false);
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(9), any_num(10), any_num(11), any_num(11)), 3, false);
+	V_FlxSprite_addAnimation(self, "warning_l", LIST_NUMS(7, 7), 10, false);
+	V_FlxSprite_addAnimation(self, "warning_r", LIST_NUMS(7, 7), 10, false);
+	V_FlxSprite_addAnimation(self, "warning_u", LIST_NUMS(8, 8), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_d", LIST_NUMS(9, 9), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_l", LIST_NUMS(10, 10), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_r", LIST_NUMS(10, 10), 10, false);
+	V_FlxSprite_addAnimation(self, "attack_u", LIST_NUMS(11, 11), 10, false);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS(9, 10, 11, 11), 3, false);
 	FlxSprite_play((FlxSprite *)self, "float_d", false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Slasher_on_anim_change));
 	self->width = (self->height = 16);

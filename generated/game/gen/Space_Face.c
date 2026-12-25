@@ -63,6 +63,7 @@ const As3Class Space_Face_class = {
 	.gvt = &Space_Face_gvt,
 	.gcRefs = Space_Face_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.enemy.etc::Space_Face",
 };
 
 Space_Face *Space_Face_new(As3List *args)
@@ -113,10 +114,10 @@ void Space_Face_ctor(Space_Face *self, As3List *args)
 	/* MARINA_ANIMS (face) */
 	/* Happy */
 	if (self->dame_frame == 0) {
-		V_FlxSprite_addAnimation(self, "a", LIST(any_num(22), any_num(23)), 6, true);
+		V_FlxSprite_addAnimation(self, "a", LIST_NUMS(22, 23), 6, true);
 		/* Sad */
 	} else if (self->dame_frame == 1) {
-		V_FlxSprite_addAnimation(self, "a", LIST(any_num(20), any_num(21)), 6, true);
+		V_FlxSprite_addAnimation(self, "a", LIST_NUMS(20, 21), 6, true);
 	}
 	FlxSprite_play((FlxSprite *)self, "a", false);
 	self->tm_dash = (0.5 + (1.5 * Math_random()));

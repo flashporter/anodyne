@@ -72,6 +72,7 @@ const As3Class Transformer_class = {
 	.gvt = &Transformer_gvt,
 	.gcRefs = Transformer_gcRefs,
 	.gcRefCount = 37,
+	.qualified = "entity.player::Transformer",
 };
 
 Transformer *Transformer_new(Player *_p, Any _parent)
@@ -132,8 +133,8 @@ void Transformer_ctor(Transformer *self, Player *_p, Any _parent)
 	Transformer_reset_next((Transformer *)self);
 	FlxSprite_loadGraphic((FlxSprite *)self->selector, Transformer_embed_selector, true, false, 16, 16, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->selected, Transformer_embed_selector, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->selected, "a", LIST(any_num(1)), 0, true);
-	V_FlxSprite_addAnimation(self->selector, "a", LIST(any_num(0), any_num(1)), 4, true);
+	V_FlxSprite_addAnimation(self->selected, "a", LIST_NUMS(1), 0, true);
+	V_FlxSprite_addAnimation(self->selector, "a", LIST_NUMS(0, 1), 4, true);
 	FlxSprite_play((FlxSprite *)self->selector, "a", false);
 	FlxSprite_play((FlxSprite *)self->selected, "a", false);
 	self->visible = false;

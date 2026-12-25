@@ -36,6 +36,7 @@ const As3Class Joystick_class = {
 	"Joystick", NULL, NULL,
 	.gcRefs = Joystick_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "extension.JoyQuery::Joystick",
 };
 
 Joystick *Joystick_new(Any mainWindowObject, const char *joystickExtensionPath)
@@ -311,7 +312,7 @@ static void Joystick_fn2(Joystick_main_env *_penv, ProgressEvent *e)
 				return;
 			}
 			/* Array for each joystick string. */
-			inputArray = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Joystick_class, List_get(as3_str_split(AS3_NN(const char *, input), ":", 0x7fffffff), 1), "split", 1, (Any[]){any_str("|")})));
+			inputArray = ((As3List *)any_cast(dyn_callv_site(&_dx1, &Joystick_class, List_get(as3_str_split(AS3_NN(const char *, input), ":", 0x7fffffff), 1), "split", 1, (Any[]){any_str("|")}), &As3List_class));
 			/* Split up axis positions and button states for each axis. */
 			loc_inputStatus = List_newLength((Number)(List_length(AS3_NN(As3List *, inputArray))));
 			for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, inputArray))); i++) {

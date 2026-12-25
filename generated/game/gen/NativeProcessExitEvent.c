@@ -5,6 +5,7 @@ const char *NativeProcessExitEvent_EXIT = "exit";
 
 static const GameVT NativeProcessExitEvent_gvt = {
 	.Event_clone = (void *)NativeProcessExitEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef NativeProcessExitEvent_gcRefs[] = {
 	{(uint16_t)offsetof(NativeProcessExitEvent, type), 0},
@@ -16,6 +17,7 @@ const As3Class NativeProcessExitEvent_class = {
 	.gvt = &NativeProcessExitEvent_gvt,
 	.gcRefs = NativeProcessExitEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.events::NativeProcessExitEvent",
 };
 
 NativeProcessExitEvent *NativeProcessExitEvent_new(const char *type, bool bubbles, bool cancelable, Number exitCode)

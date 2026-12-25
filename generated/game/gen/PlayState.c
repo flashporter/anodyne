@@ -133,6 +133,7 @@ const As3Class PlayState_class = {
 	.gvt = &PlayState_gvt,
 	.gcRefs = PlayState_gcRefs,
 	.gcRefCount = 54,
+	.qualified = "states::PlayState",
 };
 
 PlayState *PlayState_new(void)
@@ -1264,19 +1265,19 @@ void PlayState_clearOthers(PlayState *self)
 	while ((int64_t)(List_length(AS3_NN(As3List *, self->otherObjects))) > (int64_t)0) {
 		List_push(AS3_NN(As3List *, self->oldOthers), List_pop(AS3_NN(As3List *, self->otherObjects)));
 	}
-	for (_l1 = AS3_NN(FlxGroup *, self->bg_sprites)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(AS3_NN(FlxGroup *, self->bg_sprites)->members), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		o = List_get(_l1, _i1);
 		List_push(AS3_NN(As3List *, self->oldOthers), o);
 	}
-	for (_l2 = AS3_NN(FlxGroup *, self->fg_sprites)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(AS3_NN(FlxGroup *, self->fg_sprites)->members), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		o = List_get(_l2, _i2);
 		List_push(AS3_NN(As3List *, self->oldOthers), o);
 	}
-	for (_l3 = AS3_NN(FlxGroup *, self->intra_bg_bg2_sprites)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_l3 = list_values(AS3_NN(FlxGroup *, self->intra_bg_bg2_sprites)->members), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
 		o = List_get(_l3, _i3);
@@ -1285,7 +1286,7 @@ void PlayState_clearOthers(PlayState *self)
 			List_push(AS3_NN(As3List *, self->oldOthers), o);
 		}
 	}
-	for (_l4 = AS3_NN(FlxGroup *, self->anim_tiles_group)->members, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+	for (_l4 = list_values(AS3_NN(FlxGroup *, self->anim_tiles_group)->members), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
 		o = List_get(_l4, _i4);
@@ -1404,7 +1405,7 @@ void PlayState_load_decoration_overlay_graphic(PlayState *self)
 		/* default: */
 		/* break; */
 		FlxSprite_loadGraphic((FlxSprite *)self->dec_over, Common_Sprites_windmill_overlay, true, false, 320, 320, false);
-		V_FlxSprite_addAnimation(self->dec_over, "blah", LIST(any_num(0)), 2, true);
+		V_FlxSprite_addAnimation(self->dec_over, "blah", LIST_NUMS(0), 2, true);
 		FlxSprite_play((FlxSprite *)self->dec_over, "blah", false);
 		AS3_NN(FlxSprite *, self->dec_over)->exists = true;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 160;
@@ -1418,10 +1419,10 @@ void PlayState_load_decoration_overlay_graphic(PlayState *self)
 		/* dec_over.loadGraphic(Common_Sprites.static_map as Class, true, false, 160, 160); */
 		AS3_NN(FlxSprite *, self->dec_over)->y = 20;
 		_t3 = AS3_NN(FlxSprite *, self->dec_over)->velocity, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->dec_over)->velocity)->y = 0);
-		FlxSprite_set_pixels(self->dec_over, AS3_NN(Bitmap *, Common_Sprites_static_map)->bitmapData);
+		FlxSprite_set_pixels(self->dec_over, Bitmap_get_bitmapData(Common_Sprites_static_map));
 		_t4 = self->dec_over, AS3_NN(FlxSprite *, _t4)->width = (AS3_NN(FlxSprite *, self->dec_over)->height = 160);
 		_t5 = self->dec_over, (_t7 = (_t6 = 160, AS3_NN(FlxSprite *, self->dec_over)->frameWidth = AS3_UINT(_t6), _t6), AS3_NN(FlxSprite *, _t5)->frameHeight = AS3_UINT(_t7), _t7);
-		V_FlxSprite_addAnimation(self->dec_over, "a", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 8, true);
+		V_FlxSprite_addAnimation(self->dec_over, "a", LIST_NUMS(0, 1, 2, 3), 8, true);
 		FlxSprite_play((FlxSprite *)self->dec_over, "a", false);
 		AS3_NN(FlxSprite *, self->dec_over)->exists = true;
 		break;
@@ -1656,7 +1657,7 @@ void PlayState_state_player_died(PlayState *self)
 			AS3_STORE_FIELD(FlxSprite *, self, self->arrow, FlxSprite_new(0, 0, NULL));
 			_t1 = AS3_NN(FlxSprite *, self->arrow)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->arrow)->scrollFactor)->y = 0);
 			FlxSprite_loadGraphic((FlxSprite *)self->arrow, PauseState_arrows_sprite, true, false, 7, 7, false);
-			V_FlxSprite_addAnimation(self->arrow, "flash", LIST(any_num(2), any_num(3)), 8, true);
+			V_FlxSprite_addAnimation(self->arrow, "flash", LIST_NUMS(2, 3), 8, true);
 			V_FlxGroup_add(self, (FlxBasic *)self->arrow);
 		}
 		AS3_NN(FlxSprite *, self->arrow)->x = (AS3_NN(FlxBitmapFont *, self->death_text)->x + 4);

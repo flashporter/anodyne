@@ -97,6 +97,7 @@ const As3Class Checkpoint_class = {
 	.gvt = &Checkpoint_gvt,
 	.gcRefs = Checkpoint_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "entity.gadget::Checkpoint",
 };
 
 Checkpoint *Checkpoint_new(Player *_player, Any _parent, As3Xml *_xml)
@@ -164,13 +165,13 @@ void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xm
 	_t1 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, parseInt(Xml_attr(self->xml, "y")), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Checkpoint_checkpoint_sprite, true, false, 16, 16, false);
 	if (as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) {
-		V_FlxSprite_addAnimation(self, "inactive", LIST(any_num(4)), 0, true);
-		V_FlxSprite_addAnimation(self, "stepped_on", LIST(any_num(5), any_num(6)), 12, true);
-		V_FlxSprite_addAnimation(self, "active", LIST(any_num(5), any_num(6), any_num(7)), 10, false);
+		V_FlxSprite_addAnimation(self, "inactive", LIST_NUMS(4), 0, true);
+		V_FlxSprite_addAnimation(self, "stepped_on", LIST_NUMS(5, 6), 12, true);
+		V_FlxSprite_addAnimation(self, "active", LIST_NUMS(5, 6, 7), 10, false);
 	} else {
-		V_FlxSprite_addAnimation(self, "inactive", LIST(any_num(0)), 0, true);
-		V_FlxSprite_addAnimation(self, "stepped_on", LIST(any_num(1), any_num(2)), 12, true);
-		V_FlxSprite_addAnimation(self, "active", LIST(any_num(1), any_num(2), any_num(3)), 10, false);
+		V_FlxSprite_addAnimation(self, "inactive", LIST_NUMS(0), 0, true);
+		V_FlxSprite_addAnimation(self, "stepped_on", LIST_NUMS(1, 2), 12, true);
+		V_FlxSprite_addAnimation(self, "active", LIST_NUMS(1, 2, 3), 10, false);
 	}
 	self->width = (self->height = 8);
 	_t2 = self->offset, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->offset)->y = 4);
@@ -188,7 +189,7 @@ void Checkpoint_ctor(Checkpoint *self, Player *_player, Any _parent, As3Xml *_xm
 	AS3_STORE_FIELD(FlxSprite *, self, self->save_dialog_selector, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->save_dialog_selector, PauseState_arrows_sprite, true, false, 7, 7, false);
 	_t5 = self->save_dialog_selector, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t5), AS3_NN(FlxSprite *, _t5)->scrollFactor, FlxPoint_new(0, 0));
-	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST(any_num(0), any_num(1)), 8, true);
+	V_FlxSprite_addAnimation(self->save_dialog_selector, "flash", LIST_NUMS(0, 1), 8, true);
 	FlxSprite_play((FlxSprite *)self->save_dialog_selector, "flash", false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->save_dialog_selector)->scale)->x = (-1);
 	dyn_callv_site(&_dx2, &Checkpoint_class, dyn_get_site(&_dx1, &Checkpoint_class, self->parent, "fg_sprites"), "add", 1, (Any[]){any_obj(self->save_dialog_bg)});

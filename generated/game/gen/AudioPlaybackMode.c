@@ -9,6 +9,7 @@ const As3Class AudioPlaybackMode_class = {
 	"AudioPlaybackMode", NULL, (void *(*)(void))AudioPlaybackMode_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.media::AudioPlaybackMode",
 };
 
 AudioPlaybackMode *AudioPlaybackMode_new(void)

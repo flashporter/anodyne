@@ -39,6 +39,7 @@ const As3Class Joypad_Config_Group_class = {
 	.gvt = &Joypad_Config_Group_gvt,
 	.gcRefs = Joypad_Config_Group_gcRefs,
 	.gcRefCount = 12,
+	.qualified = "helper::Joypad_Config_Group",
 };
 
 Joypad_Config_Group *Joypad_Config_Group_new(void)
@@ -204,43 +205,43 @@ void Joypad_Config_Group_update(Joypad_Config_Group *self)
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_UP) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_UP, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_UP, next_id);
 				FlxBitmapFont_set_text(self->controls, "Press input for\nRIGHT.");
 			} else if (self->cursor_state == 1) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_RIGHT) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_RIGHT, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_RIGHT, next_id);
 				FlxBitmapFont_set_text(self->controls, "Press input for\nDOWN.");
 			} else if (self->cursor_state == 2) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_DOWN) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_DOWN, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_DOWN, next_id);
 				FlxBitmapFont_set_text(self->controls, "Press input for\nLEFT.");
 			} else if (self->cursor_state == 3) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_LEFT) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_LEFT, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_LEFT, next_id);
 				FlxBitmapFont_set_text(self->controls, "Press input for\nConfirm.");
 			} else if (self->cursor_state == 4) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_ACTION_1) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_ACTION_1, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_ACTION_1, next_id);
 				FlxBitmapFont_set_text(self->controls, "Press input for\nCancel.");
 			} else if (self->cursor_state == 5) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_ACTION_2) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_ACTION_2, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_ACTION_2, next_id);
 				FlxBitmapFont_set_text(self->controls, "Press input for\nPause.");
 			} else if (self->cursor_state == 6) {
 				if (Joypad_Config_Group_no_dups((Joypad_Config_Group *)self, next_id, Keys_IDX_PAUSE) == false) {
 					return;
 				}
-				List_set((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_PAUSE, any_num(next_id));
+				List_setNum((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_joybinds)), Keys_IDX_PAUSE, next_id);
 			}
 			self->cursor_state++;
 			if (self->cursor_state == 7) {

@@ -64,6 +64,7 @@ const As3Class Jump_Trigger_class = {
 	.gvt = &Jump_Trigger_gvt,
 	.gcRefs = Jump_Trigger_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.gadget::Jump_Trigger",
 };
 
 Jump_Trigger *Jump_Trigger_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -123,8 +124,8 @@ void Jump_Trigger_ctor(Jump_Trigger *self, As3Xml *_xml, Player *_player, Any _p
 	self->dame_type = AS3_INT(parseInt(Xml_attr(self->xml, "type")));
 	if (self->dame_type == self->T_SPRING) {
 		FlxSprite_loadGraphic((FlxSprite *)self, Jump_Trigger_spring_pad_sprite, true, false, 16, 16, false);
-		V_FlxSprite_addAnimation(self, "still", LIST(any_num(0)), 0, false);
-		V_FlxSprite_addAnimation(self, "wobble", LIST(any_num(0), any_num(2), any_num(0), any_num(1), any_num(0), any_num(2), any_num(0), any_num(1), any_num(0), any_num(0)), 10, false);
+		V_FlxSprite_addAnimation(self, "still", LIST_NUMS(0), 0, false);
+		V_FlxSprite_addAnimation(self, "wobble", LIST_NUMS(0, 2, 0, 1, 0, 2, 0, 1, 0, 0), 10, false);
 		FlxSprite_play((FlxSprite *)self, "still", false);
 		AS3_STORE_FIELD(FlxSprite *, self, self->active_region, (FlxSprite *)self);
 	} else {

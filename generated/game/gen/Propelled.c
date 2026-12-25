@@ -87,6 +87,7 @@ const As3Class Propelled_class = {
 	.gvt = &Propelled_gvt,
 	.gcRefs = Propelled_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "entity.gadget::Propelled",
 };
 
 Propelled *Propelled_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -183,7 +184,7 @@ void Propelled_ctor(Propelled *self, As3Xml *_xml, Player *_player, Any _parent)
 	}
 	FlxSprite_makeGraphic((FlxSprite *)self->dust_poof, 16, 16, 0xffff1233u, false, NULL);
 	FlxSprite_loadGraphic((FlxSprite *)self->dust_poof, Propelled_moving_platform_poof_sprite, true, false, 16, 16, false);
-	V_FlxSprite_addAnimation(self->dust_poof, "poof", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, false);
+	V_FlxSprite_addAnimation(self->dust_poof, "poof", LIST_NUMS(0, 1, 2, 3, 4), 12, false);
 	AS3_NN(FlxSprite *, self->dust_poof)->visible = false;
 	FlxSprite_loadGraphic((FlxSprite *)self, Propelled_moving_platform_sprite, true, false, 16, 16, false);
 	if ((FlxSprite_get_facing((FlxSprite *)self) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) || (FlxSprite_get_facing((FlxSprite *)self) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)))) {

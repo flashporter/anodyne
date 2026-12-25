@@ -79,6 +79,7 @@ const As3Class Elevator_class = {
 	.gvt = &Elevator_gvt,
 	.gcRefs = Elevator_gcRefs,
 	.gcRefCount = 39,
+	.qualified = "entity.interactive::Elevator",
 };
 
 Elevator *Elevator_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -143,8 +144,8 @@ void Elevator_ctor(Elevator *self, As3Xml *_xml, Player *_player, Any _parent)
 	_t4 = parseInt(Xml_attr(self->xml, "x")), SUPER(FlxSprite_ctor((FlxSprite *)self, _t4, parseInt(Xml_attr(self->xml, "y")), NULL));
 	/* Elevator anims */
 	FlxSprite_loadGraphic((FlxSprite *)self, Elevator_Elevator_Sprite, true, false, 32, 32, false);
-	V_FlxSprite_addAnimation(self, "open", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, false);
-	V_FlxSprite_addAnimation(self, "close", LIST(any_num(3), any_num(2), any_num(1), any_num(0)), 12, false);
+	V_FlxSprite_addAnimation(self, "open", LIST_NUMS(0, 1, 2, 3), 12, false);
+	V_FlxSprite_addAnimation(self, "close", LIST_NUMS(3, 2, 1, 0), 12, false);
 	FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(self->CLOSED_FRAME));
 	self->state = self->s_closed;
 }
@@ -191,7 +192,7 @@ void Elevator_update(Elevator *self)
 		AS3_NN(FlxBitmapFont *, self->text)->x = (AS3_NN(FlxSprite *, self->menu)->x + 46);
 		AS3_NN(FlxBitmapFont *, self->text)->y = (AS3_NN(FlxSprite *, self->menu)->y + 34);
 		self->floor_ = 1;
-		for (_l3 = self->locations, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_l3 = list_values(self->locations), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
 			point = ((Point *)List_getObj(_l3, _i3));
@@ -219,7 +220,7 @@ void Elevator_update(Elevator *self)
 		_t8 = self->text, FlxBitmapFont_set_text(_t8, AS3_CAT(FlxBitmapFont_get_text(self->text), ((DH_inited ? (void)0 : DH_static_init()), DH_lk("elevator", 5))));
 		AS3_STORE_FIELD(FlxSprite *, self, self->selector, FlxSprite_new(AS3_NN(FlxSprite *, self->menu)->x, AS3_NN(FlxSprite *, self->menu)->y, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->selector, PauseState_arrows_sprite, true, false, 7, 7, false);
-		V_FlxSprite_addAnimation(self->selector, "a", LIST(any_num(2), any_num(3)), 6, true);
+		V_FlxSprite_addAnimation(self->selector, "a", LIST_NUMS(2, 3), 6, true);
 		FlxSprite_play((FlxSprite *)self->selector, "a", false);
 		_t9 = self->text, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxBitmapFont *, _t9), AS3_NN(FlxBitmapFont *, _t9)->scrollFactor, ((_t10 = self->selector, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t10), AS3_NN(FlxSprite *, _t10)->scrollFactor, ((_t11 = self->menu, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t11), AS3_NN(FlxSprite *, _t11)->scrollFactor, FlxPoint_new(0, 0))))))));
 		dyn_callv_site(&_dx2, &Elevator_class, dyn_get_site(&_dx1, &Elevator_class, self->parent, "bg_sprites"), "add", 1, (Any[]){any_obj(self->open_sensor)});

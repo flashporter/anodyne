@@ -62,6 +62,7 @@ const As3Class Miniminimap_class = {
 	.gvt = &Miniminimap_gvt,
 	.gcRefs = Miniminimap_gcRefs,
 	.gcRefCount = 33,
+	.qualified = "entity.player::Miniminimap",
 };
 
 Miniminimap *Miniminimap_new(void)
@@ -182,7 +183,7 @@ void Miniminimap_update_graphics_routine(Miniminimap *self, int32_t _x, int32_t 
 	/* tile type */
 	for (i = 0; i < 20; i++) {
 		t_idx = AS3_INT(((_t1 = w, ((Number)_t1 * ((_t2 = _y, ((int64_t)_t2 + (AS3_INT(((Number)i / 5)))))))) + ((_x + (as3_mod(i, 5))))));
-		tt = AS3_INT(any_to_num(List_get(data, t_idx)));
+		tt = AS3_INT(List_getNum(data, t_idx));
 		if (any_eq(List_get(visited, t_idx), any_num(0))) {
 			tt = 0;
 			/* Make it blank */

@@ -67,6 +67,7 @@ const As3Class Rat_class = {
 	.gvt = &Rat_gvt,
 	.gcRefs = Rat_gcRefs,
 	.gcRefCount = 35,
+	.qualified = "entity.enemy.apartment::Rat",
 };
 
 Rat *Rat_new(As3Xml *_xml, Player *_player, Any _parent)
@@ -125,15 +126,15 @@ void Rat_ctor(Rat *self, As3Xml *_xml, Player *_player, Any _parent)
 	FlxObject_set_solid((FlxObject *)self, false);
 	FlxSprite_loadGraphic((FlxSprite *)self, Rat_rat_sprite, true, false, 16, 16, false);
 	o = ((as3_streq(Registry_CURRENT_MAP_NAME, "TRAIN")) ? 6 : 0);
-	V_FlxSprite_addAnimation(self, "up", LIST(any_num(((int64_t)o + 4)), any_num(((int64_t)o + 5))), 5, true);
-	V_FlxSprite_addAnimation(self, "down", LIST(any_num(((int64_t)o + 0)), any_num(((int64_t)o + 1))), 5, true);
-	V_FlxSprite_addAnimation(self, "r", LIST(any_num(((int64_t)o + 2)), any_num(((int64_t)o + 3))), 5, true);
+	V_FlxSprite_addAnimation(self, "up", LIST_NUMS((Number)(((int64_t)o + 4)), (Number)(((int64_t)o + 5))), 5, true);
+	V_FlxSprite_addAnimation(self, "down", LIST_NUMS((Number)(((int64_t)o + 0)), (Number)(((int64_t)o + 1))), 5, true);
+	V_FlxSprite_addAnimation(self, "r", LIST_NUMS((Number)(((int64_t)o + 2)), (Number)(((int64_t)o + 3))), 5, true);
 	/* DEFAULT: RIGHT */
-	V_FlxSprite_addAnimation(self, "l", LIST(any_num(((int64_t)o + 2)), any_num(((int64_t)o + 3))), 5, true);
+	V_FlxSprite_addAnimation(self, "l", LIST_NUMS((Number)(((int64_t)o + 2)), (Number)(((int64_t)o + 3))), 5, true);
 	/* Flip this boolean if you want rotations instead of separate right/down/up sprites */
 	/* If so, rotations assume that the spritesheet is originally facing DOWN */
 	self->do_rotations = false;
-	V_FlxSprite_addAnimation(self, "die", LIST(any_num(0), any_num(1)), 30, true);
+	V_FlxSprite_addAnimation(self, "die", LIST_NUMS(0, 1), 30, true);
 	FlxSprite_play((FlxSprite *)self, "down", false);
 	if (parseInt(Xml_attr(self->xml, "frame")) == 0) {
 		FlxSprite_play((FlxSprite *)self, "down", false);
@@ -228,7 +229,7 @@ void Rat_preUpdate(Rat *self)
 	}
 	if (Registry_is_playstate) {
 		/* Check running into switch pillars */
-		for (_l1 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_switch_pillars))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			sp = AS3_ITEM_TO(Switch_Pillar *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Switch_Pillar_class);
@@ -239,7 +240,7 @@ void Rat_preUpdate(Rat *self)
 				Rat_switch_dir((Rat *)self, NULL, any_obj(NULL));
 			}
 		}
-		for (_l2 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_l2 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dust))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
 			dust = AS3_ITEM_TO(Dust *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Dust_class);
@@ -250,7 +251,7 @@ void Rat_preUpdate(Rat *self)
 				Rat_switch_dir((Rat *)self, NULL, any_obj(NULL));
 			}
 		}
-		for (_l3 = (*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps)), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_l3 = list_values((*((Registry_inited ? (void)0 : Registry_static_init()), &Registry_subgroup_dash_traps))), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
 			dash_trap = AS3_ITEM_TO(Dash_Trap *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Dash_Trap_class);

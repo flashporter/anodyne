@@ -37,6 +37,7 @@ const As3Class Achievements_class = {
 	"Achievements", NULL, (void *(*)(void))Achievements_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "helper::Achievements",
 };
 
 Achievements *Achievements_new(void)
