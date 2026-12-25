@@ -5,13 +5,14 @@
    light, a button, a lid, a pad, a shadow) has the depth of the map under it, in a wall the wall's.
    ADAPTATION: Flash has no stereo picture; the left eye is the original room. */
 #include "platform/flash/port_hooks.h"
+#include "anodyne_depth.h"
 
 typedef bool AN_ReliefOf(const FlxTilemap *map, Relief *r);
 extern AN_ReliefOf *const AN_relief; /* FlxTilemap.c */
 /* FlxGroup.c: what is drawn now belongs to the room: 1 it stands, 2 it lies; AN_ground: the ground's row (NAN: its own) */
 int AN_stands;
 Number AN_ground = NAN;
-enum { ON_FLOOR = 3, TALL = 32 };
+enum { TALL = 32 };
 
 /* who flies without a shadow of its own: so many pixels over the ground */
 static Number flies(const FlxSprite *o)
@@ -85,9 +86,9 @@ void FlxSprite_draw(FlxSprite *self)
 	const bool tall = h >= TALL;
 	int32_t was = Stereo_enter(tall ? 0 : (float)px / 8.0f);
 	if (tall) {
-		Relief_stand(w, h, (int)(ground - top), (float)px, 3.0f / 16, -2);
+		Relief_stand(w, h, (int)(ground - top), (float)px, 3.0f / 16, OVERHEAD);
 	} else {
-		Stereo_stand(ground - scroll, 3.0 / 16, -2.0f / 8);
+		Stereo_stand(ground - scroll, 3.0 / 16, OVERHEAD / 8.0f);
 	}
 	FlxSprite_draw__base(self);
 	Stereo_lie();

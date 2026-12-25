@@ -1,11 +1,9 @@
-/* Anodyne: a room in relief (platform/common/relief.h). The floor is one plane behind the screen; trees, bushes, walls and
+/* Anodyne: a room in relief (platform/common/relief.h). The floor is the plane of the screen; trees, bushes, walls and
    stones grow out of it towards you, row by row as who walks does (FlxSprite.c); water and holes lie below it, a cave goes in.
    Every room has a depth map of its own (port/depth, make_heights.py), used as it is: a depth for each pixel, no steps.
    ADAPTATION: Flash has no stereo picture; the left eye is the original room, pixel for pixel. */
 #include "platform/flash/port_hooks.h"
-
-/* the right eye's shift of the depth maps' 0 and 255, of the floor (85), and of what hangs over the heads; FlxGroup.c has the same numbers */
-enum { FARTHEST = 6, NEAREST = -3, ON_FLOOR = 3, OVERHEAD = -2 };
+#include "anodyne_depth.h"
 
 /* the tile that is SEEN there, as drawTilemap reads it: the game changes _data for some doors without a new picture (solid_tile: one
    walks against the door's pad as against a wall). Read from _data the pads were trees (2026-12-05) */

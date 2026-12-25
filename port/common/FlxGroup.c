@@ -3,14 +3,14 @@
    The menu of PauseState and the menu of the title go to the canvas of the lower screen as the game draws them.
    ADAPTATION: Flash has no second screen and no stereo picture; the left eye is the original room. */
 #include "platform/flash/port_hooks.h"
+#include "anodyne_depth.h"
 
 static void FlxGroup_draw__base(FlxGroup *self);
 
 enum { HEADER = 20, TITLE_NEW = 0, TITLE_CONTINUE = 1, TITLE_DELETE = 2 };
 
-/* Depth, in pixels of the right eye's shift (FlxTilemap.c: the floor 3, a tree's top -2). Who walks stands on the floor
+/* Depth: anodyne_depth.h. Who walks stands on the floor
    (FlxSprite.c); the words of a talk and the hearts are in front of everything */
-enum { ON_FLOOR = 3, OVERHEAD = -2, WORDS = -3, HEARTS = -4 };
 extern int AN_stands; /* FlxSprite.c */
 extern Number AN_ground;
 
